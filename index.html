@@ -118,7 +118,8 @@ h2 em{font-style:normal;color:var(--dim)}
 /* PHOTO (large): replace the .portrait div with <img class="portrait" src="photo.jpg" alt="Sushil Poudel"> */
 .portrait{width:100%;aspect-ratio:4/5;border-radius:20px;object-fit:cover;background:radial-gradient(120% 80% at 50% 0%,#1d2026,#0f1012);border:1px solid var(--line);display:grid;place-items:center;color:#2b2e34;position:relative;overflow:hidden}
 .portrait svg{width:52%;margin-top:28%}
-.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,9,10,.7))}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.95) contrast(1.02)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.08),transparent 25%,transparent 62%,rgba(8,9,10,.62));box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .ptag{position:absolute;left:14px;bottom:14px;z-index:1;font-size:13px;color:var(--fg2);background:rgba(14,15,17,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .about .txt p{color:var(--mute);font-size:17px;line-height:1.75;margin-bottom:18px;max-width:38em}
 .about .txt p strong{color:var(--fg);font-weight:500}
@@ -383,7 +384,7 @@ footer a:hover{color:var(--fg)}
 <header class="hdr">
  <div class="pill" id="pill">
   <a class="me" href="#top" aria-label="Sushil Poudel, back to top">
-   <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div>
+   <img class="av" src="avatar.webp" alt="" width="32" height="32">
    <span class="nm">Sushil Poudel</span>
   </a>
   <div class="sep"></div>
@@ -438,8 +439,8 @@ footer a:hover{color:var(--fg)}
 
 <section class="s" id="about">
  <div class="wrap about">
-  <div class="portrait rv" role="img" aria-label="Portrait placeholder">
-   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>
+  <div class="portrait rv">
+   <img src="photo.webp" alt="Sushil Poudel" width="800" height="1000" loading="lazy" decoding="async">
    <span class="ptag">Ingolstadt, Germany</span>
   </div>
   <div class="txt">
