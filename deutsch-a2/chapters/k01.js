@@ -111,18 +111,19 @@ grammar: [
    '<ul><li>Ich koche oft mit mein<b>er</b> Freundin.</li><li>Am Sonntag essen wir bei unser<b>en</b> Nachbarn.</li><li>Das Rezept ist von sein<b>em</b> Vater.</li><li>Schmeckt dein<b>em</b> Bruder das Essen?</li></ul>',
    items:[
     {t:'gap', q:'Ich gehe heute mit ___ Freundin ins Restaurant. (mein)', a:['meiner']},
-    {t:'gap', q:'Das Rezept habe ich von ___ Oma. (mein)', a:['meiner']},
     {t:'gap', q:'Am Wochenende essen wir bei ___ Eltern. (unser)', a:['unseren']},
     {t:'gap', q:'Anil telefoniert mit ___ Bruder in Kathmandu. (sein)', a:['seinem']},
     {t:'gap', q:'Lena wohnt seit zwei Jahren mit ___ Hund in Ingolstadt. (ihr)', a:['ihrem']},
     {t:'gap', q:'Wie geht es ___ Kind? (Ihr)', a:['Ihrem'], e:'Formal Ihr is capitalised.'},
-    {t:'gap', q:'Kochst du oft mit ___ Freunden? (dein)', a:['deinen']},
-    {t:'gap', q:'Wir bedanken uns bei ___ Lehrerin. (unser)', a:['unserer']},
     {t:'mc', q:'Das Essen schmeckt ___ Kindern.', o:['ihre','ihren','ihrem'], a:1, e:'Plural Dativ: -en.'},
     {t:'mc', q:'Der Kuchen ist von ___ Mutter.', o:['eurem','eure','eurer'], a:2, e:'die Mutter → Dativ: eurer (euer drops the e).'},
-    {t:'mc', q:'Ich helfe ___ Bruder beim Kochen.', o:['meinen','meinem','meiner'], a:1, e:'helfen + Dativ; der Bruder → meinem.'},
+    {t:'mc', q:'Ich helfe ___ Bruder beim Kochen.', o:['meinen','meinem','meiner'], a:1, e:'helfen + Dativ; der Bruder → meinem.'}
+  ], more:[
+    {t:'gap', q:'Das Rezept habe ich von ___ Oma. (mein)', a:['meiner']},
+    {t:'gap', q:'Kochst du oft mit ___ Freunden? (dein)', a:['deinen']},
+    {t:'gap', q:'Wir bedanken uns bei ___ Lehrerin. (unser)', a:['unserer']},
     {t:'gap', q:'Gehört das Messer ___ Mitbewohner? (dein)', a:['deinem']}
-   ]},
+  ]},
  { id:'k1-g2', title:'Ja, nein oder doch?', instr:'Antworte mit Ja, Nein oder Doch.',
    html:'<p>Answering a <b>positive</b> question is easy: <b>Ja</b> or <b>Nein</b>.</p><p>But when the question is <b>negative</b> (with <b>nicht</b> or <b>kein</b>) and you want to say <b>yes, the opposite is true</b>, you say <span class="hl">Doch</span>.</p>' +
    '<table><tr><th>Frage</th><th>positive Antwort</th><th>negative Antwort</th></tr><tr><td>Isst du Fleisch?</td><td><b>Ja</b>, ich esse Fleisch.</td><td><b>Nein</b>, ich esse kein Fleisch.</td></tr><tr><td>Isst du <b>kein</b> Fleisch?</td><td><span class="hl">Doch</span>, ich esse Fleisch.</td><td><b>Nein</b>, ich esse kein Fleisch.</td></tr><tr><td>Hast du <b>nicht</b> gekocht?</td><td><span class="hl">Doch</span>, ich habe gekocht.</td><td><b>Nein</b>, ich habe nicht gekocht.</td></tr></table>' +
@@ -132,13 +133,14 @@ grammar: [
     {t:'mc', q:'Magst du scharfes Essen? (Du magst es sehr.)', o:['Ja','Nein','Doch'], a:0},
     {t:'mc', q:'Hast du keinen Hunger? (Du hast keinen Hunger.)', o:['Ja','Nein','Doch'], a:1},
     {t:'mc', q:'Kommt Jenisha nicht zum Essen? (Sie kommt.)', o:['Ja','Nein','Doch'], a:2},
-    {t:'mc', q:'Kochst du heute? (Du kochst nicht.)', o:['Ja','Nein','Doch'], a:1},
     {t:'mc', q:'Ist die Suppe nicht fertig? (Sie ist fertig.)', o:['Ja','Nein','Doch'], a:2},
     {t:'gap', q:'Isst du kein Gemüse? ___, ich esse viel Gemüse.', a:['Doch']},
-    {t:'gap', q:'Gibt es hier kein vegetarisches Gericht? ___, es gibt zwei.', a:['Doch']},
     {t:'gap', q:'Schmeckt dir das Curry? ___, es ist super.', a:['Ja']},
     {t:'gap', q:'Hast du nicht reserviert? ___, ich habe es vergessen. Entschuldigung!', a:['Nein']}
-   ]},
+  ], more:[
+    {t:'mc', q:'Kochst du heute? (Du kochst nicht.)', o:['Ja','Nein','Doch'], a:1},
+    {t:'gap', q:'Gibt es hier kein vegetarisches Gericht? ___, es gibt zwei.', a:['Doch']}
+  ]},
  { id:'k1-g3', title:'Reflexive Verben', instr:'Ergänze das Reflexivpronomen.',
    html:'<p>Some verbs need a <b>reflexive pronoun</b> (myself, yourself…). In English it often disappears, in German it must be there: <i>Ich freue <b>mich</b>.</i> = I am happy.</p>' +
    '<table><tr><th>Person</th><th>sich freuen</th></tr><tr><td>ich</td><td>freue <span class="hl">mich</span></td></tr><tr><td>du</td><td>freust <span class="hl">dich</span></td></tr><tr><td>er / sie / es</td><td>freut <span class="hl">sich</span></td></tr><tr><td>wir</td><td>freuen <span class="hl">uns</span></td></tr><tr><td>ihr</td><td>freut <span class="hl">euch</span></td></tr><tr><td>sie / Sie</td><td>freuen <span class="hl">sich</span></td></tr></table>' +
@@ -149,16 +151,17 @@ grammar: [
     {t:'gap', q:'Ich freue ___ auf das Abendessen.', a:['mich']},
     {t:'gap', q:'Freust du ___ auf die Party?', a:['dich']},
     {t:'gap', q:'Lena ärgert ___ über den Kellner.', a:['sich']},
-    {t:'gap', q:'Wir treffen ___ um acht vor dem Restaurant.', a:['uns']},
     {t:'gap', q:'Setzt ___ bitte, das Essen ist fertig! (ihr)', a:['euch']},
-    {t:'gap', q:'Frau Berger, setzen Sie ___ doch!', a:['sich']},
     {t:'gap', q:'Beim Kochen entspanne ich ___.', a:['mich']},
-    {t:'gap', q:'Anil und Lena interessieren ___ für vegane Küche.', a:['sich']},
     {t:'order', w:'Ich freue mich über das Geschenk', e:'Pronoun right after the verb.'},
     {t:'order', w:'Heute fühle ich mich nicht gut', e:'Inversion: verb second, subject, then pronoun.'},
-    {t:'order', w:'Wir haben uns sehr gefreut'},
     {t:'mc', q:'Ich freue mich ___ den Urlaub nächsten Monat.', o:['über','auf','für'], a:1, e:'Future → sich freuen auf.'}
-   ]},
+  ], more:[
+    {t:'gap', q:'Wir treffen ___ um acht vor dem Restaurant.', a:['uns']},
+    {t:'gap', q:'Frau Berger, setzen Sie ___ doch!', a:['sich']},
+    {t:'gap', q:'Anil und Lena interessieren ___ für vegane Küche.', a:['sich']},
+    {t:'order', w:'Wir haben uns sehr gefreut'}
+  ]},
  { id:'k1-g4', title:'Nebensatz mit weil', instr:'Verbinde die Sätze mit „weil“. Das Verb geht ans Ende.',
    html:'<p><b>weil</b> = because. It starts a <b>subordinate clause</b> (Nebensatz). In a Nebensatz the conjugated verb goes to the <span class="vend">end</span>.</p>' +
    '<table><tr><th>Hauptsatz</th><th></th><th>Nebensatz: Verb am Ende</th></tr><tr><td>Ich koche selbst,</td><td>weil</td><td>das gesünder <span class="vend">ist</span>.</td></tr><tr><td>Er isst kein Fleisch,</td><td>weil</td><td>er Vegetarier <span class="vend">ist</span>.</td></tr><tr><td>Ich frühstücke nicht,</td><td>weil</td><td>ich keinen Hunger <span class="vend">habe</span>.</td></tr></table>' +
@@ -167,16 +170,17 @@ grammar: [
    items:[
     {t:'order', pre:'Ich esse heute in der Kantine,', w:'weil ich keine Zeit zum Kochen habe'},
     {t:'order', pre:'Lena trinkt keinen Kaffee,', w:'weil sie dann nicht schlafen kann'},
-    {t:'order', pre:'Anil kauft im Asia-Laden ein,', w:'weil es dort gute Gewürze gibt'},
     {t:'order', pre:'Wir sind müde,', w:'weil wir sehr früh aufgestanden sind'},
     {t:'gap', q:'Ich bestelle die Suppe, weil sie nicht so scharf ___. (sein)', a:['ist']},
-    {t:'gap', q:'Er geht nicht ins Restaurant, weil er kein Geld ___. (haben)', a:['hat']},
-    {t:'gap', q:'Wir kochen zusammen, weil das mehr Spaß ___. (machen)', a:['macht']},
     {t:'gap', q:'Sie isst kein Brot, weil sie abnehmen ___. (möchten)', a:['möchte']},
     {t:'gap', q:'Ich habe Hunger, weil ich heute nicht ___ ___. (frühstücken, Perfekt)', a:['gefrühstückt','habe']},
     {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich lerne Deutsch, weil ich möchte in Deutschland arbeiten.','Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.','Ich lerne Deutsch, weil möchte ich in Deutschland arbeiten.'], a:1},
     {t:'mc', q:'Welcher Satz ist richtig?', o:['Weil es regnet, wir bleiben zu Hause.','Weil es regnet, bleiben wir zu Hause.','Weil regnet es, bleiben wir zu Hause.'], a:1, e:'Nebensatz first → the main clause starts with the verb.'}
-   ]}
+  ], more:[
+    {t:'order', pre:'Anil kauft im Asia-Laden ein,', w:'weil es dort gute Gewürze gibt'},
+    {t:'gap', q:'Er geht nicht ins Restaurant, weil er kein Geld ___. (haben)', a:['hat']},
+    {t:'gap', q:'Wir kochen zusammen, weil das mehr Spaß ___. (machen)', a:['macht']}
+  ]}
 ],
 
 hoeren: [
@@ -224,7 +228,7 @@ hoeren: [
     {t:'tf', q:'Für Jonas hat das Essen im Dunkeln intensiver geschmeckt.', a:true},
     {t:'mc', q:'Wie viel kostet das Menü?', o:['19 Euro','39 Euro','49 Euro'], a:2}
    ]},
- { id:'k1-h3', title:'Hören 3: Eine Nachricht auf der Mailbox', sit:'Frau Berger, Anils Nachbarin, spricht auf seine Mailbox.',
+ { id:'k1-h3', opt:true, title:'Hören 3: Eine Nachricht auf der Mailbox', sit:'Frau Berger, Anils Nachbarin, spricht auf seine Mailbox.',
    lines:[
     {s:'Frau Berger', t:'Hallo Herr Sharma, hier ist Monika Berger aus dem zweiten Stock.'},
     {s:'Frau Berger', t:'Ich wollte mich noch einmal für die Momos bedanken. Sie waren wirklich köstlich! Mein Mann und ich haben uns sehr gefreut.'},
@@ -283,7 +287,7 @@ schreiben: [
    points:['Bedanke dich für die Einladung.','Sag, ob du kommst.','Erzähl, was du (nicht) essen kannst oder magst, und warum (weil …).','Frag, was du mitbringen sollst.'],
    phrases:['Liebe Lena,','vielen Dank für deine Einladung!','Ich komme sehr gern.','Ich freue mich schon auf den Abend.','Leider esse ich kein …, weil …','Soll ich etwas mitbringen?','Viele Grüße'],
    model:'Liebe Lena,\nvielen Dank für deine Einladung! Ich komme sehr gern am Samstag. Ich freue mich schon auf das bayerische Essen. Leider esse ich kein Rindfleisch, weil das in meiner Familie nicht üblich ist. Aber Schweinebraten probiere ich gern! Soll ich etwas mitbringen? Vielleicht einen Nachtisch?\nViele Grüße\nAnil' },
- { id:'k1-w2', chk:[['(morgens|mittags|abends)','gi',2,'Times of day (morgens, mittags, abends)'],['\\bweil\\b','gi',2,'„weil“ at least twice'],['\\b(mich|dich|sich|uns|euch)\\b','i',1,'A reflexive verb (ich freue mich, ich wundere mich …)'],['Gericht','i',1,'A typical dish (Ein typisches Gericht …)']], title:'Schreiben 2: Meine Essgewohnheiten', min:50,
+ { id:'k1-w2', opt:true, chk:[['(morgens|mittags|abends)','gi',2,'Times of day (morgens, mittags, abends)'],['\\bweil\\b','gi',2,'„weil“ at least twice'],['\\b(mich|dich|sich|uns|euch)\\b','i',1,'A reflexive verb (ich freue mich, ich wundere mich …)'],['Gericht','i',1,'A typical dish (Ein typisches Gericht …)']], title:'Schreiben 2: Meine Essgewohnheiten', min:50,
    task:'Ein deutsches Online-Magazin sucht Texte: „Was isst man bei dir zu Hause?“ Schreib einen kurzen Text (50 bis 80 Wörter).',
    points:['Was isst du morgens, mittags und abends?','Was ist ein typisches Gericht aus deinem Land?','Was ist in Deutschland anders? Was findest du gut oder schwierig?','Benutze mindestens zweimal „weil“ und ein reflexives Verb.'],
    phrases:['Morgens esse ich meistens …','Mittags gibt es bei uns …','Ein typisches Gericht aus Nepal ist …','In Deutschland isst man oft …','Ich finde das gut, weil …','Ich wundere mich manchmal, dass …','Am liebsten esse ich …'],
@@ -300,7 +304,7 @@ sprechen: [
    'Das schmeckt wirklich lecker!',
    'Danke, ich bin satt.',
    'Die Rechnung, bitte. Zusammen oder getrennt?' ]},
- { id:'k1-s2', t:'cards', title:'Partner-Spiel: Fragen und Antworten', sit:'Wie in der Prüfung (Goethe A2, Sprechen Teil 1): Zieh eine Karte. Stell deinem Partner eine Frage mit dem Wort. Er oder sie antwortet in ganzen Sätzen. Dann tauscht ihr.', theme:'Thema: Essen und Trinken',
+ { id:'k1-s2', opt:true, t:'cards', title:'Partner-Spiel: Fragen und Antworten', sit:'Wie in der Prüfung (Goethe A2, Sprechen Teil 1): Zieh eine Karte. Stell deinem Partner eine Frage mit dem Wort. Er oder sie antwortet in ganzen Sätzen. Dann tauscht ihr.', theme:'Thema: Essen und Trinken',
    words:['Frühstück?','Lieblingsessen?','kochen?','Restaurant?','Fleisch?','scharf?','Wochenende?','Getränk?','Süßigkeiten?','Kantine?','Gewürze?','Einladung?'],
    model:[['Was isst du zum Frühstück?','Meistens esse ich ein Brot mit Käse und trinke einen Tee.'],['Was ist dein Lieblingsessen?','Mein Lieblingsessen sind Momos, weil sie so lecker sind.'],['Kochst du gern?','Ja, ich koche gern, vor allem am Wochenende.'],['Isst du kein Fleisch?','Doch, ich esse gern Hähnchen. Aber Rindfleisch esse ich nicht.']] },
  { id:'k1-s3', t:'role', title:'Rollenspiel: Im Restaurant', sit:'Einer ist Gast, einer arbeitet im Restaurant. Spielt die Situation zweimal und tauscht die Rollen.',
@@ -313,7 +317,7 @@ sprechen: [
    b:{ who:'Du vermutest', tasks:['Begrüße die beiden.','Vermute etwas: Vielleicht … / Ich glaube, … / Ist sie vielleicht …?','Frag nach (eine negative Frage: Isst du kein …?).','Erzähl, woher du Anil kennst.'] },
    phrases:['Darf ich vorstellen? Das ist meine Freundin Jenisha.','Das ist Jonas, ein Freund von mir.','Freut mich! / Sehr angenehm.','Ich glaube, du kommst auch aus Nepal, oder?','Vielleicht bist du Studentin?','Isst du kein Fleisch? – Doch, aber nur Hähnchen.','Woher kennst du Anil?','Wir arbeiten zusammen.'],
    model:[{s:'A', t:'Hallo Lena! Darf ich vorstellen? Das ist meine Freundin Jenisha.'},{s:'B', t:'Hallo Jenisha, freut mich! Ich glaube, du kommst auch aus Nepal, oder?'},{s:'A', t:'Ja, genau. Sie kommt aus Kathmandu.'},{s:'B', t:'Und vielleicht studierst du hier in Ingolstadt?'},{s:'A', t:'Nein, sie macht eine Ausbildung als Pflegefachfrau.'},{s:'B', t:'Toll! Isst du kein Dal Bhat? Dein Teller ist leer.'},{s:'A', t:'Doch, sie hat schon zwei Teller gegessen!'},{s:'B', t:'Ha! Ich kenne Anil übrigens von der Arbeit. Wir sind Kollegen.'}] },
- { id:'k1-s4', t:'talk', title:'Monolog: Ein Restaurant vorstellen', sit:'Stell deinem Partner dein Lieblingsrestaurant oder Lieblingscafé vor (1 bis 2 Minuten). Der Partner stellt danach zwei Fragen.',
+ { id:'k1-s4', opt:true, t:'talk', title:'Monolog: Ein Restaurant vorstellen', sit:'Stell deinem Partner dein Lieblingsrestaurant oder Lieblingscafé vor (1 bis 2 Minuten). Der Partner stellt danach zwei Fragen.',
    points:['Wie heißt es, wo ist es?','Was für Essen gibt es dort?','Was isst du dort am liebsten?','Warum gehst du gern dorthin? (weil …)','Wie sind die Preise?'],
    model:'Mein Lieblingsrestaurant heißt „Himalaya“ und ist in der Altstadt von Ingolstadt. Dort gibt es nepalesisches und indisches Essen. Am liebsten esse ich dort Momos mit scharfer Soße. Ich gehe gern dorthin, weil das Essen fast wie zu Hause schmeckt und weil die Kellner sehr freundlich sind. Die Preise sind nicht so hoch. Ein Hauptgericht kostet etwa zwölf Euro. Ich freue mich immer, wenn Freunde mitkommen.' }
 ],

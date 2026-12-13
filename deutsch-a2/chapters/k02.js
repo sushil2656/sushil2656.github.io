@@ -112,14 +112,15 @@ grammar: [
     {t:'gap', q:'Anil ___ schon mit zehn Jahren gut Englisch sprechen. (können)', a:['konnte']},
     {t:'gap', q:'Lena ___ eigentlich Lehrerin werden. (wollen)', a:['wollte']},
     {t:'gap', q:'___ du in der Schule viele Hausaufgaben machen? (müssen)', a:['Musstest']},
-    {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet']},
     {t:'gap', q:'Ich ___ Chemie nie, aber Mathe fand ich toll. (mögen)', a:['mochte']},
+    {t:'order', w:'Früher musste ich jeden Tag früh aufstehen'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich könnte gut schwimmen.'], a:1, e:'könnte (with umlaut) is Konjunktiv II = could/would. Past = konnte.'}
+  ], more:[
+    {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet']},
     {t:'gap', q:'Der Lehrer hat gesagt, wir ___ die Wörter lernen. (sollen)', a:['sollten']},
     {t:'gap', q:'Leider ___ meine Eltern nicht zur Abschlussfeier kommen. (können)', a:['konnten']},
-    {t:'order', w:'Früher musste ich jeden Tag früh aufstehen'},
-    {t:'order', w:'Als Kind wollte ich Pilot werden'},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich könnte gut schwimmen.'], a:1, e:'könnte (with umlaut) is Konjunktiv II = could/would. Past = konnte.'}
-   ]},
+    {t:'order', w:'Als Kind wollte ich Pilot werden'}
+  ]},
  { id:'k2-g2', title:'Positionsverben: stehen oder stellen?', instr:'Wähle das richtige Verb.',
    html:'<p>German is very precise about <b>how</b> something is somewhere. There are pairs: one verb for the <b>position</b> (Wo?), one verb for the <b>action</b> of putting it there (Wohin?).</p>' +
    '<table><tr><th>Position: Wo? + Dativ</th><th>Action: Wohin? + Akkusativ</th></tr>' +
@@ -133,14 +134,15 @@ grammar: [
     {t:'mc', q:'Ich ___ das Wörterbuch auf den Schreibtisch.', o:['liege','lege'], a:1},
     {t:'mc', q:'Die Tassen ___ im Schrank.', o:['stehen','stellen'], a:0},
     {t:'mc', q:'Kannst du die Milch bitte in den Kühlschrank ___?', o:['stehen','stellen'], a:1},
-    {t:'mc', q:'Die Katze ___ den ganzen Tag auf dem Sofa.', o:['sitzt','setzt'], a:0},
     {t:'mc', q:'Er ___ sich neben seine Freundin.', o:['sitzt','setzt'], a:1},
     {t:'gap', q:'Gestern hat die Jacke noch an der Tür ___. (hängen, Perfekt)', a:['gehangen'], e:'Position → gehangen. Action (Ich habe sie an die Tür gehängt) → gehängt.'},
-    {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst']},
     {t:'gap', q:'Mein Handy ___ auf dem Bett. (liegen)', a:['liegt']},
-    {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen']},
     {t:'mc', q:'Gestern hat das Buch noch hier ___.', o:['gelegt','gelegen'], a:1, e:'Position → irregular: gelegen.'}
-   ]},
+  ], more:[
+    {t:'mc', q:'Die Katze ___ den ganzen Tag auf dem Sofa.', o:['sitzt','setzt'], a:0},
+    {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst']},
+    {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen']}
+  ]},
  { id:'k2-g3', title:'Wechselpräpositionen: Wo? oder Wohin?', instr:'Ergänze den Artikel (mit Präposition, wenn nötig).',
    html:'<p>Nine prepositions can take <b>Dativ</b> or <b>Akkusativ</b>: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.</p>' +
    '<table><tr><th>Frage</th><th>Bedeutung</th><th>Fall</th><th>Beispiel</th></tr>' +
@@ -153,15 +155,16 @@ grammar: [
     {t:'gap', q:'Ich hänge das Bild an ___ Wand.', a:['die']},
     {t:'gap', q:'Der Laptop liegt auf ___ Schreibtisch. (der Schreibtisch)', a:['dem']},
     {t:'gap', q:'Leg den Laptop bitte auf ___ Schreibtisch!', a:['den']},
-    {t:'gap', q:'Die Schüler gehen in ___ Klassenzimmer. (das Klassenzimmer)', a:['das']},
     {t:'gap', q:'Die Lehrerin steht vor ___ Tafel. (die Tafel)', a:['der']},
-    {t:'gap', q:'Der Hund schläft unter ___ Tisch. (der Tisch)', a:['dem']},
-    {t:'gap', q:'Das Sofa steht zwischen ___ Fenstern. (die Fenster, Plural)', a:['den']},
     {t:'mc', q:'Heute Abend gehen wir ___ Kino.', o:['im','ins','in dem'], a:1},
     {t:'mc', q:'Anil sitzt ___ Bibliothek und lernt.', o:['in die','in der','im'], a:1},
-    {t:'mc', q:'Stell die Pflanze bitte ___ Fenster.', o:['ans','am','an der'], a:0, e:'Wohin? → Akkusativ: an das = ans.'},
+    {t:'mc', q:'Stell die Pflanze bitte ___ Fenster.', o:['ans','am','an der'], a:0, e:'Wohin? → Akkusativ: an das = ans.'}
+  ], more:[
+    {t:'gap', q:'Die Schüler gehen in ___ Klassenzimmer. (das Klassenzimmer)', a:['das']},
+    {t:'gap', q:'Der Hund schläft unter ___ Tisch. (der Tisch)', a:['dem']},
+    {t:'gap', q:'Das Sofa steht zwischen ___ Fenstern. (die Fenster, Plural)', a:['den']},
     {t:'mc', q:'Die Pflanze steht jetzt ___ Fenster.', o:['ans','am','an das'], a:1}
-   ]}
+  ]}
 ],
 
 hoeren: [
@@ -207,7 +210,7 @@ hoeren: [
     {t:'mc', q:'Wohin hängt Jenisha das Familienbild?', o:['über das Bett','an die Tür','neben das Fenster'], a:0},
     {t:'mc', q:'Wo liegt das Handy?', o:['auf dem Bett','unter der Jacke','im Regal'], a:1}
    ]},
- { id:'k2-h3', title:'Hören 3: Tipps für Erstsemester', sit:'Ein Podcast der Hochschule: Studentin Sophie gibt neuen Studierenden Tipps für den Start in Ingolstadt.',
+ { id:'k2-h3', opt:true, title:'Hören 3: Tipps für Erstsemester', sit:'Ein Podcast der Hochschule: Studentin Sophie gibt neuen Studierenden Tipps für den Start in Ingolstadt.',
    lines:[
     {s:'Sophie', t:'Hallo und herzlich willkommen in Ingolstadt! Ich bin Sophie, ich studiere im fünften Semester, und ich habe ein paar Tipps für euch.'},
     {s:'Sophie', t:'Erster Tipp: Kauft euch ein Fahrrad. Die Stadt ist nicht so groß, und mit dem Rad seid ihr in zehn Minuten überall. Ein gebrauchtes Rad bekommt ihr schon für fünfzig Euro.'},
@@ -266,7 +269,7 @@ schreiben: [
    points:['Wo und wann bist du zur Schule gegangen?','Was musstest / durftest du (nicht)? (Modalverben im Präteritum)','Was war dein Lieblingsfach und warum?','Was war anders als in Deutschland heute?'],
    phrases:['Ich bin in … zur Schule gegangen.','Wir mussten jeden Tag …','Wir durften nicht …','Mein Lieblingsfach war …, weil …','Ich konnte schon früh …','Anders als in Deutschland …','Ich denke gern an meine Schulzeit zurück.'],
    model:'Ich bin in Pokhara in Nepal zur Schule gegangen. Wir mussten jeden Tag eine Uniform tragen und durften im Unterricht nicht sprechen. Mein Lieblingsfach war Mathe, weil ich gern Probleme löse. Ich konnte schon in der vierten Klasse gut rechnen. Anders als in Deutschland hatten wir auch am Sonntag Unterricht. Trotzdem denke ich gern an meine Schulzeit zurück.' },
- { id:'k2-w2', chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(empfehl|empfiehl|Tipp)','i',1,'A tip (Ich kann dir … empfehlen)'],['\\b(steht|liegt|hängt|stehen|liegen|hängen)\\b','i',1,'Where something is (steht / liegt / hängt + Dativ)'],['\\bweil\\b','i',1,'A reason with „weil“'],['(Bis bald|Grüße|Gruß)','i',1,'Closing (Bis bald!)']], title:'Schreiben 2: Tipps für einen Freund', min:45,
+ { id:'k2-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(empfehl|empfiehl|Tipp)','i',1,'A tip (Ich kann dir … empfehlen)'],['\\b(steht|liegt|hängt|stehen|liegen|hängen)\\b','i',1,'Where something is (steht / liegt / hängt + Dativ)'],['\\bweil\\b','i',1,'A reason with „weil“'],['(Bis bald|Grüße|Gruß)','i',1,'Closing (Bis bald!)']], title:'Schreiben 2: Tipps für einen Freund', min:45,
    task:'Ein Freund aus deiner Heimat kommt im Oktober zum Studium nach Ingolstadt (oder in deine Stadt). Schreib ihm eine Nachricht mit Tipps (45 bis 70 Wörter).',
    points:['Wo kann man gut und billig essen?','Wo kann man gut lernen?','Was kann man am Wochenende machen?','Was soll er unbedingt mitbringen? Und eine Wohnungs-Info: Wo steht / liegt was in deinem Zimmer für ihn bereit?'],
    phrases:['Hallo …, schön, dass du kommst!','Ich kann dir … empfehlen.','In der Mensa kann man …','Zum Lernen gehe ich am liebsten in …','Am Wochenende kann man …','Bring unbedingt … mit, weil …','Das Bett für dich steht schon …','Bis bald!'],
@@ -283,7 +286,7 @@ sprechen: [
    'Ich habe die Prüfung bestanden!',
    'Das Buch liegt auf dem Tisch. Ich stelle die Tasse daneben.',
    'Die Bibliothek ist mein Lieblingsplatz zum Lernen.' ]},
- { id:'k2-s2', t:'cards', title:'Partner-Spiel: Fragen zur Schulzeit', sit:'Wie Goethe A2, Sprechen Teil 1: Zieh eine Karte, frag deinen Partner, er oder sie antwortet. Dann tauscht ihr.', theme:'Thema: Schule',
+ { id:'k2-s2', opt:true, t:'cards', title:'Partner-Spiel: Fragen zur Schulzeit', sit:'Wie Goethe A2, Sprechen Teil 1: Zieh eine Karte, frag deinen Partner, er oder sie antwortet. Dann tauscht ihr.', theme:'Thema: Schule',
    words:['Lieblingsfach?','Lehrer?','Uniform?','Hausaufgaben?','Pause?','Noten?','Schulweg?','Klassenfahrt?','Abschluss?','streng?','früher?','Prüfung?'],
    model:[['Was war dein Lieblingsfach?','Mein Lieblingsfach war Englisch, weil die Lehrerin so nett war.'],['Musstest du eine Uniform tragen?','Ja, wir mussten jeden Tag eine Uniform tragen.'],['Wie bist du zur Schule gekommen?','Ich bin meistens zu Fuß gegangen. Der Schulweg war zwanzig Minuten lang.'],['Hattest du gute Noten?','In Mathe ja, aber in Kunst nicht so.']] },
  { id:'k2-s3', t:'role', title:'Rollenspiel: Das Zimmer einrichten', sit:'Ihr richtet zusammen ein Zimmer ein (zum Beispiel euer Wohnzimmer). Einer gibt Anweisungen, der andere fragt nach. Benutzt Wo? und Wohin?',
@@ -291,7 +294,7 @@ sprechen: [
    b:{ who:'Helfer/in', tasks:['Frag: Wohin stellen wir …?','Mach einen anderen Vorschlag (Ich finde, … passt besser neben …).','Sag, wo die Sachen jetzt stehen / liegen / hängen.','Schlag eine Pause vor.'] },
    phrases:['Wohin stellen wir den Schreibtisch?','Stell ihn bitte ans Fenster.','Leg die Bücher ins Regal.','Ich hänge das Bild über das Sofa.','Wo liegt mein Handy?','Es liegt auf dem Bett, unter der Jacke.','Ich finde, die Lampe passt besser neben den Sessel.'],
    model:[{s:'A', t:'Wohin stellen wir den Schreibtisch?'},{s:'B', t:'Ich finde, er passt gut ans Fenster. Da ist es hell.'},{s:'A', t:'Gute Idee. Und die Lampe?'},{s:'B', t:'Die stelle ich neben das Bett.'},{s:'A', t:'Super. Und die Bücher legen wir ins Regal.'},{s:'B', t:'Okay. Wo ist eigentlich dein Handy?'},{s:'A', t:'Ich glaube, es liegt auf dem Sofa.'},{s:'B', t:'Nein, da liegt es nicht. Ah, es liegt unter dem Kissen!'}] },
- { id:'k2-s4', t:'talk', title:'Monolog: Das Schulsystem in meinem Land', sit:'Erkläre deinem Partner das Schulsystem in deinem Land und vergleiche es mit Deutschland (1 bis 2 Minuten).',
+ { id:'k2-s4', opt:true, t:'talk', title:'Monolog: Das Schulsystem in meinem Land', sit:'Erkläre deinem Partner das Schulsystem in deinem Land und vergleiche es mit Deutschland (1 bis 2 Minuten).',
    points:['Mit wie vielen Jahren beginnt die Schule?','Welche Schulen gibt es? Wie lange dauern sie?','Welche Abschlüsse gibt es?','Was ist anders als in Deutschland?','Was findest du besser? Warum?'],
    model:'In Nepal beginnt die Schule mit etwa fünf Jahren. Es gibt öffentliche und private Schulen. Viele Familien schicken ihre Kinder auf private Schulen, weil der Unterricht dort auf Englisch ist. Nach der zehnten Klasse macht man eine große Prüfung. Danach geht man noch zwei Jahre zur Schule, das ist ungefähr wie das Abitur. Anders als in Deutschland trennt man die Kinder nicht nach der vierten Klasse. Das finde ich besser, weil Kinder mit zehn Jahren noch sehr jung sind. Aber in Deutschland finde ich die Ausbildung sehr gut, weil man Theorie und Praxis lernt.' }
 ],
