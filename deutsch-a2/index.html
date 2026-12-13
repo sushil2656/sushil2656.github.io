@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch A2 zu zweit</title>
+<meta name="claude:search" content="A German A2 study site for two learners, organised as a yellow transit-line map of 12 chapters. Learners study vocabulary with spaced-repetition flashcards, grammar with checked exercises, listening with browser speech, reading, writing and partner speaking tasks, and track streaks and hours.">
+<meta name="description" content="A2 German course site for two learners: vocabulary with spaced repetition, grammar, listening, reading, writing and speaking practice for 12 chapters, with progress and streaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ffcc00%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22900%22 text-anchor=%22middle%22%3EA2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">A2 <b>zu zweit</b></a>
+  <nav class="topnav">
+    <a href="#wiederholen" id="navReview">Wiederholen</a>
+    <a href="#einstellungen">Einstellungen</a>
+  </nav>
+  <span class="sync" id="sync"></span>
+  <button class="who" id="who" data-act="logout" title="Abmelden" hidden></button>
+</header>
+<main id="main"><p class="loading">Lädt…</p></main>
+<div class="umlauts" id="umlauts" hidden>
+  <button data-ch="ä">ä</button><button data-ch="ö">ö</button><button data-ch="ü">ü</button><button data-ch="ß">ß</button><button data-ch="Ä">Ä</button><button data-ch="Ö">Ö</button><button data-ch="Ü">Ü</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot">Alle Übungen, Texte und Dialoge sind eigene Materialien zu den Themen von Netzwerk A2 (Kapitel 1 bis 12). Audio: Sprachausgabe deines Browsers.</footer>
+<script src="firebase-config.js"></script>
+<script src="chapters/k01.js"></script>
+<script src="chapters/k02.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+/* Kapitel 2: Nach der Schulzeit. Original material written for this site. */
+(window.KAP = window.KAP || {})[2] = {
+n: 2, title: 'Nach der Schulzeit', en: 'School years and education', hours: 10,
+intro: 'Hier geht es um die Schulzeit: Fächer, Lehrer, Noten, was man durfte und was man musste. Du lernst die Modalverben im Präteritum (ich konnte, ich musste), die Positionsverben (stehen / stellen, liegen / legen …) und die Wechselpräpositionen mit Dativ und Akkusativ. Und du erfährst, wie das Schulsystem in Deutschland funktioniert.',
+goals: [
+ ['über meine Schulzeit sprechen', 'talk about my school years'],
+ ['sagen, was ich früher konnte, musste, durfte, wollte', 'say what I could, had to, was allowed to, wanted to do'],
+ ['Lieblingsfächer und Noten beschreiben', 'describe favourite subjects and grades'],
+ ['beschreiben, wo etwas ist (Wo? + Dativ)', 'describe where something is'],
+ ['sagen, wohin ich etwas stelle, lege, hänge (Wohin? + Akkusativ)', 'say where I put something'],
+ ['über Gewohnheiten sprechen: Früher habe ich immer …', 'talk about habits'],
+ ['Tipps für eine neue Stadt verstehen und geben', 'understand and give city tips'],
+ ['das deutsche Schulsystem kurz erklären', 'explain the German school system briefly'],
+ ['sp und st richtig aussprechen', 'pronounce sp and st correctly']
+],
+culture: { title: 'Landeskunde: Das Schulsystem in Deutschland', html:
+ '<p>In Deutschland gehen Kinder mit sechs Jahren in die <b>Grundschule</b>. Sie dauert meistens vier Jahre (in Berlin und Brandenburg sechs). Danach gibt es verschiedene Schulen. Jedes Bundesland hat ein bisschen andere Regeln, weil Bildung Sache der Länder ist.</p>' +
+ '<ul><li><b>Gymnasium</b>: bis zur 12. oder 13. Klasse, Abschluss: das <b>Abitur</b>. Mit dem Abitur kann man an der Universität studieren.</li><li><b>Realschule</b>: bis zur 10. Klasse, Abschluss: die Mittlere Reife.</li><li><b>Mittelschule</b> (so heißt die Hauptschule in Bayern): bis zur 9. oder 10. Klasse.</li><li><b>Gesamtschule</b>: alle Schultypen unter einem Dach (in Bayern selten).</li></ul>' +
+ '<p>Nach der Real- oder Mittelschule machen viele eine <b>Ausbildung</b>. Das ist das „duale System“: Man arbeitet in einer Firma und geht ein oder zwei Tage pro Woche in die <b>Berufsschule</b>. Noten gehen von <b>1 (sehr gut)</b> bis <b>6 (ungenügend)</b>. Eine 1 ist also die beste Note, nicht die schlechteste. Das ist auch bei deiner Uni-Note so: 1,6 ist gut!</p>' },
+
+vocab: [
+ // Schule
+ {id:'k2-001', de:'die Grundschule', pl:'die Grundschulen', en:'primary school', ex:'Mit sechs Jahren kommt man in die Grundschule.', g:'Schule'},
+ {id:'k2-002', de:'das Gymnasium', pl:'die Gymnasien', en:'grammar school (to Abitur)', ex:'Meine Schwester geht aufs Gymnasium.', g:'Schule'},
+ {id:'k2-003', de:'die Realschule', pl:'die Realschulen', en:'secondary school (to grade 10)', ex:'Nach der Realschule hat er eine Ausbildung gemacht.', g:'Schule'},
+ {id:'k2-004', de:'die Berufsschule', pl:'die Berufsschulen', en:'vocational school', ex:'Zweimal pro Woche geht sie in die Berufsschule.', g:'Schule'},
+ {id:'k2-005', de:'das Abitur', en:'school-leaving exam (A-levels)', ex:'Er hat 2019 sein Abitur gemacht.', g:'Schule'},
+ {id:'k2-006', de:'der Abschluss', pl:'die Abschlüsse', en:'degree, qualification', ex:'Welchen Abschluss hast du?', g:'Schule'},
+ {id:'k2-007', de:'die Ausbildung', pl:'die Ausbildungen', en:'vocational training', ex:'Sie macht eine Ausbildung als Köchin.', g:'Schule'},
+ {id:'k2-008', de:'das Zeugnis', pl:'die Zeugnisse', en:'report card; certificate', ex:'Am Ende des Schuljahres gibt es Zeugnisse.', g:'Schule'},
+ {id:'k2-009', de:'die Note', pl:'die Noten', en:'grade, mark', ex:'In Mathe hatte ich immer gute Noten.', g:'Schule'},
+ {id:'k2-010', de:'die Klasse', pl:'die Klassen', en:'class; grade/year', ex:'In meiner Klasse waren dreißig Schüler.', g:'Schule'},
+ {id:'k2-011', de:'der Schüler', pl:'die Schüler', en:'pupil (male)', ex:'Die Schüler haben jetzt Pause.', g:'Schule'},
+ {id:'k2-012', de:'die Schülerin', pl:'die Schülerinnen', en:'pupil (female)', ex:'Sie war eine sehr gute Schülerin.', g:'Schule'},
+ {id:'k2-013', de:'der Lehrer', pl:'die Lehrer', en:'teacher (male)', ex:'Unser Mathelehrer war sehr streng.', g:'Schule'},
+ {id:'k2-014', de:'die Lehrerin', pl:'die Lehrerinnen', en:'teacher (female)', ex:'Meine Lieblingslehrerin hat Englisch unterrichtet.', g:'Schule'},
+ {id:'k2-015', de:'die Pause', pl:'die Pausen', en:'break', ex:'In der Pause haben wir Fußball gespielt.', g:'Schule'},
+ {id:'k2-016', de:'die Hausaufgabe', pl:'die Hausaufgaben', en:'homework', ex:'Ich musste jeden Tag Hausaufgaben machen.', g:'Schule'},
+ {id:'k2-017', de:'die Prüfung', pl:'die Prüfungen', en:'exam', ex:'Morgen schreibe ich eine Prüfung.', g:'Schule'},
+ {id:'k2-018', de:'der Stundenplan', pl:'die Stundenpläne', en:'timetable', ex:'Am Montag hatten wir sieben Stunden laut Stundenplan.', g:'Schule'},
+ {id:'k2-019', de:'die Schuluniform', pl:'die Schuluniformen', en:'school uniform', ex:'In Nepal tragen viele Schüler eine Schuluniform.', g:'Schule'},
+ {id:'k2-020', de:'die Klassenfahrt', pl:'die Klassenfahrten', en:'class trip', ex:'Unsere Klassenfahrt ging nach Pokhara.', g:'Schule'},
+ {id:'k2-021', de:'der Schulhof', pl:'die Schulhöfe', en:'schoolyard', ex:'Auf dem Schulhof war es immer laut.', g:'Schule'},
+ {id:'k2-022', de:'die Tafel', pl:'die Tafeln', en:'blackboard', ex:'Der Lehrer schreibt an die Tafel.', g:'Schule'},
+ {id:'k2-023', de:'das Heft', pl:'die Hefte', en:'exercise book', ex:'Schreibt die Wörter in euer Heft!', g:'Schule'},
+ {id:'k2-024', de:'streng', en:'strict', ex:'Meine Eltern waren nicht sehr streng.', g:'Schule'},
+ {id:'k2-025', de:'unterrichten', en:'to teach', ex:'Frau Huber unterrichtet Biologie.', g:'Schule'},
+ {id:'k2-026', de:'bestehen', en:'to pass (an exam)', ex:'Ich habe die Prüfung bestanden!', g:'Schule'},
+ {id:'k2-027', de:'durchfallen', en:'to fail (an exam)', ex:'Er ist in Chemie durchgefallen.', g:'Schule'},
+ {id:'k2-028', de:'abschreiben', en:'to copy (cheat)', ex:'Er hat bei mir abgeschrieben.', g:'Schule'},
+ {id:'k2-029', de:'sitzen bleiben', en:'to repeat a year', ex:'Mein Cousin ist in der achten Klasse sitzen geblieben.', g:'Schule'},
+ {id:'k2-030', de:'die Erfahrung', pl:'die Erfahrungen', en:'experience', ex:'Die Klassenfahrt war eine tolle Erfahrung.', g:'Schule'},
+ // Fächer
+ {id:'k2-031', de:'das Fach', pl:'die Fächer', en:'subject', ex:'Was war dein Lieblingsfach?', g:'Fächer'},
+ {id:'k2-032', de:'das Lieblingsfach', pl:'die Lieblingsfächer', en:'favourite subject', ex:'Mein Lieblingsfach war Informatik.', g:'Fächer'},
+ {id:'k2-033', de:'die Mathematik (Mathe)', en:'maths', ex:'In Mathe war ich gut.', g:'Fächer'},
+ {id:'k2-034', de:'die Geschichte', en:'history (also: story)', ex:'Geschichte fand ich langweilig.', g:'Fächer'},
+ {id:'k2-035', de:'die Erdkunde', en:'geography', ex:'In Erdkunde haben wir über Berge gelernt.', g:'Fächer'},
+ {id:'k2-036', de:'die Biologie', en:'biology', ex:'Biologie war interessant.', g:'Fächer'},
+ {id:'k2-037', de:'die Chemie', en:'chemistry', ex:'Chemie war mein schlechtestes Fach.', g:'Fächer'},
+ {id:'k2-038', de:'die Physik', en:'physics', ex:'Physik war für mich schwierig.', g:'Fächer'},
+ {id:'k2-039', de:'die Informatik', en:'computer science', ex:'Später habe ich Informatik studiert.', g:'Fächer'},
+ {id:'k2-040', de:'die Kunst', en:'art', ex:'In Kunst haben wir viel gemalt.', g:'Fächer'},
+ {id:'k2-041', de:'der Sport', en:'PE, sport', ex:'Sport hatten wir zweimal pro Woche.', g:'Fächer'},
+ {id:'k2-042', de:'die Fremdsprache', pl:'die Fremdsprachen', en:'foreign language', ex:'Englisch war meine erste Fremdsprache.', g:'Fächer'},
+ // Im Zimmer: Positionen
+ {id:'k2-043', de:'der Schrank', pl:'die Schränke', en:'cupboard, wardrobe', ex:'Die Jacke hängt im Schrank.', g:'Im Zimmer'},
+ {id:'k2-044', de:'das Regal', pl:'die Regale', en:'shelf', ex:'Die Bücher stehen im Regal.', g:'Im Zimmer'},
+ {id:'k2-045', de:'der Schreibtisch', pl:'die Schreibtische', en:'desk', ex:'Der Laptop liegt auf dem Schreibtisch.', g:'Im Zimmer'},
+ {id:'k2-046', de:'die Wand', pl:'die Wände', en:'wall', ex:'An der Wand hängt eine Karte.', g:'Im Zimmer'},
+ {id:'k2-047', de:'das Bild', pl:'die Bilder', en:'picture', ex:'Ich hänge das Bild an die Wand.', g:'Im Zimmer'},
+ {id:'k2-048', de:'die Lampe', pl:'die Lampen', en:'lamp', ex:'Die Lampe steht neben dem Bett.', g:'Im Zimmer'},
+ {id:'k2-049', de:'der Teppich', pl:'die Teppiche', en:'carpet, rug', ex:'Der Hund liegt auf dem Teppich.', g:'Im Zimmer'},
+ {id:'k2-050', de:'das Sofa', pl:'die Sofas', en:'sofa', ex:'Wir sitzen auf dem Sofa.', g:'Im Zimmer'},
+ {id:'k2-051', de:'die Ecke', pl:'die Ecken', en:'corner', ex:'In der Ecke steht eine Pflanze.', g:'Im Zimmer'},
+ {id:'k2-052', de:'stehen', en:'to stand (be standing)', ex:'Die Flasche steht auf dem Tisch.', g:'Positionsverben'},
+ {id:'k2-053', de:'stellen', en:'to put (upright)', ex:'Ich stelle die Flasche auf den Tisch.', g:'Positionsverben'},
+ {id:'k2-054', de:'liegen', en:'to lie (be lying)', ex:'Das Handy liegt auf dem Bett.', g:'Positionsverben'},
+ {id:'k2-055', de:'legen', en:'to lay, to put (flat)', ex:'Ich lege das Handy auf das Bett.', g:'Positionsverben'},
+ {id:'k2-056', de:'sitzen', en:'to sit (be sitting)', ex:'Die Katze sitzt auf dem Stuhl.', g:'Positionsverben'},
+ {id:'k2-057', de:'(sich) setzen', en:'to sit down; to seat', ex:'Ich setze mich auf den Stuhl.', g:'Positionsverben'},
+ {id:'k2-058', de:'hängen', en:'to hang', ex:'Das Bild hängt an der Wand.', g:'Positionsverben'},
+ // Neue Stadt
+ {id:'k2-059', de:'der Tipp', pl:'die Tipps', en:'tip', ex:'Hast du einen Tipp für mich?', g:'Neu in der Stadt'},
+ {id:'k2-060', de:'die Altstadt', en:'old town', ex:'Die Altstadt von Regensburg ist sehr schön.', g:'Neu in der Stadt'},
+ {id:'k2-061', de:'die Mensa', pl:'die Mensen', en:'university canteen', ex:'In der Mensa kostet das Essen nur vier Euro.', g:'Neu in der Stadt'},
+ {id:'k2-062', de:'die Bibliothek', pl:'die Bibliotheken', en:'library', ex:'Ich lerne oft in der Bibliothek.', g:'Neu in der Stadt'},
+ {id:'k2-063', de:'das Studentenwohnheim', pl:'die Studentenwohnheime', en:'student dorm', ex:'Im ersten Jahr habe ich im Studentenwohnheim gewohnt.', g:'Neu in der Stadt'},
+ {id:'k2-064', de:'die Gegend', pl:'die Gegenden', en:'area', ex:'In dieser Gegend gibt es viele Cafés.', g:'Neu in der Stadt'},
+ {id:'k2-065', de:'sich auskennen', en:'to know one’s way around', ex:'Nach einem Monat kannte ich mich gut aus.', g:'Neu in der Stadt'},
+ {id:'k2-066', de:'empfehlen', en:'to recommend', ex:'Ich kann dir das Café am Fluss empfehlen.', g:'Neu in der Stadt'},
+ {id:'k2-067', de:'früher', en:'in the past, earlier', ex:'Früher bin ich jeden Tag zu Fuß zur Schule gegangen.', g:'Neu in der Stadt'},
+ {id:'k2-068', de:'damals', en:'back then', ex:'Damals hatte ich noch kein Handy.', g:'Neu in der Stadt'},
+ {id:'k2-069', de:'die Gewohnheit', pl:'die Gewohnheiten', en:'habit', ex:'Das ist eine alte Gewohnheit von mir.', g:'Neu in der Stadt'}
+],
+
+grammar: [
+ { id:'k2-g1', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
+   html:'<p>When you talk about the past, Germans usually use the <b>Präteritum</b> for modal verbs (not the Perfekt). It is simple: take the stem <b>without umlaut</b>, add <b>-te</b>, then the ending.</p>' +
+   '<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th></tr>' +
+   '<tr><td>ich</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
+   '<tr><td>du</td><td>konntest</td><td>musstest</td><td>durftest</td><td>wolltest</td><td>solltest</td></tr>' +
+   '<tr><td>er/sie/es</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
+   '<tr><td>wir</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td></tr>' +
+   '<tr><td>ihr</td><td>konntet</td><td>musstet</td><td>durftet</td><td>wolltet</td><td>solltet</td></tr>' +
+   '<tr><td>sie/Sie</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td></tr></table>' +
+   '<div class="tip"><b>ich</b> and <b>er/sie/es</b> are the same form (no -t at the end!). <i>mögen</i> → ich <b>mochte</b> (g becomes ch). The second verb stays at the end in the infinitive: Ich <b>musste</b> jeden Tag eine Uniform <b>tragen</b>.</div>' +
+   '<p>Same two-part structure as in the present: Als Kind <b>durfte</b> ich nicht lange fernsehen. <b>Konntest</b> du gut Mathe?</p>',
+   items:[
+    {t:'gap', q:'Als Kind ___ ich nicht lange fernsehen. (dürfen)', a:['durfte']},
+    {t:'gap', q:'Wir ___ jeden Tag eine Schuluniform tragen. (müssen)', a:['mussten']},
+    {t:'gap', q:'Anil ___ schon mit zehn Jahren gut Englisch sprechen. (können)', a:['konnte']},
+    {t:'gap', q:'Lena ___ eigentlich Lehrerin werden. (wollen)', a:['wollte']},
+    {t:'gap', q:'___ du in der Schule viele Hausaufgaben machen? (müssen)', a:['Musstest']},
+    {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet']},
+    {t:'gap', q:'Ich ___ Chemie nie, aber Mathe fand ich toll. (mögen)', a:['mochte']},
+    {t:'gap', q:'Der Lehrer hat gesagt, wir ___ die Wörter lernen. (sollen)', a:['sollten']},
+    {t:'gap', q:'Leider ___ meine Eltern nicht zur Abschlussfeier kommen. (können)', a:['konnten']},
+    {t:'order', w:'Früher musste ich jeden Tag früh aufstehen'},
+    {t:'order', w:'Als Kind wollte ich Pilot werden'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich könnte gut schwimmen.'], a:1, e:'könnte (with umlaut) is Konjunktiv II = could/would. Past = konnte.'}
+   ]},
+ { id:'k2-g2', title:'Positionsverben: stehen oder stellen?', instr:'Wähle das richtige Verb.',
+   html:'<p>German is very precise about <b>how</b> something is somewhere. There are pairs: one verb for the <b>position</b> (Wo?), one verb for the <b>action</b> of putting it there (Wohin?).</p>' +
+   '<table><tr><th>Position: Wo? + Dativ</th><th>Action: Wohin? + Akkusativ</th></tr>' +
+   '<tr><td>Die Flasche <b>steht</b> auf dem Tisch. (upright)</td><td>Ich <b>stelle</b> die Flasche auf den Tisch.</td></tr>' +
+   '<tr><td>Das Buch <b>liegt</b> auf dem Bett. (flat)</td><td>Ich <b>lege</b> das Buch auf das Bett.</td></tr>' +
+   '<tr><td>Das Kind <b>sitzt</b> auf dem Stuhl.</td><td>Ich <b>setze</b> das Kind auf den Stuhl. / Ich <b>setze mich</b>.</td></tr>' +
+   '<tr><td>Das Bild <b>hängt</b> an der Wand.</td><td>Ich <b>hänge</b> das Bild an die Wand.</td></tr></table>' +
+   '<div class="tip">Memory trick: the <b>action</b> verbs (stellen, legen, setzen, hängen) are regular and need an object (Akkusativ). The <b>position</b> verbs are irregular: gestanden, gelegen, gesessen, gehangen. Action: gestellt, gelegt, gesetzt, gehängt. Plates and phones usually <b>liegen</b>, bottles and cups <b>stehen</b>.</div>',
+   items:[
+    {t:'mc', q:'Das Wörterbuch ___ auf dem Schreibtisch.', o:['liegt','legt'], a:0},
+    {t:'mc', q:'Ich ___ das Wörterbuch auf den Schreibtisch.', o:['liege','lege'], a:1},
+    {t:'mc', q:'Die Tassen ___ im Schrank.', o:['stehen','stellen'], a:0},
+    {t:'mc', q:'Kannst du die Milch bitte in den Kühlschrank ___?', o:['stehen','stellen'], a:1},
+    {t:'mc', q:'Die Katze ___ den ganzen Tag auf dem Sofa.', o:['sitzt','setzt'], a:0},
+    {t:'mc', q:'Er ___ sich neben seine Freundin.', o:['sitzt','setzt'], a:1},
+    {t:'mc', q:'Die Jacke ___ an der Tür.', o:['hängt','hängen'], a:0},
+    {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst']},
+    {t:'gap', q:'Mein Handy ___ auf dem Bett. (liegen)', a:['liegt']},
+    {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen']},
+    {t:'mc', q:'Gestern hat das Buch noch hier ___.', o:['gelegt','gelegen'], a:1, e:'Position → irregular: gelegen.'}
+   ]},
+ { id:'k2-g3', title:'Wechselpräpositionen: Wo? oder Wohin?', instr:'Ergänze den Artikel (mit Präposition, wenn nötig).',
+   html:'<p>Nine prepositions can take <b>Dativ</b> or <b>Akkusativ</b>: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.</p>' +
+   '<table><tr><th>Frage</th><th>Bedeutung</th><th>Fall</th><th>Beispiel</th></tr>' +
+   '<tr><td><b>Wo?</b></td><td>place, no movement to a new place</td><td><b>Dativ</b></td><td>Das Buch liegt auf <b>dem</b> Tisch.</td></tr>' +
+   '<tr><td><b>Wohin?</b></td><td>direction, movement to a new place</td><td><b>Akkusativ</b></td><td>Ich lege das Buch auf <b>den</b> Tisch.</td></tr></table>' +
+   '<table><tr><th></th><th>der</th><th>das</th><th>die</th><th>Plural</th></tr><tr><td>Dativ (Wo?)</td><td>dem</td><td>dem</td><td>der</td><td>den …n</td></tr><tr><td>Akkusativ (Wohin?)</td><td>den</td><td>das</td><td>die</td><td>die</td></tr></table>' +
+   '<div class="tip">Short forms: in dem → <b>im</b>, an dem → <b>am</b>, in das → <b>ins</b>, an das → <b>ans</b>. Ich bin <b>im</b> Kino (Wo?). Ich gehe <b>ins</b> Kino (Wohin?). Watch feminine nouns: Wohin? an <b>die</b> Wand, but Wo? an <b>der</b> Wand.</div>',
+   items:[
+    {t:'gap', q:'Das Bild hängt an ___ Wand. (die Wand)', a:['der']},
+    {t:'gap', q:'Ich hänge das Bild an ___ Wand.', a:['die']},
+    {t:'gap', q:'Der Laptop liegt auf ___ Schreibtisch. (der Schreibtisch)', a:['dem']},
+    {t:'gap', q:'Leg den Laptop bitte auf ___ Schreibtisch!', a:['den']},
+    {t:'gap', q:'Die Schüler gehen in ___ Klassenzimmer. (das Klassenzimmer)', a:['das']},
+    {t:'gap', q:'Die Lehrerin steht vor ___ Tafel. (die Tafel)', a:['der']},
+    {t:'gap', q:'Der Hund schläft unter ___ Tisch. (der Tisch)', a:['dem']},
+    {t:'gap', q:'Das Sofa steht zwischen ___ Fenstern. (die Fenster, Plural)', a:['den']},
+    {t:'mc', q:'Heute Abend gehen wir ___ Kino.', o:['im','ins','in dem'], a:1},
+    {t:'mc', q:'Anil sitzt ___ Bibliothek und lernt.', o:['in die','in der','im'], a:1},
+    {t:'mc', q:'Stell die Pflanze bitte ___ Fenster.', o:['ans','am','an der'], a:0, e:'Wohin? → Akkusativ: an das = ans.'},
+    {t:'mc', q:'Die Pflanze steht jetzt ___ Fenster.', o:['ans','am','an das'], a:1}
+   ]}
+],
+
+hoeren: [
+ { id:'k2-h1', title:'Hören 1: Erinnerungen an die Schulzeit', sit:'Anil und Lena sehen alte Schulfotos an. Anil ist in Pokhara zur Schule gegangen, Lena in Ingolstadt.',
+   lines:[
+    {s:'Lena', t:'Ist das dein Klassenfoto? Ihr tragt ja alle eine Uniform!'},
+    {s:'Anil', t:'Ja, wir mussten jeden Tag eine Uniform tragen. Blaue Hose, weißes Hemd und eine Krawatte.'},
+    {s:'Lena', t:'Eine Krawatte! Das musste ich nie. Wir durften anziehen, was wir wollten.'},
+    {s:'Anil', t:'Wie viele Schüler wart ihr in der Klasse?'},
+    {s:'Lena', t:'Ungefähr fünfundzwanzig. Und bei euch?'},
+    {s:'Anil', t:'Über vierzig. Und die Lehrer waren sehr streng. Wir durften im Unterricht nicht sprechen.'},
+    {s:'Lena', t:'Was war dein Lieblingsfach?'},
+    {s:'Anil', t:'Mathe. Ich konnte schon in der vierten Klasse sehr schnell rechnen. Und deins?'},
+    {s:'Lena', t:'Kunst. In Mathe hatte ich leider oft eine Vier. Ich musste sogar Nachhilfe nehmen.'},
+    {s:'Anil', t:'Eine Vier? Ist das gut oder schlecht?'},
+    {s:'Lena', t:'Nicht so gut. Bei uns ist die Eins die beste Note und die Sechs die schlechteste.'}
+   ],
+   items:[
+    {t:'tf', q:'Anil musste in der Schule eine Uniform tragen.', a:true},
+    {t:'tf', q:'Lena musste auch eine Krawatte tragen.', a:false},
+    {t:'mc', q:'Wie viele Schüler waren in Anils Klasse?', o:['ungefähr 25','über 40','genau 30'], a:1},
+    {t:'mc', q:'Was war Anils Lieblingsfach?', o:['Kunst','Mathe','Englisch'], a:1},
+    {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'Sie hatte oft eine Vier und brauchte Nachhilfe.'},
+    {t:'mc', q:'Welche Note ist in Deutschland die beste?', o:['die Eins','die Vier','die Sechs'], a:0}
+   ]},
+ { id:'k2-h2', title:'Hören 2: Wohin mit den Sachen?', sit:'Jenisha zieht in ein Studentenwohnheim. Ihre Freundin Mira hilft beim Einräumen.',
+   lines:[
+    {s:'Mira', t:'So, wohin stellen wir den Schreibtisch?'},
+    {s:'Jenisha', t:'Ans Fenster, bitte. Da ist es hell.'},
+    {s:'Mira', t:'Okay. Und die Lampe? Auf den Schreibtisch?'},
+    {s:'Jenisha', t:'Nein, die Lampe stellen wir neben das Bett. Auf dem Schreibtisch brauche ich Platz für den Laptop.'},
+    {s:'Mira', t:'Gut. Hier ist eine Kiste mit Büchern.'},
+    {s:'Jenisha', t:'Die Bücher kommen ins Regal. Das Regal steht schon an der Wand, hinter der Tür.'},
+    {s:'Mira', t:'Und das Bild von deiner Familie?'},
+    {s:'Jenisha', t:'Das hänge ich über das Bett. Dann sehe ich meine Familie jeden Abend.'},
+    {s:'Mira', t:'Schön. Wo ist eigentlich dein Handy? Es klingelt!'},
+    {s:'Jenisha', t:'Oh, ich glaube, es liegt unter der Jacke auf dem Stuhl.'}
+   ],
+   items:[
+    {t:'mc', q:'Wohin kommt der Schreibtisch?', o:['neben das Bett','ans Fenster','hinter die Tür'], a:1},
+    {t:'mc', q:'Wo steht die Lampe am Ende?', o:['auf dem Schreibtisch','neben dem Bett','im Regal'], a:1},
+    {t:'tf', q:'Das Regal steht hinter der Tür.', a:true},
+    {t:'mc', q:'Wohin hängt Jenisha das Familienbild?', o:['über das Bett','an die Tür','neben das Fenster'], a:0},
+    {t:'mc', q:'Wo liegt das Handy?', o:['auf dem Bett','unter der Jacke','im Regal'], a:1}
+   ]},
+ { id:'k2-h3', title:'Hören 3: Tipps für Erstsemester', sit:'Ein Podcast der Hochschule: Studentin Sophie gibt neuen Studierenden Tipps für den Start in Ingolstadt.',
+   lines:[
+    {s:'Sophie', t:'Hallo und herzlich willkommen in Ingolstadt! Ich bin Sophie, ich studiere im fünften Semester, und ich habe ein paar Tipps für euch.'},
+    {s:'Sophie', t:'Erster Tipp: Kauft euch ein Fahrrad. Die Stadt ist nicht so groß, und mit dem Rad seid ihr in zehn Minuten überall. Ein gebrauchtes Rad bekommt ihr schon für fünfzig Euro.'},
+    {s:'Sophie', t:'Zweiter Tipp: Esst in der Mensa. Ein Mittagessen kostet dort nur etwa vier Euro, und es gibt jeden Tag ein vegetarisches Gericht.'},
+    {s:'Sophie', t:'Dritter Tipp: Zum Lernen ist die Bibliothek perfekt. Sie hat in der Prüfungszeit bis Mitternacht geöffnet.'},
+    {s:'Sophie', t:'Und am Wochenende? Geht an die Donau! Im Sommer sitzen dort viele Studierende am Wasser, grillen und spielen Volleyball.'},
+    {s:'Sophie', t:'Am Anfang kannte ich hier niemanden. Deshalb mein letzter Tipp: Geht zum Stammtisch für internationale Studierende, jeden Donnerstag um acht. Dort habe ich meine besten Freunde gefunden. Viel Erfolg!'}
+   ],
+   items:[
+    {t:'tf', q:'Sophie studiert im ersten Semester.', a:false, e:'im fünften Semester'},
+    {t:'mc', q:'Wie viel kostet ein gebrauchtes Fahrrad ungefähr?', o:['ab 15 Euro','ab 50 Euro','ab 150 Euro'], a:1},
+    {t:'mc', q:'Wie viel kostet ein Mittagessen in der Mensa?', o:['etwa 4 Euro','etwa 8 Euro','etwa 12 Euro'], a:0},
+    {t:'tf', q:'Die Bibliothek hat in der Prüfungszeit bis Mitternacht geöffnet.', a:true},
+    {t:'mc', q:'Wann ist der Stammtisch?', o:['jeden Montag','jeden Donnerstag','jeden Samstag'], a:1},
+    {t:'tf', q:'Sophie hatte am Anfang schon viele Freunde in Ingolstadt.', a:false}
+   ]}
+],
+diktat: { id:'k2-dik', s:[
+ 'Früher musste ich jeden Tag eine Uniform tragen.',
+ 'Mein Lieblingsfach war Mathe.',
+ 'Wir durften in der Pause nicht telefonieren.',
+ 'Das Buch liegt auf dem Schreibtisch.',
+ 'Ich stelle die Lampe neben das Bett.',
+ 'Im Sommer sitzen wir oft an der Donau.'
+]},
+
+lesen: [
+ { id:'k2-l1', title:'Lesen 1: Forum „Meine Schulzeit“', kind:'Online-Forum · Thema: Was war in deiner Schulzeit anders als heute?', instr:'Lies die Beiträge. Wer sagt was?',
+   text:'Karl_63: In meiner Schulzeit gab es noch keine Handys und keine Computer. Wir mussten alles mit der Hand schreiben. Die Lehrer waren sehr streng. Wenn man zu spät kam, musste man vor der Klasse stehen. Trotzdem denke ich gern an die Zeit zurück, weil wir viel draußen gespielt haben.\n\nSunita_K: Ich bin in Kathmandu zur Schule gegangen. Wir hatten sechs Tage pro Woche Unterricht, nur am Samstag war frei. Englisch war ab der ersten Klasse Pflicht. Ich wollte immer Ärztin werden, deshalb habe ich sehr viel Biologie gelernt. Heute studiere ich Medizin in Leipzig.\n\nFinn2006: Ich habe letztes Jahr Abitur gemacht. Bei uns durften wir im Unterricht Tablets benutzen, das war praktisch. Aber ehrlich: Ich konnte mich oft nicht konzentrieren, weil ich lieber Videos geschaut habe. Mein Lieblingsfach war Sport, mein Horrorfach war Französisch. Jetzt mache ich eine Ausbildung als Mechatroniker bei einem Autohersteller und gehe zweimal pro Woche in die Berufsschule.',
+   gloss:[['der Unterricht','lessons, class'],['die Pflicht','obligation, compulsory'],['trotzdem','nevertheless'],['sich konzentrieren','to concentrate']],
+   items:[
+    {t:'mc', q:'Wer hatte in der Schule keine Computer?', o:['Karl','Sunita','Finn'], a:0},
+    {t:'mc', q:'Wer hatte sechs Tage pro Woche Schule?', o:['Karl','Sunita','Finn'], a:1},
+    {t:'tf', q:'Karl erinnert sich nicht gern an seine Schulzeit.', a:false, e:'„Trotzdem denke ich gern an die Zeit zurück.“'},
+    {t:'tf', q:'In Sunitas Schule war Englisch Pflicht.', a:true},
+    {t:'mc', q:'Was macht Sunita heute?', o:['Sie arbeitet als Lehrerin.','Sie studiert Medizin.','Sie macht eine Ausbildung.'], a:1},
+    {t:'tf', q:'Finn konnte sich mit dem Tablet immer gut konzentrieren.', a:false},
+    {t:'mc', q:'Wo lernt Finn zweimal pro Woche?', o:['an der Universität','in der Berufsschule','im Gymnasium'], a:1}
+   ]},
+ { id:'k2-l2', title:'Lesen 2: Eine Nachricht von der WG', kind:'Zettel am Kühlschrank', instr:'Lies die Nachricht. Richtig oder falsch?',
+   text:'Hallo Jenisha, herzlich willkommen in unserer WG! Leider bin ich bis Sonntag bei meinen Eltern, deshalb hier ein paar Infos:\n\nDein Schlüssel liegt auf dem Tisch im Flur, unter der Zeitung. Dein Zimmer ist die zweite Tür links. Das Bett und der Schrank stehen schon drin, das Regal steht leider noch im Keller. Kannst du es vielleicht mit Tom ins Zimmer tragen? Er wohnt im Zimmer neben dem Bad.\n\nIn der Küche gehört dir das Fach oben rechts im Kühlschrank. Teller und Gläser stehen im Schrank über der Spüle. Bitte stell das Geschirr nach dem Essen nicht nur in die Spüle, sondern spül es gleich, das ist unsere einzige WG-Regel. ;-)\n\nAm Montag kochen wir zusammen, dann können wir uns richtig kennenlernen. Bis bald! Carla',
+   gloss:[['die WG','shared flat'],['der Flur','hallway'],['der Keller','basement'],['die Spüle','sink'],['das Geschirr','dishes'],['spülen','to wash up']],
+   items:[
+    {t:'tf', q:'Carla ist am Wochenende nicht in der Wohnung.', a:true},
+    {t:'tf', q:'Der Schlüssel liegt unter der Zeitung.', a:true},
+    {t:'tf', q:'Das Regal steht schon in Jenishas Zimmer.', a:false, e:'Es steht noch im Keller.'},
+    {t:'mc', q:'Wo wohnt Tom?', o:['neben dem Bad','über der Küche','im Keller'], a:0},
+    {t:'mc', q:'Wo stehen die Teller?', o:['im Kühlschrank','im Schrank über der Spüle','auf dem Tisch im Flur'], a:1},
+    {t:'mc', q:'Was ist die WG-Regel?', o:['Nach 22 Uhr leise sein.','Das Geschirr gleich spülen.','Jeden Montag kochen.'], a:1}
+   ]}
+],
+
+schreiben: [
+ { id:'k2-w1', title:'Schreiben 1: Ein Kommentar zur Schulzeit', min:40,
+   task:'Im Forum „Meine Schulzeit“ (siehe Lesen 1) möchtest du auch einen Beitrag schreiben (40 bis 60 Wörter).',
+   points:['Wo und wann bist du zur Schule gegangen?','Was musstest / durftest du (nicht)? (Modalverben im Präteritum)','Was war dein Lieblingsfach und warum?','Was war anders als in Deutschland heute?'],
+   phrases:['Ich bin in … zur Schule gegangen.','Wir mussten jeden Tag …','Wir durften nicht …','Mein Lieblingsfach war …, weil …','Ich konnte schon früh …','Anders als in Deutschland …','Ich denke gern an meine Schulzeit zurück.'],
+   model:'Ich bin in Pokhara in Nepal zur Schule gegangen. Wir mussten jeden Tag eine Uniform tragen und durften im Unterricht nicht sprechen. Mein Lieblingsfach war Mathe, weil ich gern Probleme löse. Ich konnte schon in der vierten Klasse gut rechnen. Anders als in Deutschland hatten wir auch am Freitag lange Unterricht. Trotzdem denke ich gern an meine Schulzeit zurück.' },
+ { id:'k2-w2', title:'Schreiben 2: Tipps für einen Freund', min:45,
+   task:'Ein Freund aus deiner Heimat kommt im Oktober zum Studium nach Ingolstadt (oder in deine Stadt). Schreib ihm eine Nachricht mit Tipps (45 bis 70 Wörter).',
+   points:['Wo kann man gut und billig essen?','Wo kann man gut lernen?','Was kann man am Wochenende machen?','Was soll er unbedingt mitbringen? Und eine Wohnungs-Info: Wo steht / liegt was in deinem Zimmer für ihn bereit?'],
+   phrases:['Hallo …, schön, dass du kommst!','Ich kann dir … empfehlen.','In der Mensa kann man …','Zum Lernen gehe ich am liebsten in …','Am Wochenende kann man …','Bring unbedingt … mit, weil …','Das Bett für dich steht schon …','Bis bald!'],
+   model:'Hallo Ram,\nschön, dass du im Oktober kommst! Ich kann dir die Mensa empfehlen, dort kostet ein Essen nur vier Euro. Zum Lernen gehe ich am liebsten in die Bibliothek, weil es dort ruhig ist. Am Wochenende kann man an der Donau spazieren gehen oder nach München fahren. Bring unbedingt eine warme Jacke mit, weil es im Winter sehr kalt ist. Das Gästebett steht schon in meinem Zimmer, neben dem Fenster.\nBis bald!\nSushil' }
+],
+
+sprechen: [
+ { id:'k2-s1', t:'shadow', title:'Nachsprechen: Schulzeit', lines:[
+   'Früher musste ich jeden Tag früh aufstehen.',
+   'Wir durften im Unterricht nicht sprechen.',
+   'Als Kind wollte ich Pilot werden.',
+   'Mein Lieblingsfach war Mathe.',
+   'In Chemie hatte ich leider oft schlechte Noten.',
+   'Ich habe die Prüfung bestanden!',
+   'Das Buch liegt auf dem Tisch. Ich stelle die Tasse daneben.',
+   'Die Bibliothek ist mein Lieblingsplatz zum Lernen.' ]},
+ { id:'k2-s2', t:'cards', title:'Partner-Spiel: Fragen zur Schulzeit', sit:'Wie Goethe A2, Sprechen Teil 1: Zieh eine Karte, frag deinen Partner, er oder sie antwortet. Dann tauscht ihr.', theme:'Thema: Schule',
+   words:['Lieblingsfach?','Lehrer?','Uniform?','Hausaufgaben?','Pause?','Noten?','Schulweg?','Klassenfahrt?','Abschluss?','streng?','früher?','Prüfung?'],
+   model:[['Was war dein Lieblingsfach?','Mein Lieblingsfach war Englisch, weil die Lehrerin so nett war.'],['Musstest du eine Uniform tragen?','Ja, wir mussten jeden Tag eine Uniform tragen.'],['Wie bist du zur Schule gekommen?','Ich bin meistens zu Fuß gegangen. Der Schulweg war zwanzig Minuten lang.'],['Hattest du gute Noten?','In Mathe ja, aber in Kunst nicht so.']] },
+ { id:'k2-s3', t:'role', title:'Rollenspiel: Das Zimmer einrichten', sit:'Ihr richtet zusammen ein Zimmer ein (zum Beispiel euer Wohnzimmer). Einer gibt Anweisungen, der andere fragt nach. Benutzt Wo? und Wohin?',
+   a:{ who:'Bewohner/in', tasks:['Sag, wohin der Schreibtisch kommt.','Sag, wohin die Lampe und die Bücher kommen.','Frag, wo dein Handy / deine Schlüssel liegen.','Bedank dich für die Hilfe.'] },
+   b:{ who:'Helfer/in', tasks:['Frag: Wohin stellen wir …?','Mach einen anderen Vorschlag (Ich finde, … passt besser neben …).','Sag, wo die Sachen jetzt stehen / liegen / hängen.','Schlag eine Pause vor.'] },
+   phrases:['Wohin stellen wir den Schreibtisch?','Stell ihn bitte ans Fenster.','Leg die Bücher ins Regal.','Ich hänge das Bild über das Sofa.','Wo liegt mein Handy?','Es liegt auf dem Bett, unter der Jacke.','Ich finde, die Lampe passt besser neben den Sessel.'],
+   model:[{s:'A', t:'Wohin stellen wir den Schreibtisch?'},{s:'B', t:'Ich finde, er passt gut ans Fenster. Da ist es hell.'},{s:'A', t:'Gute Idee. Und die Lampe?'},{s:'B', t:'Die stelle ich neben das Bett.'},{s:'A', t:'Super. Und die Bücher legen wir ins Regal.'},{s:'B', t:'Okay. Wo ist eigentlich dein Handy?'},{s:'A', t:'Ich glaube, es liegt auf dem Sofa.'},{s:'B', t:'Nein, da liegt es nicht. Ah, es liegt unter dem Kissen!'}] },
+ { id:'k2-s4', t:'talk', title:'Monolog: Das Schulsystem in meinem Land', sit:'Erkläre deinem Partner das Schulsystem in deinem Land und vergleiche es mit Deutschland (1 bis 2 Minuten).',
+   points:['Mit wie vielen Jahren beginnt die Schule?','Welche Schulen gibt es? Wie lange dauern sie?','Welche Abschlüsse gibt es?','Was ist anders als in Deutschland?','Was findest du besser? Warum?'],
+   model:'In Nepal beginnt die Schule mit etwa fünf Jahren. Es gibt öffentliche und private Schulen. Viele Familien schicken ihre Kinder auf private Schulen, weil der Unterricht dort auf Englisch ist. Nach der zehnten Klasse macht man eine große Prüfung. Danach geht man noch zwei Jahre zur Schule, das ist ungefähr wie das Abitur. Anders als in Deutschland trennt man die Kinder nicht nach der vierten Klasse. Das finde ich besser, weil Kinder mit zehn Jahren noch sehr jung sind. Aber in Deutschland finde ich die Ausbildung sehr gut, weil man Theorie und Praxis lernt.' }
+],
+
+aussprache: { id:'k2-aus', title:'sp und st: „schp“ und „scht“',
+  html:'<p>At the <b>beginning of a word</b> or of a word part, <b>sp</b> sounds like <b>schp</b> and <b>st</b> sounds like <b>scht</b>: <b>Sp</b>ort = „Schport“, <b>St</b>unde = „Schtunde“. This also works in compounds and after prefixes: ver<b>st</b>ehen, Haupt<b>st</b>adt, Lieblings<b>sp</b>eise.</p><p>In the <b>middle or at the end</b> of a word part, they are said like in English: Fen<b>st</b>er, i<b>st</b>, Ka<b>sp</b>ar, Gast, Wespe.</p><div class="tip">Check: Is the sp/st at the start of a syllable that is also the start of a word part? Then schp/scht. In Hamburg some people say „s-tein“, but standard German is „Schtein“.</div>',
+  groups:[ {label:'schp / scht (Anfang)', words:['Sport','spielen','sprechen','Stunde','Stuhl','Student','verstehen','bestehen','Stadt','Hauptstadt','Stundenplan']},
+           {label:'sp / st (Mitte, Ende)', words:['Fenster','ist','erst','Gast','gestern','Kiste','fast','Osten','Wespe','bist','Lust']} ],
+  tongue:'Am Stundenplan steht: Sport, Spanisch und Physik. Verstehst du das, Student?',
+  instr:'Wie spricht man sp oder st in diesem Wort?',
+  items:[
+   {t:'mc', q:'Stunde', o:['scht','st'], a:0},
+   {t:'mc', q:'Fenster', o:['scht','st'], a:1},
+   {t:'mc', q:'verstehen', o:['scht','st'], a:0, e:'ver + stehen: stehen is a word part.'},
+   {t:'mc', q:'gestern', o:['scht','st'], a:1},
+   {t:'mc', q:'Sport', o:['schp','sp'], a:0},
+   {t:'mc', q:'Wespe', o:['schp','sp'], a:1},
+   {t:'mc', q:'Hauptstadt', o:['scht','st'], a:0},
+   {t:'mc', q:'Gast', o:['scht','st'], a:1}
+  ]},
+
+test: { id:'k2-test', items:[
+ {t:'mc', q:'Wo lernen Azubis zwei Tage pro Woche?', o:['in der Grundschule','in der Berufsschule','im Gymnasium'], a:1},
+ {t:'mc', q:'Welche Note ist in Deutschland am besten?', o:['6','1','10'], a:1},
+ {t:'gap', q:'Ich habe die Prüfung ___! Ich bin so glücklich. (bestehen, Partizip)', a:['bestanden']},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['Mathe','Erdkunde','Teppich','Chemie'], a:2},
+ {t:'gap', q:'Mein Lieblings___ war Biologie.', a:['fach']},
+ {t:'gap', q:'Als Kind ___ ich nicht allein in die Stadt fahren. (dürfen)', a:['durfte']},
+ {t:'gap', q:'Wir ___ jeden Tag Hausaufgaben machen. (müssen)', a:['mussten']},
+ {t:'gap', q:'___ du früher gut singen? (können)', a:['Konntest']},
+ {t:'mc', q:'Er ___ eigentlich Arzt werden, aber jetzt ist er Lehrer.', o:['wollte','wolltet','will'], a:0},
+ {t:'mc', q:'Die Schlüssel ___ auf dem Tisch.', o:['legen','liegen'], a:1},
+ {t:'mc', q:'Ich ___ die Flasche in den Kühlschrank.', o:['stelle','stehe'], a:0},
+ {t:'mc', q:'Das Bild ___ schon an der Wand.', o:['hängt','hängst'], a:0},
+ {t:'gap', q:'Ich lege das Buch auf ___ Tisch. (der Tisch)', a:['den']},
+ {t:'gap', q:'Das Buch liegt auf ___ Tisch.', a:['dem']},
+ {t:'mc', q:'Wir gehen heute Abend ___ Theater.', o:['im','ins','in dem'], a:1},
+ {t:'mc', q:'Sie wohnt ___ Studentenwohnheim.', o:['ins','im','in das'], a:1},
+ {t:'gap', q:'Die Katze sitzt zwischen ___ Kissen. (die Kissen, Plural)', a:['den']},
+ {t:'tf', q:'In „Fenster“ spricht man st wie „scht“.', a:false},
+ {t:'tf', q:'In „Sport“ spricht man sp wie „schp“.', a:true},
+ {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen'}
+]}
+};
