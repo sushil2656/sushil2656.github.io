@@ -482,3 +482,8 @@ details.more[open]>summary{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.stamp,.finmodal{animation:none}}
 
 .line .lbl{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+
+/* real recording marker */
+.say.real{position:relative}
+.say.real::after{content:'';position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--surf)}
+.vtip{margin:10px 0 4px}.vtip summary{cursor:pointer;font-weight:600}.vtip ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.92rem;color:var(--mute)}

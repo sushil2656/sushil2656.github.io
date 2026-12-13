@@ -181,8 +181,10 @@ const TTS = { voices: [], busy: false, run: 0, rate: 1 };
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
   const all = speechSynthesis.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang));
-  const pref = v => (/de-DE/i.test(v.lang) ? 0 : 1) + (/google|premium|enhanced|natural|neural/i.test(v.name) ? -0.5 : 0);
+  const pref = v => (/de-DE/i.test(v.lang) ? 0 : 1) - (/premium|neural|natural|online/i.test(v.name) ? 3 : /enhanced|erweitert|google/i.test(v.name) ? 2 : /anna|helena|petra|markus|yannick|katja|conrad/i.test(v.name) ? 1 : 0) + (/eloquence|compact|espeak|grandpa|grandma|rocko|shelley|flo|reed|sandy/i.test(v.name) ? 2 : 0);
   TTS.voices = all.sort((a, b) => pref(a) - pref(b));
+  const want = localStorage.getItem('a2:voice'), i = TTS.voices.findIndex(v => v.name === want);
+  if (i > 0) TTS.voices.unshift(TTS.voices.splice(i, 1)[0]);
 }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function speakOne(text, v = 0, rate = 1) {
@@ -197,7 +199,29 @@ function speakOne(text, v = 0, rate = 1) {
     speechSynthesis.speak(u);
   });
 }
-function stopSpeak() { TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
+/* real human word recordings (Wikimedia Commons), see audio.js */
+const AUD = window.AUDIO || {};
+const wordKey = de => String(de).replace(/^(der|die|das)\s+/, '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+const hasRec = de => !!AUD[wordKey(de)];
+const recUrl = de => { const p = AUD[wordKey(de)][0]; return 'https://upload.wikimedia.org/wikipedia/commons/transcoded/' + p + '/' + p.split('/').pop() + '.mp3'; };
+let curAudio = null;
+function playRec(de) {
+  return new Promise(res => {
+    const a = curAudio = new Audio(recUrl(de)); let done = false; const fin = ok => { if (!done) { done = true; res(ok); } };
+    a.onended = () => fin(true); a.onerror = () => fin(false); setTimeout(() => fin(!a.paused || a.ended), 6000);
+    a.play().catch(() => fin(false));
+  });
+}
+async function sayWord(de, ex) {
+  stopSpeak(); const run = TTS.run; TTS.busy = true;
+  let ok = false; if (hasRec(de)) ok = await playRec(de);
+  if (run !== TTS.run) return;
+  if (!ok) await speakOne(de);
+  if (ex && run === TTS.run) { await sleep(350); await speakOne(ex); }
+  if (run === TTS.run) TTS.busy = false;
+}
+const sayW = (de, ex, label = 'Anhören') => `<button class="say${hasRec(de) ? ' real' : ''}" data-act="sayw" data-w="${esc(de)}"${ex ? ` data-x="${esc(ex)}"` : ''} aria-label="${esc(label)}" title="${hasRec(de) ? 'Real voice recording' : 'Computer voice'}"></button>`;
+function stopSpeak() { if (curAudio) { curAudio.pause(); curAudio = null; } TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
 async function playLines(lines, btn, gap = 350) {
   stopSpeak(); const run = TTS.run; TTS.busy = true; btn && btn.classList.add('playing');
   const voiceOf = {}; let nv = 0;
@@ -606,7 +630,7 @@ const VIEWS = {
   async aussprache(K, el) {
     const X = K.aussprache;
     el.innerHTML = `<div class="block"><p class="kick" style="color:var(--green2)">Pronunciation</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div></div>
-      <div class="pair" style="margin-bottom:22px">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayBtn(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
+      <div class="pair" style="margin-bottom:22px">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
       ${X.tongue ? `<div class="block" style="margin-top:22px"><h3>Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div></div>` : ''}
       ${exHTML({ id: X.id, title: 'Which sound?', instr: X.instr, items: X.items })}`;
   },
@@ -652,7 +676,7 @@ function sheetHTML(K) {
 }
 function vItem(v, st, own) {
   const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
-  return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note vf">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
+  return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayW(v.de, v.ex)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note vf">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
 }
 
 /* ---- learning new words ---- */
@@ -665,7 +689,7 @@ async function startLearn(K) {
   const box = $('#trainer'); let i = 0; const quiz = [];
   const showCard = () => {
     const v = batch[i];
-    box.innerHTML = `<div class="fc"><div class="prog">New word ${i + 1} of ${batch.length}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${v.pl ? `<div class="note">Plural: ${esc(v.pl)}</div>` : ''}${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}</div>
+    box.innerHTML = `<div class="fc"><div class="prog">New word ${i + 1} of ${batch.length}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${v.pl ? `<div class="note">Plural: ${esc(v.pl)}</div>` : ''}${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}${sayW(v.de, v.ex)}</div>
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lnext">Next</button></div></div>`;
     speakOne(v.de);
     $('#lnext').onclick = () => { quiz.push(v); i++; if (quiz.length === 5 || i === batch.length) runQuiz(); else showCard(); };
@@ -727,7 +751,7 @@ async function showReview() {
     const item = q.shift(), v = item.c;
     const head = `<div class="prog">${q.length + 1} left · Kapitel ${item.n}</div>`;
     if (mode === 'erkennen') {
-      box.innerHTML = `<div class="fc">${head}<div class="face"><div class="de">${deHTML(v.de)}</div>${sayBtn(v.de)}<div id="back" hidden>${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}</div></div>
+      box.innerHTML = `<div class="fc">${head}<div class="face"><div class="de">${deHTML(v.de)}</div>${sayW(v.de)}<div id="back" hidden>${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}</div></div>
         <div id="rb" class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="show">Show answer</button></div></div>`;
       speakOne(v.de);
       $('#show').onclick = () => { $('#back').hidden = false; $('#rb').outerHTML = rateRow(); bindRate(item); }; $('#show').focus();
@@ -757,14 +781,20 @@ async function showSettings() {
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
+    <label>Computer voice (for sentences and dialogues)<select id="sVoice">${TTS.voices.length ? TTS.voices.map((v, i) => `<option value="${esc(v.name)}" ${i === 0 ? 'selected' : ''}>${esc(v.name)}${i === 0 && !localStorage.getItem('a2:voice') ? ' (best found)' : ''}</option>`).join('') : '<option>none found</option>'}</select></label>
     <label>Voice speed<select id="sRate">${[['0.8', 'slow'], ['0.9', 'a bit slower'], ['1', 'normal']].map(([v, l]) => `<option value="${v}" ${String(s.rate || 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    <p class="note">German voices on this device: ${TTS.voices.length ? esc(TTS.voices.map(v => v.name).slice(0, 4).join(', ')) : 'none found. On iPhone: Settings › Accessibility › Spoken Content › Voices › German. On a Mac: System Settings › Accessibility › Spoken Content.'}</p>
-    <div class="row"><button class="btn ghost" data-act="say" data-t="Hallo! Ich bin deine Stimme für Deutsch. Klingt das gut?">Test the voice</button></div></div>
+        <div class="row"><button class="btn ghost" data-act="say" data-t="Hallo! Ich bin deine Stimme für Deutsch. Klingt das gut?">Test the voice</button></div>
+    <details class="vtip"><summary>Make the computer voice sound more natural</summary><ul>
+      <li><b>iPhone / iPad:</b> Settings › Accessibility › Spoken Content › Voices › German › download <b>Anna (Premium)</b> or <b>(Enhanced)</b>. Then pick it above.</li>
+      <li><b>Mac:</b> System Settings › Accessibility › Spoken Content › System voice › Manage Voices › German › Anna (Premium).</li>
+      <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
+      <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
+    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>.</p></div>
     <div class="card"><h2>Look</h2><p class="note">Dark, light, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['dark', 'Dark'], ['light', 'Light']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}.</p>
     <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
-  const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; save('settings'); toast('Saved'); };
+  const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select, .settings input').forEach(x => x.addEventListener('change', upd));
 }
 
@@ -772,8 +802,9 @@ async function showSettings() {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, K = KAP[CUR.n];
-  if (act === 'say') { e.preventDefault(); stopSpeak(); b.classList.add('playing'); TTS.busy = true; const run = TTS.run; await speakOne(b.dataset.t, 0, +b.dataset.r || 1); if (run === TTS.run) { b.classList.remove('playing'); TTS.busy = false; } }
-  else if (act === 'sayall') { playLines(b.dataset.t.split('. ').map(t => ({ t, s: 'x' })), b, 500); }
+  if (act === 'sayw') { e.preventDefault(); $$('.say.playing').forEach(x => x.classList.remove('playing')); b.classList.add('playing'); const run0 = TTS.run + 1; await sayWord(b.dataset.w, b.dataset.x); if (TTS.run === run0) b.classList.remove('playing'); }
+  else if (act === 'say') { e.preventDefault(); stopSpeak(); b.classList.add('playing'); TTS.busy = true; const run = TTS.run; await speakOne(b.dataset.t, 0, +b.dataset.r || 1); if (run === TTS.run) { b.classList.remove('playing'); TTS.busy = false; } }
+  else if (act === 'sayall') { stopSpeak(); const run = TTS.run; b.classList.add('playing'); for (const w of b.dataset.t.split('. ')) { if (run !== TTS.run) break; let ok = hasRec(w) && await playRec(w); if (run !== TTS.run) break; if (!ok) await speakOne(w); await sleep(450); } b.classList.remove('playing'); }
   else if (act === 'play') { const h = K.hoeren.find(x => x.id === b.dataset.h); const sel = b.parentElement.querySelector('select'); playLines(h.lines.map(l => ({ ...l, r: +sel.value })), b); }
   else if (act === 'playx') { const x = K.sprechen.find(x => x.id === b.dataset.x); playLines(x.t === 'talk' ? [{ s: 'A', t: x.model }] : x.model, b); }
   else if (act === 'stop') stopSpeak();
