@@ -642,7 +642,7 @@ addEventListener('hashchange', route);
 async function afterLogin() {
   const s = await getDoc('settings'); TTS.rate = s.rate || 1;
   if (A.mode === 'cloud') {
-    if (s.name) A.name = s.name;
+    if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
     else if (!PEOPLE.includes(A.name)) {
       main().innerHTML = `<div class="login"><h1>Wer bist du?</h1><p class="note" style="margin:10px 0 18px">Nur einmal nötig.</p><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
       await new Promise(r => $$('[data-p]').forEach(b => b.onclick = () => { A.name = b.dataset.p; r(); }));
@@ -671,24 +671,32 @@ async function bootCloud() {
   firebase.auth().onAuthStateChanged(async u => {
     if (u) {
       A.uid = u.uid;
-      const email = (u.email || '').toLowerCase();
-      A.name = u.displayName || (PEOPLE.find(p => email.startsWith(p.toLowerCase())) || email.split('@')[0]);
+      const email = (u.email || '').toLowerCase(), un = email.split('@')[0];
+      A.name = (window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' })[un] || u.displayName || un;
       afterLogin();
     } else showCloudLogin();
   });
 }
+const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
+const mailOf = u => u + '@deutsch-a2.app';
 function showCloudLogin() {
-  main().innerHTML = `<div class="login"><h1>Anmelden</h1><div class="card" style="margin-top:16px">
-    <p>Melde dich mit deinem Google-Konto an. Dein Fortschritt wird dann auf Handy und Laptop synchronisiert.</p>
-    <button class="btn" id="gsign">Mit Google anmelden</button><p class="err" id="lerr"></p></div></div>`;
-  $('#gsign').addEventListener('click', async () => {
-    $('#lerr').textContent = '';
-    const prov = new A.fb.auth.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
-    try { await A.fb.auth().signInWithPopup(prov); }
+  main().innerHTML = `<div class="login"><h1>Anmelden</h1><form class="card" id="lf" style="margin-top:16px">
+    <label>Benutzername<input id="lu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+    <label>Passwort<input id="lp" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Anmelden</button><p class="err" id="lerr"></p></form></div>`;
+  $('#lf').addEventListener('submit', async e => {
+    e.preventDefault(); $('#lerr').textContent = '';
+    const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
+    if (!USERS[u]) { $('#lerr').textContent = 'Diesen Benutzernamen gibt es nicht.'; return; }
+    const auth = A.fb.auth();
+    try { await auth.signInWithEmailAndPassword(mailOf(u), pw); }
     catch (err) {
-      if (err && /popup-blocked|operation-not-supported|web-storage/.test(err.code || '')) { try { await A.fb.auth().signInWithRedirect(prov); return; } catch (e2) { } }
-      if (err && err.code === 'auth/popup-closed-by-user') return;
-      $('#lerr').textContent = 'Anmeldung fehlgeschlagen (' + (err && err.code || 'Fehler') + ').';
+      const c = err && err.code || '';
+      if (/user-not-found|invalid-credential|invalid-login/.test(c)) {
+        try { await auth.createUserWithEmailAndPassword(mailOf(u), pw); return; }
+        catch (e2) { $('#lerr').textContent = /email-already-in-use/.test(e2.code || '') ? 'Falsches Passwort.' : /weak-password/.test(e2.code || '') ? 'Das Passwort braucht mindestens 6 Zeichen.' : 'Anmeldung fehlgeschlagen (' + (e2.code || 'Fehler') + ').'; return; }
+      }
+      $('#lerr').textContent = /wrong-password/.test(c) ? 'Falsches Passwort.' : /too-many/.test(c) ? 'Zu viele Versuche. Bitte kurz warten.' : 'Anmeldung fehlgeschlagen (' + (c || 'Fehler') + ').';
     }
   });
 }

@@ -9,3 +9,5 @@ window.FIREBASE_CONFIG = {
   appId: "1:283194113922:web:dae49760cd10e750c4d99b"
 };
 window.A2_PEOPLE = ['Sushil', 'Jenisha'];
+/* login usernames → display names */
+window.A2_USERS = { sushil1: 'Sushil', jenisha1: 'Jenisha' };
