@@ -7,6 +7,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const KAP = window.KAP || {};
+window.EN = Object.assign(window.EN || {}, {"Das kannst du nach diesem Kapitel": "What you can do after this chapter", "Hake ab, was du schon sicher kannst. Ehrlich sein lohnt sich.": "Tick what you can already do confidently. Being honest pays off.", "Erst nur hören, dann die Fragen lesen, dann noch einmal hören. Das Transkript erst am Ende öffnen.": "First just listen, then read the questions, then listen again. Open the transcript only at the end.", "Richtig oder falsch? Oder wähle die richtige Antwort.": "True or false? Or choose the right answer.", "Hör den Satz und schreib ihn. Satzzeichen sind egal, Wörter und Umlaute nicht.": "Listen to the sentence and write it. Punctuation doesn't matter, words and umlauts do.", "Sprechen lernt man nur durch Sprechen. Macht die Partner-Aufgaben zusammen, laut, und tauscht danach die Rollen.": "You only learn to speak by speaking. Do the partner tasks together, out loud, then swap roles.", "Hör zu und sprich jeden Satz direkt nach.": "Listen and repeat each sentence straight away.", "Sprich 1 bis 2 Minuten. Stoppe die Zeit mit dem Handy.": "Speak for 1 to 2 minutes. Time yourself with your phone.", "Der Kapiteltest mischt alles: Wörter, Grammatik, Lesen. Ab 70 % ist das Kapitel bestanden. Mach ihn am Ende, ohne Hilfe.": "The chapter test mixes everything: words, grammar, reading. 70 % or more and you pass the chapter. Do it at the end, without help (English help is hidden here).", "„Korrektur-Prompt kopieren“ kopiert Aufgabe und Text. Füge ihn in Claude oder ChatGPT ein und du bekommst eine Korrektur mit Erklärungen.": "\"Copy correction prompt\" copies the task and your text. Paste it into Claude or ChatGPT to get a correction with explanations.", "Antippen fügt den Satz ein.": "Tap to insert the sentence.", "Nützliche Sätze": "Useful sentences", "Mustertext zeigen": "Show model text", "Beispiel-Dialog": "Example dialogue", "Beispiel-Fragen und Antworten": "Example questions and answers", "Beispiel": "Example", "Transkript": "Transcript", "Aufgaben": "Tasks", "Zungenbrecher": "Tongue twister", "Hör genau": "Listen carefully", "Welcher Laut?": "Which sound?", "Diktat": "Dictation", "richtig": "true", "falsch": "false", "Wörter-Hilfe:": "Word help:", "Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.": "Everything you learn in class or here. Saved automatically.", "Eigene Wörter kommen in deine Wiederholung.": "Your own words go into your review.", "Hör zu und sprich jeden Satz direkt nach. Mit dem Mikro prüft dein Browser, ob er dich versteht.": "Listen and repeat each sentence straight away. With the mic, your browser checks whether it understands you."});
+const T = de => { const e = window.EN[de]; return esc(de) + (e ? `<span class="tr">${esc(e)}</span>` : ''); };
+const enOn = () => localStorage.getItem('a2:en') !== '0';
+function applyEN() { document.body.classList.toggle('en', enOn()); const b = document.getElementById('enBtn'); if (b) { b.setAttribute('aria-pressed', enOn()); b.title = enOn() ? 'English help on (tap to hide)' : 'English help off (tap to show)'; } }
 const TOC = [
   [1, 'Rund ums Essen', 'All about food'], [2, 'Nach der Schulzeit', 'School years and education'],
   [3, 'Medien im Alltag', 'Media in everyday life'], [4, 'Große und kleine Gefühle', 'Feelings and celebrations'],
@@ -217,20 +221,20 @@ function itemHTML(set, it, i) {
     const parts = it.q.split('___'); h = parts.map((p, k) => esc(p) + (k < parts.length - 1 ? `<input class="gap" data-g="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${k + 1}" style="width:${Math.max(4, (String(it.a[k]).split('|')[0].length + 2))}ch">` : '')).join('');
   } else if (it.t === 'mc' || it.t === 'tf') {
     const o = it.t === 'tf' ? ['richtig', 'falsch'] : it.o;
-    h = `<div>${esc(it.q)}</div><div class="opts">${o.map((x, k) => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${esc(x)}</span></label>`).join('')}</div>`;
+    h = `<div>${T(it.q)}</div><div class="opts">${o.map((x, k) => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${T(x)}</span></label>`).join('')}</div>`;
   } else if (it.t === 'order') {
     const toks = it.w.split(' ');
     h = `${it.pre ? `<div>${esc(it.pre)}</div>` : ''}<div class="order"><div class="ans" aria-label="Deine Antwort"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
   } else if (it.t === 'dik') {
     h = `<div class="row">${sayBtn(it.s, 'Satz anhören')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">langsam</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Was hörst du?">`;
   } else if (it.t === 'write') {
-    h = `<div>${esc(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Antwort">`;
+    h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Antwort">`;
   }
   return `<li data-i="${i}">${h}<div class="fb"></div></li>`;
 }
 function exHTML(set, opts = {}) {
   A.sets[set.id] = set;
-  return `<section class="ex" data-set="${esc(set.id)}">${set.title ? `<h3>${esc(set.title)}</h3>` : ''}${set.instr ? `<p class="instr">${esc(set.instr)}</p>` : ''}
+  return `<section class="ex${set.noen ? ' noen' : ''}" data-set="${esc(set.id)}">${set.title ? `<h3>${T(set.title)}</h3>` : ''}${set.instr ? `<p class="instr">${T(set.instr)}</p>` : ''}
   <ol class="items">${set.items.map((it, i) => itemHTML(set, it, i)).join('')}</ol>
   <div class="exbar"><button class="btn" data-act="check">Prüfen</button><button class="btn ghost" data-act="reset">Nochmal</button><span class="score"></span><span class="best" data-best="${esc(set.id)}"></span></div></section>`;
 }
@@ -360,10 +364,10 @@ const VIEWS = {
   async ueberblick(K, el) {
     const p = await getDoc('prog-k' + K.n), pr = await chProg(K.n), can = p.can || {};
     el.innerHTML = `<div class="cols"><div>
-      <p class="lead">${esc(K.intro)}</p>
-      <h2>Das kannst du nach diesem Kapitel</h2><p class="note">Hake ab, was du schon sicher kannst. Ehrlich sein lohnt sich.</p>
+      <p class="lead">${T(K.intro)}</p>
+      <h2>${T('Das kannst du nach diesem Kapitel')}</h2><p class="note">${T('Hake ab, was du schon sicher kannst. Ehrlich sein lohnt sich.')}</p>
       <div class="can">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
-      <h2>${esc(K.culture.title)}</h2><div class="text">${K.culture.html}</div>
+      <h2>${T(K.culture.title)}</h2><div class="text">${K.culture.html}${(window.EN_CULTURE || {})[K.n] ? `<details class="tr trbox"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}</div>
     </div><div>
       <div class="card"><h3>Dein Plan für dieses Kapitel</h3><p class="note">Empfohlene Reihenfolge, etwa ${K.hours || 8} Stunden insgesamt.</p>
       <div class="parts">${PARTS.map(k => `<a href="${chapterLink(K.n, k)}"><span>${SECS.find(s => s[0] === k)[1]}</span><span class="bar"><i style="width:${Math.round(pr.parts[k] * 100)}%"></i></span><span>${Math.round(pr.parts[k] * 100)}%</span></a>`).join('')}</div></div>
@@ -387,66 +391,66 @@ const VIEWS = {
   },
 
   async hoeren(K, el) {
-    el.innerHTML = `<p class="lead">Erst nur hören, dann die Fragen lesen, dann noch einmal hören. Das Transkript erst am Ende öffnen.</p>` +
-      K.hoeren.map(h => `<h2>${esc(h.title)}</h2><p class="note">${esc(h.sit)}</p>
+    el.innerHTML = `<p class="lead">${T('Erst nur hören, dann die Fragen lesen, dann noch einmal hören. Das Transkript erst am Ende öffnen.')}</p>` +
+      K.hoeren.map(h => `<h2>${T(h.title)}</h2><p class="note">${T(h.sit)}</p>
       <div class="track"><button class="btn" data-act="play" data-h="${esc(h.id)}">Abspielen</button><button class="btn ghost" data-act="stop">Stopp</button>
       <label class="note">Tempo <select data-act="rate"><option value="0.75">langsam</option><option value="0.9">mittel</option><option value="1" selected>normal</option></select></label></div>
       ${exHTML({ id: h.id, title: 'Aufgaben', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items })}
-      <details><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${esc(l.t)}</p>`).join('')}</div></details>`).join('') +
-      `<h2>Diktat</h2><p class="note">Hör den Satz und schreib ihn. Satzzeichen sind egal, Wörter und Umlaute nicht.</p>${exHTML({ id: K.diktat.id, title: 'Diktat', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}`;
+      <details><summary>${T('Transkript')}</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`).join('') +
+      `<h2>${T('Diktat')}</h2><p class="note">${T('Hör den Satz und schreib ihn. Satzzeichen sind egal, Wörter und Umlaute nicht.')}</p>${exHTML({ id: K.diktat.id, title: 'Diktat', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}`;
   },
 
   async lesen(K, el) {
-    el.innerHTML = K.lesen.map(x => `<h2>${esc(x.title)}</h2><div class="cols"><div class="text"><div class="meta">${esc(x.kind)}</div>${x.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}
-      ${x.gloss ? `<div class="gloss"><b>Wörter-Hilfe:</b> ${x.gloss.map(g => `${esc(g[0])} = ${esc(g[1])}`).join(' · ')}</div>` : ''}<div style="margin-top:10px">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Text vorlesen')} <span class="note">vorlesen lassen</span></div></div>
+    el.innerHTML = K.lesen.map(x => `<h2>${T(x.title)}</h2><div class="cols"><div class="text"><div class="meta">${T(x.kind)}</div>${x.text.split('\n\n').map(p => `<p>${T(p)}</p>`).join('')}
+      ${x.gloss ? `<div class="gloss"><b>${T('Wörter-Hilfe:')}</b> ${x.gloss.map(g => `${esc(g[0])} = ${esc(g[1])}`).join(' · ')}</div>` : ''}<div style="margin-top:10px">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Text vorlesen')} <span class="note">vorlesen lassen</span></div></div>
       <div>${exHTML({ id: x.id, title: 'Aufgaben', instr: x.instr, items: x.items })}</div></div>`).join('');
   },
 
   async schreiben(K, el) {
     const w = await getDoc('write-k' + K.n), p = await getDoc('prog-k' + K.n); w.t = w.t || {};
-    el.innerHTML = K.schreiben.map(x => `<h2>${esc(x.title)}</h2><div class="cols"><div>
-      <p class="lead">${esc(x.task)}</p><ul>${x.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+    el.innerHTML = K.schreiben.map(x => `<h2>${T(x.title)}</h2><div class="cols"><div>
+      <p class="lead">${T(x.task)}</p><ul>${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
       <textarea data-w="${esc(x.id)}" aria-label="Dein Text" placeholder="Schreib hier (mindestens ${x.min} Wörter)…">${esc(w.t[x.id] || '')}</textarea>
       <div class="row"><span class="note" data-wc="${esc(x.id)}"></span>
       <button class="btn" data-act="wdone" data-id="${esc(x.id)}">Fertig</button>
       <button class="btn ghost" data-act="wcopy" data-id="${esc(x.id)}">Korrektur-Prompt kopieren</button>
       ${(p.w || {})[x.id] ? '<span class="donebadge">erledigt</span>' : ''}</div>
-      <p class="note">„Korrektur-Prompt kopieren“ kopiert Aufgabe und Text. Füge ihn in Claude oder ChatGPT ein und du bekommst eine Korrektur mit Erklärungen.</p>
-    </div><div class="card"><h3>Nützliche Sätze</h3><p class="note">Antippen fügt den Satz ein.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${esc(f)}</button>`).join('')}</div>
-      <details><summary>Mustertext zeigen</summary><div class="script">${x.model.split('\n').map(l => `<p>${esc(l)}</p>`).join('')}</div></details></div></div>`).join('');
+      <p class="note">${T('„Korrektur-Prompt kopieren“ kopiert Aufgabe und Text. Füge ihn in Claude oder ChatGPT ein und du bekommst eine Korrektur mit Erklärungen.')}</p>
+    </div><div class="card"><h3>${T('Nützliche Sätze')}</h3><p class="note">${T('Antippen fügt den Satz ein.')}</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
+      <details><summary>${T('Mustertext zeigen')}</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details></div></div>`).join('');
     $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; $(`[data-wc="${ta.dataset.w}"]`, el).textContent = n + ' Wörter'; }; upd();
       ta.addEventListener('input', () => { upd(); w.t[ta.dataset.w] = ta.value; save('write-k' + K.n, 1500); }); });
   },
 
   async sprechen(K, el) {
     const p = await getDoc('prog-k' + K.n); const done = p.s || {};
-    el.innerHTML = `<p class="lead">Sprechen lernt man nur durch Sprechen. Macht die Partner-Aufgaben zusammen, laut, und tauscht danach die Rollen.</p>` + K.sprechen.map(x => {
+    el.innerHTML = `<p class="lead">${T('Sprechen lernt man nur durch Sprechen. Macht die Partner-Aufgaben zusammen, laut, und tauscht danach die Rollen.')}</p>` + K.sprechen.map(x => {
       let body = '';
-      if (x.t === 'shadow') body = `<p class="note">Hör zu und sprich jeden Satz direkt nach. ${SR ? 'Mit dem Mikro prüft dein Browser, ob er dich versteht.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${esc(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mikro</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
-      if (x.t === 'role') body = `<p>${esc(x.sit)}</p><div class="roles"><div class="role"><h4>Rolle A: ${esc(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="role"><h4>Rolle B: ${esc(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></div>
-        <div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${esc(f)}</button>`).join('')}</div>
-        <details><summary>Beispiel-Dialog</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${esc(l.t)}</p>`).join('')}</div></details>`;
-      if (x.t === 'cards') body = `<p>${esc(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${esc(x.theme)}</span><span class="wd">?</span></div><div class="row"><button class="btn gold" data-act="draw" data-x="${esc(x.id)}">Karte ziehen</button></div>
-        <details><summary>Beispiel-Fragen und Antworten</summary><div class="script">${x.model.map(q => `<p><b>${esc(q[0])}</b><br>${esc(q[1])}</p>`).join('')}</div></details>`;
-      if (x.t === 'talk') body = `<p>${esc(x.sit)}</p><ul>${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="note">Sprich 1 bis 2 Minuten. Stoppe die Zeit mit dem Handy.</p>
-        <details><summary>Beispiel</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script"><p>${esc(x.model)}</p></div></details>`;
-      return `<h2>${esc(x.title)}</h2>${body}<div class="row" style="margin-top:10px"><button class="btn" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Nochmal gemacht' : 'Gemacht'}</button>${done[x.id] ? '<span class="donebadge">erledigt</span>' : ''}</div>`;
+      if (x.t === 'shadow') body = `<p class="note">${T(SR ? 'Hör zu und sprich jeden Satz direkt nach. Mit dem Mikro prüft dein Browser, ob er dich versteht.' : 'Hör zu und sprich jeden Satz direkt nach.')}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mikro</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
+      if (x.t === 'role') body = `<p>${T(x.sit)}</p><div class="roles"><div class="role"><h4>Rolle A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>Rolle B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
+        <div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
+        <details><summary>${T('Beispiel-Dialog')}</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
+      if (x.t === 'cards') body = `<p>${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><div class="row"><button class="btn gold" data-act="draw" data-x="${esc(x.id)}">Karte ziehen</button></div>
+        <details><summary>${T('Beispiel-Fragen und Antworten')}</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
+      if (x.t === 'talk') body = `<p>${T(x.sit)}</p><ul>${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul><p class="note">${T('Sprich 1 bis 2 Minuten. Stoppe die Zeit mit dem Handy.')}</p>
+        <details><summary>${T('Beispiel')}</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
+      return `<h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:10px"><button class="btn" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Nochmal gemacht' : 'Gemacht'}</button>${done[x.id] ? '<span class="donebadge">erledigt</span>' : ''}</div>`;
     }).join('');
   },
 
   async aussprache(K, el) {
     const X = K.aussprache;
-    el.innerHTML = `<article class="gram"><h2>${esc(X.title)}</h2>${X.html}</article>
+    el.innerHTML = `<article class="gram"><h2>${T(X.title)}</h2>${X.html}</article>
       <div class="pair">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Alle anhören</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayBtn(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
-      ${X.tongue ? `<h2>Zungenbrecher</h2><div class="row">${sayBtn(X.tongue)}<b>${esc(X.tongue)}</b></div>` : ''}
-      <h2>Hör genau</h2>${exHTML({ id: X.id, title: 'Welcher Laut?', instr: X.instr, items: X.items })}`;
+      ${X.tongue ? `<h2>${T('Zungenbrecher')}</h2><div class="row">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}
+      <h2>${T('Hör genau')}</h2>${exHTML({ id: X.id, title: 'Welcher Laut?', instr: X.instr, items: X.items })}`;
   },
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = `<div class="cols"><div><h2>Meine Notizen</h2><p class="note">Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.</p>
+    el.innerHTML = `<div class="cols"><div><h2>Meine Notizen</h2><p class="note">${T('Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.')}</p>
       <textarea id="notes" style="min-height:340px" aria-label="Notizen">${esc(nt.text || '')}</textarea></div>
-      <div><h2>Meine Wörter</h2><p class="note">Eigene Wörter kommen in deine Wiederholung.</p>
+      <div><h2>Meine Wörter</h2><p class="note">${T('Eigene Wörter kommen in deine Wiederholung.')}</p>
       <form id="addw" class="card" style="display:grid;gap:8px"><input id="nwde" placeholder="Deutsch, z.B. der Kochlöffel" required aria-label="Deutsch" style="min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg)">
       <input id="nwen" placeholder="Englisch, z.B. wooden spoon" required aria-label="Englisch" style="min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg)"><button class="btn">Hinzufügen</button></form>
       <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">Noch keine eigenen Wörter.</p>'}</div></div></div>`;
@@ -457,12 +461,12 @@ const VIEWS = {
   },
 
   async test(K, el) {
-    el.innerHTML = `<p class="lead">Der Kapiteltest mischt alles: Wörter, Grammatik, Lesen. Ab 70 % ist das Kapitel bestanden. Mach ihn am Ende, ohne Hilfe.</p>${exHTML({ id: K.test.id, title: 'Kapiteltest ' + K.n, items: K.test.items })}`;
+    el.innerHTML = `<p class="lead">${T('Der Kapiteltest mischt alles: Wörter, Grammatik, Lesen. Ab 70 % ist das Kapitel bestanden. Mach ihn am Ende, ohne Hilfe.')}</p>${exHTML({ id: K.test.id, title: 'Kapiteltest ' + K.n, items: K.test.items, noen: true })}`;
   }
 };
 function vItem(v, st, own) {
   const lvl = !st ? 'neu' : st.i >= 21 ? 'sicher' : st.i >= 7 ? 'gut' : 'lernt';
-  return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
+  return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
 }
 
 /* ---- learning new words ---- */
@@ -603,7 +607,7 @@ document.addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(txt); toast('Kopiert. Jetzt in Claude oder ChatGPT einfügen.'); } catch (err) { ta.select(); toast('Kopieren ging nicht. Text ist markiert.'); }
   }
   else if (act === 'sdone') { const p = await getDoc('prog-k' + CUR.n); p.s = p.s || {}; if (!p.s[b.dataset.id]) addXP(10); p.s[b.dataset.id] = true; save('prog-k' + CUR.n); toast('Toll! Weiter so.'); refreshTabs(); pushBoard(); if (!b.nextElementSibling) b.insertAdjacentHTML('afterend', '<span class="donebadge">erledigt</span>'); }
-  else if (act === 'draw') { const x = K.sprechen.find(x => x.id === b.dataset.x); const kc = $('#kc-' + x.id + ' .wd'); let w; do { w = x.words[Math.floor(Math.random() * x.words.length)]; } while (x.words.length > 1 && w === kc.textContent); kc.textContent = w; }
+  else if (act === 'draw') { const x = K.sprechen.find(x => x.id === b.dataset.x); const kc = $('#kc-' + x.id + ' .wd'); let w; do { w = x.words[Math.floor(Math.random() * x.words.length)]; } while (x.words.length > 1 && w === kc.dataset.w); kc.dataset.w = w; kc.innerHTML = T(w); }
   else if (act === 'mic') {
     const res = b.nextElementSibling; res.textContent = 'Sprich jetzt…'; b.disabled = true;
     try { const alts = await listen(); const best = Math.max(0, ...alts.map(a => wordScore(a, b.dataset.t))); res.textContent = alts.length ? `${Math.round(best * 100)} % erkannt: „${alts[0]}“` : 'Nichts gehört. Nochmal?'; if (best >= 0.8) addXP(1); }
@@ -700,6 +704,11 @@ function showCloudLogin() {
     }
   });
 }
+applyEN();
+$('#enBtn').addEventListener('click', () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'Nur Deutsch'); });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+window.addEventListener('online', () => { setSync('Online'); flushAll(); });
+window.addEventListener('offline', () => setSync('Offline: wird später synchronisiert'));
 (async () => {
   if (CFG) { try { await bootCloud(); return; } catch (e) { setSync('Sync nicht erreichbar, lokal', true); A.mode = 'local'; } }
   let who = null; try { who = localStorage.getItem('a2:who'); } catch (e) { }

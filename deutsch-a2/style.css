@@ -191,3 +191,17 @@ textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:
 .settings label{display:grid;gap:4px;margin:12px 0;max-width:420px;font-weight:600}
 .settings input,.settings select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* English help */
+.tr{display:none!important}
+body.en .tr{display:block!important;font-size:.86em;font-weight:400;font-style:italic;color:var(--mute);line-height:1.4;margin-top:2px;font-family:Inter,system-ui,sans-serif}
+body.en h2 .tr,body.en h3 .tr{font-size:.5em;font-weight:500}body.en h3 .tr{font-size:.75em}
+body.en .noen .tr{display:none!important}
+body.en .trbox{margin-top:10px;padding:10px 12px;border-left:4px solid var(--gold);background:var(--card);border-radius:8px;font-style:normal;font-size:.95em}
+.trbox summary{cursor:pointer;font-weight:600}
+.kcard .tr{color:inherit;opacity:.75}
+.enbtn{border:2px solid #555;background:transparent;color:#bbb;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;min-height:36px;cursor:pointer;letter-spacing:.04em}
+.enbtn[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
+body.en .kcard .wd .tr{font-size:.6em}
+@media(max-width:600px){.top{flex-wrap:nowrap}.topnav{flex-wrap:nowrap;gap:2px}.topnav a{padding:6px 6px;font-size:13.5px;white-space:nowrap}.enbtn{padding:3px 8px;min-height:32px;font-size:12px}.brand{white-space:nowrap}}
+@media(max-width:360px){.brand b{display:none}}

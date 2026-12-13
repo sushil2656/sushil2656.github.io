@@ -11,6 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ffcc00%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22900%22 text-anchor=%22middle%22%3EA2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="A2 zu zweit">
 </head>
 <body>
 <header class="top">
@@ -19,6 +26,7 @@
     <a href="#wiederholen" id="navReview">Wiederholen</a>
     <a href="#einstellungen">Einstellungen</a>
   </nav>
+  <button class="enbtn" id="enBtn" aria-pressed="true" aria-label="English help">EN</button>
   <span class="sync" id="sync"></span>
   <button class="who" id="who" data-act="logout" title="Abmelden" hidden></button>
 </header>
@@ -31,6 +39,8 @@
 <script src="firebase-config.js"></script>
 <script src="chapters/k01.js"></script>
 <script src="chapters/k02.js"></script>
+<script src="i18n/k01.js"></script>
+<script src="i18n/k02.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

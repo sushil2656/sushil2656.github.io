@@ -263,7 +263,7 @@ lesen: [
     {t:'tf', q:'Priya hat am Anfang nicht alle Gewürze gefunden.', a:true},
     {t:'mc', q:'Was macht Priya am Wochenende gern?', o:['Sie geht ins Restaurant.','Sie lädt Freunde zum Essen ein.','Sie macht Brotzeit.'], a:1}
    ]},
- { id:'k1-l2', title:'Lesen 2: Ein Rezept von Anil', kind:'Blog · „Anil kocht in Bayern“', instr:'Lies das Rezept. Ist das richtig oder falsch? Bring dann die Schritte in die richtige Reihenfolge.',
+ { id:'k1-l2', title:'Lesen 2: Ein Rezept von Anil', kind:'Blog · „Anil kocht in Bayern“', instr:'Lies das Rezept und beantworte die Fragen.',
    text:'Gemüse-Momos für sechs Personen. Ihr braucht: 500 Gramm Mehl, Wasser, ein bisschen Salz, einen Kohl, zwei Karotten, zwei Zwiebeln, Knoblauch, frischen Ingwer, Öl und Gewürze.\n\nZuerst mischt ihr das Mehl mit Wasser und Salz. Der Teig muss weich sein. Dann lasst ihr ihn eine halbe Stunde liegen. In der Zeit schneidet ihr das Gemüse ganz klein und mischt es mit Knoblauch, Ingwer, Öl und Gewürzen.\n\nJetzt macht ihr aus dem Teig kleine, dünne Kreise. In die Mitte kommt ein Löffel Gemüse. Dann schließt ihr die Momos. Das ist am Anfang schwierig, aber nach zehn Momos könnt ihr es! Zum Schluss kocht ihr die Momos fünfzehn Minuten im Dampf.\n\nMein Tipp: Momos schmecken am besten mit einer scharfen Tomatensoße. Und kocht sie mit Freunden zusammen, weil das viel mehr Spaß macht. Guten Appetit!',
    gloss:[['der Teig','dough'],['der Kohl','cabbage'],['der Ingwer','ginger'],['der Kreis','circle'],['schließen','to close'],['der Dampf','steam']],
    items:[
