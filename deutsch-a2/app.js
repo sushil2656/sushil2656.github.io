@@ -377,7 +377,32 @@ function checkItem(li, it) {
   $('.fb', li).innerHTML = (ok ? '<b>Correct.</b> ' : `<b>Answer:</b> ${esc(show)}. `) + (it.e ? esc(it.e) : '') + (ok && it.t === 'gap' && show.includes('check capitals') ? ' ' + esc(show) : '');
   return !!ok;
 }
+/* drafts: typed answers survive leaving the page (saved on this device) */
+const draftKey = id => 'a2:' + A.uid + ':draft:' + id;
+function saveDraft(sec, checked) {
+  if (!sec || !A.uid) return; const set = A.sets[sec.dataset.set]; if (!set) return;
+  const v = $$('.items>li', sec).map((li, i) => { const it = set.items[i];
+    if (it.t === 'mc' || it.t === 'tf') { const c = $('input:checked', li); return c ? +c.value : null; }
+    if (it.t === 'order') return $$('.ans .tile', li).map(b => b.textContent);
+    return $$('input', li).map(x => x.value); });
+  const old = JSON.parse(localStorage.getItem(draftKey(set.id)) || '{}');
+  try { localStorage.setItem(draftKey(set.id), JSON.stringify({ v, c: checked ?? old.c ?? 0 })); } catch (e) { }
+}
+function restoreDrafts(root = document) {
+  if (!A.uid) return;
+  for (const sec of $$('section.ex', root)) {
+    const set = A.sets[sec.dataset.set]; const d = set && JSON.parse(localStorage.getItem(draftKey(set.id)) || 'null'); if (!d) continue;
+    $$('.items>li', sec).forEach((li, i) => { const it = set.items[i], x = d.v[i]; if (x == null || !it) return;
+      if (it.t === 'mc' || it.t === 'tf') { const r = $(`input[value="${x}"]`, li); if (r) r.checked = true; }
+      else if (it.t === 'order') { for (const w of x) { const t = $$('.pool .tile', li).find(b => b.textContent === w); if (t) $('.ans', li).appendChild(t); } }
+      else $$('input', li).forEach((inp, k) => { inp.value = x[k] || ''; }); });
+    if (d.c) { let ok = 0; $$('.items>li', sec).forEach((li, i) => { if (checkItem(li, set.items[i])) ok++; }); $('.score', sec).textContent = `${ok} / ${set.items.length} correct`; sec.dataset.xp = 1; }
+  }
+}
+document.addEventListener('input', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
+document.addEventListener('change', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
 async function checkSet(sec) {
+  saveDraft(sec, 1);
   const set = A.sets[sec.dataset.set]; let ok = 0;
   $$('.items>li', sec).forEach((li, i) => { if (checkItem(li, set.items[i])) ok++; });
   const sc = ok / set.items.length; $('.score', sec).textContent = `${ok} / ${set.items.length} correct`;
@@ -387,7 +412,7 @@ async function checkSet(sec) {
   fillBests(sec); refreshTabs();
   if (sc === 1) { toast('Perfect! All correct.'); confetti(50); } else if (sc >= 0.7) toast('Well done!');
 }
-function resetSet(sec) { const set = A.sets[sec.dataset.set]; const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); sec.replaceWith(tmp.firstElementChild); fillBests(); }
+function resetSet(sec) { const set = A.sets[sec.dataset.set]; try { localStorage.setItem(draftKey(set.id), 'null'); } catch (e) { } const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); sec.replaceWith(tmp.firstElementChild); fillBests(); }
 
 /* ---------------- views ---------------- */
 const main = () => $('#main');
@@ -497,7 +522,7 @@ async function showChapter(n, sec) {
   <div id="sec"></div>
   <div class="nextbar">${prev ? `<a class="btn ghost" href="${chapterLink(n, prev)}">${ic('back')} ${SECS[at - 1][1]}</a>` : '<span></span>'}${nxt ? `<a class="btn" href="${chapterLink(n, nxt)}">Next: ${SECS[at + 1][1]} ${ic('arrow')}</a>` : `<a class="btn" href="#">Back to home ${ic('arrow')}</a>`}</div>`;
   const on = $('#tabs a.on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
-  await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec'));
+  await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec')); restoreDrafts($('#sec'));
   fillBests(); renderSide();
   if (sec === 'aussprache') { const a = $('#auss'); a && a.scrollIntoView(); }
 }
@@ -554,7 +579,7 @@ const VIEWS = {
   },
 
   async grammatik(K, el) {
-    el.innerHTML = secHead('grammatik', K) + K.grammar.map((g, i) => `<details class="gsec" id="${esc(g.id)}" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><h3>${esc(g.title)}</h3><span class="best" data-best="${esc(g.id)}"></span><svg class="ic chev" viewBox="0 0 24 24">${IC.chev}</svg></summary><div class="gbody"><div class="gram">${g.html}</div>${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></details>`).join('');
+    el.innerHTML = secHead('grammatik', K) + K.grammar.map((g, i) => `<details class="gsec" id="${esc(g.id)}" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><h3>${esc(g.title)}</h3><span class="best" data-best="${esc(g.id)}"></span><svg class="ic chev" viewBox="0 0 24 24">${IC.chev}</svg></summary><div class="gbody">${g.a1 ? `<details class="a1box"><summary><span class="a1tag">A1</span> Wiederholung: ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : ''}<div class="gram">${g.html}</div>${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></details>`).join('');
   },
 
   async hoeren(K, el) {
@@ -666,7 +691,7 @@ function sheetHTML(K) {
     </section>
     ${extra.length ? `<section class="xw"><h4>Extra-Wörter (optional)</h4><p>${extra.map(v => `${deHTML(v.de)} <span class="note">${esc(v.en)}</span>`).join(' · ')}</p></section>` : ''}
     <section><h3><span class="sn">2</span> Grammatik</h3>
-      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4><div class="gram">${g.html}</div></div>`).join('')}
+      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4>${g.a1 ? `<div class="a1print"><p class="kick">A1-Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}<div class="gram">${g.html}</div></div>`).join('')}
     </section>
     <section><h3><span class="sn">3</span> Wichtige Sätze</h3>
       <table class="vt ph">${ph.map(t => `<tr><td class="de">${esc(t)}</td><td class="en">${esc(en(t))}</td></tr>`).join('')}</table>
@@ -817,7 +842,7 @@ document.addEventListener('click', async e => {
   else if (act === 'reset') resetSet(b.closest('.ex'));
   else if (act === 'finclose') { const m = $('.finmodal'); if (m) m.remove(); }
   else if (act === 'qen') { b.closest('li').classList.toggle('showtr'); b.classList.toggle('on'); }
-  else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); }
+  else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); saveDraft(b.closest('section.ex')); }
   else if (act === 'can') { const p = await getDoc('prog-k' + CUR.n); p.can = p.can || {}; p.can[b.dataset.i] = b.checked; save('prog-k' + CUR.n); }
   else if (act === 'learn') startLearn(K);
   else if (act === 'artikel') startArtikel(K);

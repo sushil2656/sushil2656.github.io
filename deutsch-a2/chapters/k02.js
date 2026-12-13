@@ -95,7 +95,7 @@ vocab: [
 ],
 
 grammar: [
- { id:'k2-g1', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
+ { id:'k2-g1', a1t:'Modalverben in the present', a1:'<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>möchten</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td><td>möchtest</td></tr><tr><td>er/sie/es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>wir</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr><tr><td>ihr</td><td>könnt</td><td>müsst</td><td>dürft</td><td>wollt</td><td>sollt</td><td>möchtet</td></tr><tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr></table><p>Meaning: können = can, müssen = must / have to, dürfen = may / be allowed, wollen = want, sollen = should / be supposed to, möchten = would like. The second verb goes to the end: Ich <b>kann</b> gut <b>schwimmen</b>.</p><p>Also from A1, Präteritum of sein and haben: ich <b>war</b>, du warst, er war, wir waren · ich <b>hatte</b>, du hattest, er hatte, wir hatten.</p>', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
    html:'<p>When you talk about the past, Germans usually use the <b>Präteritum</b> for modal verbs (not the Perfekt). It is simple: take the stem <b>without umlaut</b>, add <b>-te</b>, then the ending.</p>' +
    '<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th></tr>' +
    '<tr><td>ich</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
@@ -121,7 +121,7 @@ grammar: [
     {t:'gap', q:'Leider ___ meine Eltern nicht zur Abschlussfeier kommen. (können)', a:['konnten']},
     {t:'order', w:'Als Kind wollte ich Pilot werden'}
   ]},
- { id:'k2-g2', title:'Positionsverben: stehen oder stellen?', instr:'Wähle das richtige Verb.',
+ { id:'k2-g2', a1t:'Perfekt: haben or sein + Partizip', a1:'<p>Perfekt = <b>haben / sein</b> (position 2) + <b>Partizip II</b> (end): Ich <b>habe</b> das Bild an die Wand <b>gehängt</b>.</p><table><tr><th>Typ</th><th>Partizip</th><th>Beispiel</th></tr><tr><td>regular</td><td>ge- … -t</td><td>legen → <b>gelegt</b>, stellen → <b>gestellt</b></td></tr><tr><td>irregular</td><td>ge- … -en</td><td>liegen → <b>gelegen</b>, sitzen → <b>gesessen</b></td></tr><tr><td>separable</td><td>-ge- in the middle</td><td>aufstehen → auf<b>ge</b>standen</td></tr><tr><td>-ieren, be-, ver-</td><td>no ge-</td><td>probieren → probiert, bestellen → bestellt</td></tr></table><p><b>sein</b> for movement from A to B (gehen, fahren, kommen) and change of state (aufstehen, werden), plus sein and bleiben. Everything else uses <b>haben</b>.</p>', title:'Positionsverben: stehen oder stellen?', instr:'Wähle das richtige Verb.',
    html:'<p>German is very precise about <b>how</b> something is somewhere. There are pairs: one verb for the <b>position</b> (Wo?), one verb for the <b>action</b> of putting it there (Wohin?).</p>' +
    '<table><tr><th>Position: Wo? + Dativ</th><th>Action: Wohin? + Akkusativ</th></tr>' +
    '<tr><td>Die Flasche <b>steht</b> auf dem Tisch. (upright)</td><td>Ich <b>stelle</b> die Flasche auf den Tisch.</td></tr>' +
@@ -143,7 +143,7 @@ grammar: [
     {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst']},
     {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen']}
   ]},
- { id:'k2-g3', title:'Wechselpräpositionen: Wo? oder Wohin?', instr:'Ergänze den Artikel (mit Präposition, wenn nötig).',
+ { id:'k2-g3', a1t:'Articles in all cases', a1:'<table><tr><th></th><th>maskulin</th><th>neutral</th><th>feminin</th><th>Plural</th></tr><tr><td>Nominativ</td><td>der / ein</td><td>das / ein</td><td>die / eine</td><td>die / –</td></tr><tr><td>Akkusativ</td><td><span class="hl">den</span> / ein<span class="hl">en</span></td><td>das / ein</td><td>die / eine</td><td>die / –</td></tr><tr><td>Dativ</td><td><span class="hl">dem</span> / ein<span class="hl">em</span></td><td><span class="hl">dem</span> / ein<span class="hl">em</span></td><td><span class="hl">der</span> / ein<span class="hl">er</span></td><td><span class="hl">den</span> … -n</td></tr></table><p>Always <b>Akkusativ</b>: für, ohne, durch, gegen, um. Always <b>Dativ</b>: mit, nach, aus, zu, von, bei, seit. The nine Wechselpräpositionen can be both (this lesson).</p><p>Questions: <b>Wo?</b> (where, Dativ) · <b>Wohin?</b> (where to, Akkusativ) · <b>Woher?</b> (where from).</p>', title:'Wechselpräpositionen: Wo? oder Wohin?', instr:'Ergänze den Artikel (mit Präposition, wenn nötig).',
    html:'<p>Nine prepositions can take <b>Dativ</b> or <b>Akkusativ</b>: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.</p>' +
    '<table><tr><th>Frage</th><th>Bedeutung</th><th>Fall</th><th>Beispiel</th></tr>' +
    '<tr><td><b>Wo?</b></td><td>place, no movement to a new place</td><td><b>Dativ</b></td><td>Das Buch liegt auf <b>dem</b> Tisch.</td></tr>' +
