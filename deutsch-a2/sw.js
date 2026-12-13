@@ -1,7 +1,7 @@
 /* Offline support for Deutsch A2 zu zweit.
    Site files: network first (3 s), cached copy when offline.
    Firebase scripts and fonts: cached on first use. Firestore itself keeps progress offline and syncs later. */
-const V = 'a2-v4';
+const V = 'a2-v5';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'firebase-config.js', 'manifest.json',
   'chapters/k01.js', 'chapters/k02.js', 'i18n/k01.js', 'i18n/k02.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

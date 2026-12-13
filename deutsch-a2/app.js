@@ -19,9 +19,9 @@ const TOC = [
   [9, 'Zusammen leben', 'Living together, neighbours'], [10, 'Gute Unterhaltung!', 'Music, art, entertainment'],
   [11, 'Wie die Zeit vergeht!', 'Time and wishes'], [12, 'Typisch, oder?', 'Culture and clichés']
 ];
-const SECS = [['ueberblick', 'Start', 'flag'], ['woerter', 'Wörter', 'cards'], ['grammatik', 'Grammatik', 'layers'], ['hoeren', 'Hören', 'head'], ['lesen', 'Lesen', 'book'], ['schreiben', 'Schreiben', 'pen'], ['sprechen', 'Sprechen', 'mic'], ['test', 'Test', 'check'], ['notizen', 'Notizen', 'note']];
+const SECS = [['ueberblick', 'Überblick', 'flag'], ['woerter', 'Wortschatz', 'cards'], ['grammatik', 'Grammatik', 'layers'], ['hoeren', 'Hören', 'head'], ['lesen', 'Lesen', 'book'], ['schreiben', 'Schreiben', 'pen'], ['sprechen', 'Sprechen', 'mic'], ['test', 'Test', 'check'], ['notizen', 'Notizen', 'note']];
 const LABEL = { woerter: 'Wortschatz', grammatik: 'Grammatik', hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen', aussprache: 'Aussprache', test: 'Kapiteltest' };
-const STEPINFO = { woerter: 'Neue Wörter lernen, dann wiederholen', grammatik: 'Regel lesen, Übung machen', hoeren: 'Dialoge hören, Aufgaben lösen, Diktat', lesen: 'Texte lesen und verstehen', schreiben: 'Einen kurzen Text schreiben', sprechen: 'Laut sprechen, allein und zu zweit', aussprache: 'Laute hören und nachsprechen', test: 'Am Ende, ohne Hilfe. Ab 70 % bestanden' };
+const STEPINFO = { woerter: 'Learn the new words, then review them', grammatik: 'Read the rule, do the exercise', hoeren: 'Listen to dialogues, answer, dictation', lesen: 'Read the texts and answer', schreiben: 'Write one short text', sprechen: 'Speak out loud, alone and together', aussprache: 'Hear the sounds and repeat them', test: 'At the end, without help. 70 % to pass' };
 const IC = {
   home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', book: '<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
   cards: '<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/>', flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
@@ -51,22 +51,22 @@ const ART = {
 };
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#2a5546"/><circle cx="200" cy="130" r="70" fill="none" stroke="#f2c14e" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {
-  woerter: ['Wortschatz', 'Lerne die Wörter in kleinen Portionen. Die App fragt sie später wieder ab, kurz bevor du sie vergisst.'],
-  grammatik: ['Grammatik', 'Lies die Regel und die Beispiele laut. Dann mach die Übung. Öffne eine Regel nach der anderen.'],
-  hoeren: ['Hören', 'Erst nur hören, dann die Fragen lesen, dann noch einmal hören. Das Transkript erst am Ende öffnen.'],
-  lesen: ['Lesen', 'Lies den Text einmal ganz, ohne Wörterbuch. Dann beantworte die Fragen.'],
-  schreiben: ['Schreiben', 'Schreib einen kurzen Text. Nutze die Sätze rechts als Hilfe und lass ihn danach korrigieren.'],
-  sprechen: ['Sprechen und Aussprache', 'Sprechen lernt man nur durch Sprechen. Macht die Partner-Aufgaben zusammen, laut, und tauscht danach die Rollen.'],
-  test: ['Kapiteltest', 'Der Kapiteltest mischt alles: Wörter, Grammatik, Lesen. Ab 70 % ist das Kapitel bestanden. Mach ihn am Ende, ohne Hilfe.'],
-  notizen: ['Notizen', 'Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.']
+  woerter: ['Wortschatz', 'Learn the words in small portions. The app asks you again later, just before you would forget them.'],
+  grammatik: ['Grammatik', 'Read the rule and the examples out loud, then do the exercise. Open one rule after another.'],
+  hoeren: ['Hören', 'First just listen, then read the questions, then listen again. Open the transcript only at the end.'],
+  lesen: ['Lesen', 'Read the whole text once without a dictionary. Then answer the questions.'],
+  schreiben: ['Schreiben', 'Write a short text. Use the useful phrases as help, then get it corrected.'],
+  sprechen: ['Sprechen und Aussprache', 'You only learn to speak by speaking. Do the partner tasks together, out loud, then swap roles.'],
+  test: ['Kapiteltest', 'The chapter test mixes everything: words, grammar, reading. 70 % or more and you pass. Do it at the end, without help. English help is hidden here.'],
+  notizen: ['Notizen', 'Everything you learn in class or here. Saved automatically.']
 };
-const secHead = k => SECINFO[k] ? `<div class="sechead"><h2>${T(SECINFO[k][0])}</h2><p>${T(SECINFO[k][1])}</p></div>` : '';
+const secHead = k => SECINFO[k] ? `<div class="sechead"><h2>${esc(SECINFO[k][0])}</h2><p>${esc(SECINFO[k][1])}</p></div>` : '';
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
 const pad = n => String(n).padStart(2, '0');
 const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
-const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
 /* ---------------- storage: Firebase (synced) or this browser (local) ---------------- */
 const A = { mode: 'local', fb: null, fs: null, uid: null, name: '', cache: {}, pend: {}, unsure: {}, tm: {}, busy: {}, again: {}, dirty: {}, board: [], sets: {} };
@@ -94,15 +94,15 @@ function getDoc(n) {
 function save(n, delay = 800) {
   const v = A.cache[n]; if (!v) return;
   if (A.mode !== 'cloud') { try { localStorage.setItem(lsKey(n), JSON.stringify(v)); } catch (e) { } return; }
-  if (A.unsure[n]) { setSync('Nicht gespeichert (keine Verbindung beim Laden)', true); return; }
+  if (A.unsure[n]) { setSync('Not saved (no connection when loading)', true); return; }
   A.dirty[n] = 1; clearTimeout(A.tm[n]); A.tm[n] = setTimeout(() => flush(n), delay);
 }
 async function flush(n) {
   clearTimeout(A.tm[n]); if (!A.dirty[n]) return;
   if (A.busy[n]) { A.again[n] = 1; return; }
-  A.busy[n] = 1; A.dirty[n] = 0; setSync('speichert…');
-  try { await dref(n).set(JSON.parse(JSON.stringify(A.cache[n]))); setSync('synchronisiert'); }
-  catch (e) { A.dirty[n] = 1; setSync('offline, versuche erneut…', true); setTimeout(() => flush(n), 4000 + Math.random() * 3000); }
+  A.busy[n] = 1; A.dirty[n] = 0; setSync('saving…');
+  try { await dref(n).set(JSON.parse(JSON.stringify(A.cache[n]))); setSync('synced'); }
+  catch (e) { A.dirty[n] = 1; setSync('offline, retrying…', true); setTimeout(() => flush(n), 4000 + Math.random() * 3000); }
   A.busy[n] = 0; if (A.again[n]) { A.again[n] = 0; flush(n); }
 }
 function flushAll() { if (A.mode === 'cloud') for (const n in A.dirty) if (A.dirty[n]) flush(n); }
@@ -167,7 +167,7 @@ function loadVoices() {
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function speakOne(text, v = 0, rate = 1) {
   return new Promise(res => {
-    if (!('speechSynthesis' in window)) { toast('Dein Browser hat keine Sprachausgabe.'); return res(); }
+    if (!('speechSynthesis' in window)) { toast('Your browser has no speech output.'); return res(); }
     const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE';
     const vs = TTS.voices; if (vs.length) u.voice = vs[v % vs.length];
     if (vs.length < 2 && v % 2) u.pitch = 0.75;
@@ -259,17 +259,17 @@ function itemHTML(set, it, i) {
   const nm = set.id + '-' + i;
   let h = '';
   if (it.t === 'gap') {
-    const parts = it.q.split('___'); h = parts.map((p, k) => esc(p) + (k < parts.length - 1 ? `<input class="gap" data-g="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${k + 1}" style="width:${Math.max(4, (String(it.a[k]).split('|')[0].length + 2))}ch">` : '')).join('');
+    const parts = it.q.split('___'); h = parts.map((p, k) => esc(p) + (k < parts.length - 1 ? `<input class="gap" data-g="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${k + 1}" style="width:${Math.max(4, (String(it.a[k]).split('|')[0].length + 2))}ch">` : '')).join('');
   } else if (it.t === 'mc' || it.t === 'tf') {
     const o = it.t === 'tf' ? ['richtig', 'falsch'] : it.o;
     h = `<div>${T(it.q)}</div><div class="opts">${o.map((x, k) => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${it.t === 'tf' ? esc(x) : T(x)}</span></label>`).join('')}</div>`;
   } else if (it.t === 'order') {
     const toks = it.w.split(' ');
-    h = `${it.pre ? `<div>${esc(it.pre)}</div>` : ''}<div class="order"><div class="ans" aria-label="Deine Antwort"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
+    h = `${it.pre ? `<div>${esc(it.pre)}</div>` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
   } else if (it.t === 'dik') {
-    h = `<div class="row">${sayBtn(it.s, 'Satz anhören')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">langsam</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Was hörst du?">`;
+    h = `<div class="row">${sayBtn(it.s, 'Play sentence')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">slow</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="What do you hear?">`;
   } else if (it.t === 'write') {
-    h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Antwort">`;
+    h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" spellcheck="false" aria-label="Answer">`;
   }
   return `<li data-i="${i}">${h}<div class="fb"></div></li>`;
 }
@@ -277,12 +277,12 @@ function exHTML(set, opts = {}) {
   A.sets[set.id] = set;
   return `<section class="ex${set.noen ? ' noen' : ''}" data-set="${esc(set.id)}">${set.title ? `<h3>${T(set.title)}</h3>` : ''}${set.instr ? `<p class="instr">${T(set.instr)}</p>` : ''}
   <ol class="items">${set.items.map((it, i) => itemHTML(set, it, i)).join('')}</ol>
-  <div class="exbar"><button class="btn" data-act="check">Prüfen</button><button class="btn ghost" data-act="reset">Nochmal</button><span class="score"></span><span class="best" data-best="${esc(set.id)}"></span></div></section>`;
+  <div class="exbar"><button class="btn" data-act="check">Check</button><button class="btn ghost" data-act="reset">Try again</button><span class="score"></span><span class="best" data-best="${esc(set.id)}"></span></div></section>`;
 }
 async function fillBests(root = document) {
   for (const el of $$('[data-best]', root)) {
     const id = el.dataset.best, n = +id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n);
-    const b = (p.ex || {})[id]; el.textContent = b != null ? `Bestes Ergebnis: ${Math.round(b * 100)} %` : '';
+    const b = (p.ex || {})[id]; el.textContent = b != null ? `Best: ${Math.round(b * 100)} %` : '';
   }
 }
 function checkItem(li, it) {
@@ -291,7 +291,7 @@ function checkItem(li, it) {
     const ins = $$('input', li); let all = 2;
     ins.forEach((inp, k) => { const r = judge(inp.value, it.a[k]); all = Math.min(all, r); });
     ok = all > 0; show = it.a.map(a => String(a).split('|')[0]).join(' … ');
-    if (all === 1) show += ' (Achte auf Groß-/Kleinschreibung oder Umlaute)';
+    if (all === 1) show += ' (check capitals or umlauts)';
   } else if (it.t === 'mc') {
     const c = $('input:checked', li); ok = c && +c.value === it.a; show = it.o[it.a];
   } else if (it.t === 'tf') {
@@ -305,18 +305,18 @@ function checkItem(li, it) {
     const v = $('input', li).value; ok = judge(v, it.a) > 0; show = String(it.a).split('|')[0];
   }
   li.classList.toggle('ok', !!ok); li.classList.toggle('bad', !ok);
-  $('.fb', li).innerHTML = (ok ? '<b>Richtig.</b> ' : `<b>Lösung:</b> ${esc(show)}. `) + (it.e ? esc(it.e) : '') + (ok && it.t === 'gap' && show.includes('Achte') ? ' ' + esc(show) : '');
+  $('.fb', li).innerHTML = (ok ? '<b>Correct.</b> ' : `<b>Answer:</b> ${esc(show)}. `) + (it.e ? esc(it.e) : '') + (ok && it.t === 'gap' && show.includes('check capitals') ? ' ' + esc(show) : '');
   return !!ok;
 }
 async function checkSet(sec) {
   const set = A.sets[sec.dataset.set]; let ok = 0;
   $$('.items>li', sec).forEach((li, i) => { if (checkItem(li, set.items[i])) ok++; });
-  const sc = ok / set.items.length; $('.score', sec).textContent = `${ok} / ${set.items.length} richtig`;
+  const sc = ok / set.items.length; $('.score', sec).textContent = `${ok} / ${set.items.length} correct`;
   const n = +set.id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n); p.ex = p.ex || {};
   if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); }
   if (sc > (p.ex[set.id] || 0)) { p.ex[set.id] = Math.round(sc * 100) / 100; save('prog-k' + n); pushBoard(); }
   fillBests(sec); refreshTabs();
-  if (sc === 1) toast('Perfekt! Alles richtig.'); else if (sc >= 0.7) toast('Gut gemacht!');
+  if (sc === 1) toast('Perfect! All correct.'); else if (sc >= 0.7) toast('Well done!');
 }
 function resetSet(sec) { const set = A.sets[sec.dataset.set]; const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); sec.replaceWith(tmp.firstElementChild); fillBests(); }
 
@@ -335,45 +335,45 @@ async function showHome() {
   const eta = pace > 0.01 ? addDays(ymd(), Math.ceil(left / pace)) : null;
   const next = Object.keys(KAP).map(Number).find(n => pcts[n] < 100) || 1;
   const mins = Math.floor((day.s || 0) / 60), tp = Math.min(100, Math.round(mins / goal * 100));
-  const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
+  const hr = new Date().getHours(), greet = hr < 11 ? 'Good morning' : hr < 18 ? 'Hello' : 'Good evening';
   const nt = TOC.find(t => t[0] === next);
   main().innerHTML = `
   <section class="hero"><div>
     <p class="kick">Netzwerk A2 · Kapitel 1 bis 12</p>
     <h1>${greet}, ${esc(A.name)}!</h1>
-    <p class="sub">Weiter geht es mit <b>Kapitel ${next}: ${esc(nt[1])}</b>. ${due ? `Und ${due} Wörter warten auf die Wiederholung.` : 'Keine Wörter sind heute fällig.'}</p>
-    <div class="row"><a class="btn gold" href="#k${next}">Weiter mit Kapitel ${next} ${ic('arrow')}</a><a class="btn light" href="#wiederholen">Wörter wiederholen${due ? ` (${due})` : ''}</a></div>
+    <p class="sub">Next up: <b>Kapitel ${next}, ${esc(nt[1])}</b>. ${due ? `${due} words are waiting for review.` : 'No words are due for review today.'}</p>
+    <div class="row"><a class="btn gold" href="#k${next}">Continue Kapitel ${next} ${ic('arrow')}</a><a class="btn light" href="#wiederholen">Review words${due ? ` (${due})` : ''}</a></div>
   </div>
-  <div class="today"><div class="ring" id="todayRing" style="--p:${tp}"><b><span id="todayMin">${mins}</span><small>von ${goal} Min.</small></b></div>
-    <div>Heute · ${day.xp || 0} XP<br><b class="s">${sk.n} ${sk.n === 1 ? 'Tag' : 'Tage'} Serie</b>${sk.todayOk ? '' : `<br>noch ${Math.max(0, 10 - mins)} Min. für heute`}</div></div>
+  <div class="today"><div class="ring" id="todayRing" style="--p:${tp}"><b><span id="todayMin">${mins}</span><small>of ${goal} min</small></b></div>
+    <div>Today · ${day.xp || 0} XP<br><b class="s">${sk.n}-day streak</b>${sk.todayOk ? '' : `<br>${Math.max(0, 10 - mins)} more min to keep it`}</div></div>
   </section>
-  <section class="card mapcard"><h2>Deine Strecke</h2><p class="note">Jede Station ist ein Kapitel. Der grüne Ring zeigt, wie weit du bist.</p>
+  <section class="card mapcard"><h2>Your route</h2><p class="note">Each station is a chapter. The green ring shows how far you are.</p>
     <ol class="line">${TOC.map(([n, t]) => KAP[n]
-      ? `<li class="${pcts[n] >= 100 ? 'done' : ''}"><a class="stn ${n === next ? 'cur' : ''}" href="#k${n}" style="--p:${pcts[n]}" aria-label="Kapitel ${n}: ${esc(t)}, ${pcts[n]} Prozent"><span>${n}</span></a><span class="lbl">${esc(t)}</span></li>`
+      ? `<li class="${pcts[n] >= 100 ? 'done' : ''}"><a class="stn ${n === next ? 'cur' : ''}" href="#k${n}" style="--p:${pcts[n]}" aria-label="Chapter ${n}: ${esc(t)}, ${pcts[n]} percent"><span>${n}</span></a><span class="lbl">${esc(t)}</span></li>`
       : `<li><span class="stn off"><span>${n}</span></span><span class="lbl soon">${esc(t)}</span></li>`).join('')}</ol></section>
   <div class="stats">
-    <div class="card kpi"><div class="lab">${ic('cards')} Wiederholen</div><div class="big">${due}</div><small>Wörter sind heute fällig. Kurz und oft ist besser als lang und selten.</small></div>
-    <div class="card kpi"><div class="lab">${ic('target')} Weg zu A2</div><div class="big">${totalH.toFixed(1)} h</div><div class="bar"><i style="width:${Math.min(100, totalH / target * 100)}%"></i></div>
-      <small>von ${target} Stunden. ${pace > 0.01 ? `Bei deinem Tempo (${(pace * 60).toFixed(0)} Min. pro Tag) bist du am ${fmtDate(eta)} fertig.` : 'Lerne ein paar Tage, dann siehst du hier dein Ziel-Datum.'}</small></div>
-    <div class="card kpi"><div class="lab">${ic('fire')} Serie</div><div class="big">${sk.n} ${sk.n === 1 ? 'Tag' : 'Tage'}</div><small>Eine Serie braucht mindestens 10 Minuten aktives Lernen pro Tag.</small></div>
+    <div class="card kpi"><div class="lab">${ic('cards')} Review</div><div class="big">${due}</div><small>words due today. Short and often beats long and rare.</small></div>
+    <div class="card kpi"><div class="lab">${ic('target')} Road to A2</div><div class="big">${totalH.toFixed(1)} h</div><div class="bar"><i style="width:${Math.min(100, totalH / target * 100)}%"></i></div>
+      <small>of ${target} hours. ${pace > 0.01 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you finish on ${fmtDate(eta)}.` : 'Study a few days and your finish date appears here.'}</small></div>
+    <div class="card kpi"><div class="lab">${ic('fire')} Streak</div><div class="big">${sk.n} ${sk.n === 1 ? 'day' : 'days'}</div><small>A streak needs at least 10 minutes of active study a day.</small></div>
   </div>
-  <h2>Wir zwei</h2>
+  <h2>Us two</h2>
   <div class="pair" id="board"></div>
-  <p class="note" style="margin-top:12px">Die Zeit zählt nur, wenn du aktiv lernst (die Seite ist offen und du klickst oder tippst).</p>`;
+  <p class="note" style="margin-top:12px">Time only counts while you actively study (the page is open and you click or type).</p>`;
   renderBoard();
 }
 async function showChapters() {
   setNav('kapitel');
   const rows = []; for (const [n, t, en] of TOC) { const pc = KAP[n] ? Math.round((await chProg(n)).pct * 100) : 0; rows.push([n, t, en, pc]); }
-  main().innerHTML = `<div class="pagehead"><h1>Kapitel</h1><p>Netzwerk A2, zwölf Kapitel. Neue Kapitel kommen nach und nach dazu.</p></div>
-  <div class="chlist">${rows.map(([n, t, en, pc], i) => (i === 0 ? '<div class="grp">A2.1 · Kapitel 1 bis 6</div>' : i === 6 ? '<div class="grp">A2.2 · Kapitel 7 bis 12</div>' : '') + `<a href="#k${n}" class="${KAP[n] ? '' : 'soon'}"><span class="num">${n}</span><span class="tt"><b>${esc(t)}</b><small>${esc(en)}${KAP[n] ? ' · ' + pc + ' %' : ' · bald'}</small>${KAP[n] ? `<span class="bar"><i style="width:${pc}%"></i></span>` : ''}</span></a>`).join('')}</div>`;
+  main().innerHTML = `<div class="pagehead"><h1>Kapitel</h1><p>Netzwerk A2, twelve chapters. New chapters are added step by step.</p></div>
+  <div class="chlist">${rows.map(([n, t, en, pc], i) => (i === 0 ? '<div class="grp">A2.1 · Kapitel 1 bis 6</div>' : i === 6 ? '<div class="grp">A2.2 · Kapitel 7 bis 12</div>' : '') + `<a href="#k${n}" class="${KAP[n] ? '' : 'soon'}"><span class="num">${n}</span><span class="tt"><b>${esc(t)}</b><small>${esc(en)}${KAP[n] ? ' · ' + pc + ' %' : ' · coming soon'}</small>${KAP[n] ? `<span class="bar"><i style="width:${pc}%"></i></span>` : ''}</span></a>`).join('')}</div>`;
 }
 async function renderSide() {
   const el = $('#clist'); if (!el) return; const out = [];
   for (const [n, t] of TOC) {
     const pc = KAP[n] ? Math.round((await chProg(n)).pct * 100) : 0;
     if (n === 1) out.push('<div class="grp">A2.1 · Kapitel 1 bis 6</div>'); if (n === 7) out.push('<div class="grp">A2.2 · Kapitel 7 bis 12</div>');
-    out.push(`<a href="#k${n}" data-ch="${n}" class="${KAP[n] ? '' : 'soon'} ${CUR.n === n ? 'on' : ''}"><span class="num ${pc >= 100 ? 'done' : ''}">${pad(n)}</span><span class="tt">${esc(t)}${KAP[n] ? '' : '<small>bald</small>'}</span>${KAP[n] && pc ? `<span class="pc">${pc}%</span>` : ''}</a>`);
+    out.push(`<a href="#k${n}" data-ch="${n}" class="${KAP[n] ? '' : 'soon'} ${CUR.n === n ? 'on' : ''}"><span class="num ${pc >= 100 ? 'done' : ''}">${pad(n)}</span><span class="tt">${esc(t)}${KAP[n] ? '' : '<small>coming soon</small>'}</span>${KAP[n] && pc ? `<span class="pc">${pc}%</span>` : ''}</a>`);
   }
   el.innerHTML = out.join('');
 }
@@ -384,12 +384,12 @@ async function pace7() {
 function renderBoard() {
   const el = $('#board'); if (!el) return;
   const list = A.board.slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  if (!list.length) { el.innerHTML = '<p class="note">Noch keine Daten. Sobald ihr beide lernt, erscheint hier euer Fortschritt.</p>'; return; }
+  if (!list.length) { el.innerHTML = '<p class="note">No data yet. As soon as you both study, your progress appears here.</p>'; return; }
   el.innerHTML = list.map(b => {
     const today = b.date === ymd() ? b.todayMin : 0;
     const ch = b.ch && typeof b.ch === 'object' ? b.ch : {};
-    return `<div class="card mate"><div class="hd"><span class="av">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Jemand')}</h3><span class="sk">${esc(+b.streak || 0)} Tage Serie</span></div>
-      <div class="note">Heute ${esc(+today || 0)} Min. · gesamt ${esc(((+b.totalMin || 0) / 60).toFixed(1))} h · ${esc(+b.xp || 0)} XP</div>
+    return `<div class="card mate"><div class="hd"><span class="av">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${esc(+b.streak || 0)}-day streak</span></div>
+      <div class="note">Today ${esc(+today || 0)} min · total ${esc(((+b.totalMin || 0) / 60).toFixed(1))} h · ${esc(+b.xp || 0)} XP</div>
       <div class="chips">${Object.keys(ch).map(n => `<span class="${+ch[n] >= 100 ? 'on' : ''}">K${esc(n)}: ${esc(+ch[n] || 0)} %</span>`).join('')}</div></div>`;
 }).join('');
 }
@@ -412,14 +412,14 @@ async function showChapter(n, sec) {
   const pc = Math.round(pr.pct * 100);
   const hero = tabSec === 'ueberblick' ? `<section class="chero"><div class="txt">
     <p class="kick">Kapitel ${pad(n)} · ${n <= 6 ? 'A2.1' : 'A2.2'}</p><h1>${esc(K.title)}</h1><p class="en">${esc(K.en)}</p>
-    <div class="meta"><span>${ic('clock')} etwa ${K.hours || 8} Stunden</span><span>${ic('cards')} ${K.vocab.length} Wörter</span><span>${ic('layers')} ${K.grammar.length} Grammatik-Themen</span></div>
-    <div class="pbar"><i style="width:${pc}%"></i></div><p class="note" id="pct" style="color:rgba(255,255,255,.8);margin:6px 0 0">${pc} % geschafft</p>
+    <div class="meta"><span>${ic('clock')} about ${K.hours || 8} hours</span><span>${ic('cards')} ${K.vocab.length} words</span><span>${ic('layers')} ${K.grammar.length} grammar topics</span></div>
+    <div class="pbar"><i style="width:${pc}%"></i></div><p class="note" id="pct" style="color:rgba(255,255,255,.8);margin:6px 0 0">${pc} % done</p>
   </div><div class="art">${artFor(n)}</div></section>`
-  : `<section class="chero mini"><div class="txt"><div><p class="kick">Kapitel ${pad(n)} · ${esc(K.en)}</p><h1>${esc(K.title)}</h1></div><div class="mp"><p id="pct">${pc} % geschafft</p><div class="pbar"><i style="width:${pc}%"></i></div></div></div></section>`;
+  : `<section class="chero mini"><div class="txt"><div><p class="kick">Kapitel ${pad(n)} · ${esc(K.en)}</p><h1>${esc(K.title)}</h1></div><div class="mp"><p id="pct">${pc} % done</p><div class="pbar"><i style="width:${pc}%"></i></div></div></div></section>`;
   main().innerHTML = `${hero}
   <nav class="tabs" id="tabs">${SECS.map(([k, l, i]) => `<a href="${chapterLink(n, k)}" data-k="${k}" class="${k === tabSec ? 'on' : ''} ${full(k) ? 'full' : ''}">${ic(i)}<span>${l}</span><i class="ok"></i></a>`).join('')}</nav>
   <div id="sec"></div>
-  <div class="nextbar">${prev ? `<a class="btn ghost" href="${chapterLink(n, prev)}">${ic('back')} ${SECS[at - 1][1]}</a>` : '<span></span>'}${nxt ? `<a class="btn" href="${chapterLink(n, nxt)}">Weiter: ${SECS[at + 1][1]} ${ic('arrow')}</a>` : `<a class="btn" href="#">Zur Übersicht ${ic('arrow')}</a>`}</div>`;
+  <div class="nextbar">${prev ? `<a class="btn ghost" href="${chapterLink(n, prev)}">${ic('back')} ${SECS[at - 1][1]}</a>` : '<span></span>'}${nxt ? `<a class="btn" href="${chapterLink(n, nxt)}">Next: ${SECS[at + 1][1]} ${ic('arrow')}</a>` : `<a class="btn" href="#">Back to home ${ic('arrow')}</a>`}</div>`;
   const on = $('#tabs a.on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
   await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec'));
   fillBests(); renderSide();
@@ -428,7 +428,7 @@ async function showChapter(n, sec) {
 async function refreshTabs() {
   if (!CUR.n || !$('#tabs')) return; const pr = await chProg(CUR.n);
   $$('#tabs a').forEach(a => { const k = a.dataset.k; a.classList.toggle('full', k === 'sprechen' ? pr.parts.sprechen >= 1 && pr.parts.aussprache >= 1 : pr.parts[k] >= 1); });
-  const b = $('.chero .pbar i'); if (b) { b.style.width = Math.round(pr.pct * 100) + '%'; $('#pct').textContent = Math.round(pr.pct * 100) + ' % geschafft'; }
+  const b = $('.chero .pbar i'); if (b) { b.style.width = Math.round(pr.pct * 100) + '%'; $('#pct').textContent = Math.round(pr.pct * 100) + ' % done'; }
   renderSide();
 }
 
@@ -436,24 +436,24 @@ const VIEWS = {
   async ueberblick(K, el) {
     const p = await getDoc('prog-k' + K.n), pr = await chProg(K.n), can = p.can || {};
     el.innerHTML = `<p class="lead">${T(K.intro)}</p>
-    <div class="tipbox">${ic('bulb')}<div><h3>${T('So lernst du dieses Kapitel')}</h3><p>${T('Geh die Schritte der Reihe nach durch. Plane zwei bis drei Sitzungen: zuerst Wörter und Grammatik, dann Hören und Lesen, am Ende Schreiben, Sprechen und den Test.')}</p></div></div>
+    <div class="tipbox">${ic('bulb')}<div><h3>How to study this chapter</h3><p>Go through the steps in order. Plan two or three sessions: first words and grammar, then listening and reading, and finally writing, speaking and the test.</p></div></div>
     <div class="cols"><div>
-      <h2 style="margin-top:0">${T('Deine Schritte')}</h2>
+      <h2 style="margin-top:0">Your steps</h2>
       <ol class="steps">${PARTS.map((k, i) => { const v = Math.round(pr.parts[k] * 100); return `<li><a href="${chapterLink(K.n, k)}" class="${v >= 100 ? 'full' : ''}"><span class="n">${v >= 100 ? '✓' : i + 1}</span><span class="t"><b>${LABEL[k]}</b><small>${STEPINFO[k]}</small><span class="bar"><i style="width:${v}%"></i></span></span><span class="p">${v} %</span></a></li>`; }).join('')}</ol>
     </div><div>
-      <div class="card"><h3>${T('Das kannst du nach diesem Kapitel')}</h3><p class="note">${T('Hake ab, was du schon sicher kannst. Ehrlich sein lohnt sich.')}</p>
+      <div class="card"><h3>After this chapter you can</h3><p class="note">Tick what you can already do confidently. Being honest pays off.</p>
       <div class="can">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div></div>
     </div></div>
-    <div class="block" style="margin-top:22px"><p class="kick" style="color:var(--green2)">${T('Landeskunde')}</p><h2 style="margin-top:0">${T(K.culture.title)}</h2><div class="text" style="max-width:none">${K.culture.html}${(window.EN_CULTURE || {})[K.n] ? `<details class="tr trbox"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}</div></div>`;
+    <div class="block" style="margin-top:22px"><p class="kick" style="color:var(--green2)">Landeskunde</p><h2 style="margin-top:0">${T(K.culture.title)}</h2><div class="text" style="max-width:none">${K.culture.html}${(window.EN_CULTURE || {})[K.n] ? `<details class="tr trbox"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}</div></div>`;
   },
 
   async woerter(K, el) {
     const { s } = await cardPool(K.n); const t = ymd();
     const fresh = K.vocab.filter(v => !s.c[v.id]).length; const due = K.vocab.filter(v => s.c[v.id] && s.c[v.id].d <= t).length;
     const groups = [...new Set(K.vocab.map(v => v.g))];
-    el.innerHTML = secHead('woerter') + `<div class="row"><button class="btn" data-act="learn" ${fresh ? '' : 'disabled'}>Neue Wörter lernen (${fresh} übrig)</button><a class="btn ghost" href="#wiederholen">Wiederholen (${due} fällig)</a><button class="btn ghost" data-act="artikel">Artikel-Training</button></div>
+    el.innerHTML = secHead('woerter') + `<div class="row"><button class="btn" data-act="learn" ${fresh ? '' : 'disabled'}>Learn new words (${fresh} left)</button><a class="btn ghost" href="#wiederholen">Review (${due} due)</a><button class="btn ghost" data-act="artikel">Article trainer</button></div>
     <div id="trainer"></div>
-    <div class="vtools"><input id="vsearch" type="search" placeholder="Suche: Deutsch oder Englisch" aria-label="Wörter suchen"><span class="note">${K.vocab.length} Wörter · <span class="art-der">der</span> blau, <span class="art-die">die</span> rot, <span class="art-das">das</span> grün</span></div>
+    <div class="vtools"><input id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words"><span class="note">${K.vocab.length} words · <span class="art-der">der</span> blue, <span class="art-die">die</span> red, <span class="art-das">das</span> green</span></div>
     <div id="vlist">${groups.map(g => `<div class="vgroup"><h3>${esc(g)}</h3><div class="vlist">${K.vocab.filter(v => v.g === g).map(v => vItem(v, s.c[v.id])).join('')}</div></div>`).join('')}</div>`;
     $('#vsearch').addEventListener('input', e => { const q = fold(e.target.value.trim()); $$('.vi', el).forEach(x => { x.hidden = q && !fold(x.dataset.k).includes(q); }); $$('.vgroup', el).forEach(g => { g.hidden = !$$('.vi', g).some(x => !x.hidden); }); });
   },
@@ -465,16 +465,16 @@ const VIEWS = {
   async hoeren(K, el) {
     el.innerHTML = secHead('hoeren') +
       K.hoeren.map(h => `<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>
-      <div class="track"><button class="btn" data-act="play" data-h="${esc(h.id)}">Abspielen</button><button class="btn ghost" data-act="stop">Stopp</button>
-      <label class="note">Tempo <select data-act="rate"><option value="0.75">langsam</option><option value="0.9">mittel</option><option value="1" selected>normal</option></select></label></div>
+      <div class="track"><button class="btn" data-act="play" data-h="${esc(h.id)}">Play</button><button class="btn ghost" data-act="stop">Stop</button>
+      <label class="note">Speed <select data-act="rate"><option value="0.75">slow</option><option value="0.9">medium</option><option value="1" selected>normal</option></select></label></div>
       ${exHTML({ id: h.id, title: 'Aufgaben', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items })}
-      <details><summary>${T('Transkript')}</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`).join('') +
-      `<div class="block"><h2>${T('Diktat')}</h2><p class="sit">${T('Hör den Satz und schreib ihn. Satzzeichen sind egal, Wörter und Umlaute nicht.')}</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>`;
+      <details><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`).join('') +
+      `<div class="block"><h2>Diktat</h2><p class="sit">Listen to the sentence and write it. Punctuation doesn't matter, words and umlauts do.</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>`;
   },
 
   async lesen(K, el) {
     el.innerHTML = secHead('lesen') + K.lesen.map(x => `<div class="block"><h2>${T(x.title)}</h2><div class="cols"><div class="text"><div class="meta">${T(x.kind)}</div>${x.text.split('\n\n').map(p => `<p>${T(p)}</p>`).join('')}
-      ${x.gloss ? `<div class="gloss"><b>${T('Wörter-Hilfe:')}</b> ${x.gloss.map(g => `${esc(g[0])} = ${esc(g[1])}`).join(' · ')}</div>` : ''}<div style="margin-top:10px">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Text vorlesen')} <span class="note">vorlesen lassen</span></div></div>
+      ${x.gloss ? `<div class="gloss"><b>Word help:</b> ${x.gloss.map(g => `${esc(g[0])} = ${esc(g[1])}`).join(' · ')}</div>` : ''}<div style="margin-top:10px">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Read text aloud')} <span class="note">read it to me</span></div></div>
       <div>${exHTML({ id: x.id, title: 'Aufgaben', instr: x.instr, items: x.items })}</div></div></div>`).join('');
   },
 
@@ -482,15 +482,15 @@ const VIEWS = {
     const w = await getDoc('write-k' + K.n), p = await getDoc('prog-k' + K.n); w.t = w.t || {};
     el.innerHTML = secHead('schreiben') + K.schreiben.map(x => `<div class="block"><h2>${T(x.title)}</h2><div class="cols"><div>
       <p class="lead">${T(x.task)}</p><ul>${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
-      <textarea data-w="${esc(x.id)}" aria-label="Dein Text" placeholder="Schreib hier (mindestens ${x.min} Wörter)…">${esc(w.t[x.id] || '')}</textarea>
+      <textarea data-w="${esc(x.id)}" aria-label="Your text" placeholder="Write here (at least ${x.min} words)…">${esc(w.t[x.id] || '')}</textarea>
       <div class="row"><span class="note" data-wc="${esc(x.id)}"></span>
-      <button class="btn" data-act="wdone" data-id="${esc(x.id)}">Fertig</button>
-      <button class="btn ghost" data-act="wcopy" data-id="${esc(x.id)}">Korrektur-Prompt kopieren</button>
-      ${(p.w || {})[x.id] ? '<span class="donebadge">erledigt</span>' : ''}</div>
-      <p class="note">${T('„Korrektur-Prompt kopieren“ kopiert Aufgabe und Text. Füge ihn in Claude oder ChatGPT ein und du bekommst eine Korrektur mit Erklärungen.')}</p>
-    </div><div class="role"><h3>${T('Nützliche Sätze')}</h3><p class="note">${T('Antippen fügt den Satz ein.')}</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
-      <details><summary>${T('Mustertext zeigen')}</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details></div></div></div>`).join('');
-    $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; $(`[data-wc="${ta.dataset.w}"]`, el).textContent = n + ' Wörter'; }; upd();
+      <button class="btn" data-act="wdone" data-id="${esc(x.id)}">Done</button>
+      <button class="btn ghost" data-act="wcopy" data-id="${esc(x.id)}">Copy correction prompt</button>
+      ${(p.w || {})[x.id] ? '<span class="donebadge">done</span>' : ''}</div>
+      <p class="note">"Copy correction prompt" copies the task and your text. Paste it into Claude or ChatGPT to get a correction with explanations.</p>
+    </div><div class="role"><h3>Useful phrases</h3><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
+      <details><summary>Show model text</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details></div></div></div>`).join('');
+    $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; $(`[data-wc="${ta.dataset.w}"]`, el).textContent = n + ' words'; }; upd();
       ta.addEventListener('input', () => { upd(); w.t[ta.dataset.w] = ta.value; save('write-k' + K.n, 1500); }); });
   },
 
@@ -498,39 +498,39 @@ const VIEWS = {
     const p = await getDoc('prog-k' + K.n); const done = p.s || {};
     el.innerHTML = secHead('sprechen') + K.sprechen.map(x => {
       let body = '';
-      if (x.t === 'shadow') body = `<p class="note">${T(SR ? 'Hör zu und sprich jeden Satz direkt nach. Mit dem Mikro prüft dein Browser, ob er dich versteht.' : 'Hör zu und sprich jeden Satz direkt nach.')}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mikro</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
-      if (x.t === 'role') body = `<p>${T(x.sit)}</p><div class="roles"><div class="role"><h4>Rolle A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>Rolle B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
+      if (x.t === 'shadow') body = `<p class="note">${SR ? 'Listen and repeat each sentence straight away. With the mic, your browser checks whether it understands you.' : 'Listen and repeat each sentence straight away.'}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mic</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
+      if (x.t === 'role') body = `<p>${T(x.sit)}</p><div class="roles"><div class="role"><h4>Role A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>Role B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
         <div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
-        <details><summary>${T('Beispiel-Dialog')}</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
-      if (x.t === 'cards') body = `<p>${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><div class="row"><button class="btn gold" data-act="draw" data-x="${esc(x.id)}">Karte ziehen</button></div>
-        <details><summary>${T('Beispiel-Fragen und Antworten')}</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
-      if (x.t === 'talk') body = `<p>${T(x.sit)}</p><ul>${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul><p class="note">${T('Sprich 1 bis 2 Minuten. Stoppe die Zeit mit dem Handy.')}</p>
-        <details><summary>${T('Beispiel')}</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
-      return `<div class="block"><h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:14px"><button class="btn" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Nochmal gemacht' : 'Gemacht'}</button>${done[x.id] ? '<span class="donebadge">erledigt</span>' : ''}</div></div>`;
+        <details><summary>Example dialogue</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
+      if (x.t === 'cards') body = `<p>${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><div class="row"><button class="btn gold" data-act="draw" data-x="${esc(x.id)}">Draw a card</button></div>
+        <details><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
+      if (x.t === 'talk') body = `<p>${T(x.sit)}</p><ul>${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul><p class="note">Speak for 1 to 2 minutes. Time yourself with your phone.</p>
+        <details><summary>Example</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
+      return `<div class="block"><h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:14px"><button class="btn" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>`;
     }).join('') + '<div id="auss"></div>';
     await VIEWS.aussprache(K, $('#auss'));
   },
 
   async aussprache(K, el) {
     const X = K.aussprache;
-    el.innerHTML = `<div class="block"><p class="kick" style="color:var(--green2)">${T('Aussprache')}</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div></div>
-      <div class="pair" style="margin-bottom:22px">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Alle anhören</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayBtn(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
-      ${X.tongue ? `<div class="block" style="margin-top:22px"><h3>${T('Zungenbrecher')}</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div></div>` : ''}
-      ${exHTML({ id: X.id, title: 'Welcher Laut?', instr: X.instr, items: X.items })}`;
+    el.innerHTML = `<div class="block"><p class="kick" style="color:var(--green2)">Pronunciation</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div></div>
+      <div class="pair" style="margin-bottom:22px">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayBtn(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
+      ${X.tongue ? `<div class="block" style="margin-top:22px"><h3>Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div></div>` : ''}
+      ${exHTML({ id: X.id, title: 'Which sound?', instr: X.instr, items: X.items })}`;
   },
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = `<div class="cols"><div class="block"><h2>Meine Notizen</h2><p class="note">${T('Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.')}</p>
-      <textarea id="notes" style="min-height:340px" aria-label="Notizen">${esc(nt.text || '')}</textarea></div>
-      <div class="block"><h2>Meine Wörter</h2><p class="note">${T('Eigene Wörter kommen in deine Wiederholung.')}</p>
-      <form id="addw" style="display:grid;gap:8px"><input id="nwde" placeholder="Deutsch, z.B. der Kochlöffel" required aria-label="Deutsch" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)">
-      <input id="nwen" placeholder="Englisch, z.B. wooden spoon" required aria-label="Englisch" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)"><button class="btn">Hinzufügen</button></form>
-      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">Noch keine eigenen Wörter.</p>'}</div></div></div>`;
+    el.innerHTML = `<div class="cols"><div class="block"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
+      <textarea id="notes" style="min-height:340px" aria-label="Notes">${esc(nt.text || '')}</textarea></div>
+      <div class="block"><h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
+      <form id="addw" style="display:grid;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)">
+      <input id="nwen" placeholder="English, e.g. wooden spoon" required aria-label="English" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)"><button class="btn">Add word</button></form>
+      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">No words of your own yet.</p>'}</div></div></div>`;
     $('#notes').addEventListener('input', e => { nt.text = e.target.value; nt.at = Date.now(); save('notes-k' + K.n, 1500); });
     $('#addw').addEventListener('submit', e => { e.preventDefault(); const de = $('#nwde').value.trim(), en = $('#nwen').value.trim(); if (!de || !en) return;
       const v = { id: 'k' + K.n + '-u' + Date.now().toString(36), de, en, g: 'Meine Wörter' }; s.custom.push(v); s.c[v.id] = schedule(null, 2); s.c[v.id].d = ymd(); save('srs-k' + K.n);
-      toast('Gespeichert. Heute schon in der Wiederholung.'); VIEWS.notizen(K, el); });
+      toast('Saved. It is in your review from today.'); VIEWS.notizen(K, el); });
   },
 
   async test(K, el) {
@@ -538,7 +538,7 @@ const VIEWS = {
   }
 };
 function vItem(v, st, own) {
-  const lvl = !st ? 'neu' : st.i >= 21 ? 'sicher' : st.i >= 7 ? 'gut' : 'lernt';
+  const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
   return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
 }
 
@@ -547,12 +547,12 @@ async function startLearn(K) {
   const { s } = await cardPool(K.n); const set = await getDoc('settings'); const day = await dayRec();
   const left = Math.max(5, (set.newPer || 15) - (day.n || 0));
   const batch = K.vocab.filter(v => !s.c[v.id]).slice(0, left);
-  if (!batch.length) return toast('Alle Wörter dieses Kapitels sind schon gestartet.');
+  if (!batch.length) return toast('All words of this chapter are already started.');
   const box = $('#trainer'); let i = 0; const quiz = [];
   const showCard = () => {
     const v = batch[i];
-    box.innerHTML = `<div class="fc"><div class="prog">Neues Wort ${i + 1} von ${batch.length}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${v.pl ? `<div class="note">Plural: ${esc(v.pl)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}</div>
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lnext">Weiter</button></div></div>`;
+    box.innerHTML = `<div class="fc"><div class="prog">New word ${i + 1} of ${batch.length}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${v.pl ? `<div class="note">Plural: ${esc(v.pl)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}</div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lnext">Next</button></div></div>`;
     speakOne(v.de);
     $('#lnext').onclick = () => { quiz.push(v); i++; if (quiz.length === 5 || i === batch.length) runQuiz(); else showCard(); };
     $('#lnext').focus();
@@ -560,16 +560,16 @@ async function startLearn(K) {
   const runQuiz = () => {
     const q = shuffle(quiz.splice(0)); let j = 0;
     const ask = () => {
-      if (j >= q.length) { if (i < batch.length) showCard(); else { box.innerHTML = `<div class="fc"><div class="face"><div class="de">Super!</div><p>${batch.length} neue Wörter gelernt. Morgen kommen sie in die Wiederholung.</p></div></div>`; VIEWS.woerter(K, $('#sec')).then(() => {}); } return; }
+      if (j >= q.length) { if (i < batch.length) showCard(); else { box.innerHTML = `<div class="fc"><div class="face"><div class="de">Super!</div><p>${batch.length} new words learned. They come back for review tomorrow.</p></div></div>`; VIEWS.woerter(K, $('#sec')).then(() => {}); } return; }
       const v = q[j];
-      box.innerHTML = `<div class="fc"><div class="prog">Kurztest: Wie heißt das auf Deutsch?${/^(der|die|das)\s/.test(v.de) ? ' Mit Artikel!' : ''}</div><div class="face"><div class="en">${esc(v.en)}</div><input id="lin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deutsch"><div id="lres"></div></div>
-        <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lchk">Prüfen</button></div></div>`;
+      box.innerHTML = `<div class="fc"><div class="prog">Quick check: what is it in German?${/^(der|die|das)\s/.test(v.de) ? ' With the article!' : ''}</div><div class="face"><div class="en">${esc(v.en)}</div><input id="lin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="German"><div id="lres"></div></div>
+        <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lchk">Check</button></div></div>`;
       const inp = $('#lin'); inp.focus();
       const chk = async () => {
         const r = judge(inp.value, v.de);
-        if (r) { $('#lres').innerHTML = `<div class="verdict ok">Richtig${r === 1 ? ' (fast: ' + esc(v.de) + ')' : ''}</div>`; s.c[v.id] = schedule(null, 2); save('srs-k' + K.n); day.n = (day.n || 0) + 1; addXP(2, 'c'); j++; }
+        if (r) { $('#lres').innerHTML = `<div class="verdict ok">Correct${r === 1 ? ' (almost: ' + esc(v.de) + ')' : ''}</div>`; s.c[v.id] = schedule(null, 2); save('srs-k' + K.n); day.n = (day.n || 0) + 1; addXP(2, 'c'); j++; }
         else { $('#lres').innerHTML = `<div class="verdict bad">${esc(v.de)}</div>`; q.push(v); j++; }
-        speakOne(v.de); $('#lchk').textContent = 'Weiter'; $('#lchk').onclick = ask; inp.onkeydown = e => { if (e.key === 'Enter') ask(); };
+        speakOne(v.de); $('#lchk').textContent = 'Next'; $('#lchk').onclick = ask; inp.onkeydown = e => { if (e.key === 'Enter') ask(); };
       };
       $('#lchk').onclick = chk; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); chk(); } };
     };
@@ -581,13 +581,13 @@ function startArtikel(K) {
   const nouns = shuffle(K.vocab.filter(v => /^(der|die|das)\s/.test(v.de))).slice(0, 20);
   const box = $('#trainer'); let i = 0, ok = 0;
   const ask = () => {
-    if (i >= nouns.length) { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${ok} / ${nouns.length}</div><p>Artikel richtig. ${ok >= 16 ? 'Stark!' : 'Nochmal? Artikel brauchen Wiederholung.'}</p><button class="btn" data-act="artikel">Nochmal</button></div></div>`; addXP(ok); return; }
+    if (i >= nouns.length) { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${ok} / ${nouns.length}</div><p>articles correct. ${ok >= 16 ? 'Strong!' : 'Again? Articles need repetition.'}</p><button class="btn" data-act="artikel">Again</button></div></div>`; addXP(ok); return; }
     const v = nouns[i], [art, ...rest] = v.de.split(' ');
-    box.innerHTML = `<div class="fc"><div class="prog">${i + 1} / ${nouns.length} · ${ok} richtig</div><div class="face"><div class="de">${esc(rest.join(' '))}</div><div class="note">${esc(v.en)}</div>
+    box.innerHTML = `<div class="fc"><div class="prog">${i + 1} / ${nouns.length} · ${ok} correct</div><div class="face"><div class="de">${esc(rest.join(' '))}</div><div class="note">${esc(v.en)}</div>
       <div class="row" style="justify-content:center">${['der', 'die', 'das'].map(a => `<button class="btn ghost art-${a}" data-a="${a}" style="min-width:90px;font-size:20px">${a}</button>`).join('')}</div><div id="ares"></div></div></div>`;
     $$('[data-a]', box).forEach(b => b.onclick = () => {
       const good = b.dataset.a === art; if (good) ok++;
-      $('#ares').innerHTML = `<div class="verdict ${good ? 'ok' : 'bad'}">${good ? 'Richtig' : 'Nein'}: ${deHTML(v.de)}</div>`;
+      $('#ares').innerHTML = `<div class="verdict ${good ? 'ok' : 'bad'}">${good ? 'Correct' : 'No'}: ${deHTML(v.de)}</div>`;
       $$('[data-a]', box).forEach(x => x.disabled = true); speakOne(v.de); setTimeout(() => { i++; ask(); }, good ? 900 : 1800);
     });
   };
@@ -599,11 +599,11 @@ async function showReview() {
   setNav('wiederholen'); stopSpeak();
   const set = await getDoc('settings'); const mode = set.rmode || 'tippen';
   const q = shuffle(await dueCards()); const total = q.length; let done = 0, okc = 0;
-  main().innerHTML = `<div class="pagehead"><h1>Wiederholen</h1><p>${total} Wörter sind fällig. Was du gut kannst, kommt seltener. Was schwer ist, kommt bald wieder.</p>
-    <div class="modes" style="margin-top:14px"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Schreiben</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Erkennen</button></div></div>
+  main().innerHTML = `<div class="pagehead"><h1>Review</h1><p>${total} words are due. Words you know well come back less often, hard ones come back soon.</p>
+    <div class="modes" style="margin-top:14px"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type it</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Recognise</button></div></div>
     <div id="rv"></div>`;
   const box = $('#rv');
-  const finish = () => { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${total ? 'Fertig für heute!' : 'Nichts fällig.'}</div><p>${total ? `${okc} von ${done} beim ersten Versuch gewusst.` : 'Lerne neue Wörter in einem Kapitel unter „Wortschatz“.'}</p><a class="btn" href="#">Zur Übersicht</a></div></div>`; updateDueBadge(); };
+  const finish = () => { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${total ? 'Done for today!' : 'Nothing due.'}</div><p>${total ? `${okc} of ${done} right on the first try.` : 'Learn new words in a chapter under Wortschatz.'}</p><a class="btn" href="#">Back to home</a></div></div>`; updateDueBadge(); };
   const rate = async (item, qv) => {
     const { s } = await cardPool(item.n); s.c[item.c.id] = schedule(s.c[item.c.id], qv); save('srs-k' + item.n);
     addXP(1, 'c'); if (qv === 0) q.push(item); else { done++; } next();
@@ -611,27 +611,27 @@ async function showReview() {
   const next = () => {
     if (!q.length) return finish();
     const item = q.shift(), v = item.c;
-    const head = `<div class="prog">Noch ${q.length + 1} · Kapitel ${item.n}</div>`;
+    const head = `<div class="prog">${q.length + 1} left · Kapitel ${item.n}</div>`;
     if (mode === 'erkennen') {
       box.innerHTML = `<div class="fc">${head}<div class="face"><div class="de">${deHTML(v.de)}</div>${sayBtn(v.de)}<div id="back" hidden><div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}</div></div>
-        <div id="rb" class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="show">Antwort zeigen</button></div></div>`;
+        <div id="rb" class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="show">Show answer</button></div></div>`;
       speakOne(v.de);
       $('#show').onclick = () => { $('#back').hidden = false; $('#rb').outerHTML = rateRow(); bindRate(item); }; $('#show').focus();
     } else {
-      box.innerHTML = `<div class="fc">${head}<div class="face"><div class="en">${esc(v.en)}</div>${/^(der|die|das)\s/.test(v.de) ? '<div class="note">mit Artikel</div>' : ''}<input id="rin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deutsch"><div id="rres"></div></div>
-        <div id="rb" class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="rchk">Prüfen</button><button class="btn ghost" id="rno">Weiß nicht</button></div></div>`;
+      box.innerHTML = `<div class="fc">${head}<div class="face"><div class="en">${esc(v.en)}</div>${/^(der|die|das)\s/.test(v.de) ? '<div class="note">with article</div>' : ''}<input id="rin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="German"><div id="rres"></div></div>
+        <div id="rb" class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="rchk">Check</button><button class="btn ghost" id="rno">I don't know</button></div></div>`;
       const inp = $('#rin'); inp.focus();
       const chk = (skip) => {
         const r = skip ? 0 : judge(inp.value, v.de); inp.disabled = true; speakOne(v.de);
-        $('#rres').innerHTML = `<div class="verdict ${r ? 'ok' : 'bad'}">${r ? 'Richtig' : 'Lösung'}: ${deHTML(v.de)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}`;
+        $('#rres').innerHTML = `<div class="verdict ${r ? 'ok' : 'bad'}">${r ? 'Correct' : 'Answer'}: ${deHTML(v.de)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}`;
         if (r) { $('#rb').outerHTML = rateRow(true); bindRate(item); }
-        else { $('#rb').innerHTML = '<button class="btn" id="again">Weiter</button>'; $('#again').onclick = () => rate(item, 0); $('#again').focus(); }
+        else { $('#rb').innerHTML = '<button class="btn" id="again">Next</button>'; $('#again').onclick = () => rate(item, 0); $('#again').focus(); }
       };
       $('#rchk').onclick = () => chk(false); $('#rno').onclick = () => chk(true);
       inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); chk(false); } };
     }
   };
-  const rateRow = (known) => `<div class="rate" id="rb">${known ? '' : '<button class="btn red" data-q="0">Nochmal<small>gleich</small></button>'}<button class="btn ghost" data-q="1">Schwer<small>bald</small></button><button class="btn" data-q="2">Gut<small>später</small></button><button class="btn gold" data-q="3">Leicht<small>viel später</small></button></div>`;
+  const rateRow = (known) => `<div class="rate" id="rb">${known ? '' : '<button class="btn red" data-q="0">Again<small>now</small></button>'}<button class="btn ghost" data-q="1">Hard<small>soon</small></button><button class="btn" data-q="2">Good<small>later</small></button><button class="btn gold" data-q="3">Easy<small>much later</small></button></div>`;
   const bindRate = (item) => { $$('#rb [data-q]').forEach(b => b.onclick = () => { if (!item.firstDone) { item.firstDone = 1; if (+b.dataset.q > 0) okc++; } rate(item, +b.dataset.q); }); const g = $('#rb [data-q="2"]'); g && g.focus(); };
   next();
 }
@@ -639,17 +639,17 @@ async function showReview() {
 /* ---- settings ---- */
 async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
-  main().innerHTML = `<div class="pagehead"><h1>Einstellungen</h1></div><div class="settings"><div class="card"><h2>Lernen</h2>
-    <label>Tagesziel in Minuten<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label>Neue Wörter pro Tag<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label>Stunden-Ziel bis A2 (typisch 150 bis 200, wenn du A1 schon kannst)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
-    <label>Sprechtempo der Stimme<select id="sRate">${[['0.8', 'langsam'], ['0.9', 'etwas langsamer'], ['1', 'normal']].map(([v, l]) => `<option value="${v}" ${String(s.rate || 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    <p class="note">Stimmen auf diesem Gerät: ${TTS.voices.length ? esc(TTS.voices.map(v => v.name).slice(0, 4).join(', ')) : 'keine deutsche Stimme gefunden. Auf dem iPhone: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Deutsch. Am Mac: Systemeinstellungen › Bedienungshilfen › Gesprochene Inhalte.'}</p>
-    <div class="row"><button class="btn ghost" data-act="say" data-t="Hallo! Ich bin deine Stimme für Deutsch. Klingt das gut?">Stimme testen</button></div></div>
-    <div class="card"><h2>Englische Hilfe</h2><p class="note">Zeigt Übersetzungen unter den deutschen Texten. Im Kapiteltest bleibt alles auf Deutsch.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Englische Hilfe anzeigen</span></button></div>
-    <div class="card"><h2>Konto</h2><p>Angemeldet als <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synchronisiert über alle Geräte)' : '(nur in diesem Browser gespeichert)'}.</p>
-    <div class="row"><button class="btn ghost" data-act="logout">Abmelden</button><button class="btn ghost" data-act="export">Daten kopieren (Backup)</button></div></div></div>`;
-  const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; save('settings'); toast('Gespeichert'); };
+  main().innerHTML = `<div class="pagehead"><h1>Settings</h1></div><div class="settings"><div class="card"><h2>Studying</h2>
+    <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
+    <label>Voice speed<select id="sRate">${[['0.8', 'slow'], ['0.9', 'a bit slower'], ['1', 'normal']].map(([v, l]) => `<option value="${v}" ${String(s.rate || 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <p class="note">German voices on this device: ${TTS.voices.length ? esc(TTS.voices.map(v => v.name).slice(0, 4).join(', ')) : 'none found. On iPhone: Settings › Accessibility › Spoken Content › Voices › German. On a Mac: System Settings › Accessibility › Spoken Content.'}</p>
+    <div class="row"><button class="btn ghost" data-act="say" data-t="Hallo! Ich bin deine Stimme für Deutsch. Klingt das gut?">Test the voice</button></div></div>
+    <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
+    <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}.</p>
+    <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
+  const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; save('settings'); toast('Saved'); };
   $$('.settings select, .settings input').forEach(x => x.addEventListener('change', upd));
 }
 
@@ -673,26 +673,26 @@ document.addEventListener('click', async e => {
   else if (act === 'ins') { const ta = $(`textarea[data-w="${b.dataset.id}"]`); ta.focus(); ta.setRangeText((ta.value && !/\s$/.test(ta.value.slice(0, ta.selectionStart)) ? ' ' : '') + b.dataset.t, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
   else if (act === 'wdone') {
     const ta = $(`textarea[data-w="${b.dataset.id}"]`); const x = K.schreiben.find(x => x.id === b.dataset.id); const n = ta.value.trim().split(/\s+/).filter(Boolean).length;
-    if (n < x.min) return toast(`Noch ${x.min - n} Wörter, dann ist es fertig.`);
-    const p = await getDoc('prog-k' + CUR.n); p.w = p.w || {}; if (!p.w[x.id]) { p.w[x.id] = true; addXP(15); } save('prog-k' + CUR.n); toast('Super, gespeichert!'); refreshTabs(); pushBoard();
+    if (n < x.min) return toast(`${x.min - n} more words to go.`);
+    const p = await getDoc('prog-k' + CUR.n); p.w = p.w || {}; if (!p.w[x.id]) { p.w[x.id] = true; addXP(15); } save('prog-k' + CUR.n); toast('Great, saved!'); refreshTabs(); pushBoard();
   }
   else if (act === 'wcopy') {
     const ta = $(`textarea[data-w="${b.dataset.id}"]`); const x = K.schreiben.find(x => x.id === b.dataset.id);
     const txt = `Du bist meine Deutschlehrerin. Ich lerne Deutsch auf Niveau A2. Korrigiere meinen Text bitte.\n1) Zeig den korrigierten Text.\n2) Liste jeden Fehler: falsch → richtig, mit einer kurzen Erklärung auf Englisch.\n3) Sag, ob ich alle Punkte der Aufgabe erfüllt habe.\n4) Gib mir 2 Sätze auf A2-Niveau, die meinen Text besser machen.\n\nAufgabe: ${x.task}\nPunkte: ${x.points.join('; ')}\n\nMein Text:\n${ta.value}`;
-    try { await navigator.clipboard.writeText(txt); toast('Kopiert. Jetzt in Claude oder ChatGPT einfügen.'); } catch (err) { ta.select(); toast('Kopieren ging nicht. Text ist markiert.'); }
+    try { await navigator.clipboard.writeText(txt); toast('Copied. Now paste it into Claude or ChatGPT.'); } catch (err) { ta.select(); toast('Copy failed. The text is selected.'); }
   }
-  else if (act === 'sdone') { const p = await getDoc('prog-k' + CUR.n); p.s = p.s || {}; if (!p.s[b.dataset.id]) addXP(10); p.s[b.dataset.id] = true; save('prog-k' + CUR.n); toast('Toll! Weiter so.'); refreshTabs(); pushBoard(); if (!b.nextElementSibling) b.insertAdjacentHTML('afterend', '<span class="donebadge">erledigt</span>'); }
+  else if (act === 'sdone') { const p = await getDoc('prog-k' + CUR.n); p.s = p.s || {}; if (!p.s[b.dataset.id]) addXP(10); p.s[b.dataset.id] = true; save('prog-k' + CUR.n); toast('Great, keep going!'); refreshTabs(); pushBoard(); if (!b.nextElementSibling) b.insertAdjacentHTML('afterend', '<span class="donebadge">done</span>'); }
   else if (act === 'draw') { const x = K.sprechen.find(x => x.id === b.dataset.x); const kc = $('#kc-' + x.id + ' .wd'); let w; do { w = x.words[Math.floor(Math.random() * x.words.length)]; } while (x.words.length > 1 && w === kc.dataset.w); kc.dataset.w = w; kc.innerHTML = T(w); }
   else if (act === 'mic') {
-    const res = b.nextElementSibling; res.textContent = 'Sprich jetzt…'; b.disabled = true;
-    try { const alts = await listen(); const best = Math.max(0, ...alts.map(a => wordScore(a, b.dataset.t))); res.textContent = alts.length ? `${Math.round(best * 100)} % erkannt: „${alts[0]}“` : 'Nichts gehört. Nochmal?'; if (best >= 0.8) addXP(1); }
-    catch (err) { res.textContent = err === 'not-allowed' ? 'Mikrofon ist nicht erlaubt.' : 'Ging nicht. Nochmal?'; }
+    const res = b.nextElementSibling; res.textContent = 'Speak now…'; b.disabled = true;
+    try { const alts = await listen(); const best = Math.max(0, ...alts.map(a => wordScore(a, b.dataset.t))); res.textContent = alts.length ? `${Math.round(best * 100)} % recognised: „${alts[0]}“` : 'Heard nothing. Try again?'; if (best >= 0.8) addXP(1); }
+    catch (err) { res.textContent = err === 'not-allowed' ? 'Microphone is not allowed.' : 'That did not work. Try again?'; }
     b.disabled = false;
   }
   else if (act === 'logout') { flushAll(); if (A.mode === 'cloud') { try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } location.hash = ''; location.reload(); }
   else if (act === 'export') {
     const out = {}; for (const k of Object.keys(A.cache)) out[k] = A.cache[k];
-    try { await navigator.clipboard.writeText(JSON.stringify(out)); toast('Backup kopiert'); } catch (err) { toast('Kopieren ging nicht'); }
+    try { await navigator.clipboard.writeText(JSON.stringify(out)); toast('Backup copied'); } catch (err) { toast('Copy failed'); }
   }
 });
 document.addEventListener('change', e => { if (e.target.matches('[data-act="rate"]')) { /* applied on next play */ } });
@@ -726,22 +726,22 @@ async function afterLogin() {
   if (A.mode === 'cloud') {
     if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
     else if (!PEOPLE.includes(A.name)) {
-      main().innerHTML = `<div class="login local"><div class="band"><h1>Wer bist du?</h1><p>Nur einmal nötig.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
+      main().innerHTML = `<div class="login local"><div class="band"><h1>Who are you?</h1><p>Only needed once.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
       await new Promise(r => $$('[data-p]').forEach(b => b.onclick = () => { A.name = b.dataset.p; r(); }));
       s.name = A.name; save('settings', 0);
     } else { s.name = A.name; save('settings', 0); }
   }
   $('#meName').textContent = A.name; $('#av').textContent = (A.name || '?')[0];
   if (A.mode === 'cloud') {
-    setSync('synchronisiert');
+    setSync('synced');
     A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
-  } else { setSync('nur dieses Gerät'); A.board = localBoard(); }
+  } else { setSync('this device only'); A.board = localBoard(); }
   pushBoard(true);
   await route();
 }
 function loginLocal() {
   document.body.classList.add('out');
-  main().innerHTML = `<div class="login local"><div class="band"><h1>Wer lernt?</h1><p>Fortschritt wird in diesem Browser gespeichert.</p></div>
+  main().innerHTML = `<div class="login local"><div class="band"><h1>Who is studying?</h1><p>Progress is saved in this browser.</p></div>
     <div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
   $$('[data-p]').forEach(b => b.onclick = () => { A.uid = b.dataset.p.toLowerCase(); A.name = b.dataset.p; try { localStorage.setItem('a2:who', A.name); } catch (e) { } afterLogin(); });
 }
@@ -764,34 +764,34 @@ const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
 const mailOf = u => u + '@deutsch-a2.app';
 function showCloudLogin() {
   document.body.classList.add('out');
-  main().innerHTML = `<div class="login"><div class="band"><h1>A2 zu zweit</h1><p>Zwei Lernende, zwölf Stationen. Melde dich an und mach weiter, wo du aufgehört hast.</p><div class="dots" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div>
-    <form id="lf" novalidate><label>Benutzername<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z.B. sushil1" required></label>
-    <label>Passwort<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
-    <p class="err" id="lerr" role="alert"></p><button class="btn gold">Anmelden</button><p class="hint">Dein Fortschritt wird auf allen Geräten synchronisiert.</p></form></div>`;
+  main().innerHTML = `<div class="login"><div class="band"><h1>A2 zu zweit</h1><p>Two learners, twelve stations. Log in and pick up where you left off.</p><div class="dots" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div>
+    <form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
+    <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
+    <p class="err" id="lerr" role="alert"></p><button class="btn gold">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div>`;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); $('#lerr').textContent = '';
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
-    if (!USERS[u]) { $('#lerr').textContent = 'Diesen Benutzernamen gibt es nicht.'; return; }
+    if (!USERS[u]) { $('#lerr').textContent = 'This username does not exist.'; return; }
     const auth = A.fb.auth();
     try { await auth.signInWithEmailAndPassword(mailOf(u), pw); }
     catch (err) {
       const c = err && err.code || '';
       if (/user-not-found|invalid-credential|invalid-login/.test(c)) {
         try { await auth.createUserWithEmailAndPassword(mailOf(u), pw); return; }
-        catch (e2) { $('#lerr').textContent = /email-already-in-use/.test(e2.code || '') ? 'Falsches Passwort.' : /weak-password/.test(e2.code || '') ? 'Das Passwort braucht mindestens 6 Zeichen.' : 'Anmeldung fehlgeschlagen (' + (e2.code || 'Fehler') + ').'; return; }
+        catch (e2) { $('#lerr').textContent = /email-already-in-use/.test(e2.code || '') ? 'Wrong password.' : /weak-password/.test(e2.code || '') ? 'The password needs at least 6 characters.' : 'Login failed (' + (e2.code || 'error') + ').'; return; }
       }
-      $('#lerr').textContent = /wrong-password/.test(c) ? 'Falsches Passwort.' : /too-many/.test(c) ? 'Zu viele Versuche. Bitte kurz warten.' : 'Anmeldung fehlgeschlagen (' + (c || 'Fehler') + ').';
+      $('#lerr').textContent = /wrong-password/.test(c) ? 'Wrong password.' : /too-many/.test(c) ? 'Too many attempts. Please wait a moment.' : 'Login failed (' + (c || 'error') + ').';
     }
   });
 }
 applyEN();
-const toggleEN = () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'Nur Deutsch'); };
+const toggleEN = () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'German only'); };
 $('#enBtn').addEventListener('click', toggleEN); $('#enBtn2').addEventListener('click', toggleEN);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
-window.addEventListener('online', () => { setSync('Online'); flushAll(); });
-window.addEventListener('offline', () => setSync('Offline: wird später synchronisiert'));
+window.addEventListener('online', () => { setSync('online'); flushAll(); });
+window.addEventListener('offline', () => setSync('offline: will sync later'));
 (async () => {
-  if (CFG) { try { await bootCloud(); return; } catch (e) { setSync('Sync nicht erreichbar, lokal', true); A.mode = 'local'; } }
+  if (CFG) { try { await bootCloud(); return; } catch (e) { setSync('sync unavailable, local', true); A.mode = 'local'; } }
   let who = null; try { who = localStorage.getItem('a2:who'); } catch (e) { }
   if (who && PEOPLE.includes(who)) { A.uid = who.toLowerCase(); A.name = who; afterLogin(); } else loginLocal();
 })();
