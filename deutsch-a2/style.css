@@ -420,3 +420,5 @@ body.en .trbox{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gol
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s cubic-bezier(.25,.6,.4,1) forwards}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 @media(max-width:600px){.bhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}.bhead>div:nth-child(2){grid-column:1/-1;grid-row:2}.bscore{grid-column:2;grid-row:1;justify-self:end;text-align:right}.bscore b{font-size:26px}}
+.bgrp{font-weight:700;font-size:14px;color:var(--green2);margin:16px 0 0}.bgrp+.blist{margin-top:8px}
+.blist{gap:6px}.blist li{padding:5px 10px}.blist .bt{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}

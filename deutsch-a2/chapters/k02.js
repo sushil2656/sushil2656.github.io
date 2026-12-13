@@ -336,3 +336,12 @@ test: { id:'k2-test', items:[
  {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen'}
 ]}
 };
+
+/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
+window.KAP[2].buch = [
+  { b: 'KB', t: '1.12', note: 'Aufgabe 1b und c, Person 1' }, { b: 'KB', t: '1.13', note: 'Aufgabe 1b und c, Person 2' }, { b: 'KB', t: '1.14', note: 'Aufgabe 1b und c, Person 3' },
+  { b: 'KB', t: '1.15', note: 'Aufgabe 1b und c, Person 4' }, { b: 'KB', t: '1.16', note: 'Aufgabe 1b und c, Person 5' },
+  { b: 'KB', t: '1.17', note: 'Gut gesagt: Sie sind überrascht' }, { b: 'KB', t: '1.18', note: 'Aufgabe 6a (Aussprache)' }, { b: 'KB', t: '1.19', note: 'Aufgabe 6b (Aussprache)' },
+  { b: 'KB', t: '1.20', note: 'Aufgabe 7a' }, { b: 'KB', t: '1.21', note: 'Aufgabe 7c' },
+  { b: 'AB', t: '1.10', note: 'Übung 3b' }, { b: 'AB', t: '1.11', note: 'Übung 3c' }, { b: 'AB', t: '1.12', note: 'Übung 6a' }, { b: 'AB', t: '1.13', note: 'Übung 6b' }, { b: 'AB', t: '1.14', note: 'Übung 12b' }
+];

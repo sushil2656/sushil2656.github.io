@@ -353,3 +353,13 @@ test: { id:'k1-test', items:[
  {t:'mc', q:'Was sagt der Kellner?', o:['Was darf ich Ihnen bringen?','Was kostet das?','Ich bin satt.'], a:0}
 ]}
 };
+
+/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
+window.KAP[1].buch = [
+  { b: 'KB', t: '1.2', note: 'Aufgabe 1b, Person 1' }, { b: 'KB', t: '1.3', note: 'Aufgabe 1b, Person 2' }, { b: 'KB', t: '1.4', note: 'Aufgabe 1b, Person 3' },
+  { b: 'KB', t: '1.5', note: 'Aufgabe 2c' }, { b: 'KB', t: '1.6', note: 'Aufgabe 4a' }, { b: 'KB', t: '1.7', note: 'Aufgabe 5a' },
+  { b: 'KB', t: '1.8', note: 'Aufgabe 6a (Aussprache)' }, { b: 'KB', t: '1.9', note: 'Aufgabe 6b (Aussprache)' }, { b: 'KB', t: '1.10', note: 'Aufgabe 10b' },
+  { b: 'KB', t: '1.11', note: 'Gut gesagt: Sie möchten zur Toilette' },
+  { b: 'AB', t: '1.2', note: 'Übung 6' }, { b: 'AB', t: '1.3', note: 'Übung 7a' }, { b: 'AB', t: '1.4', note: 'Übung 9a (1)' }, { b: 'AB', t: '1.5', note: 'Übung 9a (2)' },
+  { b: 'AB', t: '1.6', note: 'Übung 9a (3)' }, { b: 'AB', t: '1.7', note: 'Übung 11a' }, { b: 'AB', t: '1.8', note: 'Übung 11b' }
+];
