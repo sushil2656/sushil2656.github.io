@@ -58,7 +58,7 @@ const SECINFO = {
   schreiben: ['Schreiben', 'Write a short text. Use the useful phrases as help, then get it corrected.'],
   sprechen: ['Sprechen und Aussprache', 'You only learn to speak by speaking. Do the partner tasks together, out loud, then swap roles.'],
   test: ['Kapiteltest', 'The chapter test mixes everything: words, grammar, reading. 70 % or more and you pass. Do it at the end, without help. English help is hidden here.'],
-  notizen: ['Notizen', 'Everything you learn in class or here. Saved automatically.']
+  notizen: ['Notizen', 'Your paper notes for this chapter: copy them into your notebook by hand, or print them. Below is space for your own notes and words.']
 };
 const secHead = k => SECINFO[k] ? `<div class="sechead"><h2>${esc(SECINFO[k][0])}</h2><p>${esc(SECINFO[k][1])}</p></div>` : '';
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
@@ -521,7 +521,7 @@ const VIEWS = {
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = `<div class="cols"><div class="block"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
+    el.innerHTML = secHead('notizen').replace('class="sechead"', 'class="sechead noprint"') + sheetHTML(K) + `<div class="cols noprint"><div class="block"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
       <textarea id="notes" style="min-height:340px" aria-label="Notes">${esc(nt.text || '')}</textarea></div>
       <div class="block"><h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
       <form id="addw" style="display:grid;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)">
@@ -537,6 +537,26 @@ const VIEWS = {
     el.innerHTML = `${secHead('test')}${exHTML({ id: K.test.id, title: 'Kapiteltest ' + K.n, items: K.test.items, noen: true })}`;
   }
 };
+function sheetHTML(K) {
+  const groups = [...new Set(K.vocab.map(v => v.g))];
+  const ph = [...new Set([...K.schreiben.flatMap(x => x.phrases), ...K.sprechen.flatMap(x => x.phrases || [])])];
+  const en = t => (window.EN || {})[t] || '';
+  return `<article class="sheet" id="sheet">
+    <header class="shead"><div><p class="kick">Kapitel ${pad(K.n)} · Heft-Notizen</p><h2>${esc(K.title)}</h2><p class="note">${esc(K.en)} · Netzwerk A2</p></div>
+      <div class="row noprint"><button class="btn" data-act="print">${ic('note')} Print or save as PDF</button></div></header>
+    <p class="note noprint">Tip: copy this by hand into your notebook. Writing it yourself helps you remember much better than reading. Colours: <span class="art-der">der</span> blue, <span class="art-die">die</span> red, <span class="art-das">das</span> green.</p>
+    <section><h3><span class="sn">1</span> Wortschatz</h3>
+      <div class="vcols">${groups.map(g => `<div class="vg"><h4>${esc(g)}</h4><table class="vt">${K.vocab.filter(v => v.g === g).map(v => `<tr><td class="de">${deHTML(v.de)}${v.pl ? `<span class="pl">, ${esc(v.pl.replace(/^die\s+/, ''))}</span>` : ''}</td><td class="en">${esc(v.en)}</td></tr>`).join('')}</table></div>`).join('')}</div>
+    </section>
+    <section><h3><span class="sn">2</span> Grammatik</h3>
+      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4><div class="gram">${g.html}</div></div>`).join('')}
+    </section>
+    <section><h3><span class="sn">3</span> Wichtige Sätze</h3>
+      <table class="vt ph">${ph.map(t => `<tr><td class="de">${esc(t)}</td><td class="en">${esc(en(t))}</td></tr>`).join('')}</table>
+    </section>
+    <section><h3><span class="sn">4</span> Aussprache: ${esc(K.aussprache.title)}</h3><div class="gram">${K.aussprache.html}</div></section>
+  </article>`;
+}
 function vItem(v, st, own) {
   const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
   return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayBtn(v.de + (v.ex ? '. ' + v.ex : ''))}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
@@ -663,6 +683,7 @@ document.addEventListener('click', async e => {
   else if (act === 'playx') { const x = K.sprechen.find(x => x.id === b.dataset.x); playLines(x.t === 'talk' ? [{ s: 'A', t: x.model }] : x.model, b); }
   else if (act === 'stop') stopSpeak();
   else if (act === 'en') toggleEN();
+  else if (act === 'print') window.print();
   else if (act === 'check') checkSet(b.closest('.ex'));
   else if (act === 'reset') resetSet(b.closest('.ex'));
   else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); }
