@@ -678,15 +678,18 @@ async function bootCloud() {
   });
 }
 function showCloudLogin() {
-  main().innerHTML = `<div class="login"><h1>Anmelden</h1><form class="card" id="lf" style="margin-top:16px">
-    <label>E-Mail<input id="le" type="email" autocomplete="username" required></label>
-    <label>Passwort<input id="lp" type="password" autocomplete="current-password" required minlength="6"></label>
-    <button class="btn">Anmelden</button><p class="err" id="lerr"></p>
-    <p class="note">Nur Sushil und Jenisha haben ein Konto.</p></form></div>`;
-  $('#lf').addEventListener('submit', async e => {
-    e.preventDefault(); $('#lerr').textContent = '';
-    try { await A.fb.auth().signInWithEmailAndPassword($('#le').value.trim(), $('#lp').value); }
-    catch (err) { $('#lerr').textContent = 'Anmeldung fehlgeschlagen. E-Mail oder Passwort prüfen.'; }
+  main().innerHTML = `<div class="login"><h1>Anmelden</h1><div class="card" style="margin-top:16px">
+    <p>Melde dich mit deinem Google-Konto an. Dein Fortschritt wird dann auf Handy und Laptop synchronisiert.</p>
+    <button class="btn" id="gsign">Mit Google anmelden</button><p class="err" id="lerr"></p></div></div>`;
+  $('#gsign').addEventListener('click', async () => {
+    $('#lerr').textContent = '';
+    const prov = new A.fb.auth.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
+    try { await A.fb.auth().signInWithPopup(prov); }
+    catch (err) {
+      if (err && /popup-blocked|operation-not-supported|web-storage/.test(err.code || '')) { try { await A.fb.auth().signInWithRedirect(prov); return; } catch (e2) { } }
+      if (err && err.code === 'auth/popup-closed-by-user') return;
+      $('#lerr').textContent = 'Anmeldung fehlgeschlagen (' + (err && err.code || 'Fehler') + ').';
+    }
   });
 }
 (async () => {
