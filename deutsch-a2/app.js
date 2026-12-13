@@ -138,12 +138,27 @@ async function streak() {
   for (let i = 0; i < 400; i++) { if (((await peekDay(d)).s || 0) >= STREAK_SEC) { n++; d = addDays(d, -1); } else break; }
   return { n, todayOk };
 }
+const lvlOf = xp => { let n = 1; while (xp >= 50 * n * (n + 1)) n++; return n; };
+const lvlStart = n => 50 * n * (n - 1);
+function confetti(n = 60) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti'; const cols = ['#f2c14e', '#2d5a4b', '#c0362c', '#79b86b', '#ffffff'];
+  for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.animationDelay = Math.random() * .4 + 's'; c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); box.appendChild(c); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
+}
 async function addXP(x, kind) {
   if (!A.uid) return;
   const day = await dayRec(), st = await getDoc('stats');
+  const before = lvlOf(st.xp || 0);
   day.xp = (day.xp || 0) + x; st.xp = (st.xp || 0) + x;
+  if (lvlOf(st.xp) > before) { confetti(90); setTimeout(() => toast(`Level up! You are now level ${lvlOf(st.xp)}.`), 300); }
+  updateLevel();
   if (kind) day[kind] = (day[kind] || 0) + 1;
   save('days-' + ymd().slice(0, 7), 20000); save('stats', 20000); pushBoard();
+}
+async function updateLevel() {
+  const el = $('#lvl'); if (!el || !A.uid) return; const st = await getDoc('stats'), xp = st.xp || 0, n = lvlOf(xp);
+  el.textContent = `Level ${n} · ${xp} XP`;
 }
 let lastAct = Date.now();
 for (const ev of ['pointerdown', 'keydown', 'scroll', 'input', 'touchstart']) addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true });
@@ -316,7 +331,7 @@ async function checkSet(sec) {
   if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); }
   if (sc > (p.ex[set.id] || 0)) { p.ex[set.id] = Math.round(sc * 100) / 100; save('prog-k' + n); pushBoard(); }
   fillBests(sec); refreshTabs();
-  if (sc === 1) toast('Perfect! All correct.'); else if (sc >= 0.7) toast('Well done!');
+  if (sc === 1) { toast('Perfect! All correct.'); confetti(50); } else if (sc >= 0.7) toast('Well done!');
 }
 function resetSet(sec) { const set = A.sets[sec.dataset.set]; const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); sec.replaceWith(tmp.firstElementChild); fillBests(); }
 
@@ -337,14 +352,19 @@ async function showHome() {
   const mins = Math.floor((day.s || 0) / 60), tp = Math.min(100, Math.round(mins / goal * 100));
   const hr = new Date().getHours(), greet = hr < 11 ? 'Good morning' : hr < 18 ? 'Hello' : 'Good evening';
   const nt = TOC.find(t => t[0] === next);
+  const xp = st.xp || 0, lv = lvlOf(xp), lp = Math.round((xp - lvlStart(lv)) / (lvlStart(lv + 1) - lvlStart(lv)) * 100);
+  let words = 0, tracks = 0, chDone = 0, perfect = 0;
+  for (const n of Object.keys(KAP)) { const { s } = await cardPool(+n); words += Object.keys(s.c).length; const p = await getDoc('prog-k' + n); tracks += Object.values(p.bd || {}).filter(Boolean).length; if (pcts[n] >= 100) chDone++; if ((p.ex || {})[KAP[n].test.id] >= 1) perfect++; }
+  const BADGES = [['Erste Wörter', '10 words learned', words >= 10, 'cards'], ['Wortschatz 100', '100 words learned', words >= 100, 'cards'], ['Ohrwurm', '5 book tracks listened', tracks >= 5, 'head'], ['Drei Tage', '3-day streak', sk.n >= 3, 'fire'],
+    ['Eine Woche', '7-day streak', sk.n >= 7, 'fire'], ['Fleißig', '10 hours studied', totalH >= 10, 'clock'], ['Kapitel geschafft', 'a chapter at 100 %', chDone >= 1, 'flag'], ['Perfekt', '100 % in a chapter test', perfect >= 1, 'check']];
   main().innerHTML = `
   <section class="hero"><div>
-    <p class="kick">Netzwerk A2 · Kapitel 1 bis 12</p>
+    <p class="kick">Level ${lv} · ${xp} XP</p>
     <h1>${greet}, ${esc(A.name)}!</h1>
     <p class="sub">Next up: <b>Kapitel ${next}, ${esc(nt[1])}</b>. ${due ? `${due} words are waiting for review.` : 'No words are due for review today.'}</p>
     <div class="row"><a class="btn gold" href="#k${next}">Continue Kapitel ${next} ${ic('arrow')}</a><a class="btn light" href="#wiederholen">Review words${due ? ` (${due})` : ''}</a></div>
   </div>
-  <div class="today"><div class="ring" id="todayRing" style="--p:${tp}"><b><span id="todayMin">${mins}</span><small>of ${goal} min</small></b></div>
+  <div class="today"><div class="lvbar" title="${lvlStart(lv + 1) - xp} XP to level ${lv + 1}"><i style="width:${lp}%"></i></div><small class="lvn">${lvlStart(lv + 1) - xp} XP to level ${lv + 1}</small><div class="ring" id="todayRing" style="--p:${tp}"><b><span id="todayMin">${mins}</span><small>of ${goal} min</small></b></div>
     <div>Today · ${day.xp || 0} XP<br><b class="s">${sk.n}-day streak</b>${sk.todayOk ? '' : `<br>${Math.max(0, 10 - mins)} more min to keep it`}</div></div>
   </section>
   <section class="card mapcard"><h2>Your route</h2><p class="note">Each station is a chapter. The green ring shows how far you are.</p>
@@ -357,6 +377,8 @@ async function showHome() {
       <small>of ${target} hours. ${pace > 0.01 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you finish on ${fmtDate(eta)}.` : 'Study a few days and your finish date appears here.'}</small></div>
     <div class="card kpi"><div class="lab">${ic('fire')} Streak</div><div class="big">${sk.n} ${sk.n === 1 ? 'day' : 'days'}</div><small>A streak needs at least 10 minutes of active study a day.</small></div>
   </div>
+  <section class="card badges"><h2>Abzeichen</h2><p class="note">Badges. ${BADGES.filter(b => b[2]).length} of ${BADGES.length} unlocked.</p>
+    <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></section>
   <h2>Us two</h2>
   <div class="pair" id="board"></div>
   <p class="note" style="margin-top:12px">Time only counts while you actively study (the page is open and you click or type).</p>`;
@@ -463,13 +485,28 @@ const VIEWS = {
   },
 
   async hoeren(K, el) {
-    el.innerHTML = secHead('hoeren') +
+    el.innerHTML = secHead('hoeren') + '<div id="buch"></div>' +
       K.hoeren.map(h => `<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>
       <div class="track"><button class="btn" data-act="play" data-h="${esc(h.id)}">Play</button><button class="btn ghost" data-act="stop">Stop</button>
       <label class="note">Speed <select data-act="rate"><option value="0.75">slow</option><option value="0.9">medium</option><option value="1" selected>normal</option></select></label></div>
       ${exHTML({ id: h.id, title: 'Aufgaben', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items })}
       <details><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`).join('') +
       `<div class="block"><h2>Diktat</h2><p class="sit">Listen to the sentence and write it. Punctuation doesn't matter, words and umlauts do.</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>`;
+    await VIEWS.buch(K);
+  },
+
+  async buch(K) {
+    const box = $('#buch'); if (!box) return; const p = await getDoc('prog-k' + K.n); p.ba = p.ba || []; p.bd = p.bd || {};
+    const list = [...(K.buch || []).map((x, i) => ({ ...x, id: 'k' + K.n + '-b' + i, fixed: 1 })), ...p.ba];
+    const done = list.filter(x => p.bd[x.id]).length, pc = list.length ? Math.round(done / list.length * 100) : 0;
+    box.innerHTML = `<section class="block buch"><div class="bhead"><span class="bico">${ic('head')}</span><div><h2>Buch-Audio</h2><p class="sit">Real voices from your Netzwerk Kursbuch (KB) and Arbeitsbuch (AB). Listen to every track of this chapter and tick it off: <b>+15 XP</b> per track.</p></div>
+      <div class="bscore"><b>${done}/${list.length}</b><small>tracks</small></div></div>
+      <div class="bar"><i style="width:${pc}%"></i></div>
+      ${list.length ? `<ul class="blist">${list.map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk ${x.b === 'AB' ? 'ab' : ''}">${esc(x.b)}</span><span class="bt"><b>Track ${esc(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`
+        : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
+      <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.05" aria-label="Track" required><input id="bn" placeholder="Page / exercise, e.g. S. 12, Aufgabe 3" aria-label="Page or exercise"><button class="btn sm">Add track</button></form>
+      <details><summary>How to listen (3 rounds)</summary><ol class="how"><li><b>Book closed:</b> what is it about? Who is talking, where?</li><li><b>Read the task,</b> listen again and answer it in the book.</li><li><b>Read along</b> with the transcript (back of the book), then pause and repeat sentences out loud.</li></ol></details></section>`;
+    $('#badd').addEventListener('submit', e => { e.preventDefault(); const t = $('#bt').value.trim(); if (!t) return; p.ba.push({ id: 'k' + K.n + '-u' + Date.now().toString(36), b: $('#bb').value, t, note: $('#bn').value.trim() }); save('prog-k' + K.n); VIEWS.buch(K); });
   },
 
   async lesen(K, el) {
@@ -684,6 +721,8 @@ document.addEventListener('click', async e => {
   else if (act === 'stop') stopSpeak();
   else if (act === 'en') toggleEN();
   else if (act === 'print') window.print();
+  else if (act === 'bdone') { const p = await getDoc('prog-k' + CUR.n); p.bd = p.bd || {}; p.bx = p.bx || {}; p.bd[b.dataset.id] = b.checked; if (b.checked && !p.bx[b.dataset.id]) { p.bx[b.dataset.id] = 1; addXP(15, 'b'); confetti(40); toast('+15 XP. Gut gehört!'); } save('prog-k' + CUR.n); pushBoard(); VIEWS.buch(KAP[CUR.n]); }
+  else if (act === 'bdel') { const p = await getDoc('prog-k' + CUR.n); p.ba = (p.ba || []).filter(x => x.id !== b.dataset.id); save('prog-k' + CUR.n); VIEWS.buch(KAP[CUR.n]); }
   else if (act === 'check') checkSet(b.closest('.ex'));
   else if (act === 'reset') resetSet(b.closest('.ex'));
   else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); }
@@ -752,7 +791,7 @@ async function afterLogin() {
       s.name = A.name; save('settings', 0);
     } else { s.name = A.name; save('settings', 0); }
   }
-  $('#meName').textContent = A.name; $('#av').textContent = (A.name || '?')[0];
+  $('#meName').textContent = A.name; updateLevel(); $('#av').textContent = (A.name || '?')[0];
   if (A.mode === 'cloud') {
     setSync('synced');
     A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
