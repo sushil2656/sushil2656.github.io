@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deutsch A2 zu zweit</title>
-<meta name="claude:search" content="A German A2 study site for two learners, with a sidebar of 12 chapters and a yellow transit-line map of progress. Learners study vocabulary with spaced-repetition flashcards, grammar with checked exercises, listening with browser speech, reading, writing and partner speaking tasks, and track streaks and hours.">
+<meta name="claude:search" content="A German A2 study site for two learners, with a clean white and teal layout, a continue card and a list of 12 chapters. Learners study vocabulary with spaced-repetition flashcards, grammar with checked exercises, listening with browser speech, reading, writing and partner speaking tasks, and track streaks and hours.">
 <meta name="description" content="A2 German course site for two learners: vocabulary with spaced repetition, grammar, listening, reading, writing and speaking practice for 12 chapters, with progress and streaks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ffcc00%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22900%22 text-anchor=%22middle%22%3EA2%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230e8a7e%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22%3EA2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171b20" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,35 +21,24 @@
 <meta name="apple-mobile-web-app-title" content="A2 zu zweit">
 </head>
 <body class="out">
-<div class="shell">
-<aside class="side" aria-label="Navigation">
+<header class="top">
   <a class="brand" href="#"><span class="logo">A2</span><span>zu zweit</span></a>
-  <nav class="snav">
-    <a href="#" data-nav=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Start</span></a>
-    <a href="#wiederholen" data-nav="wiederholen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg><span>Review</span><b class="badge" data-due hidden></b></a>
-    <a href="#einstellungen" data-nav="einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
-  </nav>
-  <nav class="clist" id="clist"></nav>
-  <div class="sfoot">
-    <button class="enbtn" id="enBtn" aria-pressed="true"><span class="sw"><i></i></span><span>English help</span></button>
-    <div class="me"><span class="av" id="av"></span><span class="nm"><b id="meName"></b><small id="lvl"></small><small id="sync"></small></span><button class="lo" data-act="logout" title="Log out">Log out</button></div>
-  </div>
-</aside>
-<div class="page">
-  <header class="top">
-    <a class="brand" href="#"><span class="logo">A2</span><span>zu zweit</span></a>
-    <button class="enbtn sm" id="enBtn2" aria-pressed="true" aria-label="English help">EN</button>
-  </header>
-  <main id="main"><p class="loading">Loading…</p></main>
-  <footer class="foot">All exercises, texts and dialogues are original material on the topics of Netzwerk A2 (chapters 1 to 12). Audio: your browser's speech output.</footer>
-</div>
+  <nav class="tnav" aria-label="Navigation">
+  <a href="#" data-nav=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Start</span></a>
+  <a href="#wiederholen" data-nav="wiederholen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg><span>Review</span><b class="badge" data-due hidden></b></a>
+  <a href="#fortschritt" data-nav="fortschritt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+  <a href="#einstellungen" data-nav="einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></a>
+</nav>
+  <button class="enpill" id="enBtn" aria-pressed="true" aria-label="English help">EN</button>
+  <span id="sync" hidden></span>
+</header>
+<main id="main"><p class="loading">Loading…</p></main>
 <nav class="tabbar" aria-label="Navigation">
   <a href="#" data-nav=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Start</span></a>
-  <a href="#kapitel" data-nav="kapitel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><span>Kapitel</span></a>
   <a href="#wiederholen" data-nav="wiederholen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg><span>Review</span><b class="badge" data-due hidden></b></a>
-  <a href="#einstellungen" data-nav="einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
+  <a href="#fortschritt" data-nav="fortschritt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+  <a href="#einstellungen" data-nav="einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></a>
 </nav>
-</div>
 <div class="umlauts" id="umlauts" hidden>
   <button data-ch="ä">ä</button><button data-ch="ö">ö</button><button data-ch="ü">ü</button><button data-ch="ß">ß</button><button data-ch="Ä">Ä</button><button data-ch="Ö">Ö</button><button data-ch="Ü">Ü</button>
 </div>

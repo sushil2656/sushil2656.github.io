@@ -10,7 +10,7 @@ const KAP = window.KAP || {};
 window.EN = Object.assign(window.EN || {}, {"Wortschatz": "Vocabulary", "Grammatik": "Grammar", "Hören": "Listening", "Lesen": "Reading", "Schreiben": "Writing", "Sprechen und Aussprache": "Speaking and pronunciation", "Aussprache": "Pronunciation", "Kapiteltest": "Chapter test", "Notizen": "Notes", "Lerne die Wörter in kleinen Portionen. Die App fragt sie später wieder ab, kurz bevor du sie vergisst.": "Learn the words in small portions. The app asks you again later, just before you would forget them.", "Lies die Regel und die Beispiele laut. Dann mach die Übung. Öffne eine Regel nach der anderen.": "Read the rule and the examples out loud. Then do the exercise. Open one rule after another.", "Lies den Text einmal ganz, ohne Wörterbuch. Dann beantworte die Fragen.": "Read the whole text once without a dictionary. Then answer the questions.", "Schreib einen kurzen Text. Nutze die Sätze rechts als Hilfe und lass ihn danach korrigieren.": "Write a short text. Use the sentences as help and get it corrected afterwards.", "So lernst du dieses Kapitel": "How to study this chapter", "Geh die Schritte der Reihe nach durch. Plane zwei bis drei Sitzungen: zuerst Wörter und Grammatik, dann Hören und Lesen, am Ende Schreiben, Sprechen und den Test.": "Go through the steps in order. Plan two or three sessions: first words and grammar, then listening and reading, finally writing, speaking and the test.", "Landeskunde": "Culture", "Deine Schritte": "Your steps", "Das kannst du nach diesem Kapitel": "What you can do after this chapter", "Hake ab, was du schon sicher kannst. Ehrlich sein lohnt sich.": "Tick what you can already do confidently. Being honest pays off.", "Erst nur hören, dann die Fragen lesen, dann noch einmal hören. Das Transkript erst am Ende öffnen.": "First just listen, then read the questions, then listen again. Open the transcript only at the end.", "Richtig oder falsch? Oder wähle die richtige Antwort.": "True or false? Or choose the right answer.", "Hör den Satz und schreib ihn. Satzzeichen sind egal, Wörter und Umlaute nicht.": "Listen to the sentence and write it. Punctuation doesn't matter, words and umlauts do.", "Sprechen lernt man nur durch Sprechen. Macht die Partner-Aufgaben zusammen, laut, und tauscht danach die Rollen.": "You only learn to speak by speaking. Do the partner tasks together, out loud, then swap roles.", "Hör zu und sprich jeden Satz direkt nach.": "Listen and repeat each sentence straight away.", "Sprich 1 bis 2 Minuten. Stoppe die Zeit mit dem Handy.": "Speak for 1 to 2 minutes. Time yourself with your phone.", "Der Kapiteltest mischt alles: Wörter, Grammatik, Lesen. Ab 70 % ist das Kapitel bestanden. Mach ihn am Ende, ohne Hilfe.": "The chapter test mixes everything: words, grammar, reading. 70 % or more and you pass the chapter. Do it at the end, without help (English help is hidden here).", "„Korrektur-Prompt kopieren“ kopiert Aufgabe und Text. Füge ihn in Claude oder ChatGPT ein und du bekommst eine Korrektur mit Erklärungen.": "\"Copy correction prompt\" copies the task and your text. Paste it into Claude or ChatGPT to get a correction with explanations.", "Antippen fügt den Satz ein.": "Tap to insert the sentence.", "Nützliche Sätze": "Useful sentences", "Mustertext zeigen": "Show model text", "Beispiel-Dialog": "Example dialogue", "Beispiel-Fragen und Antworten": "Example questions and answers", "Beispiel": "Example", "Transkript": "Transcript", "Aufgaben": "Tasks", "Zungenbrecher": "Tongue twister", "Hör genau": "Listen carefully", "Welcher Laut?": "Which sound?", "Diktat": "Dictation", "Übung": "Exercise", "richtig": "true", "falsch": "false", "Wörter-Hilfe:": "Word help:", "Alles, was du im Kurs oder hier lernst. Wird automatisch gespeichert.": "Everything you learn in class or here. Saved automatically.", "Eigene Wörter kommen in deine Wiederholung.": "Your own words go into your review.", "Hör zu und sprich jeden Satz direkt nach. Mit dem Mikro prüft dein Browser, ob er dich versteht.": "Listen and repeat each sentence straight away. With the mic, your browser checks whether it understands you."});
 const T = de => { const e = window.EN[de]; return esc(de) + (e ? `<span class="tr">${esc(e)}</span>` : ''); };
 const enOn = () => localStorage.getItem('a2:en') !== '0';
-function applyEN() { document.body.classList.toggle('en', enOn()); document.querySelectorAll('#enBtn,#enBtn2,[data-act="en"]').forEach(b => { b.setAttribute('aria-pressed', enOn()); b.title = enOn() ? 'English help on (tap to hide)' : 'English help off (tap to show)'; }); }
+function applyEN() { document.body.classList.toggle('en', enOn()); document.querySelectorAll('#enBtn,[data-act="en"]').forEach(b => { b.setAttribute('aria-pressed', enOn()); b.title = enOn() ? 'English help on (tap to hide)' : 'English help off (tap to show)'; }); }
 const TOC = [
   [1, 'Rund ums Essen', 'All about food'], [2, 'Nach der Schulzeit', 'School years and education'],
   [3, 'Medien im Alltag', 'Media in everyday life'], [4, 'Große und kleine Gefühle', 'Feelings and celebrations'],
@@ -29,12 +29,12 @@ const IC = {
   pen: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>', note: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-  chev: '<path d="M6 9l6 6 6-6"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', fire: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>', right: '<path d="M9 6l6 6-6 6"/>', play: '<path d="M7 4l13 8-13 8z"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', fire: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>'
 };
 const applyTheme = () => { let t = ''; try { t = localStorage.getItem('a2:theme') || ''; } catch (e) { } if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
 applyTheme();
-const CH_COL = [, '#c2502a', '#1f7a72', '#3756c8', '#b03a6b', '#6b48c2', '#2d7d46', '#b8571a', '#1d6fa8', '#a3324a', '#137a63', '#5a43b5', '#a8661b'];
+const CH_COL = Array(13).fill('var(--teal)');
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 const ART = {
   1: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5e4f"/><stop offset="1" stop-color="#21463a"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9875c"/><stop offset="1" stop-color="#94653f"/></linearGradient></defs>
@@ -54,18 +54,19 @@ const ART = {
 };
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {
-  woerter: ['Wortschatz', 'Learn the words in small portions. The app asks you again later, just before you would forget them.'],
-  grammatik: ['Grammatik', 'Read the rule and the examples out loud, then do the exercise. Open one rule after another.'],
-  hoeren: ['Hören', 'First just listen, then read the questions, then listen again. Open the transcript only at the end.'],
-  lesen: ['Lesen', 'Read the whole text once without a dictionary. Then answer the questions.'],
-  schreiben: ['Schreiben', 'Write a short text. Use the useful phrases as help, then get it corrected.'],
-  sprechen: ['Sprechen und Aussprache', 'You only learn to speak by speaking. Do the partner tasks together, out loud, then swap roles.'],
-  test: ['Kapiteltest', 'The chapter test mixes everything: words, grammar, reading. 70 % or more and you pass. Do it at the end, without help. English help is hidden here.'],
-  notizen: ['Notizen', 'Your paper notes for this chapter: copy them into your notebook by hand, or print them. Below is space for your own notes and words.']
+  woerter: ['Wortschatz', 'Small portions. Each word comes back just before you would forget it.'],
+  grammatik: ['Grammatik', 'Short rule first, then practise. One topic at a time.'],
+  hoeren: ['Hören', 'Listen first, then answer. Open the transcript only at the end.'],
+  lesen: ['Lesen', 'Read once without a dictionary, then answer.'],
+  schreiben: ['Schreiben', 'Write one short text, then get it corrected.'],
+  sprechen: ['Sprechen', 'Out loud and together. Then swap roles.'],
+  test: ['Kapiteltest', 'Everything mixed, no help, no English. 70 % to pass.'],
+  notizen: ['Notizen', 'Copy these notes into your notebook by hand, or print them.'],
+  ueberblick: ['Überblick', 'What this chapter is about, and a bit of culture.']
 };
 const secHead = (k, K) => { if (!SECINFO[k]) return ''; const m = K && MINS(K), t = m ? (k === 'sprechen' ? m.sprechen + m.aussprache : m[k]) : 0;
-  return `<div class="sechead"><h2>${esc(SECINFO[k][0])}</h2><p>${esc(SECINFO[k][1])}</p>${t ? `<p class="mins">${ic('clock')} about ${t} min</p>` : ''}</div>`; };
-const optHead = () => `<div class="optdiv"><span class="optb">Extra</span><div><h3>Extra practice</h3><p class="note">Only if you have time or want more. It doesn't count for your chapter progress.</p></div></div>`;
+  return `<a class="back" href="#k${K.n}">${ic('back')} Kapitel ${K.n}</a><div class="sechead"><h1>${esc(SECINFO[k][0])}</h1><p class="sub">${t ? `About ${t} min. ` : ''}${esc(SECINFO[k][1])}</p></div>`; };
+const optHead = () => `<div class="optdiv"><span class="optb">Extra</span><span>Only if you have time. It doesn't count for your progress.</span></div>`;
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
 const pad = n => String(n).padStart(2, '0');
 const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -343,11 +344,81 @@ function itemHTML(set, it, i) {
   return `<li data-i="${i}">${h}<div class="fb"></div></li>`;
 }
 function exHTML(set, opts = {}) {
-  A.sets[set.id] = set;
-  return `<section class="ex${set.noen ? ' noen' : ''}${set.quiet ? ' quiet' : ''}" data-set="${esc(set.id)}">${set.title ? `<h3>${T(set.title)}</h3>` : ''}${set.instr ? `<p class="instr">${T(set.instr)}</p>` : ''}
+  A.sets[set.id] = set; const n = set.items.length;
+  return `<section class="ex${set.noen ? ' noen' : ''}${set.quiet ? ' quiet' : ''}" data-set="${esc(set.id)}" data-q="0">${set.title ? `<h3>${T(set.title)}</h3>` : ''}${set.instr ? `<p class="instr">${T(set.instr)}</p>` : ''}
+  <div class="qhead"><span class="qn">Question 1 of ${n}</span><span class="best" data-best="${esc(set.id)}"></span></div>
+  <div class="dots">${set.items.map((_, i) => `<button data-act="qgo" data-i="${i}" aria-label="Question ${i + 1}"></button>`).join('')}</div>
   <ol class="items">${set.items.map((it, i) => itemHTML(set, it, i)).join('')}</ol>
-  <div class="exbar"><button class="btn" data-act="check">Check</button><button class="btn ghost" data-act="reset">Try again</button><span class="score"></span><span class="best" data-best="${esc(set.id)}"></span></div></section>`;
+  <div class="exbar"><button class="btn" data-act="qcheck">Check</button><button class="btn" data-act="qnext" hidden>Next</button><button class="btn teal" data-act="check" hidden>See result</button></div>
+  <div class="result" hidden><b class="score"></b><p class="rnote"></p><div class="row"><button class="btn" data-act="reset">Try again</button><button class="btn ghost" data-act="showall">See all answers</button></div></div></section>`;
 }
+/* one question at a time */
+const isDone = li => li.classList.contains('ok') || li.classList.contains('bad');
+function nextUndone(lis, i) { for (let k = 1; k <= lis.length; k++) { const j = (i + k) % lis.length; if (!isDone(lis[j])) return j; } return -1; }
+function markItem(sec, li, i, ok) { const d = $$('.dots>button', sec)[i]; if (d) { d.classList.toggle('ok', ok); d.classList.toggle('bad', !ok); } $$('input,.tile', li).forEach(x => x.disabled = true); }
+function setQ(sec, i, focus) {
+  const lis = $$('.items>li', sec), n = lis.length; if (!n) return; i = Math.max(0, Math.min(n - 1, i)); sec.dataset.q = i;
+  lis.forEach((li, k) => li.classList.toggle('cur', k === i));
+  $$('.dots>button', sec).forEach((d, k) => d.classList.toggle('cur', k === i));
+  $('.qn', sec).textContent = `Question ${i + 1} of ${n}`;
+  const done = isDone(lis[i]), nx = nextUndone(lis, i);
+  $('[data-act=qcheck]', sec).hidden = done;
+  $('[data-act=qnext]', sec).hidden = !done || nx < 0;
+  $('[data-act=check]', sec).hidden = !(done && nx < 0);
+  if (focus) { const f = done ? $('.exbar .btn:not([hidden])', sec) : $('input:not([type=radio]),.tile', lis[i]); if (f) f.focus({ preventScroll: true }); }
+}
+function qCheck(sec) {
+  const set = A.sets[sec.dataset.set], i = +sec.dataset.q, li = $$('.items>li', sec)[i]; if (!li || isDone(li)) return;
+  const ok = checkItem(li, set.items[i]); markItem(sec, li, i, ok); saveDraft(sec); setQ(sec, i, true);
+}
+function qNext(sec) { const lis = $$('.items>li', sec), nx = nextUndone(lis, +sec.dataset.q); if (nx >= 0) setQ(sec, nx, true); if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function showResult(sec, ok, n) {
+  sec.classList.add('fin'); sec.classList.remove('all'); $('.result', sec).hidden = false; $('.exbar', sec).hidden = true;
+  $('.score', sec).textContent = `${ok} / ${n} correct`;
+  $('.rnote', sec).textContent = ok === n ? 'Perfect! Everything right.' : ok / n >= 0.7 ? 'Well done. Look at the red ones once more.' : 'Look at the answers, then try again.';
+}
+function initEx(sec) {
+  const set = A.sets[sec.dataset.set]; if (!set) return;
+  let d = null; try { d = A.uid ? JSON.parse(localStorage.getItem(draftKey(set.id)) || 'null') : null; } catch (e) { }
+  if (d && d.v) $$('.items>li', sec).forEach((li, i) => { const it = set.items[i], x = d.v[i]; if (x == null || !it) return;
+    if (it.t === 'mc' || it.t === 'tf') { const r = $(`input[value="${x}"]`, li); if (r) r.checked = true; }
+    else if (it.t === 'order') { for (const w of x) { const t = $$('.pool .tile', li).find(b => b.textContent === w); if (t) $('.ans', li).appendChild(t); } }
+    else $$('input', li).forEach((inp, k) => { inp.value = x[k] || ''; }); });
+  const lis = $$('.items>li', sec);
+  if (d && d.c) { let ok = 0; lis.forEach((li, i) => { const r = checkItem(li, set.items[i]); markItem(sec, li, i, r); if (r) ok++; }); sec.dataset.xp = 1; setQ(sec, 0); showResult(sec, ok, lis.length); return; }
+  for (const i of (d && d.k) || []) if (lis[i]) markItem(sec, lis[i], i, checkItem(lis[i], set.items[i]));
+  const first = lis.findIndex(li => !isDone(li)); setQ(sec, first < 0 ? 0 : first);
+}
+/* drafts: typed answers survive leaving the page (saved on this device) */
+const draftKey = id => 'a2:' + A.uid + ':draft:' + id;
+function saveDraft(sec, checked) {
+  if (!sec || !A.uid) return; const set = A.sets[sec.dataset.set]; if (!set) return;
+  const lis = $$('.items>li', sec);
+  const v = lis.map((li, i) => { const it = set.items[i];
+    if (it.t === 'mc' || it.t === 'tf') { const c = $('input:checked', li); return c ? +c.value : null; }
+    if (it.t === 'order') return $$('.ans .tile', li).map(b => b.textContent);
+    return $$('input', li).map(x => x.value); });
+  const k = lis.map((li, i) => isDone(li) ? i : -1).filter(i => i >= 0);
+  let old = {}; try { old = JSON.parse(localStorage.getItem(draftKey(set.id)) || '{}') || {}; } catch (e) { }
+  try { localStorage.setItem(draftKey(set.id), JSON.stringify({ v, k, c: checked ?? old.c ?? 0 })); } catch (e) { }
+}
+function restoreDrafts(root = document) { for (const sec of $$('section.ex', root)) initEx(sec); }
+document.addEventListener('input', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
+document.addEventListener('change', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (!sec) return; saveDraft(sec);
+  if (e.target.type === 'radio') { const li = e.target.closest('li'); if (li && li.classList.contains('cur') && !isDone(li)) qCheck(sec); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('section.ex input')) return; e.preventDefault(); const sec = e.target.closest('section.ex'); const b = $('.exbar .btn:not([hidden])', sec); if (b) b.click(); });
+async function checkSet(sec) {
+  const set = A.sets[sec.dataset.set]; let ok = 0;
+  $$('.items>li', sec).forEach((li, i) => { const r = checkItem(li, set.items[i]); markItem(sec, li, i, r); if (r) ok++; });
+  saveDraft(sec, 1);
+  const sc = ok / set.items.length; showResult(sec, ok, set.items.length);
+  const n = +set.id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n); p.ex = p.ex || {};
+  if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); }
+  if (sc > (p.ex[set.id] || 0)) { p.ex[set.id] = Math.round(sc * 100) / 100; save('prog-k' + n); pushBoard(); }
+  fillBests(sec); refreshTabs();
+  if (sc === 1) { toast('Perfect! All correct.'); confetti(50); } else if (sc >= 0.7) toast('Well done!');
+}
+function resetSet(sec) { const set = A.sets[sec.dataset.set]; try { localStorage.setItem(draftKey(set.id), 'null'); } catch (e) { } const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); const nw = tmp.firstElementChild; sec.replaceWith(nw); initEx(nw); fillBests(); setQ(nw, 0, true); }
 async function fillBests(root = document) {
   for (const el of $$('[data-best]', root)) {
     const id = el.dataset.best, n = +id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n);
@@ -377,107 +448,80 @@ function checkItem(li, it) {
   $('.fb', li).innerHTML = (ok ? '<b>Correct.</b> ' : `<b>Answer:</b> ${esc(show)}. `) + (it.e ? esc(it.e) : '') + (ok && it.t === 'gap' && show.includes('check capitals') ? ' ' + esc(show) : '');
   return !!ok;
 }
-/* drafts: typed answers survive leaving the page (saved on this device) */
-const draftKey = id => 'a2:' + A.uid + ':draft:' + id;
-function saveDraft(sec, checked) {
-  if (!sec || !A.uid) return; const set = A.sets[sec.dataset.set]; if (!set) return;
-  const v = $$('.items>li', sec).map((li, i) => { const it = set.items[i];
-    if (it.t === 'mc' || it.t === 'tf') { const c = $('input:checked', li); return c ? +c.value : null; }
-    if (it.t === 'order') return $$('.ans .tile', li).map(b => b.textContent);
-    return $$('input', li).map(x => x.value); });
-  const old = JSON.parse(localStorage.getItem(draftKey(set.id)) || '{}');
-  try { localStorage.setItem(draftKey(set.id), JSON.stringify({ v, c: checked ?? old.c ?? 0 })); } catch (e) { }
-}
-function restoreDrafts(root = document) {
-  if (!A.uid) return;
-  for (const sec of $$('section.ex', root)) {
-    const set = A.sets[sec.dataset.set]; const d = set && JSON.parse(localStorage.getItem(draftKey(set.id)) || 'null'); if (!d) continue;
-    $$('.items>li', sec).forEach((li, i) => { const it = set.items[i], x = d.v[i]; if (x == null || !it) return;
-      if (it.t === 'mc' || it.t === 'tf') { const r = $(`input[value="${x}"]`, li); if (r) r.checked = true; }
-      else if (it.t === 'order') { for (const w of x) { const t = $$('.pool .tile', li).find(b => b.textContent === w); if (t) $('.ans', li).appendChild(t); } }
-      else $$('input', li).forEach((inp, k) => { inp.value = x[k] || ''; }); });
-    if (d.c) { let ok = 0; $$('.items>li', sec).forEach((li, i) => { if (checkItem(li, set.items[i])) ok++; }); $('.score', sec).textContent = `${ok} / ${set.items.length} correct`; sec.dataset.xp = 1; }
-  }
-}
-document.addEventListener('input', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
-document.addEventListener('change', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
-async function checkSet(sec) {
-  saveDraft(sec, 1);
-  const set = A.sets[sec.dataset.set]; let ok = 0;
-  $$('.items>li', sec).forEach((li, i) => { if (checkItem(li, set.items[i])) ok++; });
-  const sc = ok / set.items.length; $('.score', sec).textContent = `${ok} / ${set.items.length} correct`;
-  const n = +set.id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n); p.ex = p.ex || {};
-  if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); }
-  if (sc > (p.ex[set.id] || 0)) { p.ex[set.id] = Math.round(sc * 100) / 100; save('prog-k' + n); pushBoard(); }
-  fillBests(sec); refreshTabs();
-  if (sc === 1) { toast('Perfect! All correct.'); confetti(50); } else if (sc >= 0.7) toast('Well done!');
-}
-function resetSet(sec) { const set = A.sets[sec.dataset.set]; try { localStorage.setItem(draftKey(set.id), 'null'); } catch (e) { } const tmp = document.createElement('div'); tmp.innerHTML = exHTML(set); sec.replaceWith(tmp.firstElementChild); fillBests(); }
-
 /* ---------------- views ---------------- */
 const main = () => $('#main');
-function chapterLink(n, sec) { return '#k' + n + (sec && sec !== 'ueberblick' ? '-' + sec : ''); }
+function chapterLink(n, sec) { return '#k' + n + (sec ? '-' + sec : ''); }
+const STEPS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'test'];
+const stepVal = (pr, k) => k === 'sprechen' ? (pr.parts.sprechen + pr.parts.aussprache) / 2 : pr.parts[k];
+const stepMin = (K, k) => { const m = MINS(K); return k === 'sprechen' ? m.sprechen + m.aussprache : m[k]; };
+function stepSub(K, k) {
+  const r = a => req(a).length;
+  const d = { woerter: `${coreOf(K).length} words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} dialogues + Diktat`, lesen: `${r(K.lesen)} texts`,
+    schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + Aussprache', test: `${K.test.items.length} questions` }[k];
+  return `${d} · ${stepMin(K, k)} min`;
+}
+const nextStep = pr => STEPS.find(k => stepVal(pr, k) < 1);
+const dayDE = () => new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 
 async function showHome() {
   setNav('');
-  const st = await getDoc('stats'), set = await getDoc('settings'), day = await dayRec(), sk = await streak();
+  const set = await getDoc('settings'), day = await dayRec(), sk = await streak();
   const goal = set.goal || 60, due = (await dueCards()).length;
+  const prs = {}; for (const n of Object.keys(KAP)) prs[n] = await chProg(+n);
+  const next = Object.keys(KAP).map(Number).find(n => prs[n].pct < 1) || 1;
+  const pr = prs[next], K = KAP[next], ns = nextStep(pr);
+  const doneSteps = STEPS.filter(k => stepVal(pr, k) >= 1).length;
+  const mins = Math.floor((day.s || 0) / 60);
+  const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
+  main().innerHTML = `
+  <div class="hello"><div><p class="kick">${esc(dayDE())}</p><h1>${greet}, ${esc(A.name)}</h1></div><a class="av" href="#einstellungen" aria-label="Settings">${esc((A.name || '?')[0])}</a></div>
+  <a class="cont" href="${chapterLink(next, ns || '')}">
+    <p class="k">${pr.pct > 0 ? 'Weiter lernen' : 'Jetzt starten'}</p><h2>${esc(K.title)}</h2>
+    <p class="s">Kapitel ${next}${ns ? ' · next: ' + LABEL[ns] : ' · all steps done'}</p>
+    <div class="rr"><span class="go">${pr.pct > 0 ? 'Continue' : 'Start'} ${ic('arrow')}</span><small>${doneSteps} of ${STEPS.length} steps</small></div></a>
+  <div class="pills">
+    <a class="pill" href="#wiederholen"><b>${due}</b><small>words to review</small></a>
+    <a class="pill" href="#fortschritt"><b>${sk.n}</b><small>day streak${sk.todayOk || !sk.n ? '' : ' · study today'}</small></a>
+    <a class="pill" href="#fortschritt"><b id="todayMin">${mins}</b><small>of ${goal} min today</small></a>
+  </div>
+  <div class="h2row"><h2>Kapitel</h2><a href="#fortschritt">Your progress</a></div>
+  <div class="list">${TOC.map(([n, t]) => { const p = prs[n], pc = p ? Math.round(p.pct * 100) : 0;
+    return (n === 1 ? '<p class="grp">A2.1</p>' : n === 7 ? '<p class="grp">A2.2</p>' : '') + (KAP[n]
+    ? `<a class="lrow${pc >= 100 ? ' done' : ''}${n === next ? ' cur' : ''}" href="#k${n}"><span class="num">${pc >= 100 ? '✓' : n}</span><span class="t"><b>${esc(t)}</b><small>${pc >= 100 ? 'finished' : pc ? `${pc} % · about ${fmtH(MINS(KAP[n]).total * (1 - p.pct))} left` : `not started · about ${fmtH(MINS(KAP[n]).total)}`}</small></span>${ic('right')}</a>`
+    : `<div class="lrow soon"><span class="num">${n}</span><span class="t"><b>${esc(t)}</b><small>coming soon</small></span></div>`); }).join('')}</div>`;
+}
+
+async function showProgress() {
+  setNav('fortschritt');
+  const st = await getDoc('stats'), set = await getDoc('settings'), day = await dayRec(), sk = await streak();
   const pcts = {}; for (const n of Object.keys(KAP)) pcts[n] = Math.round((await chProg(+n)).pct * 100);
-  const totalH = (st.sec || 0) / 3600, target = set.targetH || 150;
-  const pace = await pace7();
-  const left = Math.max(0, target - totalH);
-  const eta = pace > 0.01 ? addDays(ymd(), Math.ceil(left / pace)) : null;
+  const totalH = (st.sec || 0) / 3600, target = set.targetH || 150, pace = await pace7();
+  const left = Math.max(0, target - totalH), eta = pace > 0.01 ? addDays(ymd(), Math.ceil(left / pace)) : null;
   const next = Object.keys(KAP).map(Number).find(n => pcts[n] < 100) || 1;
-  const mins = Math.floor((day.s || 0) / 60), tp = Math.min(100, Math.round(mins / goal * 100));
-  const hr = new Date().getHours(), greet = hr < 11 ? 'Good morning' : hr < 18 ? 'Hello' : 'Good evening';
-  const nt = TOC.find(t => t[0] === next);
   const xp = st.xp || 0, lv = lvlOf(xp), lp = Math.round((xp - lvlStart(lv)) / (lvlStart(lv + 1) - lvlStart(lv)) * 100);
   let words = 0, tracks = 0, chDone = 0, perfect = 0;
   for (const n of Object.keys(KAP)) { const { s } = await cardPool(+n); words += Object.keys(s.c).length; const p = await getDoc('prog-k' + n); tracks += Object.values(p.bd || {}).filter(Boolean).length; if (pcts[n] >= 100) chDone++; if ((p.ex || {})[KAP[n].test.id] >= 1) perfect++; }
   const BADGES = [['Erste Wörter', '10 words learned', words >= 10, 'cards'], ['Wortschatz 100', '100 words learned', words >= 100, 'cards'], ['Ohrwurm', '5 book tracks listened', tracks >= 5, 'head'], ['Drei Tage', '3-day streak', sk.n >= 3, 'fire'],
     ['Eine Woche', '7-day streak', sk.n >= 7, 'fire'], ['Fleißig', '10 hours studied', totalH >= 10, 'clock'], ['Kapitel geschafft', 'a chapter at 100 %', chDone >= 1, 'flag'], ['Perfekt', '100 % in a chapter test', perfect >= 1, 'check']];
-  main().innerHTML = `
-  <section class="hero"><div>
-    <p class="kick">Level ${lv} · ${xp} XP</p>
-    <h1>${greet}, ${esc(A.name)}!</h1>
-    <p class="sub">Next up: <b>Kapitel ${next}, ${esc(nt[1])}</b>. ${due ? `${due} words are waiting for review.` : 'No words are due for review today.'}</p>
-    <div class="row"><a class="btn gold" href="#k${next}">Continue Kapitel ${next} ${ic('arrow')}</a><a class="btn light" href="#wiederholen">Review words${due ? ` (${due})` : ''}</a></div>
+  main().innerHTML = `<div class="sechead"><h1>Progress</h1><p class="sub">Today ${Math.floor((day.s || 0) / 60)} min · ${day.xp || 0} XP</p></div>
+  <div class="card"><div class="lvl"><b>Level ${lv}</b><span class="mute">${xp} XP</span></div><div class="bar"><i style="width:${lp}%"></i></div><p class="note" style="margin:0">${lvlStart(lv + 1) - xp} XP to level ${lv + 1}. Every exercise, word and finished step gives XP.</p></div>
+  <div class="pills" style="margin-top:10px">
+    <div class="pill"><b>${totalH.toFixed(1)} h</b><small>of ${target} h to A2</small></div>
+    <div class="pill"><b>${sk.n}</b><small>day streak (10 min a day)</small></div>
+    <div class="pill"><b>${words}</b><small>words learned</small></div>
   </div>
-  <div class="today"><div class="lvbar" title="${lvlStart(lv + 1) - xp} XP to level ${lv + 1}"><i style="width:${lp}%"></i></div><small class="lvn">${lvlStart(lv + 1) - xp} XP to level ${lv + 1}</small><div class="ring" id="todayRing" style="--p:${tp}"><b><span id="todayMin">${mins}</span><small>of ${goal} min</small></b></div>
-    <div>Today · ${day.xp || 0} XP<br><b class="s">${sk.n}-day streak</b>${sk.todayOk ? '' : `<br>${Math.max(0, 10 - mins)} more min to keep it`}</div></div>
-  </section>
-  <section class="card mapcard"><h2>Your route</h2><p class="note">Each station is a chapter. The ring around each number fills as you finish the chapter.</p>
-    <ol class="line">${TOC.map(([n, t]) => KAP[n]
-      ? `<li class="${pcts[n] >= 100 ? 'done' : ''}"><a class="stn${pcts[n] >= 100 ? ' fin' : ''} ${n === next ? 'cur' : ''}" href="#k${n}" style="--p:${pcts[n]};--c:${CH_COL[n]}" aria-label="Chapter ${n}: ${esc(t)}, ${pcts[n]} percent"><span>${n}</span></a><span class="lbl" lang="de">${esc(t)}</span></li>`
-      : `<li><span class="stn off"><span>${n}</span></span><span class="lbl soon" lang="de">${esc(t)}</span></li>`).join('')}</ol></section>
-  <div class="stats">
-    <div class="card kpi"><div class="lab">${ic('cards')} Review</div><div class="big">${due}</div><small>words due today. Short and often beats long and rare.</small></div>
-    <div class="card kpi"><div class="lab">${ic('target')} Road to A2</div><div class="big">${totalH.toFixed(1)} h</div><div class="bar"><i style="width:${Math.min(100, totalH / target * 100)}%"></i></div>
-      <small>of ${target} hours. ${pace > 0.01 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you finish on ${fmtDate(eta)}.` : 'Study a few days and your finish date appears here.'}</small></div>
-    <div class="card kpi"><div class="lab">${ic('fire')} Streak</div><div class="big">${sk.n} ${sk.n === 1 ? 'day' : 'days'}</div><small>A streak needs at least 10 minutes of active study a day.</small></div>
-  </div>
-  <section class="card badges"><h2>Abzeichen</h2><p class="note">Badges. ${BADGES.filter(b => b[2]).length} of ${BADGES.length} unlocked.</p>
-    <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></section>
-  <h2>Us two</h2>
-  <div class="pair" id="board"></div>
-  <p class="note" style="margin-top:12px">Time only counts while you actively study (the page is open and you click or type).</p>`;
+  <p class="note">${pace > 0.01 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study a few days and your finish date appears here.'} Time only counts while you actively study.</p>
+  <h2>Your route</h2>
+  <ol class="line">${TOC.map(([n, t]) => KAP[n]
+    ? `<li class="${pcts[n] >= 100 ? 'done' : ''}"><a class="stn${pcts[n] >= 100 ? ' fin' : ''} ${n === next ? 'cur' : ''}" href="#k${n}" style="--p:${pcts[n]}" aria-label="Chapter ${n}: ${esc(t)}, ${pcts[n]} percent"><span>${n}</span></a><span class="lbl" lang="de">${esc(t)}</span></li>`
+    : `<li><span class="stn off"><span>${n}</span></span><span class="lbl soon" lang="de">${esc(t)}</span></li>`).join('')}</ol>
+  <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
+  <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+  <h2>Wir zwei</h2>
+  <div class="pair" id="board"></div>`;
   renderBoard();
 }
-async function showChapters() {
-  setNav('kapitel');
-  const rows = []; for (const [n, t, en] of TOC) { const pc = KAP[n] ? Math.round((await chProg(n)).pct * 100) : 0; rows.push([n, t, en, pc]); }
-  main().innerHTML = `<div class="pagehead"><h1>Kapitel</h1><p>Netzwerk A2, twelve chapters. New chapters are added step by step.</p></div>
-  <div class="chlist">${rows.map(([n, t, en, pc], i) => (i === 0 ? '<div class="grp">A2.1 · Kapitel 1 bis 6</div>' : i === 6 ? '<div class="grp">A2.2 · Kapitel 7 bis 12</div>' : '') + `<a href="#k${n}" style="--c:${CH_COL[n]}" class="${KAP[n] ? '' : 'soon'}"><span class="num">${n}</span><span class="tt"><b>${esc(t)}</b><small>${esc(en)}${KAP[n] ? ' · ' + pc + ' %' : ' · coming soon'}</small>${KAP[n] ? `<span class="bar"><i style="width:${pc}%"></i></span>` : ''}</span></a>`).join('')}</div>`;
-}
-async function renderSide() {
-  const el = $('#clist'); if (!el) return; const out = [];
-  for (const [n, t] of TOC) {
-    const pc = KAP[n] ? Math.round((await chProg(n)).pct * 100) : 0;
-    if (n === 1) out.push('<div class="grp">A2.1 · Kapitel 1 bis 6</div>'); if (n === 7) out.push('<div class="grp">A2.2 · Kapitel 7 bis 12</div>');
-    out.push(`<a href="#k${n}" data-ch="${n}" style="--c:${CH_COL[n]}" class="${KAP[n] ? '' : 'soon'} ${CUR.n === n ? 'on' : ''}"><span class="num ${pc >= 100 ? 'done' : ''}">${pad(n)}</span><span class="tt">${esc(t)}${KAP[n] ? '' : '<small>coming soon</small>'}</span>${KAP[n] && pc ? `<span class="pc">${pc}%</span>` : ''}</a>`);
-  }
-  el.innerHTML = out.join('');
-}
+async function renderSide() { }
 async function pace7() {
   let s = 0; for (let i = 0; i < 7; i++) s += (await peekDay(addDays(ymd(), -i))).s || 0;
   return s / 3600 / 7;
@@ -489,148 +533,163 @@ function renderBoard() {
   el.innerHTML = list.map(b => {
     const today = b.date === ymd() ? b.todayMin : 0;
     const ch = b.ch && typeof b.ch === 'object' ? b.ch : {};
-    return `<div class="card mate"><div class="hd"><span class="av">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${esc(+b.streak || 0)}-day streak</span></div>
+    return `<div class="mate"><div class="hd"><span class="av">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${esc(+b.streak || 0)}-day streak</span></div>
       <div class="note">Today ${esc(+today || 0)} min · total ${esc(((+b.totalMin || 0) / 60).toFixed(1))} h · ${esc(+b.xp || 0)} XP</div>
       <div class="chips">${Object.keys(ch).map(n => `<span class="${+ch[n] >= 100 ? 'on' : ''}">K${esc(n)}: ${esc(+ch[n] || 0)} %</span>`).join('')}</div></div>`;
-}).join('');
+  }).join('');
 }
 async function updateToday() {
-  const r = $('#todayRing'); if (!r) return; const day = await dayRec(), set = await getDoc('settings');
-  r.style.setProperty('--p', Math.min(100, Math.round((day.s || 0) / 60 / (set.goal || 60) * 100))); const m = $('#todayMin'); if (m) m.textContent = Math.floor((day.s || 0) / 60);
+  const m = $('#todayMin'); if (!m) return; const day = await dayRec(); m.textContent = Math.floor((day.s || 0) / 60);
 }
-function setNav(h) { $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h || (h === 'kapitel' && a.dataset.nav === 'kapitel'))); $$('#clist a').forEach(a => a.classList.toggle('on', +a.dataset.ch === CUR.n)); updateDueBadge(); }
+function setNav(h) { $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h)); updateDueBadge(); }
 async function updateDueBadge() { const n = (await dueCards()).length; $$('[data-due]').forEach(b => { b.hidden = !n; b.textContent = n; }); }
 
 /* ---- chapter ---- */
 let CUR = { n: 0, sec: '' };
-async function showChapter(n, sec) {
-  const K = KAP[n]; CUR = { n, sec }; setNav('kapitel'); main().style.setProperty('--c', CH_COL[n]);
-  const p = await getDoc('prog-k' + n); if (p.last !== sec) { p.last = sec; save('prog-k' + n, 5000); }
-  const pr = await chProg(n);
-  const tabSec = sec === 'aussprache' ? 'sprechen' : sec;
-  const full = k => k === 'sprechen' ? pr.parts.sprechen >= 1 && pr.parts.aussprache >= 1 : pr.parts[k] >= 1;
-  const order = SECS.map(x => x[0]), at = order.indexOf(tabSec), prev = order[at - 1], nxt = order[at + 1];
-  const pc = Math.round(pr.pct * 100);
-  const hero = tabSec === 'ueberblick' ? `<section class="chero"><div class="txt">
-    <p class="kick">Kapitel ${pad(n)} · ${n <= 6 ? 'A2.1' : 'A2.2'}</p><h1>${esc(K.title)}</h1><p class="en">${esc(K.en)}</p>
-    <div class="meta"><span>${ic('clock')} about ${fmtH(MINS(K).total)}</span><span>${ic('cards')} ${coreOf(K).length} core words</span><span>${ic('layers')} ${K.grammar.length} grammar topics</span></div>
-    <div class="pbar"><i style="width:${pc}%"></i></div><p class="note" id="pct" style="color:rgba(255,255,255,.8);margin:6px 0 0">${pc} % done</p>
-  </div><div class="art">${artFor(n)}</div></section>`
-  : `<section class="chero mini"><div class="txt"><div><p class="kick">Kapitel ${pad(n)} · ${esc(K.en)}</p><h1>${esc(K.title)}</h1></div><div class="mp"><p id="pct">${pc} % done</p><div class="pbar"><i style="width:${pc}%"></i></div></div></div></section>`;
-  main().innerHTML = `${hero}
-  <nav class="tabs" id="tabs">${SECS.map(([k, l, i]) => `<a href="${chapterLink(n, k)}" data-k="${k}" class="${k === tabSec ? 'on' : ''} ${full(k) ? 'full' : ''}">${ic(i)}<span>${l}</span><i class="ok"></i></a>`).join('')}</nav>
-  <div id="sec"></div>
-  <div class="nextbar">${prev ? `<a class="btn ghost" href="${chapterLink(n, prev)}">${ic('back')} ${SECS[at - 1][1]}</a>` : '<span></span>'}${nxt ? `<a class="btn" href="${chapterLink(n, nxt)}">Next: ${SECS[at + 1][1]} ${ic('arrow')}</a>` : `<a class="btn" href="#">Back to home ${ic('arrow')}</a>`}</div>`;
-  const on = $('#tabs a.on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
-  await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec')); restoreDrafts($('#sec'));
-  fillBests(); renderSide();
+async function chapterHome(K) {
+  const pr = await chProg(K.n), pc = Math.round(pr.pct * 100), cur = nextStep(pr);
+  const left = STEPS.reduce((a, k) => a + stepMin(K, k) * (1 - Math.min(1, stepVal(pr, k))), 0);
+  return `<a class="back" href="#">${ic('back')} Start</a>
+  <p class="kick">Kapitel ${K.n} · ${K.n <= 6 ? 'A2.1' : 'A2.2'}</p><h1>${esc(K.title)}</h1>
+  <div class="bar"><i style="width:${pc}%"></i></div><p class="note" id="pct">${pc} % · ${pc >= 100 ? 'finished' : 'about ' + fmtH(left) + ' left'}</p>
+  <div class="steps">${STEPS.map((k, i) => { const v = stepVal(pr, k), done = v >= 1;
+    return `<a class="srow${done ? ' done' : ''}${k === cur ? ' cur' : ''}" href="${chapterLink(K.n, k)}"><span class="chk">${done ? '✓' : i + 1}</span><span class="t"><b>${LABEL[k]}</b><small>${stepSub(K, k)}${!done && v > 0 ? ' · ' + Math.round(v * 100) + ' %' : ''}</small></span>${ic('right')}</a>`; }).join('')}</div>
+  <div class="links"><a class="chip" href="${chapterLink(K.n, 'ueberblick')}">About this chapter</a><a class="chip" href="${chapterLink(K.n, 'notizen')}">${ic('note')} Notes</a><a class="chip" href="${chapterLink(K.n, 'buch')}">${ic('head')} Book audio</a></div>`;
+}
+async function showChapter(n, sec, sub) {
+  const K = KAP[n]; CUR = { n, sec }; setNav('');
+  const p = await getDoc('prog-k' + n); if (sec && p.last !== sec) { p.last = sec; save('prog-k' + n, 5000); }
+  if (!sec) { main().innerHTML = await chapterHome(K); return; }
+  const tabSec = sec === 'aussprache' ? 'sprechen' : sec === 'buch' ? 'hoeren' : sec;
+  const at = STEPS.indexOf(tabSec);
+  let nx = at >= 0 && at < STEPS.length - 1 ? { href: chapterLink(n, STEPS[at + 1]), label: 'Next: ' + LABEL[STEPS[at + 1]] } : { href: '#k' + n, label: 'Back to Kapitel ' + n };
+  main().innerHTML = `<div id="sec"></div><div class="nextbar"><a class="btn full" id="nextbtn" href="${nx.href}">${esc(nx.label)} ${ic('arrow')}</a></div>`;
+  const r = await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec'), sub);
+  if (r && r.href) { const b = $('#nextbtn'); b.href = r.href; b.innerHTML = esc(r.label) + ' ' + ic('arrow'); }
+  restoreDrafts($('#sec')); fillBests();
   if (sec === 'aussprache') { const a = $('#auss'); a && a.scrollIntoView(); }
+  if (sec === 'buch') { const d = $('#buchd'); if (d) { d.open = true; d.scrollIntoView(); } }
 }
 async function celebrate(n, pr) {
   const p = await getDoc('prog-k' + n); p.stx = p.stx || {}; let changed = 0;
-  const steps = PARTS.filter(k => pr.parts[k] >= 1);
-  for (const k of steps) if (!p.stx[k]) { p.stx[k] = 1; changed = 1; addXP(20); toast(`${LABEL[k]} geschafft! ${steps.length} of ${PARTS.length} steps · +20 XP`); confetti(30); }
+  for (const k of PARTS.filter(k => pr.parts[k] >= 1)) if (!p.stx[k]) { p.stx[k] = 1; changed = 1; addXP(20); toast(`${LABEL[k]} geschafft! +20 XP`); confetti(30); }
   if (pr.pct >= 1 && !p.fin) { p.fin = ymd(); changed = 1; addXP(100); setTimeout(() => finishModal(n), 900); }
   if (changed) save('prog-k' + n);
 }
 function finishModal(n) {
   const K = KAP[n], nx = KAP[n + 1]; confetti(140);
   const d = document.createElement('div'); d.className = 'finmodal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Chapter finished');
-  d.innerHTML = `<div class="fincard" style="--c:${CH_COL[n]}"><div class="stamp"><span>Kapitel</span><b>${pad(n)}</b><span>geschafft</span></div>
+  d.innerHTML = `<div class="fincard"><div class="stamp"><span>Kapitel</span><b>${pad(n)}</b><span>geschafft</span></div>
     <h2>Kapitel ${n} geschafft!</h2><p>${esc(K.title)} is done. You get <b>+100 XP</b> and a stamp on your route.</p>
-    <p class="note">Tip: tick the "After this chapter you can" list honestly, and keep reviewing the words for a few days.</p>
-    <div class="row">${nx ? `<a class="btn gold" href="#k${n + 1}" data-act="finclose">Start Kapitel ${n + 1} ${ic('arrow')}</a>` : ''}<button class="btn ghost" data-act="finclose">Close</button></div></div>`;
+    <p class="note">Keep reviewing the words for a few days, and tick the "After this chapter you can" list honestly.</p>
+    <div class="row">${nx ? `<a class="btn teal" href="#k${n + 1}" data-act="finclose">Start Kapitel ${n + 1} ${ic('arrow')}</a>` : ''}<button class="btn ghost" data-act="finclose">Close</button></div></div>`;
   document.body.appendChild(d);
 }
 async function refreshTabs() {
-  if (!CUR.n || !$('#tabs')) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr);
-  $$('#tabs a').forEach(a => { const k = a.dataset.k; a.classList.toggle('full', k === 'sprechen' ? pr.parts.sprechen >= 1 && pr.parts.aussprache >= 1 : pr.parts[k] >= 1); });
-  const b = $('.chero .pbar i'); if (b) { b.style.width = Math.round(pr.pct * 100) + '%'; $('#pct').textContent = Math.round(pr.pct * 100) + ' % done'; }
-  renderSide();
+  if (!CUR.n) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr);
 }
+const blockStart = (x, list) => x.opt && x === optOf(list)[0] ? optHead() : '';
 
 const VIEWS = {
   async ueberblick(K, el) {
-    const p = await getDoc('prog-k' + K.n), pr = await chProg(K.n), can = p.can || {};
-    el.innerHTML = `<p class="lead">${T(K.intro)}</p>
-    <div class="tipbox">${ic('bulb')}<div><h3>How to study this chapter</h3><p>Go through the steps in order. About ${fmtH(MINS(K).total)} in two sessions: words, grammar and listening first, then reading, writing, speaking and the test. Everything marked Extra is optional.</p></div></div>
-    <div class="cols"><div>
-      <h2 style="margin-top:0">Your steps</h2>
-      <ol class="steps">${PARTS.map((k, i) => { const v = Math.round(pr.parts[k] * 100); return `<li><a href="${chapterLink(K.n, k)}" class="${v >= 100 ? 'full' : ''}"><span class="n">${v >= 100 ? '✓' : i + 1}</span><span class="t"><b>${LABEL[k]}</b><small>${STEPINFO[k]} · ${MINS(K)[k]} min</small><span class="bar"><i style="width:${v}%"></i></span></span><span class="p">${v} %</span></a></li>`; }).join('')}</ol>
-    </div><div>
-      <div class="card"><h3>After this chapter you can</h3><p class="note">Tick what you can already do confidently. Being honest pays off.</p>
-      <div class="can">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div></div>
-    </div></div>
-    <div class="block" style="margin-top:22px"><p class="kick" style="color:var(--green2)">Landeskunde</p><h2 style="margin-top:0">${T(K.culture.title)}</h2><div class="text" style="max-width:none">${K.culture.html}${(window.EN_CULTURE || {})[K.n] ? `<details class="tr trbox"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}</div></div>`;
+    const p = await getDoc('prog-k' + K.n), can = p.can || {};
+    el.innerHTML = secHead('ueberblick', K) + `<div class="chart">${artFor(K.n)}</div>
+    <p class="lead">${T(K.intro)}</p>
+    <h2>After this chapter you can</h2><p class="note">Tick what you can already do confidently.</p>
+    <div class="can">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
+    <h2>Landeskunde: ${T(K.culture.title)}</h2><div class="culture">${K.culture.html}</div>${(window.EN_CULTURE || {})[K.n] ? `<details class="fold tr"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}`;
+    return { href: '#k' + K.n, label: 'Back to Kapitel ' + K.n };
   },
 
   async woerter(K, el) {
-    const { s } = await cardPool(K.n); const t = ymd();
+    const { s } = await cardPool(K.n); const t = ymd(); const seg = A.vseg === 'extra' ? 'extra' : 'core';
     const core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v));
-    const freshC = core.filter(v => !s.c[v.id]).length, freshE = extra.filter(v => !s.c[v.id]).length;
+    const learnedC = core.filter(v => s.c[v.id]).length;
     const due = K.vocab.filter(v => s.c[v.id] && s.c[v.id].d <= t).length;
-    const listOf = arr => [...new Set(arr.map(v => v.g))].map(g => `<div class="vgroup"><h3>${esc(g)}</h3><div class="vlist">${arr.filter(v => v.g === g).map(v => vItem(v, s.c[v.id])).join('')}</div></div>`).join('');
-    el.innerHTML = secHead('woerter', K) + `<div class="row">${freshC ? `<button class="btn" data-act="learn">Learn core words (${freshC} left)</button>` : `<button class="btn" data-act="learn" ${freshE ? '' : 'disabled'}>${freshE ? `Learn extra words (${freshE} left)` : 'All words started'}</button>`}<a class="btn ghost" href="#wiederholen">Review (${due} due)</a><button class="btn ghost" data-act="artikel">Article trainer</button></div>
+    const set = await getDoc('settings'), day = await dayRec();
+    const arr = seg === 'extra' ? extra : core, fresh = arr.filter(v => !s.c[v.id]).length;
+    const batch = Math.min(fresh, Math.max(5, (set.newPer || 15) - (day.n || 0)));
+    el.innerHTML = secHead('woerter', K) + `
+    <div class="bar"><i style="width:${Math.round(learnedC / core.length * 100)}%"></i></div><p class="note">${learnedC} of ${core.length} core words learned${due ? ` · ${due} to review` : ''}</p>
+    ${extra.length ? `<div class="seg" role="tablist"><button data-act="vseg" data-v="core" class="${seg === 'core' ? 'on' : ''}">Core ${core.length}</button><button data-act="vseg" data-v="extra" class="${seg === 'extra' ? 'on' : ''}">Extra ${extra.length}</button></div>` : ''}
+    <button class="btn full" data-act="learn" ${fresh ? '' : 'disabled'}>${fresh ? `Learn ${batch} new words` : seg === 'core' ? 'All core words started' : 'All extra words started'}</button>
+    <div class="chips"><a class="chip" href="#wiederholen">${ic('cards')} Review${due ? ' · ' + due : ''}</a><button class="chip" data-act="artikel">der · die · das trainer</button></div>
     <div id="trainer"></div>
-    <div class="vtools"><input id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words"><span class="note"><span class="art-der">der</span> blue, <span class="art-die">die</span> red, <span class="art-das">das</span> green</span></div>
-    <div id="vlist"><div class="vhead"><h2>Kernwortschatz</h2><p class="note">${core.length} must-know words. These count for your chapter progress.</p></div>${listOf(core)}
-    ${extra.length ? `<details class="vextra"><summary><span><b>Extra-Wörter</b> · ${extra.length} optional words</span><small>Many are A1 words you may already know. Learn them when the core words feel easy.</small></summary>${listOf(extra)}</details>` : ''}</div>`;
-    $('#vsearch').addEventListener('input', e => { const q = fold(e.target.value.trim()); const ex = $('.vextra', el); if (q && ex) ex.open = true; $$('.vi', el).forEach(x => { x.hidden = q && !fold(x.dataset.k).includes(q); }); $$('.vgroup', el).forEach(g => { g.hidden = !$$('.vi', g).some(x => !x.hidden); }); });
+    ${seg === 'extra' ? '<p class="note">Optional words. Many are A1 words you may already know.</p>' : ''}
+    <input class="vsearch" id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words">
+    <div class="vlist" id="vlist">${K.vocab.map(v => vItem(v, s.c[v.id], false, isCore(K, v) ? '' : 'xw')).join('')}</div>
+    <p class="note legend"><span class="art-der">der</span> blue · <span class="art-die">die</span> red · <span class="art-das">das</span> green · tap a word for an example</p>`;
+    const filt = () => { const q = fold($('#vsearch').value.trim()); $$('.vi', el).forEach(x => { x.hidden = q ? !fold(x.dataset.k).includes(q) : x.classList.contains('xw') !== (seg === 'extra'); }); };
+    $('#vsearch').addEventListener('input', filt); filt();
   },
 
-  async grammatik(K, el) {
-    el.innerHTML = secHead('grammatik', K) + K.grammar.map((g, i) => `<details class="gsec" id="${esc(g.id)}" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><h3>${esc(g.title)}</h3><span class="best" data-best="${esc(g.id)}"></span><svg class="ic chev" viewBox="0 0 24 24">${IC.chev}</svg></summary><div class="gbody">${g.easy ? `<div class="easy"><p class="kick">Simply put</p><p>${g.easy}</p>${g.vids ? `<div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>More videos on this topic</b><small>YouTube search</small></span></a></div>` : ''}</div>` : ''}${g.a1 ? `<details class="a1box"><summary><span class="a1tag">A1</span> Wiederholung: ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : ''}<div class="gram">${g.html}</div>${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></details>`).join('');
+  async grammatik(K, el, sub) {
+    const i = sub ? +sub - 1 : -1, g = K.grammar[i];
+    if (!g) {
+      el.innerHTML = secHead('grammatik', K) + `<div class="list">${K.grammar.map((g, i) => `<a class="lrow" href="#k${K.n}-grammatik/${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      return { href: `#k${K.n}-grammatik/1`, label: 'Start with topic 1' };
+    }
+    const tmp = document.createElement('div'); tmp.innerHTML = g.html; const tabs = $$('table', tmp).map(t => t.outerHTML).join('');
+    el.innerHTML = `<a class="back" href="#k${K.n}-grammatik">${ic('back')} Grammatik · ${i + 1} of ${K.grammar.length}</a>
+    <h1>${esc(g.title)}</h1>
+    ${g.easy ? `<p class="simple">${g.easy}</p>` : ''}
+    ${tabs ? `<div class="gram gt">${tabs}</div>` : ''}
+    <div class="chips"><button class="chip" data-act="tog" data-t="rule">Full rule</button>${g.a1 ? '<button class="chip" data-act="tog" data-t="a1">A1 refresher</button>' : ''}${g.vids ? `<button class="chip" data-act="tog" data-t="vid">${ic('play')} Video</button>` : ''}</div>
+    <div class="tog" data-tog="rule" hidden><div class="gram">${g.html}</div></div>
+    ${g.a1 ? `<div class="tog" data-tog="a1" hidden><p class="kick">A1 Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}
+    ${g.vids ? `<div class="tog" data-tog="vid" hidden><div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>More videos on this topic</b><small>YouTube search</small></span></a></div></div>` : ''}
+    ${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}
+    ${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}`;
+    return i < K.grammar.length - 1 ? { href: `#k${K.n}-grammatik/${i + 2}`, label: `Next topic: ${K.grammar[i + 1].title}` } : { href: chapterLink(K.n, 'hoeren'), label: 'Next: Hören' };
   },
 
   async hoeren(K, el) {
-    el.innerHTML = secHead('hoeren', K) + '<div id="buch"></div>' +
-      (() => { const one = h => `<div class="block${h.opt ? ' optblk' : ''}"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>
-      <div class="track"><button class="btn" data-act="play" data-h="${esc(h.id)}">Play</button><button class="btn ghost" data-act="stop">Stop</button>
-      <label class="note">Speed <select data-act="rate"><option value="0.75">slow</option><option value="0.9">medium</option><option value="1" selected>normal</option></select></label></div>
-      ${exHTML({ id: h.id, title: 'Aufgaben', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}
-      <details><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`;
-      return req(K.hoeren).map(one).join('') +
-      `<div class="block"><h2>Diktat</h2><p class="sit">Listen to the sentence and write it. Punctuation doesn't matter, words and umlauts do.</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
-      (optOf(K.hoeren).length ? optHead() + optOf(K.hoeren).map(one).join('') : ''); })();
+    const one = h => `${blockStart(h, K.hoeren)}<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>
+      <div class="player"><button class="btn teal" data-act="play" data-h="${esc(h.id)}">${ic('play')} Play</button><button class="btn ghost" data-act="stop">Stop</button>
+      <select data-act="rate" aria-label="Speed"><option value="0.75">slow</option><option value="0.9">medium</option><option value="1" selected>normal</option></select></div>
+      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}
+      <details class="fold"><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`;
+    el.innerHTML = secHead('hoeren', K) + `<details class="buchd" id="buchd"><summary><span class="bico">${ic('head')}</span><span class="t"><b>Buch-Audio</b><small id="buchsum">Tracks from your Netzwerk CD</small></span></summary><div id="buch"></div></details>` +
+      req(K.hoeren).map(one).join('') +
+      `<div class="block"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do.</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
+      optOf(K.hoeren).map(one).join('');
     await VIEWS.buch(K);
   },
 
   async buch(K) {
     const box = $('#buch'); if (!box) return; const p = await getDoc('prog-k' + K.n); p.ba = p.ba || []; p.bd = p.bd || {};
     const list = [...(K.buch || []).map((x, i) => ({ ...x, id: 'k' + K.n + '-b' + i, fixed: 1 })), ...p.ba];
-    const done = list.filter(x => p.bd[x.id]).length, pc = list.length ? Math.round(done / list.length * 100) : 0;
-    box.innerHTML = `<section class="block buch"><div class="bhead"><span class="bico">${ic('head')}</span><div><h2>Buch-Audio</h2><p class="sit">Real voices from your Netzwerk Kursbuch (KB) and Arbeitsbuch (AB). Listen to every track of this chapter and tick it off: <b>+15 XP</b> per track. Not part of the chapter time: do it when you work with your book (about 25 min).</p></div>
-      <div class="bscore"><b>${done}/${list.length}</b><small>tracks</small></div></div>
-      <div class="bar"><i style="width:${pc}%"></i></div>
-      ${list.length ? ['KB', 'AB'].filter(bk => list.some(x => x.b === bk)).map(bk => `<p class="bgrp">${bk === 'KB' ? 'Kursbuch' : 'Arbeitsbuch'} · ${list.filter(x => x.b === bk && p.bd[x.id]).length} of ${list.filter(x => x.b === bk).length}</p><ul class="blist">${list.filter(x => x.b === bk).map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk ${x.b === 'AB' ? 'ab' : ''}">${esc(x.b)}</span><span class="bt"><b>Track ${esc(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`).join('') + (K.buch ? '<p class="note">Track numbers come from Klett\'s official transcript list for Netzwerk A2.1 (CD 1). If your CD counts differently, add your own below.</p>' : '')
+    const done = list.filter(x => p.bd[x.id]).length;
+    const sm = $('#buchsum'); if (sm) sm.textContent = list.length ? `${done} of ${list.length} tracks · +15 XP each` : 'Add the tracks from your book';
+    box.innerHTML = `<div class="buch"><p>Real voices from your Kursbuch (KB) and Arbeitsbuch (AB). Tick each track after listening. Not counted in the chapter time (about 25 min).</p>
+      ${list.length ? ['KB', 'AB'].filter(bk => list.some(x => x.b === bk)).map(bk => `<p class="bgrp">${bk === 'KB' ? 'Kursbuch' : 'Arbeitsbuch'} · ${list.filter(x => x.b === bk && p.bd[x.id]).length} of ${list.filter(x => x.b === bk).length}</p><ul class="blist">${list.filter(x => x.b === bk).map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk">${esc(x.b)}</span><span class="bt"><b>Track ${esc(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`).join('') + (K.buch ? '<p class="note">Track numbers come from Klett\'s official transcript list for Netzwerk A2. If your CD counts differently, add your own below.</p>' : '')
         : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
-      <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.5" aria-label="Track" required><input id="bn" placeholder="Page / exercise, e.g. S. 12, Aufgabe 3" aria-label="Page or exercise"><button class="btn sm">Add track</button></form>
-      <details><summary>How to listen (3 rounds)</summary><ol class="how"><li><b>Book closed:</b> what is it about? Who is talking, where?</li><li><b>Read the task,</b> listen again and answer it in the book.</li><li><b>Read along</b> with the transcript (back of the book), then pause and repeat sentences out loud.</li></ol></details></section>`;
+      <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.5" aria-label="Track" required><input id="bn" placeholder="Page / exercise" aria-label="Page or exercise"><button class="btn sm">Add</button></form>
+      <details><summary>How to listen (3 rounds)</summary><ol class="how"><li><b>Book closed:</b> what is it about? Who is talking, where?</li><li><b>Read the task,</b> listen again and answer it in the book.</li><li><b>Read along</b> with the transcript, then pause and repeat sentences out loud.</li></ol></details></div>`;
     $('#badd').addEventListener('submit', e => { e.preventDefault(); const t = $('#bt').value.trim(); if (!t) return; p.ba.push({ id: 'k' + K.n + '-u' + Date.now().toString(36), b: $('#bb').value, t, note: $('#bn').value.trim() }); save('prog-k' + K.n); VIEWS.buch(K); });
   },
 
   async lesen(K, el) {
-    el.innerHTML = secHead('lesen', K) + [...req(K.lesen), ...optOf(K.lesen)].map(x => `${x.opt && x === optOf(K.lesen)[0] ? optHead() : ''}<div class="block${x.opt ? ' optblk' : ''}"><h2>${T(x.title)}</h2><div class="cols"><div class="text"><div class="meta">${T(x.kind)}</div>${x.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}
-      ${x.text.split('\n\n').some(p => (window.EN || {})[p]) ? `<details class="tr trbox"><summary>English translation (open it only after reading)</summary>${x.text.split('\n\n').map(p => `<p>${esc((window.EN || {})[p] || '')}</p>`).join('')}</details>` : ''}
-      ${x.gloss ? `<div class="gloss"><b>Word help:</b> ${x.gloss.map(g => `${esc(g[0])} = ${esc(g[1])}`).join(' · ')}</div>` : ''}<div style="margin-top:10px">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Read text aloud')} <span class="note">read it to me</span></div></div>
-      <div>${exHTML({ id: x.id, title: 'Aufgaben', instr: x.instr, items: x.items, quiet: true })}</div></div></div>`).join('');
+    el.innerHTML = secHead('lesen', K) + [...req(K.lesen), ...optOf(K.lesen)].map(x => { const paras = x.text.split('\n\n'), en = window.EN || {};
+      return `${blockStart(x, K.lesen)}<div class="block"><h2>${T(x.title)}</h2><div class="text"><div class="meta">${T(x.kind)}</div>${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="row">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Read text aloud')}<span class="note">Read it to me</span></div>
+      ${x.gloss ? `<details class="fold"><summary>Word help</summary><p class="gloss">${x.gloss.map(g => `<b>${esc(g[0])}</b> = ${esc(g[1])}`).join(' · ')}</p></details>` : ''}
+      ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>English translation (only after reading)</summary>${paras.map(p => `<p>${esc(en[p] || '')}</p>`).join('')}</details>` : ''}
+      ${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div>`; }).join('');
   },
 
   async schreiben(K, el) {
     const w = await getDoc('write-k' + K.n), p = await getDoc('prog-k' + K.n); w.t = w.t || {};
-    el.innerHTML = secHead('schreiben', K) + [...req(K.schreiben), ...optOf(K.schreiben)].map(x => `${x.opt && x === optOf(K.schreiben)[0] ? optHead() : ''}<div class="block${x.opt ? ' optblk' : ''}"><h2>${T(x.title)}</h2><div class="cols"><div>
-      <p class="lead">${T(x.task)}</p><ul>${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
+    el.innerHTML = secHead('schreiben', K) + [...req(K.schreiben), ...optOf(K.schreiben)].map(x => `${blockStart(x, K.schreiben)}<div class="block"><h2>${T(x.title)}</h2>
+      <p class="task">${T(x.task)}</p><ul class="points">${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
       <textarea data-w="${esc(x.id)}" aria-label="Your text" placeholder="Write here (at least ${x.min} words)…">${esc(w.t[x.id] || '')}</textarea>
-      <div class="row"><span class="note" data-wc="${esc(x.id)}"></span>
-      <button class="btn" data-act="wdone" data-id="${esc(x.id)}">Done</button>
-      <button class="btn ghost" data-act="wcopy" data-id="${esc(x.id)}">Copy correction prompt</button>
-      ${(p.w || {})[x.id] ? '<span class="donebadge">done</span>' : ''}</div>
-      ${x.chk ? `<div class="wchk"><p class="kick">Task check</p><ul data-chk="${esc(x.id)}">${x.chk.map(c => `<li>${esc(c[3])}</li>`).join('')}</ul><p class="note">This only checks that you covered the task, not your grammar. For grammar, use the correction prompt.</p></div>` : ''}
-      <p class="note">"Copy correction prompt" copies the task and your text. Paste it into Claude or ChatGPT to get a correction with explanations.</p>
-    </div><div class="role"><h3>Useful phrases</h3><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
-      <details><summary>Show model text</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details></div></div></div>`).join('');
-    $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; $(`[data-wc="${ta.dataset.w}"]`, el).textContent = n + ' words';
-        const x = K.schreiben.find(x => x.id === ta.dataset.w), ul = $(`[data-chk="${ta.dataset.w}"]`, el);
+      ${x.chk ? `<ul class="wchk" data-chk="${esc(x.id)}">${x.chk.map(c => `<li>${esc(c[3])}</li>`).join('')}</ul>` : ''}
+      <div class="wrow"><span class="note" data-wc="${esc(x.id)}"></span>${(p.w || {})[x.id] ? '<span class="donebadge">done</span>' : ''}<button class="btn ghost sm" data-act="wcopy" data-id="${esc(x.id)}">Copy for correction</button><button class="btn sm" data-act="wdone" data-id="${esc(x.id)}">Done</button></div>
+      <details class="fold"><summary>Useful phrases</summary><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details>
+      <details class="fold"><summary>Model text</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details>
+      <details class="fold"><summary>How to get it corrected</summary><p class="note">The ticks above only check that you covered the task. "Copy for correction" copies the task and your text: paste it into Claude or ChatGPT to get every mistake explained.</p></details></div>`).join('');
+    $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; const x = K.schreiben.find(x => x.id === ta.dataset.w); $(`[data-wc="${ta.dataset.w}"]`, el).textContent = `${n} / ${x ? x.min : ''} words`;
+        const ul = $(`[data-chk="${ta.dataset.w}"]`, el);
         if (x && x.chk && ul) x.chk.forEach((c, i) => { const f = c[1].includes('g') ? c[1] : c[1] + 'g'; const hits = (ta.value.match(new RegExp(c[0], f)) || []).length; ul.children[i].classList.toggle('ok', hits >= c[2]); }); }; upd();
       ta.addEventListener('input', () => { upd(); w.t[ta.dataset.w] = ta.value; save('write-k' + K.n, 1500); }); });
   },
@@ -639,43 +698,44 @@ const VIEWS = {
     const p = await getDoc('prog-k' + K.n); const done = p.s || {};
     el.innerHTML = secHead('sprechen', K) + [...req(K.sprechen), ...optOf(K.sprechen)].map(x => {
       let body = '';
-      if (x.t === 'shadow') body = `<p class="note">${SR ? 'Listen and repeat each sentence straight away. With the mic, your browser checks whether it understands you.' : 'Listen and repeat each sentence straight away.'}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mic</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
-      if (x.t === 'role') body = `<p>${T(x.sit)}</p><div class="roles"><div class="role"><h4>Role A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>Role B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
-        <div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div>
-        <details><summary>Example dialogue</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
-      if (x.t === 'cards') body = `<p>${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><div class="row"><button class="btn gold" data-act="draw" data-x="${esc(x.id)}">Draw a card</button></div>
-        <details><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
-      if (x.t === 'talk') body = `<p>${T(x.sit)}</p><ul>${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul><p class="note">Speak for 1 to 2 minutes. Time yourself with your phone.</p>
-        <details><summary>Example</summary><div class="row"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">Abspielen</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
-      return `${x.opt && x === optOf(K.sprechen)[0] ? '<div id="auss"></div>' + optHead() : ''}<div class="block${x.opt ? ' optblk' : ''}"><h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:14px"><button class="btn" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>`;
+      if (x.t === 'shadow') body = `<p class="sit">Listen and repeat each sentence straight away.${SR ? ' Tap Mic to check if your browser understands you.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mic</button><span class="note" data-res></span>` : ''}</li>`).join('')}</ol>`;
+      if (x.t === 'role') body = `<p class="sit">${T(x.sit)}</p><div class="roles"><div class="role"><h4>A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
+        <details class="fold"><summary>Useful phrases</summary><div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details>
+        <details class="fold"><summary>Example dialogue</summary><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Play</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
+      if (x.t === 'cards') body = `<p class="sit">${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><button class="btn teal" data-act="draw" data-x="${esc(x.id)}">Draw a card</button>
+        <details class="fold"><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
+      if (x.t === 'talk') body = `<p class="sit">${T(x.sit)}</p><ul class="points">${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul><p class="note">Speak for 1 to 2 minutes.</p>
+        <details class="fold"><summary>Example</summary><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Play</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
+      return `${x.opt && x === optOf(K.sprechen)[0] ? '<div id="auss"></div>' + optHead() : ''}<div class="block"><h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:14px"><button class="btn${done[x.id] ? ' ghost' : ''}" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>`;
     }).join('') + (optOf(K.sprechen).length ? '' : '<div id="auss"></div>');
     await VIEWS.aussprache(K, $('#auss'));
   },
 
   async aussprache(K, el) {
     const X = K.aussprache;
-    el.innerHTML = `<div class="block"><p class="kick" style="color:var(--green2)">Pronunciation</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div></div>
-      <div class="pair" style="margin-bottom:22px">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>${g.words.map(w => `<div class="row" style="padding:3px 0">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
-      ${X.tongue ? `<div class="block" style="margin-top:22px"><h3>Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div></div>` : ''}
-      ${exHTML({ id: X.id, title: 'Which sound?', instr: X.instr, items: X.items })}`;
+    el.innerHTML = `<div class="block"><p class="kick">Aussprache</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div>
+      <div class="agrid">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><button class="btn sm ghost" data-act="sayall" data-t="${esc(g.words.join('. '))}" style="margin:4px 0 8px;background:var(--bg)">Play all</button>${g.words.map(w => `<div class="aw">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
+      ${X.tongue ? `<h3 style="margin-top:20px">Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}
+      ${exHTML({ id: X.id, title: 'Which sound?', instr: X.instr, items: X.items })}</div>`;
   },
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = secHead('notizen', K).replace('class="sechead"', 'class="sechead noprint"') + sheetHTML(K) + `<div class="cols noprint"><div class="block"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
-      <textarea id="notes" style="min-height:340px" aria-label="Notes">${esc(nt.text || '')}</textarea></div>
-      <div class="block"><h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
-      <form id="addw" style="display:grid;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)">
-      <input id="nwen" placeholder="English, e.g. wooden spoon" required aria-label="English" style="min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)"><button class="btn">Add word</button></form>
-      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">No words of your own yet.</p>'}</div></div></div>`;
+    el.innerHTML = `<div class="noprint">${secHead('notizen', K)}</div>` + sheetHTML(K) + `<div class="noprint"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
+      <textarea id="notes" style="min-height:300px" aria-label="Notes">${esc(nt.text || '')}</textarea>
+      <h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
+      <form id="addw" class="settings" style="margin-top:0;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German">
+      <input id="nwen" placeholder="English, e.g. wooden spoon" required aria-label="English"><button class="btn">Add word</button></form>
+      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">No words of your own yet.</p>'}</div></div>`;
     $('#notes').addEventListener('input', e => { nt.text = e.target.value; nt.at = Date.now(); save('notes-k' + K.n, 1500); });
     $('#addw').addEventListener('submit', e => { e.preventDefault(); const de = $('#nwde').value.trim(), en = $('#nwen').value.trim(); if (!de || !en) return;
       const v = { id: 'k' + K.n + '-u' + Date.now().toString(36), de, en, g: 'Meine Wörter' }; s.custom.push(v); s.c[v.id] = schedule(null, 2); s.c[v.id].d = ymd(); save('srs-k' + K.n);
       toast('Saved. It is in your review from today.'); VIEWS.notizen(K, el); });
+    return { href: '#k' + K.n, label: 'Back to Kapitel ' + K.n };
   },
 
   async test(K, el) {
-    el.innerHTML = `${secHead('test', K)}${exHTML({ id: K.test.id, title: 'Kapiteltest ' + K.n, items: K.test.items, noen: true })}`;
+    el.innerHTML = `${secHead('test', K)}${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}`;
   }
 };
 function sheetHTML(K) {
@@ -699,16 +759,17 @@ function sheetHTML(K) {
     <section><h3><span class="sn">4</span> Aussprache: ${esc(K.aussprache.title)}</h3><div class="gram">${K.aussprache.html}</div></section>
   </article>`;
 }
-function vItem(v, st, own) {
+function vItem(v, st, own, cls = '') {
   const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
-  return `<div class="vi" data-k="${esc(v.de + ' ' + v.en)}">${sayW(v.de, v.ex)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note vf">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}</div>` : ''}</div><span class="st ${st && st.i >= 7 ? 'k' : ''}">${lvl}</span></div>`;
+  const more = [v.pl ? `Plural: ${esc(v.pl)}` : '', v.f ? esc(v.f) : '', v.ex ? `<i>${T(v.ex)}</i>` : ''].filter(Boolean).join('<br>');
+  return `<div class="vi ${cls}" data-k="${esc(v.de + ' ' + v.en)}" data-act="vopen">${sayW(v.de, v.ex)}<div class="w">${deHTML(v.de)}</div><span class="e">${esc(v.en)}</span><span class="st ${lvl}" title="${lvl}"></span>${more ? `<div class="x">${more}</div>` : ''}</div>`;
 }
 
 /* ---- learning new words ---- */
 async function startLearn(K) {
   const { s } = await cardPool(K.n); const set = await getDoc('settings'); const day = await dayRec();
   const left = Math.max(5, (set.newPer || 15) - (day.n || 0));
-  const pool = coreOf(K).some(v => !s.c[v.id]) ? coreOf(K) : K.vocab;
+  const pool = A.vseg === 'extra' ? K.vocab.filter(v => !isCore(K, v)) : coreOf(K);
   const batch = pool.filter(v => !s.c[v.id]).slice(0, left);
   if (!batch.length) return toast('All words of this chapter are already started.');
   const box = $('#trainer'); let i = 0; const quiz = [];
@@ -762,8 +823,8 @@ async function showReview() {
   setNav('wiederholen'); stopSpeak();
   const set = await getDoc('settings'); const mode = set.rmode || 'tippen';
   const q = shuffle(await dueCards()); const total = q.length; let done = 0, okc = 0;
-  main().innerHTML = `<div class="pagehead"><h1>Review</h1><p>${total} words are due. Words you know well come back less often, hard ones come back soon.</p>
-    <div class="modes" style="margin-top:14px"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type it</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Recognise</button></div></div>
+  main().innerHTML = `<div class="sechead"><h1>Review</h1><p class="sub">${total ? `${total} words are due.` : 'Nothing due right now.'} Words you know well come back less often, hard ones come back soon.</p>
+    <div class="modes"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type it</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Recognise</button></div></div>
     <div id="rv"></div>`;
   const box = $('#rv');
   const finish = () => { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${total ? 'Done for today!' : 'Nothing due.'}</div><p>${total ? `${okc} of ${done} right on the first try.` : 'Learn new words in a chapter under Wortschatz.'}</p><a class="btn" href="#">Back to home</a></div></div>`; updateDueBadge(); };
@@ -802,7 +863,7 @@ async function showReview() {
 /* ---- settings ---- */
 async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
-  main().innerHTML = `<div class="pagehead"><h1>Settings</h1></div><div class="settings"><div class="card"><h2>Studying</h2>
+  main().innerHTML = `<div class="sechead"><h1>Settings</h1></div><div class="settings"><div class="card"><h2>Studying</h2>
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
@@ -815,9 +876,9 @@ async function showSettings() {
       <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
       <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
     <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>.</p></div>
-    <div class="card"><h2>Look</h2><p class="note">Dark, light, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['dark', 'Dark'], ['light', 'Light']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
+    <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
-    <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}.</p>
+    <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
     <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
   const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select, .settings input').forEach(x => x.addEventListener('change', upd));
@@ -863,6 +924,13 @@ document.addEventListener('click', async e => {
   else if (act === 'bdone') { const p = await getDoc('prog-k' + CUR.n); p.bd = p.bd || {}; p.bx = p.bx || {}; p.bd[b.dataset.id] = b.checked; if (b.checked && !p.bx[b.dataset.id]) { p.bx[b.dataset.id] = 1; addXP(15, 'b'); confetti(40); toast('+15 XP. Gut gehört!'); } save('prog-k' + CUR.n); pushBoard(); VIEWS.buch(KAP[CUR.n]); }
   else if (act === 'bdel') { const p = await getDoc('prog-k' + CUR.n); p.ba = (p.ba || []).filter(x => x.id !== b.dataset.id); save('prog-k' + CUR.n); VIEWS.buch(KAP[CUR.n]); }
   else if (act === 'check') checkSet(b.closest('.ex'));
+  else if (act === 'qcheck') qCheck(b.closest('.ex'));
+  else if (act === 'qnext') qNext(b.closest('.ex'));
+  else if (act === 'qgo') { const sec = b.closest('.ex'); if (!sec.classList.contains('fin')) setQ(sec, +b.dataset.i, true); }
+  else if (act === 'showall') { const sec = b.closest('.ex'); sec.classList.toggle('all'); b.textContent = sec.classList.contains('all') ? 'Hide answers' : 'See all answers'; }
+  else if (act === 'tog') { const t = $(`[data-tog="${b.dataset.t}"]`); if (t) { t.hidden = !t.hidden; b.classList.toggle('on', !t.hidden); } }
+  else if (act === 'vseg') { A.vseg = b.dataset.v; VIEWS.woerter(K, $('#sec')); }
+  else if (act === 'vopen') { if (!e.target.closest('.say')) b.classList.toggle('open'); }
   else if (act === 'reset') resetSet(b.closest('.ex'));
   else if (act === 'finclose') { const m = $('.finmodal'); if (m) m.remove(); }
   else if (act === 'help') { $('#helpbox').hidden ? openHelp() : ($('#helpbox').hidden = true); }
@@ -912,13 +980,13 @@ async function route() {
   if (!A.uid) return;
   stopSpeak(); $('#umlauts').hidden = true; main().style.removeProperty('--c');
   const h = decodeURIComponent(location.hash.slice(1));
-  const m = /^k(\d+)(?:-([a-z]+))?$/.exec(h);
-  if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) ? m[2] : 'ueberblick');
+  const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
+  if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
+  else if (h === 'fortschritt') { CUR = { n: 0, sec: '' }; await showProgress(); }
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
-  else if (h === 'kapitel') { CUR = { n: 0, sec: '' }; await showChapters(); }
+
   else { CUR = { n: 0, sec: '' }; await showHome(); }
-  renderSide();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
@@ -935,7 +1003,7 @@ async function afterLogin() {
       s.name = A.name; save('settings', 0);
     } else { s.name = A.name; save('settings', 0); }
   }
-  $('#meName').textContent = A.name; updateLevel(); $('#av').textContent = (A.name || '?')[0];
+  updateLevel();
   if (A.mode === 'cloud') {
     setSync('synced');
     A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
@@ -968,10 +1036,10 @@ const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
 const mailOf = u => u + '@deutsch-a2.app';
 function showCloudLogin() {
   document.body.classList.add('out');
-  main().innerHTML = `<div class="login"><div class="band"><h1>A2 zu zweit</h1><p>Two learners, twelve stations. Log in and pick up where you left off.</p><div class="dots" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div>
+  main().innerHTML = `<div class="login"><div class="band"><span class="logo">A2</span><h1>A2 zu zweit</h1><p>Two learners, twelve chapters. Log in and pick up where you left off.</p></div>
     <form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
     <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
-    <p class="err" id="lerr" role="alert"></p><button class="btn gold">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div>`;
+    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div>`;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); $('#lerr').textContent = '';
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
@@ -990,7 +1058,7 @@ function showCloudLogin() {
 }
 applyEN();
 const toggleEN = () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'German only'); };
-$('#enBtn').addEventListener('click', toggleEN); $('#enBtn2').addEventListener('click', toggleEN);
+$('#enBtn').addEventListener('click', toggleEN);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 window.addEventListener('online', () => { setSync('online'); flushAll(); });
 window.addEventListener('offline', () => setSync('offline: will sync later'));
