@@ -55,7 +55,7 @@ const ART = {
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {
   woerter: ['Wortschatz', 'Small portions. Each word comes back just before you would forget it.'],
-  grammatik: ['Grammatik', 'Short rule first, then practise. One topic at a time.'],
+  grammatik: ['Grammatik', 'Watch the short video, read the rule, then practise. One topic at a time.'],
   hoeren: ['Hören', 'Listen first, then answer. Open the transcript only at the end.'],
   lesen: ['Lesen', 'Read once without a dictionary, then answer.'],
   schreiben: ['Schreiben', 'Write one short text, then get it corrected.'],
@@ -294,7 +294,7 @@ function MINS(K) {
   const sp = { shadow: 6, role: 10, cards: 8, talk: 8 };
   const m = {
     woerter: Math.round(coreOf(K).length * 0.7),
-    grammatik: K.grammar.reduce((a, g) => a + 5 + Math.round(g.items.length * 0.6), 0),
+    grammatik: K.grammar.reduce((a, g) => a + (g.vid ? g.vid.min : 5) + Math.round(g.items.length * 0.6), 0),
     hoeren: req(K.hoeren).length * 9 + 5,
     lesen: req(K.lesen).length * 9,
     schreiben: req(K.schreiben).length * 15,
@@ -588,6 +588,12 @@ function finishModal(n) {
 async function refreshTabs() {
   if (!CUR.n) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr);
 }
+const VCH = 'Learn German';
+async function watchHTML(K, g) {
+  const p = await getDoc('prog-k' + K.n), seen = (p.vw || {})[g.id];
+  return `<div class="watch${seen ? ' seen' : ''}" id="watch"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
+    <div class="wmeta"><b>${seen ? 'Watched ✓' : 'Watch this first'}</b><small>${esc(g.vid.t)} · ${VCH} on YouTube</small></div></div>`;
+}
 const blockStart = (x, list) => x.opt && x === optOf(list)[0] ? optHead() : '';
 
 const VIEWS = {
@@ -626,15 +632,16 @@ const VIEWS = {
   async grammatik(K, el, sub) {
     const i = sub ? +sub - 1 : -1, g = K.grammar[i];
     if (!g) {
-      el.innerHTML = secHead('grammatik', K) + `<div class="list">${K.grammar.map((g, i) => `<a class="lrow" href="#k${K.n}-grammatik/${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      el.innerHTML = secHead('grammatik', K) + `<div class="list">${K.grammar.map((g, i) => `<a class="lrow" href="#k${K.n}-grammatik/${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
       return { href: `#k${K.n}-grammatik/1`, label: 'Start with topic 1' };
     }
     const tmp = document.createElement('div'); tmp.innerHTML = g.html; const tabs = $$('table', tmp).map(t => t.outerHTML).join('');
     el.innerHTML = `<a class="back" href="#k${K.n}-grammatik">${ic('back')} Grammatik · ${i + 1} of ${K.grammar.length}</a>
     <h1>${esc(g.title)}</h1>
-    ${g.easy ? `<p class="simple">${g.easy}</p>` : ''}
+    ${g.vid ? await watchHTML(K, g) : ''}
+    ${g.easy ? `<p class="kick" style="margin-top:22px">${g.vid ? 'Then, simply put' : 'Simply put'}</p><p class="simple" style="margin-top:0">${g.easy}</p>` : ''}
     ${tabs ? `<div class="gram gt">${tabs}</div>` : ''}
-    <div class="chips"><button class="chip" data-act="tog" data-t="rule">Full rule</button>${g.a1 ? '<button class="chip" data-act="tog" data-t="a1">A1 refresher</button>' : ''}${g.vids ? `<button class="chip" data-act="tog" data-t="vid">${ic('play')} Video</button>` : ''}</div>
+    <div class="chips"><button class="chip" data-act="tog" data-t="rule">Full rule</button>${g.a1 ? '<button class="chip" data-act="tog" data-t="a1">A1 refresher</button>' : ''}${g.vids ? `<button class="chip" data-act="tog" data-t="vid">${ic('play')} ${g.vid ? 'More videos' : 'Video'}</button>` : ''}</div>
     <div class="tog" data-tog="rule" hidden><div class="gram">${g.html}</div></div>
     ${g.a1 ? `<div class="tog" data-tog="a1" hidden><p class="kick">A1 Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}
     ${g.vids ? `<div class="tog" data-tog="vid" hidden><div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>More videos on this topic</b><small>YouTube search</small></span></a></div></div>` : ''}
@@ -875,7 +882,7 @@ async function showSettings() {
       <li><b>Mac:</b> System Settings › Accessibility › Spoken Content › System voice › Manage Voices › German › Anna (Premium).</li>
       <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
       <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
-    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>.</p></div>
+    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). Grammar videos are by the free YouTube course "Learn German" (A1 to B1), played from YouTube. These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>.</p></div>
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
@@ -928,6 +935,15 @@ document.addEventListener('click', async e => {
   else if (act === 'qnext') qNext(b.closest('.ex'));
   else if (act === 'qgo') { const sec = b.closest('.ex'); if (!sec.classList.contains('fin')) setQ(sec, +b.dataset.i, true); }
   else if (act === 'showall') { const sec = b.closest('.ex'); sec.classList.toggle('all'); b.textContent = sec.classList.contains('all') ? 'Hide answers' : 'See all answers'; }
+  else if (act === 'vplay') {
+    const w = b.closest('.watch'); const fr = document.createElement('iframe');
+    fr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1&rel=0&playsinline=1`;
+    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true; fr.title = 'Grammar video'; fr.className = 'vframe';
+    b.replaceWith(fr);
+    const p = await getDoc('prog-k' + CUR.n); p.vw = p.vw || {};
+    if (!p.vw[b.dataset.g]) { p.vw[b.dataset.g] = 1; save('prog-k' + CUR.n); addXP(5); toast('+5 XP for watching. Then do the questions below!'); }
+    w.classList.add('seen'); $('.wmeta b', w).textContent = 'Watched ✓';
+  }
   else if (act === 'tog') { const t = $(`[data-tog="${b.dataset.t}"]`); if (t) { t.hidden = !t.hidden; b.classList.toggle('on', !t.hidden); } }
   else if (act === 'vseg') { A.vseg = b.dataset.v; VIEWS.woerter(K, $('#sec')); }
   else if (act === 'vopen') { if (!e.target.closest('.say')) b.classList.toggle('open'); }

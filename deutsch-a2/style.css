@@ -477,3 +477,15 @@ body.en .kcard .wd .tr{font-size:.55em}
 :root{--tealb:light-dark(#0e8a7e,#16867b)}
 .cont,.btn.teal,.btn.gold,.logo,.kcard,.lrow.cur .num,.srow.cur .chk,.bico,.sheet .sn,.badge,.stn.fin span,.mate .chips span.on{background:var(--tealb)}
 .srow.cur .chk{border-color:var(--tealb)}
+
+/* video first */
+.watch{margin:18px 0 4px}
+.vthumb,.vframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:20px;background:#111 center/cover no-repeat;position:relative;cursor:pointer;overflow:hidden}
+.vthumb::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
+.vthumb .pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fff;color:#15181c;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.vthumb .pbtn .ic{width:26px;height:26px;fill:currentColor;margin-left:4px}
+.vthumb .vdur{position:absolute;right:12px;bottom:10px;z-index:1;color:#fff;font-weight:600;font-size:13px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:8px}
+.vthumb:hover .pbtn{transform:translate(-50%,-50%) scale(1.06)}
+.wmeta{display:grid;line-height:1.35;margin-top:10px}
+.wmeta b{font-size:16px}.wmeta small{color:var(--mute);font-size:13.5px}
+.watch.seen .wmeta b{color:var(--ok)}
