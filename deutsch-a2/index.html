@@ -54,6 +54,14 @@
   <button data-ch="ä">ä</button><button data-ch="ö">ö</button><button data-ch="ü">ü</button><button data-ch="ß">ß</button><button data-ch="Ä">Ä</button><button data-ch="Ö">Ö</button><button data-ch="Ü">Ü</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="helpfab" id="helpfab" data-act="help" aria-label="Quick help: look up a word or ask a question" hidden>?</button>
+<div class="helpbox" id="helpbox" role="dialog" aria-label="Quick help" hidden>
+  <div class="hb-head"><b>Quick help</b><button class="bx" data-act="helpx" aria-label="Close">×</button></div>
+  <input id="hq" type="search" placeholder="A word (German or English) or a question" autocomplete="off" aria-label="Your word or question">
+  <div id="hres" class="hres"></div>
+  <p class="note">Not found or a bigger question? Ask an AI with your own free account. Your question opens there already typed in.</p>
+  <div class="hb-act"><button class="btn sm" data-act="ask" data-to="chatgpt">Ask ChatGPT</button><button class="btn sm" data-act="ask" data-to="claude">Ask Claude</button><button class="btn sm ghost" data-act="ask" data-to="dict">Dictionary</button></div>
+</div>
 <script src="firebase-config.js"></script>
 <script src="chapters/k01.js"></script>
 <script src="chapters/k02.js"></script>

@@ -579,7 +579,7 @@ const VIEWS = {
   },
 
   async grammatik(K, el) {
-    el.innerHTML = secHead('grammatik', K) + K.grammar.map((g, i) => `<details class="gsec" id="${esc(g.id)}" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><h3>${esc(g.title)}</h3><span class="best" data-best="${esc(g.id)}"></span><svg class="ic chev" viewBox="0 0 24 24">${IC.chev}</svg></summary><div class="gbody">${g.a1 ? `<details class="a1box"><summary><span class="a1tag">A1</span> Wiederholung: ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : ''}<div class="gram">${g.html}</div>${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></details>`).join('');
+    el.innerHTML = secHead('grammatik', K) + K.grammar.map((g, i) => `<details class="gsec" id="${esc(g.id)}" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><h3>${esc(g.title)}</h3><span class="best" data-best="${esc(g.id)}"></span><svg class="ic chev" viewBox="0 0 24 24">${IC.chev}</svg></summary><div class="gbody">${g.easy ? `<div class="easy"><p class="kick">Simply put</p><p>${g.easy}</p>${g.vids ? `<div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>More videos on this topic</b><small>YouTube search</small></span></a></div>` : ''}</div>` : ''}${g.a1 ? `<details class="a1box"><summary><span class="a1tag">A1</span> Wiederholung: ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : ''}<div class="gram">${g.html}</div>${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></details>`).join('');
   },
 
   async hoeren(K, el) {
@@ -691,7 +691,7 @@ function sheetHTML(K) {
     </section>
     ${extra.length ? `<section class="xw"><h4>Extra-Wörter (optional)</h4><p>${extra.map(v => `${deHTML(v.de)} <span class="note">${esc(v.en)}</span>`).join(' · ')}</p></section>` : ''}
     <section><h3><span class="sn">2</span> Grammatik</h3>
-      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4>${g.a1 ? `<div class="a1print"><p class="kick">A1-Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}<div class="gram">${g.html}</div></div>`).join('')}
+      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4>${g.easy ? `<p class="easyp"><b>Simply put:</b> ${g.easy}</p>` : ''}${g.a1 ? `<div class="a1print"><p class="kick">A1-Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}<div class="gram">${g.html}</div></div>`).join('')}
     </section>
     <section><h3><span class="sn">3</span> Wichtige Sätze</h3>
       <table class="vt ph">${ph.map(t => `<tr><td class="de">${esc(t)}</td><td class="en">${esc(en(t))}</td></tr>`).join('')}</table>
@@ -823,6 +823,30 @@ async function showSettings() {
   $$('.settings select, .settings input').forEach(x => x.addEventListener('change', upd));
 }
 
+/* ---------------- quick help (free: local word list + hand-off to ChatGPT / Claude / dictionary) ---------------- */
+const allVocab = () => Object.keys(KAP).flatMap(n => KAP[n].vocab.map(v => ({ ...v, n: +n })));
+const fold2 = x => fold(String(x)).replace(/^(der|die|das|to|sich)\s+/, '').trim();
+function helpSearch(q) {
+  const box = $('#hres'); const f = fold2(q); if (f.length < 2) { box.innerHTML = ''; return; }
+  const hits = allVocab().map(v => { const de = fold2(v.de), en = fold(v.en); const sc = de === f ? 0 : de.startsWith(f) ? 1 : en.split(/[,;()\/ ]+/).includes(f) ? 1 : de.includes(f) ? 2 : en.includes(f) ? 3 : 9; return [sc, v]; })
+    .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
+  box.innerHTML = hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de, v.ex)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}<span class="note"> · Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
+    : '<p class="note">Not in your chapter words yet.</p>';
+}
+function openHelp() {
+  const sel = String(getSelection ? getSelection() : '').trim().slice(0, 200);
+  const b = $('#helpbox'); b.hidden = false; const q = $('#hq'); if (sel) q.value = sel; helpSearch(q.value); q.focus(); q.select();
+}
+function askOut(to) {
+  const q = $('#hq').value.trim(); if (!q) { toast('Type a word or question first.'); $('#hq').focus(); return; }
+  if (to === 'dict') return open('https://www.dict.cc/?s=' + encodeURIComponent(q), '_blank', 'noopener');
+  const where = CUR.n ? `, Netzwerk A2 Kapitel ${CUR.n}` : '';
+  const prompt = `I am learning German at A2 level${where}. Answer briefly and simply in English, with 2 short German example sentences. My question: ${q}`;
+  open((to === 'claude' ? 'https://claude.ai/new?q=' : 'https://chatgpt.com/?q=') + encodeURIComponent(prompt), '_blank', 'noopener');
+}
+document.addEventListener('input', e => { if (e.target.id === 'hq') helpSearch(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#helpbox').hidden) $('#helpbox').hidden = true; });
+
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -841,6 +865,9 @@ document.addEventListener('click', async e => {
   else if (act === 'check') checkSet(b.closest('.ex'));
   else if (act === 'reset') resetSet(b.closest('.ex'));
   else if (act === 'finclose') { const m = $('.finmodal'); if (m) m.remove(); }
+  else if (act === 'help') { $('#helpbox').hidden ? openHelp() : ($('#helpbox').hidden = true); }
+  else if (act === 'helpx') $('#helpbox').hidden = true;
+  else if (act === 'ask') askOut(b.dataset.to);
   else if (act === 'qen') { b.closest('li').classList.toggle('showtr'); b.classList.toggle('on'); }
   else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); saveDraft(b.closest('section.ex')); }
   else if (act === 'can') { const p = await getDoc('prog-k' + CUR.n); p.can = p.can || {}; p.can[b.dataset.i] = b.checked; save('prog-k' + CUR.n); }
@@ -898,7 +925,7 @@ addEventListener('hashchange', route);
 
 /* ---------------- login ---------------- */
 async function afterLogin() {
-  document.body.classList.remove('out');
+  document.body.classList.remove('out'); $('#helpfab').hidden = false;
   const s = await getDoc('settings'); TTS.rate = s.rate || 1;
   if (A.mode === 'cloud') {
     if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
