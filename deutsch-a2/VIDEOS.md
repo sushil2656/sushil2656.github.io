@@ -35,3 +35,7 @@ Lesson URL = https://learngerman.dw.com/en/<slug>/l-<id> (slugs in VIDEOS histor
 ## Book audio (no computer voice for Hören, Sushil 16 Dec)
 Hören sets carry buch:{b,t,note} and own questions written from Klett's free official transcripts (read in the browser pane: fetch PDF, inflate streams with DecompressionStream, parse TJ text; no remote scripts).
 K3 KB: 1.22-1.23 (2a Umfrage online), 1.24-1.27 (4b), 1.28 (4c), 1.29-1.32 (5a/b Gerät am wichtigsten), 1.33 (6a), 1.34 (6b), 1.35 (9b Interview Fotograf), 1.36 (Gut gesagt). K3 AB: 1.16 (2b), 1.17 (2c), 1.18 (6a), 1.19 (7a Internet Umfrage), 1.20-1.23 (12 Filme), Plattform 1 Hören Teil 1: 1.24-1.29.
+K4 KB: 1.37-1.39 (1b, 3 Gespräche), 1.40-1.41 (8a Björn Kiel), 1.42 Gut gesagt, 1.43-1.45 (9a-c Aussprache), 1.46 (10 Lied, no lyrics). K4 AB: 1.30-1.33 (3b Nachrichten), 1.34 (8c), 1.35 (9), 1.36-1.37 (R1).
+K5 KB: 1.47 (1b), 1.48 (3a/b), 1.49 (3d Schalter), 1.50 (5b), 1.51-1.52 (10 Aussprache), 1.53 Gut gesagt, 1.54-1.55 (12a). K5 AB: 1.38-1.39 (1a), 1.40 (7b), 1.41 (10), 1.42-1.43 (12b), 1.44 (R1).
+K6 KB: 1.56-1.61 (1c), 1.62 (2), 1.63 Gut gesagt, 1.64 (9a), 1.65 (13d/e Interview), 1.66-1.69 Plattform 2. K6 AB: 1.45-1.46 (2), 1.47-1.49 (3), 1.50 (7a), 1.51 (8a), 1.52 (9a), 1.53 (12a), 1.54 (13b), 1.55 (P2 2a), 1.56-1.61 (P2 3).
+Grammar videos K4-K6: K4 wenn TrYNDG5ipvc, Adj. Nom/Akk xxQf741CH-k, Dativ OXuWyGG6-Rg; K5 Adj. ein 60FII1256-s, ohne/mit HLBQveKnADU, werden 9TgTYAeKnP0; K6 indirekte Fragen Rl1f9qLfob4, Weg JsH6DAh0Pqw.

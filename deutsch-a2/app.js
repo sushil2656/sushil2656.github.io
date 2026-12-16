@@ -74,6 +74,13 @@ const ART = {
   <g transform="translate(300 128)"><rect x="0" y="14" width="72" height="54" rx="6" fill="#9a6b44"/><path d="M24 14v-8h24v8" fill="none" stroke="#6f4a2c" stroke-width="5"/><rect x="0" y="34" width="72" height="5" fill="#6f4a2c"/><rect x="31" y="30" width="10" height="12" rx="2" fill="#f2c14e"/></g>
   <g transform="translate(70 34)"><rect width="110" height="44" rx="6" fill="#151b22"/><text x="12" y="29" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#f2c14e">9:37</text><text x="62" y="29" font-family="Inter, sans-serif" font-size="13" fill="#e9eef0">Gl. 5</text></g>
   </svg>`,
+  6: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e5546"/><stop offset="1" stop-color="#244538"/></linearGradient></defs>
+  <rect width="400" height="260" fill="url(#a6)"/><circle cx="330" cy="46" r="26" fill="#f2c14e" opacity=".9"/><path d="M0 170q100-40 200 0t200 0v90H0z" fill="#1f3b30"/>
+  <path d="M-10 250C60 200 120 210 170 170S280 110 410 120" fill="none" stroke="#e9eef0" stroke-width="18" stroke-linecap="round" opacity=".9"/><path d="M-10 250C60 200 120 210 170 170S280 110 410 120" fill="none" stroke="#2c5a6e" stroke-width="2" stroke-dasharray="10 10"/>
+  <g transform="translate(150 150)"><circle cx="0" cy="40" r="22" fill="none" stroke="#151b22" stroke-width="6"/><circle cx="70" cy="40" r="22" fill="none" stroke="#151b22" stroke-width="6"/><path d="M0 40l22-36h40l8 36M22 4l14 36h34M54 4l-6-12h-12M62 4l8-14" fill="none" stroke="#d9453b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="40" r="5" fill="#151b22"/></g>
+  <g transform="translate(40 40)"><rect width="16" height="70" rx="3" fill="#151b22"/><circle cx="8" cy="14" r="6" fill="#d9453b"/><circle cx="8" cy="34" r="6" fill="#f2c14e" opacity=".35"/><circle cx="8" cy="54" r="6" fill="#2fb3a5" opacity=".35"/><rect x="6" y="70" width="4" height="60" fill="#151b22"/></g>
+  <g transform="translate(270 54)"><rect width="88" height="40" rx="6" fill="#f6f2e8"/><path d="M12 20h50M50 10l14 10-14 10" fill="none" stroke="#2c5a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="40" width="6" height="40" fill="#e9eef0"/></g>
+  </svg>`,
 };
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {

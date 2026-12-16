@@ -512,3 +512,4 @@ body.en .quiet .qen{min-height:30px;padding:0 10px}
 .script.dlg p{margin:6px 0}
 .block .watch{margin:8px 0 14px}
 .dwl{margin:-6px 0 18px;font-size:14px}.dwl a{display:inline-flex;align-items:center;gap:4px;padding:8px 0;color:var(--teal);font-weight:600;text-decoration:none}.dwl svg{width:14px;height:14px}
+.nextbar .btn{white-space:normal;text-align:center;line-height:1.3;padding-top:12px;padding-bottom:12px}
