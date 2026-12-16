@@ -402,3 +402,9 @@ window.KAP[1].buch = [
 window.KAP[1].core = ['k1-011','k1-012','k1-013','k1-014','k1-015','k1-016','k1-017','k1-020','k1-025','k1-026','k1-027','k1-028','k1-030','k1-031','k1-032',
   'k1-033','k1-034','k1-037','k1-041','k1-045','k1-046','k1-047','k1-048','k1-049','k1-052','k1-053','k1-054','k1-055','k1-056','k1-057','k1-058','k1-059','k1-060','k1-064',
   'k1-066','k1-067','k1-068','k1-069','k1-070'];
+
+/* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
+window.KAP[1].dw = [
+  { id: 'G9QmyF9kswg', t: 'Nicos Weg A2, Folge 34: Die Karte, bitte!', l: 'https://learngerman.dw.com/en/die-karte-bitte/l-38211417' },
+  { id: '0AcRBW-jZd8', t: 'Nicos Weg A2, Folge 35: Was darf es sein?', l: 'https://learngerman.dw.com/en/was-darf-es-sein/l-38217319' }
+];

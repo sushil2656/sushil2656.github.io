@@ -511,3 +511,4 @@ body.en .quiet .qen{min-height:30px;padding:0 10px}
 .script.dlg{background:var(--soft);border-radius:16px;padding:12px 16px;margin:8px 0 14px}
 .script.dlg p{margin:6px 0}
 .block .watch{margin:8px 0 14px}
+.dwl{margin:-6px 0 18px;font-size:14px}.dwl a{display:inline-flex;align-items:center;gap:4px;padding:8px 0;color:var(--teal);font-weight:600;text-decoration:none}.dwl svg{width:14px;height:14px}

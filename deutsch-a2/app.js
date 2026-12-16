@@ -50,7 +50,14 @@ const ART = {
   <rect x="0" y="196" width="400" height="64" fill="#9a6b44"/><rect x="0" y="196" width="400" height="6" fill="#c99a6e"/>
   <rect x="70" y="170" width="150" height="28" rx="4" fill="#c0362c"/><rect x="80" y="146" width="132" height="26" rx="4" fill="#f2c14e"/><rect x="62" y="124" width="140" height="24" rx="4" fill="#f6f2e8"/><path d="M70 180h134M88 156h112M70 134h122" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
   <path d="M290 196c-26 0-34-26-28-44 5-15 18-18 28-12 10-6 23-3 28 12 6 18-2 44-28 44z" fill="#d9453b"/><path d="M290 142c0-10 4-16 10-20" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M296 128c8-6 18-4 22 0-6 6-16 6-22 0z" fill="#79b86b"/>
-  <g transform="translate(-60 6) rotate(-24 350 170)"><rect x="300" y="166" width="96" height="12" rx="2" fill="#f2c14e"/><path d="M396 166l16 6-16 6z" fill="#e8d4b0"/><rect x="300" y="166" width="12" height="12" fill="#e99a9a"/></g></svg>`
+  <g transform="translate(-60 6) rotate(-24 350 170)"><rect x="300" y="166" width="96" height="12" rx="2" fill="#f2c14e"/><path d="M396 166l16 6-16 6z" fill="#e8d4b0"/><rect x="300" y="166" width="12" height="12" fill="#e99a9a"/></g></svg>`,
+  3: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5e4f"/><stop offset="1" stop-color="#21463a"/></linearGradient></defs>
+  <rect width="400" height="260" fill="url(#a3)"/><circle cx="60" cy="40" r="80" fill="#fff" opacity=".06"/><rect x="0" y="196" width="400" height="64" fill="#1b3a30"/>
+  <rect x="86" y="70" width="170" height="108" rx="8" fill="#e9eef0"/><rect x="94" y="78" width="154" height="92" rx="3" fill="#123b4a"/><path d="M70 178h202l-12 14H82z" fill="#c9d2d6"/>
+  <path d="M150 104l34 20-34 20z" fill="#f2c14e"/><rect x="104" y="156" width="134" height="4" rx="2" fill="#2fb3a5" opacity=".5"/><rect x="104" y="156" width="70" height="4" rx="2" fill="#2fb3a5"/>
+  <rect x="282" y="92" width="52" height="96" rx="9" fill="#151b22"/><rect x="287" y="100" width="42" height="76" rx="3" fill="#f6f2e8"/><rect x="292" y="108" width="24" height="7" rx="3" fill="#2fb3a5"/><rect x="300" y="121" width="24" height="7" rx="3" fill="#d9453b" opacity=".85"/><rect x="292" y="134" width="20" height="7" rx="3" fill="#2fb3a5"/><circle cx="308" cy="182" r="2.5" fill="#566"/>
+  <g transform="translate(300 40) rotate(-12)"><rect width="70" height="44" rx="4" fill="#151b22"/><rect y="-12" width="70" height="12" fill="#f6f2e8"/><path d="M8-12l10 12M26-12l10 12M44-12l10 12" stroke="#151b22" stroke-width="6"/><circle cx="35" cy="24" r="9" fill="none" stroke="#f2c14e" stroke-width="3"/></g>
+  <path d="M30 120c8-10 22-10 30 0M38 128c4-5 10-5 14 0" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="136" r="4" fill="#f2c14e"/></svg>`
 };
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {
@@ -664,6 +671,8 @@ const VIEWS = {
     el.innerHTML = secHead('hoeren', K) + `<details class="buchd" id="buchd"><summary><span class="bico">${ic('head')}</span><span class="t"><b>Buch-Audio: all tracks</b><small id="buchsum">Tracks from your Netzwerk book audio</small></span></summary><div id="buch"></div></details>` +
       await all(req(K.hoeren)) +
       `<div class="block"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
+      (K.dw && K.dw.length ? `<div class="block"><h2>Echte Stimmen: Nicos Weg</h2><p class="sit">Extra, free: short DW episodes with real actors, about 2 minutes each. Watch once without subtitles, then once with German subtitles (CC button). DW also has free exercises and the transcript.</p>` +
+        (await Promise.all(K.dw.map(async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>`))).join('') + '</div>' : '') +
       await all(optOf(K.hoeren));
     await VIEWS.buch(K);
   },

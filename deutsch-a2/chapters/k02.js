@@ -372,3 +372,9 @@ window.KAP[2].buch = [
 window.KAP[2].core = ['k2-001','k2-002','k2-005','k2-006','k2-007','k2-008','k2-009','k2-016','k2-017','k2-018','k2-024','k2-025','k2-026','k2-027','k2-030',
   'k2-031','k2-032','k2-034','k2-042','k2-043','k2-044','k2-045','k2-046','k2-051','k2-052','k2-053','k2-054','k2-055','k2-056','k2-057','k2-058',
   'k2-064','k2-065','k2-066','k2-067','k2-068','k2-069'];
+
+/* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
+window.KAP[2].dw = [
+  { id: 'JmjnyhFLXKg', t: 'Nicos Weg A2, Folge 13: Wohngemeinschaft', l: 'https://learngerman.dw.com/en/wohngemeinschaft/l-38162937' },
+  { id: '67zwrRg1ojs', t: 'Nicos Weg A2, Folge 48: Damals', l: 'https://learngerman.dw.com/en/damals/l-38214756' }
+];

@@ -22,3 +22,16 @@ Used so far: k1-g1 -rU7DBOPGXg (A1 L35, revised), k1-g2 _hO3rtPz1x0, k1-g3 WGMXa
 
 Backup with English explanations: lingoni GERMAN (level-tagged, 5 to 12 min), shown under "More videos".
 To find more: in the browser pane, fetch https://www.youtube.com/@LearnGermanOriginal/search?query=... from a youtube.com page and read ytInitialData. NEVER play videos there: the pane runs on Sushil's computer, with sound.
+
+## Hören extra: DW "Nicos Weg" A2 (real actors, ~2 min, embeddable; K.dw in chapter data)
+Playlist PLs7zUO7VPyJ7YxTq_g2Rcl3Jthd5bpTdY. Each YouTube description links the DW lesson (exercises + transcript).
+K1: 34 G9QmyF9kswg l-38211417 · 35 0AcRBW-jZd8 l-38217319 | K2: 13 JmjnyhFLXKg l-38162937 · 48 67zwrRg1ojs l-38214756
+K3: 29 YMUUh71lMb0 l-38165451 · 30 xuVnMMMztx0 l-38162325 · (66 ybXqenCs6IA l-38263639 Film)
+K4: 57 3E5-72iBE-g l-38263408 · 59 ucwxX2lkbVM l-38263473 · 61 f2H3Nn06sZw l-38260975
+K5: 49 ykG8dVplZ_g l-38215363 · 51 906tHgfvtm0 l-38228687 · 19 iU7swr8-hk0 l-38211137 (Bahn)
+K6: 17 rTgkeG4IJJw l-38217733 · 20 qqxSuoX0gzw l-38214793 · 54 T3CrZNcK51w l-38232941
+Lesson URL = https://learngerman.dw.com/en/<slug>/l-<id> (slugs in VIDEOS history / YouTube description).
+
+## Book audio (no computer voice for Hören, Sushil 16 Dec)
+Hören sets carry buch:{b,t,note} and own questions written from Klett's free official transcripts (read in the browser pane: fetch PDF, inflate streams with DecompressionStream, parse TJ text; no remote scripts).
+K3 KB: 1.22-1.23 (2a Umfrage online), 1.24-1.27 (4b), 1.28 (4c), 1.29-1.32 (5a/b Gerät am wichtigsten), 1.33 (6a), 1.34 (6b), 1.35 (9b Interview Fotograf), 1.36 (Gut gesagt). K3 AB: 1.16 (2b), 1.17 (2c), 1.18 (6a), 1.19 (7a Internet Umfrage), 1.20-1.23 (12 Filme), Plattform 1 Hören Teil 1: 1.24-1.29.
