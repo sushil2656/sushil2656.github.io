@@ -489,3 +489,19 @@ body.en .kcard .wd .tr{font-size:.55em}
 .wmeta{display:grid;line-height:1.35;margin-top:10px}
 .wmeta b{font-size:16px}.wmeta small{color:var(--mute);font-size:13.5px}
 .watch.seen .wmeta b{color:var(--ok)}
+
+/* round 1 fixes: help in the top bar, toast above the umlaut bar, bigger small targets */
+.hbtn{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:700 16px/1 var(--head);cursor:pointer;flex:none}
+.hbtn:hover{color:var(--ink);border-color:var(--mute)}
+.tnav{margin-left:auto}.tnav+.hbtn{margin-left:0}
+.enpill{margin-left:0}
+.top{gap:10px}
+.helpbox{top:calc(64px + env(safe-area-inset-top));bottom:auto;right:max(12px,calc((100vw - 760px)/2))}
+@media (max-width:820px){.helpbox{bottom:auto;right:12px}.tnav+.hbtn{margin-left:auto}}
+.umlauts:not([hidden]) ~ .toast{bottom:84px}
+@media (max-width:820px){.umlauts:not([hidden]) ~ .toast{bottom:calc(146px + env(safe-area-inset-bottom))}}
+.h2row a{padding:10px 0}
+body.en .quiet .qen{min-height:30px;padding:0 10px}
+.fc .row .btn.ghost{background:var(--bg)}
+.umlauts:not([hidden]) ~ .helpbox,.helpbox{bottom:auto!important}
+.note a{display:inline-block;padding:8px 2px;margin:-8px 0}

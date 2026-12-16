@@ -29,6 +29,7 @@
   <a href="#fortschritt" data-nav="fortschritt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
   <a href="#einstellungen" data-nav="einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></a>
 </nav>
+  <button class="hbtn" id="helpBtn" data-act="help" aria-label="Quick help: look up a word or ask a question" title="Quick help">?</button>
   <button class="enpill" id="enBtn" aria-pressed="true" aria-label="English help">EN</button>
   <span id="sync" hidden></span>
 </header>
@@ -43,7 +44,6 @@
   <button data-ch="ä">ä</button><button data-ch="ö">ö</button><button data-ch="ü">ü</button><button data-ch="ß">ß</button><button data-ch="Ä">Ä</button><button data-ch="Ö">Ö</button><button data-ch="Ü">Ü</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="helpfab" id="helpfab" data-act="help" aria-label="Quick help: look up a word or ask a question" hidden>?</button>
 <div class="helpbox" id="helpbox" role="dialog" aria-label="Quick help" hidden>
   <div class="hb-head"><b>Quick help</b><button class="bx" data-act="helpx" aria-label="Close">×</button></div>
   <input id="hq" type="search" placeholder="A word (German or English) or a question" autocomplete="off" aria-label="Your word or question">

@@ -10,4 +10,6 @@ window.FIREBASE_CONFIG = {
 };
 window.A2_PEOPLE = ['Sushil', 'Jenisha'];
 /* login usernames → display names */
-window.A2_USERS = { sushil1: 'Sushil', jenisha1: 'Jenisha' };
+window.A2_USERS = { sushil1: 'Sushil', jenisha1: 'Jenisha', teacher1: 'Teacher' };
+/* guest logins: own empty progress, never on the shared board, never see the board */
+window.A2_GUESTS = ['Teacher'];

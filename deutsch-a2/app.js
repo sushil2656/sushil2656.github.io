@@ -78,6 +78,8 @@ const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return new Da
 const A = { mode: 'local', fb: null, fs: null, uid: null, name: '', cache: {}, pend: {}, unsure: {}, tm: {}, busy: {}, again: {}, dirty: {}, board: [], sets: {} };
 const CFG = window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey ? window.FIREBASE_CONFIG : null;
 const PEOPLE = (window.A2_PEOPLE || ['Sushil', 'Jenisha']);
+const GUESTS = (window.A2_GUESTS || ['Teacher']);
+const isGuest = () => GUESTS.includes(A.name);
 
 function dref(n) { return A.fs.doc('users/' + A.uid + '/data/' + n); }
 function lsKey(n) { return 'a2:' + A.uid + ':' + n; }
@@ -124,6 +126,7 @@ async function boardData() {
   return { name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch };
 }
 function pushBoard(now) {
+  if (isGuest()) return;
   clearTimeout(boardTm);
   boardTm = setTimeout(async () => {
     const b = await boardData(); const s = JSON.stringify(b);
@@ -517,8 +520,7 @@ async function showProgress() {
     : `<li><span class="stn off"><span>${n}</span></span><span class="lbl soon" lang="de">${esc(t)}</span></li>`).join('')}</ol>
   <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
   <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
-  <h2>Wir zwei</h2>
-  <div class="pair" id="board"></div>`;
+  ${isGuest() ? '' : '<h2>Wir zwei</h2><div class="pair" id="board"></div>'}`;
   renderBoard();
 }
 async function renderSide() { }
@@ -791,7 +793,7 @@ async function startLearn(K) {
   const runQuiz = () => {
     const q = shuffle(quiz.splice(0)); let j = 0;
     const ask = () => {
-      if (j >= q.length) { if (i < batch.length) showCard(); else { box.innerHTML = `<div class="fc"><div class="face"><div class="de">Super!</div><p>${batch.length} new words learned. They come back for review tomorrow.</p></div></div>`; VIEWS.woerter(K, $('#sec')).then(() => {}); } return; }
+      if (j >= q.length) { if (i < batch.length) showCard(); else { const done = `<div class="fc"><div class="face"><div class="de">Super!</div><p>${batch.length} new words learned. They come back for review tomorrow.</p></div></div>`; VIEWS.woerter(K, $('#sec')).then(() => { const t = $('#trainer'); if (t) { t.innerHTML = done; t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } confetti(40); refreshTabs(); }); } return; }
       const v = q[j];
       box.innerHTML = `<div class="fc"><div class="prog">Quick check: what is it in German?${/^(der|die|das)\s/.test(v.de) ? ' With the article!' : ''}</div><div class="face"><div class="en">${esc(v.en)}</div><input id="lin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="German"><div id="lres"></div></div>
         <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="lchk">Check</button></div></div>`;
@@ -815,7 +817,7 @@ function startArtikel(K) {
     if (i >= nouns.length) { box.innerHTML = `<div class="fc"><div class="face"><div class="de">${ok} / ${nouns.length}</div><p>articles correct. ${ok >= 16 ? 'Strong!' : 'Again? Articles need repetition.'}</p><button class="btn" data-act="artikel">Again</button></div></div>`; addXP(ok); return; }
     const v = nouns[i], [art, ...rest] = v.de.split(' ');
     box.innerHTML = `<div class="fc"><div class="prog">${i + 1} / ${nouns.length} · ${ok} correct</div><div class="face"><div class="de">${esc(rest.join(' '))}</div><div class="note">${esc(v.en)}</div>
-      <div class="row" style="justify-content:center">${['der', 'die', 'das'].map(a => `<button class="btn ghost art-${a}" data-a="${a}" style="min-width:90px;font-size:20px">${a}</button>`).join('')}</div><div id="ares"></div></div></div>`;
+      <div class="row" style="justify-content:center">${['der', 'die', 'das'].map(a => `<button class="btn ghost art-${a}" data-a="${a}" style="min-width:76px;font-size:20px;background:var(--bg)">${a}</button>`).join('')}</div><div id="ares"></div></div></div>`;
     $$('[data-a]', box).forEach(b => b.onclick = () => {
       const good = b.dataset.a === art; if (good) ok++;
       $('#ares').innerHTML = `<div class="verdict ${good ? 'ok' : 'bad'}">${good ? 'Correct' : 'No'}: ${deHTML(v.de)}</div>`;
@@ -882,7 +884,7 @@ async function showSettings() {
       <li><b>Mac:</b> System Settings › Accessibility › Spoken Content › System voice › Manage Voices › German › Anna (Premium).</li>
       <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
       <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
-    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). Grammar videos are by the free YouTube course "Learn German" (A1 to B1), played from YouTube. These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>.</p></div>
+    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>. Grammar videos are by the free YouTube course "Learn German" (A1 to B1), played from YouTube.</p></div>
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
@@ -1009,10 +1011,11 @@ addEventListener('hashchange', route);
 
 /* ---------------- login ---------------- */
 async function afterLogin() {
-  document.body.classList.remove('out'); $('#helpfab').hidden = false;
+  document.body.classList.remove('out');
   const s = await getDoc('settings'); TTS.rate = s.rate || 1;
   if (A.mode === 'cloud') {
-    if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
+    if (isGuest()) { }
+    else if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
     else if (!PEOPLE.includes(A.name)) {
       main().innerHTML = `<div class="login local"><div class="band"><h1>Who are you?</h1><p>Only needed once.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
       await new Promise(r => $$('[data-p]').forEach(b => b.onclick = () => { A.name = b.dataset.p; r(); }));
@@ -1022,7 +1025,7 @@ async function afterLogin() {
   updateLevel();
   if (A.mode === 'cloud') {
     setSync('synced');
-    A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
+    if (!isGuest()) A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
   } else { setSync('this device only'); A.board = localBoard(); }
   pushBoard(true);
   await route();
