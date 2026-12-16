@@ -21,7 +21,7 @@ const TOC = [
 ];
 const SECS = [['ueberblick', 'Überblick', 'flag'], ['woerter', 'Wortschatz', 'cards'], ['grammatik', 'Grammatik', 'layers'], ['hoeren', 'Hören', 'head'], ['lesen', 'Lesen', 'book'], ['schreiben', 'Schreiben', 'pen'], ['sprechen', 'Sprechen', 'mic'], ['test', 'Test', 'check'], ['notizen', 'Notizen', 'note']];
 const LABEL = { woerter: 'Wortschatz', grammatik: 'Grammatik', hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen', aussprache: 'Aussprache', test: 'Kapiteltest' };
-const STEPINFO = { woerter: 'Learn the new words, then review them', grammatik: 'Read the rule, do the exercise', hoeren: 'Listen to dialogues, answer, dictation', lesen: 'Read the texts and answer', schreiben: 'Write one short text', sprechen: 'Speak out loud, alone and together', aussprache: 'Hear the sounds and repeat them', test: 'At the end, without help. 70 % to pass' };
+const STEPINFO = { woerter: 'Learn the new words, then review them', grammatik: 'Read the rule, do the exercise', hoeren: 'Listen to your book tracks, answer, dictation', lesen: 'Read the texts and answer', schreiben: 'Write one short text', sprechen: 'Speak out loud, alone and together', aussprache: 'Hear the sounds and repeat them', test: 'At the end, without help. 70 % to pass' };
 const IC = {
   home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', book: '<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
   cards: '<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/>', flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
@@ -56,7 +56,7 @@ const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="x
 const SECINFO = {
   woerter: ['Wortschatz', 'Small portions. Each word comes back just before you would forget it.'],
   grammatik: ['Grammatik', 'Watch the short video, read the rule, then practise. One topic at a time.'],
-  hoeren: ['Hören', 'Listen first, then answer. Open the transcript only at the end.'],
+  hoeren: ['Hören', 'Real voices: play the track from your book audio, then answer.'],
   lesen: ['Lesen', 'Read once without a dictionary, then answer.'],
   schreiben: ['Schreiben', 'Write one short text, then get it corrected.'],
   sprechen: ['Sprechen', 'Out loud and together. Then swap roles.'],
@@ -459,7 +459,7 @@ const stepVal = (pr, k) => k === 'sprechen' ? (pr.parts.sprechen + pr.parts.auss
 const stepMin = (K, k) => { const m = MINS(K); return k === 'sprechen' ? m.sprechen + m.aussprache : m[k]; };
 function stepSub(K, k) {
   const r = a => req(a).length;
-  const d = { woerter: `${coreOf(K).length} words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} dialogues + Diktat`, lesen: `${r(K.lesen)} texts`,
+  const d = { woerter: `${coreOf(K).length} words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} tracks + Diktat`, lesen: `${r(K.lesen)} texts`,
     schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + Aussprache', test: `${K.test.items.length} questions` }[k];
   return `${d} · ${stepMin(K, k)} min`;
 }
@@ -591,10 +591,10 @@ async function refreshTabs() {
   if (!CUR.n) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr);
 }
 const VCH = 'Learn German';
-async function watchHTML(K, g) {
+async function watchHTML(K, g, lead = 'Watch this first', chan = VCH) {
   const p = await getDoc('prog-k' + K.n), seen = (p.vw || {})[g.id];
-  return `<div class="watch${seen ? ' seen' : ''}" id="watch"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
-    <div class="wmeta"><b>${seen ? 'Watched ✓' : 'Watch this first'}</b><small>${esc(g.vid.t)} · ${VCH} on YouTube</small></div></div>`;
+  return `<div class="watch${seen ? ' seen' : ''}"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
+    <div class="wmeta"><b>${seen ? 'Watched ✓' : esc(lead)}</b><small>${esc(g.vid.t)} · ${esc(chan)} on YouTube</small></div></div>`;
 }
 const blockStart = (x, list) => x.opt && x === optOf(list)[0] ? optHead() : '';
 
@@ -653,15 +653,18 @@ const VIEWS = {
   },
 
   async hoeren(K, el) {
-    const one = h => `${blockStart(h, K.hoeren)}<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>
-      <div class="player"><button class="btn teal" data-act="play" data-h="${esc(h.id)}">${ic('play')} Play</button><button class="btn ghost" data-act="stop">Stop</button>
-      <select data-act="rate" aria-label="Speed"><option value="0.75">slow</option><option value="0.9">medium</option><option value="1" selected>normal</option></select></div>
-      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}
-      <details class="fold"><summary>Transkript</summary><div class="script">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details></div>`;
-    el.innerHTML = secHead('hoeren', K) + `<details class="buchd" id="buchd"><summary><span class="bico">${ic('head')}</span><span class="t"><b>Buch-Audio</b><small id="buchsum">Tracks from your Netzwerk CD</small></span></summary><div id="buch"></div></details>` +
-      req(K.hoeren).map(one).join('') +
-      `<div class="block"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do.</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
-      optOf(K.hoeren).map(one).join('');
+    const BK = { KB: 'Kursbuch', AB: 'Arbeitsbuch' };
+    const src = async h => h.buch ? `<div class="trk"><span class="bico">${ic('head')}</span><span class="t"><b>${BK[h.buch.b] || h.buch.b} · Track ${esc(h.buch.t)}</b><small>${esc(h.buch.note || '')}</small></span></div>
+        <p class="note">Play this track from your book audio (CD or the free Klett MP3s). Round 1: who is talking, about what? Round 2: answer the questions.</p>`
+      : h.yt ? await watchHTML(K, { id: h.id, vid: h.yt }, 'Watch, then answer', h.yt.c || 'DW Deutsch lernen')
+      : h.lines ? `<div class="script dlg">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>` : '';
+    const one = async h => `${blockStart(h, K.hoeren)}<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>${await src(h)}
+      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}</div>`;
+    const all = async list => (await Promise.all(list.map(one))).join('');
+    el.innerHTML = secHead('hoeren', K) + `<details class="buchd" id="buchd"><summary><span class="bico">${ic('head')}</span><span class="t"><b>Buch-Audio: all tracks</b><small id="buchsum">Tracks from your Netzwerk book audio</small></span></summary><div id="buch"></div></details>` +
+      await all(req(K.hoeren)) +
+      `<div class="block"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
+      await all(optOf(K.hoeren));
     await VIEWS.buch(K);
   },
 
@@ -671,6 +674,7 @@ const VIEWS = {
     const done = list.filter(x => p.bd[x.id]).length;
     const sm = $('#buchsum'); if (sm) sm.textContent = list.length ? `${done} of ${list.length} tracks · +15 XP each` : 'Add the tracks from your book';
     box.innerHTML = `<div class="buch"><p>Real voices from your Kursbuch (KB) and Arbeitsbuch (AB). Tick each track after listening. Not counted in the chapter time (about 25 min).</p>
+      <p class="note">No CD player? Klett gives book owners all tracks as free MP3s: <a href="https://www.klett-sprachen.de/netzwerk/r-1/187#reiter=mediathek&niveau=A2" target="_blank" rel="noopener">Klett downloads</a> → "Audios zum Kursbuch" / "Audios zum Arbeitsbuch", with the code on page 2 of your book.</p>
       ${list.length ? ['KB', 'AB'].filter(bk => list.some(x => x.b === bk)).map(bk => `<p class="bgrp">${bk === 'KB' ? 'Kursbuch' : 'Arbeitsbuch'} · ${list.filter(x => x.b === bk && p.bd[x.id]).length} of ${list.filter(x => x.b === bk).length}</p><ul class="blist">${list.filter(x => x.b === bk).map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk">${esc(x.b)}</span><span class="bt"><b>Track ${esc(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`).join('') + (K.buch ? '<p class="note">Track numbers come from Klett\'s official transcript list for Netzwerk A2. If your CD counts differently, add your own below.</p>' : '')
         : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
       <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.5" aria-label="Track" required><input id="bn" placeholder="Page / exercise" aria-label="Page or exercise"><button class="btn sm">Add</button></form>
@@ -681,7 +685,6 @@ const VIEWS = {
   async lesen(K, el) {
     el.innerHTML = secHead('lesen', K) + [...req(K.lesen), ...optOf(K.lesen)].map(x => { const paras = x.text.split('\n\n'), en = window.EN || {};
       return `${blockStart(x, K.lesen)}<div class="block"><h2>${T(x.title)}</h2><div class="text"><div class="meta">${T(x.kind)}</div>${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      <div class="row">${sayBtn(x.text.replace(/\n\n/g, ' '), 'Read text aloud')}<span class="note">Read it to me</span></div>
       ${x.gloss ? `<details class="fold"><summary>Word help</summary><p class="gloss">${x.gloss.map(g => `<b>${esc(g[0])}</b> = ${esc(g[1])}`).join(' · ')}</p></details>` : ''}
       ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>English translation (only after reading)</summary>${paras.map(p => `<p>${esc(en[p] || '')}</p>`).join('')}</details>` : ''}
       ${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div>`; }).join('');
@@ -940,7 +943,7 @@ document.addEventListener('click', async e => {
   else if (act === 'vplay') {
     const w = b.closest('.watch'); const fr = document.createElement('iframe');
     fr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1&rel=0&playsinline=1`;
-    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true; fr.title = 'Grammar video'; fr.className = 'vframe';
+    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true; fr.title = 'Video'; fr.className = 'vframe';
     b.replaceWith(fr);
     const p = await getDoc('prog-k' + CUR.n); p.vw = p.vw || {};
     if (!p.vw[b.dataset.g]) { p.vw[b.dataset.g] = 1; save('prog-k' + CUR.n); addXP(5); toast('+5 XP for watching. Then do the questions below!'); }

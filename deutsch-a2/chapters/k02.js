@@ -168,7 +168,26 @@ grammar: [
 ],
 
 hoeren: [
- { id:'k2-h1', title:'Hören 1: Erinnerungen an die Schulzeit', sit:'Anil und Lena sehen alte Schulfotos an. Anil ist in Pokhara zur Schule gegangen, Lena in Ingolstadt.',
+ { id:'k2-hb1', buch:{b:'KB', t:'1.12 bis 1.16', note:'Kapitel 2, Aufgabe 1b und c (5 Personen)'}, title:'Hören 1: Beim Klassentreffen', sit:'Alte Schulfreunde treffen sich wieder. Sie erzählen, was sie nach der Schule gemacht haben.',
+   items:[
+    {t:'mc', q:'Person 1 (Maja): Was war ihr Lieblingsfach?', o:['Mathe','Kunst','Sport'], a:1},
+    {t:'tf', q:'Maja hat ihr Grafik-Studium beendet.', a:false, e:'Nach einem Jahr hat sie aufgehört.'},
+    {t:'mc', q:'Person 2: Wo hat die Person nach der Schule zwei Jahre gearbeitet?', o:['in England','in Argentinien','in den USA'], a:1},
+    {t:'mc', q:'Person 2: Was macht die Person jetzt?', o:['eine Ausbildung zum Altenpfleger','ein Studium','einen Job im Café'], a:0},
+    {t:'tf', q:'Person 3 (Simone) war nach der Schule ein Jahr als Au-pair in England.', a:true},
+    {t:'mc', q:'Person 4: Was möchte er nach der Ausbildung machen?', o:['im Sportgeschäft arbeiten','in einem Hotel im Ausland arbeiten','Medizin studieren'], a:1},
+    {t:'tf', q:'Person 5 (Anna) hat gleich nach der Schule einen Studienplatz für Medizin bekommen.', a:false, e:'Erst nach drei Jahren Ausbildung.'}
+   ]},
+ { id:'k2-hb2', buch:{b:'KB', t:'1.20 und 1.21', note:'Kapitel 2, Aufgabe 7a und 7c'}, title:'Hören 2: Alles steht woanders', sit:'Eva kommt nach dem Urlaub in ihre WG zurück. Dort wohnen jetzt zwei neue Mitbewohner.',
+   items:[
+    {t:'tf', q:'Eva ist schon seit 22 Stunden unterwegs.', a:true},
+    {t:'mc', q:'Wie lange war Eva in Barcelona?', o:['zwei Wochen','zwei Monate','ein Jahr'], a:1},
+    {t:'mc', q:'Was studiert Sören?', o:['Geschichte und Politik','Informatik','Medizin'], a:1},
+    {t:'tf', q:'Evas Tasse steht jetzt im Schrank ganz oben.', a:true},
+    {t:'mc', q:'Wo liegt Evas Kochbuch jetzt?', o:['auf dem Kühlschrank','auf dem Regal','im Schrank'], a:1},
+    {t:'mc', q:'Wo hängt die Uhr jetzt?', o:['über dem Schrank','über der Tür','neben dem Fenster'], a:1}
+   ]},
+ { id:'k2-h1', opt:true, title:'Hören 1: Erinnerungen an die Schulzeit', sit:'Anil und Lena sehen alte Schulfotos an. Anil ist in Pokhara zur Schule gegangen, Lena in Ingolstadt.',
    lines:[
     {s:'Lena', t:'Ist das dein Klassenfoto? Ihr tragt ja alle eine Uniform!'},
     {s:'Anil', t:'Ja, wir mussten jeden Tag eine Uniform tragen. Blaue Hose, weißes Hemd und eine Krawatte.'},
@@ -190,7 +209,7 @@ hoeren: [
     {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'Sie hatte oft eine Vier und brauchte Nachhilfe.'},
     {t:'mc', q:'Welche Note ist in Deutschland die beste?', o:['die Eins','die Vier','die Sechs'], a:0}
    ]},
- { id:'k2-h2', title:'Hören 2: Wohin mit den Sachen?', sit:'Jenisha zieht in ihr neues WG-Zimmer. Ihre Freundin Mira hilft beim Einräumen.',
+ { id:'k2-h2', opt:true, title:'Hören 2: Wohin mit den Sachen?', sit:'Jenisha zieht in ihr neues WG-Zimmer. Ihre Freundin Mira hilft beim Einräumen.',
    lines:[
     {s:'Mira', t:'So, wohin stellen wir den Schreibtisch?'},
     {s:'Jenisha', t:'Ans Fenster, bitte. Da ist es hell.'},

@@ -184,7 +184,32 @@ grammar: [
 ],
 
 hoeren: [
- { id:'k1-h1', title:'Hören 1: Was gibt es heute?', sit:'Anil und Lena sind Kollegen. Sie stehen in der Kantine in Ingolstadt und schauen auf das Tagesmenü.',
+ { id:'k1-hb1', buch:{b:'KB', t:'1.5', note:'Kapitel 1, Aufgabe 2c'}, title:'Hören 1: Im Kochkurs', sit:'Ein Koch begrüßt die Teilnehmer in seinem Kochkurs. Alle stellen sich kurz vor.',
+   items:[
+    {t:'tf', q:'Jean Leichter ist Küchenchef in einem Restaurant.', a:true},
+    {t:'mc', q:'Warum macht Laura den Kurs?', o:['Sie ist Köchin von Beruf.','Sie kann nicht gut kochen und möchte es lernen.','Sie möchte backen lernen.'], a:1},
+    {t:'tf', q:'Marco hat Kochen von seiner Mutter gelernt.', a:false, e:'von seiner Großmutter'},
+    {t:'mc', q:'Was ist Marco von Beruf?', o:['Techniker','Koch','Student'], a:0},
+    {t:'tf', q:'Tina hat früher abends oft Essen aus der Mikrowelle gegessen.', a:true},
+    {t:'mc', q:'Was kann Cem besonders gut?', o:['kochen','grillen','Suppe machen'], a:1}
+   ]},
+ { id:'k1-hb2', buch:{b:'KB', t:'1.7', note:'Kapitel 1, Aufgabe 5a'}, title:'Hören 2: Ein Koch im Radio', sit:'Ein Radiomoderator spricht mit einem Koch über sein Leben.',
+   items:[
+    {t:'mc', q:'Wo hat der Koch heute sein Restaurant?', o:['in Hannover','in Garmisch','in Genf'], a:1},
+    {t:'tf', q:'Seine Mutter kommt aus Frankreich.', a:true},
+    {t:'mc', q:'Bei wem hat er kochen gelernt?', o:['bei seiner Mutter','bei seinem Onkel','in einer Kochschule'], a:1},
+    {t:'tf', q:'In Genf war für ihn am Anfang alles leicht.', a:false, e:'Am Anfang war es schwer, alle haben so schnell gesprochen.'},
+    {t:'mc', q:'Wo hat er immer Englisch gesprochen?', o:['im Restaurant in Hannover','auf einem Schiff','in Garmisch'], a:1},
+    {t:'tf', q:'Er arbeitet in Garmisch, weil er gern in der Natur ist und Ski fährt.', a:true}
+   ]},
+ { id:'k1-hb3', opt:true, buch:{b:'KB', t:'1.10', note:'Kapitel 1, Aufgabe 10b'}, title:'Hören 3: Der falsche Tag', sit:'Ein Mann hat gekocht und wartet auf Lisa. Aber sie kommt nicht.',
+   items:[
+    {t:'tf', q:'Lisa hat angerufen und abgesagt.', a:false},
+    {t:'tf', q:'Der Mann denkt zuerst, vielleicht hatte Lisa einen Unfall.', a:true},
+    {t:'mc', q:'Welcher Tag ist wirklich?', o:['Dienstag','Mittwoch','Donnerstag'], a:1},
+    {t:'mc', q:'Wann kommt Lisa zum Essen?', o:['heute','morgen','nächste Woche'], a:1}
+   ]},
+ { id:'k1-h1', opt:true, title:'Hören 1: Was gibt es heute?', sit:'Anil und Lena sind Kollegen. Sie stehen in der Kantine in Ingolstadt und schauen auf das Tagesmenü.',
    lines:[
     {s:'Lena', t:'Hallo Anil! Na, was nimmst du heute?'},
     {s:'Anil', t:'Hallo Lena. Ich weiß noch nicht. Es gibt Schweinebraten mit Knödeln oder Gemüsecurry mit Reis.'},
@@ -207,7 +232,7 @@ hoeren: [
     {t:'tf', q:'Lena hat heute nicht gefrühstückt.', a:true},
     {t:'mc', q:'Was macht Anil am Samstag?', o:['Er geht ins Restaurant.','Er kocht für seine Freunde.','Er arbeitet in der Kantine.'], a:1}
    ]},
- { id:'k1-h2', title:'Hören 2: Im Dunkelrestaurant', sit:'Jonas war gestern zum ersten Mal in einem Dunkelrestaurant. Er erzählt seiner Freundin Mira davon am Telefon.',
+ { id:'k1-h2', opt:true, title:'Hören 2: Im Dunkelrestaurant', sit:'Jonas war gestern zum ersten Mal in einem Dunkelrestaurant. Er erzählt seiner Freundin Mira davon am Telefon.',
    lines:[
     {s:'Mira', t:'Und? Wie war es im Dunkelrestaurant?'},
     {s:'Jonas', t:'Total spannend! Am Anfang hatte ich ein bisschen Angst, weil man wirklich gar nichts sieht.'},
