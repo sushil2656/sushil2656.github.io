@@ -57,7 +57,15 @@ const ART = {
   <path d="M150 104l34 20-34 20z" fill="#f2c14e"/><rect x="104" y="156" width="134" height="4" rx="2" fill="#2fb3a5" opacity=".5"/><rect x="104" y="156" width="70" height="4" rx="2" fill="#2fb3a5"/>
   <rect x="282" y="92" width="52" height="96" rx="9" fill="#151b22"/><rect x="287" y="100" width="42" height="76" rx="3" fill="#f6f2e8"/><rect x="292" y="108" width="24" height="7" rx="3" fill="#2fb3a5"/><rect x="300" y="121" width="24" height="7" rx="3" fill="#d9453b" opacity=".85"/><rect x="292" y="134" width="20" height="7" rx="3" fill="#2fb3a5"/><circle cx="308" cy="182" r="2.5" fill="#566"/>
   <g transform="translate(300 40) rotate(-12)"><rect width="70" height="44" rx="4" fill="#151b22"/><rect y="-12" width="70" height="12" fill="#f6f2e8"/><path d="M8-12l10 12M26-12l10 12M44-12l10 12" stroke="#151b22" stroke-width="6"/><circle cx="35" cy="24" r="9" fill="none" stroke="#f2c14e" stroke-width="3"/></g>
-  <path d="M30 120c8-10 22-10 30 0M38 128c4-5 10-5 14 0" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="136" r="4" fill="#f2c14e"/></svg>`
+  <path d="M30 120c8-10 22-10 30 0M38 128c4-5 10-5 14 0" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="136" r="4" fill="#f2c14e"/></svg>`,
+  4: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f5a"/><stop offset="1" stop-color="#2c5a6e"/></linearGradient></defs>
+  <rect width="400" height="260" fill="url(#a4)"/><rect x="0" y="200" width="400" height="60" fill="#1b4252"/><path d="M0 206q25-6 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#7fc8d1" stroke-width="3" opacity=".5"/>
+  <g stroke-linecap="round" stroke-width="3"><g stroke="#f2c14e"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g><g stroke="#e8667a" transform="translate(-60 -14) scale(.8)"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g><g stroke="#7fc8d1" transform="translate(70 4) scale(.7)"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g></g>
+  <path d="M268 196l26-80v80z" fill="#f6f2e8"/><path d="M298 196v-70l30 70z" fill="#f2c14e"/><path d="M252 198h86l-12 16h-62z" fill="#d9453b"/><path d="M294 116v82" stroke="#e9eef0" stroke-width="3"/>
+  <rect x="70" y="150" width="80" height="58" rx="4" fill="#d9453b"/><rect x="64" y="138" width="92" height="16" rx="3" fill="#e8667a"/><rect x="104" y="138" width="12" height="70" fill="#f2c14e"/><path d="M110 138c-20-22-36-4-18 0M110 138c20-22 36-4 18 0" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 120q6 40-8 86M214 110q-4 50 4 96" fill="none" stroke="#e9eef0" stroke-width="1.5" opacity=".7"/><ellipse cx="190" cy="98" rx="20" ry="25" fill="#2fb3a5"/><path d="M186 122l4 6 4-6z" fill="#2fb3a5"/><ellipse cx="214" cy="84" rx="20" ry="25" fill="#f2c14e"/><path d="M210 108l4 6 4-6z" fill="#f2c14e"/><ellipse cx="184" cy="92" rx="5" ry="9" fill="#fff" opacity=".35"/><ellipse cx="208" cy="78" rx="5" ry="9" fill="#fff" opacity=".35"/>
+  <circle cx="40" cy="40" r="2" fill="#f6f2e8"/><circle cx="120" cy="30" r="1.5" fill="#f6f2e8"/><circle cx="200" cy="24" r="2" fill="#f6f2e8"/><circle cx="370" cy="110" r="1.5" fill="#f6f2e8"/>
+  </svg>`,
 };
 const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
 const SECINFO = {
@@ -693,9 +701,9 @@ const VIEWS = {
 
   async lesen(K, el) {
     el.innerHTML = secHead('lesen', K) + [...req(K.lesen), ...optOf(K.lesen)].map(x => { const paras = x.text.split('\n\n'), en = window.EN || {};
-      return `${blockStart(x, K.lesen)}<div class="block"><h2>${T(x.title)}</h2><div class="text"><div class="meta">${T(x.kind)}</div>${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      return `${blockStart(x, K.lesen)}<div class="block"><h2>${T(x.title)}</h2><div class="text"><div class="meta">${T(x.kind)}</div>${paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>
       ${x.gloss ? `<details class="fold"><summary>Word help</summary><p class="gloss">${x.gloss.map(g => `<b>${esc(g[0])}</b> = ${esc(g[1])}`).join(' · ')}</p></details>` : ''}
-      ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>English translation (only after reading)</summary>${paras.map(p => `<p>${esc(en[p] || '')}</p>`).join('')}</details>` : ''}
+      ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>English translation (only after reading)</summary>${paras.map(p => `<p>${esc(en[p] || '').replace(/\n/g, '<br>')}</p>`).join('')}</details>` : ''}
       ${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div>`; }).join('');
   },
 
