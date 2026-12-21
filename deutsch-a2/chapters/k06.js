@@ -25,12 +25,12 @@ vocab: [
  {id:'k6-003', de:'die U-Bahn', pl:'die U-Bahnen', en:'underground, subway', ex:'Die U-Bahn kommt alle fünf Minuten.', g:'Bus und Bahn'},
  {id:'k6-004', de:'die S-Bahn', pl:'die S-Bahnen', en:'suburban train', ex:'Mit der S-Bahn bin ich in 20 Minuten am Flughafen.', g:'Bus und Bahn'},
  {id:'k6-005', de:'die Straßenbahn', pl:'die Straßenbahnen', en:'tram', ex:'Die Straßenbahn hält direkt vor meinem Haus.', g:'Bus und Bahn'},
- {id:'k6-006', de:'die Haltestelle', pl:'die Haltestellen', en:'stop (bus, tram)', ex:'Wo ist die nächste Haltestelle?', g:'Bus und Bahn'},
- {id:'k6-007', de:'der Halt', pl:'die Halte', en:'stop', ex:'Nächster Halt: Hauptbahnhof.', g:'Bus und Bahn'},
+ {id:'k6-006', de:'die Haltestelle', pl:'die Haltestellen', en:'stop (bus or tram stop)', ex:'Wo ist die nächste Haltestelle?', g:'Bus und Bahn'},
+ {id:'k6-007', de:'der Halt', pl:'die Halte', en:'stop (on a route: nächster Halt)', ex:'Nächster Halt: Hauptbahnhof.', g:'Bus und Bahn'},
  {id:'k6-008', de:'die Linie', pl:'die Linien', en:'line, route', ex:'Nehmen Sie die Linie 16.', g:'Bus und Bahn'},
  {id:'k6-009', de:'einsteigen', f:'ist eingestiegen', en:'to get on', ex:'Bitte schnell einsteigen!', g:'Bus und Bahn'},
  {id:'k6-010', de:'aussteigen', f:'ist ausgestiegen', en:'to get off', ex:'An der nächsten Haltestelle müssen wir aussteigen.', g:'Bus und Bahn'},
- {id:'k6-011', de:'der Fahrplan', pl:'die Fahrpläne', en:'timetable', ex:'Laut Fahrplan kommt der Bus um 8.10 Uhr.', g:'Bus und Bahn'},
+ {id:'k6-011', de:'der Fahrplan', pl:'die Fahrpläne', en:'timetable (bus, train)', ex:'Laut Fahrplan kommt der Bus um 8.10 Uhr.', g:'Bus und Bahn'},
  {id:'k6-012', de:'der Automat', pl:'die Automaten', en:'(ticket) machine', ex:'Die Fahrkarte kaufst du am Automaten.', g:'Bus und Bahn'},
  {id:'k6-013', de:'pünktlich', en:'on time, punctual', ex:'Der Zug ist heute pünktlich.', g:'Bus und Bahn'},
  {id:'k6-014', de:'die Durchsage', pl:'die Durchsagen', en:'announcement', ex:'Hast du die Durchsage verstanden?', g:'Bus und Bahn'},
@@ -46,7 +46,7 @@ vocab: [
  {id:'k6-023', de:'die Kreuzung', pl:'die Kreuzungen', en:'crossroads, junction', ex:'An der Kreuzung fahren Sie links.', g:'Mit dem Auto'},
  {id:'k6-024', de:'abbiegen', f:'ist abgebogen', en:'to turn (off)', ex:'In 200 Metern rechts abbiegen.', g:'Mit dem Auto'},
  {id:'k6-025', de:'parken', f:'hat geparkt', en:'to park', ex:'Hier darf man nicht parken.', g:'Mit dem Auto'},
- {id:'k6-026', de:'der Parkplatz', pl:'die Parkplätze', en:'parking space, car park', ex:'In der Stadt findet man kaum einen Parkplatz.', g:'Mit dem Auto'},
+ {id:'k6-026', de:'der Parkplatz', pl:'die Parkplätze', en:'parking space; car park', ex:'In der Stadt findet man kaum einen Parkplatz.', g:'Mit dem Auto'},
  {id:'k6-027', de:'das Parkhaus', pl:'die Parkhäuser', en:'multi-storey car park', ex:'Ich stehe im Parkhaus am Bahnhof.', g:'Mit dem Auto'},
  {id:'k6-028', de:'tanken', f:'hat getankt', en:'to fill up (with fuel)', ex:'Ich muss noch tanken.', g:'Mit dem Auto'},
  {id:'k6-029', de:'das Navi', pl:'die Navis', en:'satnav', ex:'Das Navi zeigt einen anderen Weg.', g:'Mit dem Auto'},
@@ -101,19 +101,23 @@ grammar: [
    '<p>Typical beginnings: <b>Können Sie mir sagen, …? Wissen Sie, …? Weißt du, …? Ich weiß nicht, … Ich frage mich, … Ich bin nicht sicher, …</b></p>' +
    '<div class="tip">W-question → keep the W-word. Yes/no question → use <b>ob</b>. Never „dass“ here! The question mark only stays when the whole sentence is a question (Wissen Sie, …?). After „Ich weiß nicht, …“ there is a full stop.</div>',
    items:[
-    {t:'gap', q:'Wo ist die Haltestelle? → Können Sie mir sagen, wo die Haltestelle ___?', a:['ist']},
-    {t:'gap', q:'Wann kommt der Zug? → Wissen Sie, wann der Zug ___?', a:['kommt']},
-    {t:'mc', q:'Fährt der Bus zum Flughafen? → Wissen Sie, ___ der Bus zum Flughafen fährt?', o:['dass','ob','wenn'], a:1},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Weißt du, wo ist mein Schlüssel?','Weißt du, wo mein Schlüssel ist?','Weißt du, ob wo mein Schlüssel ist?'], a:1},
-    {t:'gap', q:'Muss ich umsteigen? → Ich weiß nicht, ob ich umsteigen ___.', a:['muss']},
-    {t:'mc', q:'Wie lange dauert die Fahrt? → Können Sie mir sagen, ___', o:['wie lange die Fahrt dauert?','wie lange dauert die Fahrt?','ob die Fahrt dauert?'], a:0},
-    {t:'gap', q:'Kommt Leon heute? → Ich bin nicht sicher, ___ Leon heute kommt.', a:['ob']},
-    {t:'order', w:'Können Sie mir sagen, wann die nächste S-Bahn fährt?'}
+    {t:'gap', q:'Wo ist die Haltestelle? → Können Sie mir sagen, wo die Haltestelle ___?', a:['ist'], e:'Indirect question: the verb goes to the end: …, wo die Haltestelle ist.', why:{'sind':'die Haltestelle is singular → ist.'}},
+    {t:'gap', q:'Wann kommt der Zug? → Wissen Sie, wann der Zug ___?', a:['kommt'], e:'wann … the verb at the end: wann der Zug kommt.', why:{'kommen':'der Zug = er → kommt.'}},
+    {t:'mc', q:'Fährt der Bus zum Flughafen? → Wissen Sie, ___ der Bus zum Flughafen fährt?', o:['dass','ob','wenn'], a:1, e:'A yes/no question becomes an indirect question with ob.'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Weißt du, wo ist mein Schlüssel?','Weißt du, wo mein Schlüssel ist?','Weißt du, ob wo mein Schlüssel ist?'], a:1, e:'Indirect question → the verb (ist) goes to the end: wo mein Schlüssel ist.'},
+    {t:'gap', q:'Muss ich umsteigen? → Ich weiß nicht, ob ich umsteigen ___.', a:['muss'], e:'ob → the verb goes to the end: ob ich umsteigen muss.', why:{'müssen':'ich → muss.', 'musst':'musst is for du. ich → muss.'}},
+    {t:'mc', q:'Wie lange dauert die Fahrt? → Können Sie mir sagen, ___', o:['wie lange die Fahrt dauert?','wie lange dauert die Fahrt?','ob die Fahrt dauert?'], a:0, e:'The question word stays, the verb moves to the end: wie lange die Fahrt dauert.'},
+    {t:'gap', q:'Kommt Leon heute? → Ich bin nicht sicher, ___ Leon heute kommt.', a:['ob'], e:'Yes/no question (Kommt Leon?) → ob.', why:{'dass':'You are not sure, it is a yes/no question → ob.', 'wenn':'wenn = if/when (a condition). For an indirect yes/no question use ob.', 'wann':'wann asks for a time. Kommt Leon? is a yes/no question → ob.'}},
+    {t:'order', w:'Können Sie mir sagen, wann die nächste S-Bahn fährt?', e:'wann sends fährt to the end; the question mark stays because Können Sie …? is a question.'}
   ], more:[
-    {t:'gap', q:'Wie viel kostet das Ticket? → Weißt du, wie viel das Ticket ___?', a:['kostet']},
-    {t:'mc', q:'Ist hier ein Parkplatz frei? → Ich frage mich, ___ hier ein Parkplatz frei ist.', o:['ob','wo','dass'], a:0},
-    {t:'gap', q:'Wo steigen wir aus? → Weißt du, wo wir ___? (aussteigen)', a:['aussteigen']},
-    {t:'order', w:'Ich weiß nicht, ob der Zug pünktlich ist'}
+    {t:'gap', q:'Wie viel kostet das Ticket? → Weißt du, wie viel das Ticket ___?', a:['kostet'], e:'wie viel … kostet at the end.', why:{'kosten':'das Ticket = es → kostet.'}},
+    {t:'mc', q:'Ist hier ein Parkplatz frei? → Ich frage mich, ___ hier ein Parkplatz frei ist.', o:['ob','wo','dass'], a:0, e:'A yes/no question → ob.'},
+    {t:'gap', q:'Wo steigen wir aus? → Weißt du, wo wir ___? (aussteigen)', a:['aussteigen'], e:'A separable verb at the end of an indirect question is one word: aussteigen.', why:{'steigen aus':'In an indirect question the separable verb is one word at the end: aussteigen.'}},
+    {t:'order', w:'Ich weiß nicht, ob der Zug pünktlich ist', e:'ob → ist at the very end.'},
+    {t:'gap', q:'Gestern ___ ich mit dem Fahrrad zur Arbeit gefahren. (Perfekt: haben oder sein?)', a:['bin'], e:'fahren is a movement → Perfekt with sein: ich bin gefahren.', why:{'habe':'fahren (from A to B) → sein: ich bin gefahren.'}},
+    {t:'gap', q:'Wir ___ eine Stunde im Stau gestanden. (Perfekt)', a:['haben|sind'], e:'Standard German: haben gestanden. In Bavaria people also say: sind gestanden.'},
+    {t:'gap', q:'Der Zug ___ heute zwanzig Minuten Verspätung. (haben, Präteritum)', a:['hatte'], e:'haben in the past: der Zug hatte Verspätung.', why:{'hat':'hat is present. Past → hatte.', 'war':'Verspätung goes with haben: der Zug hatte Verspätung.'}},
+    {t:'order', pre:'Ich bin zu spät gekommen,', w:'weil der Bus nicht pünktlich war', e:'weil → the verb (war) goes to the very end.'}
   ]},
  { id:'k6-g2', vid:{id:'JsH6DAh0Pqw',t:'A1 Lesson 40: Wegbeschreibung (Directions)',min:9}, easy:'To describe a way, you need a few prepositions. With <b>Akkusativ</b>: <b>durch</b> den Park (through), <b>über</b> die Brücke (across), die Straße <b>entlang</b> (along, comes after the noun!), <b>um</b> den See <b>herum</b> (around). With <b>Dativ</b>: <b>an</b> der Kirche <b>vorbei</b> (past), <b>bis zum / zur</b> Ampel (as far as), <b>gegenüber vom</b> Bahnhof (opposite).', vids:[{"id": "5fxhKb-dqBA", "t": "Asking for directions: nach dem Weg fragen", "c": "Learn German"}, {"id": "kC0tx8yCsm4", "t": "Asking for directions, formal (1 min)", "c": "lingoni GERMAN"}], a1t:'Wo? Wohin? Woher?', a1:'<p>Three different questions about place, and the words that answer them:</p><table><tr><th></th><th>Wo? (place, Dativ)</th><th>Wohin? (direction)</th><th>Woher? (origin, Dativ)</th></tr><tr><td>Stadt / Land</td><td>in München</td><td>nach München</td><td>aus München</td></tr><tr><td>Gebäude / Person</td><td>im Büro, bei Anil</td><td>ins Büro, zu Anil</td><td>aus dem Büro, von Anil</td></tr><tr><td>Platz</td><td>am Bahnhof</td><td>zum Bahnhof</td><td>vom Bahnhof</td></tr><tr><td>zu Hause</td><td>zu Hause</td><td>nach Hause</td><td>von zu Hause</td></tr></table><p><b>zu</b> + dem = <b>zum</b> (der, das), zu + der = <b>zur</b> (die). <b>an</b> + dem = <b>am</b>, <b>in</b> + dem = <b>im</b>, in + das = <b>ins</b>.</p>', title:'Den Weg beschreiben: durch, über, an … vorbei', instr:'Ergänze die Präposition oder den Artikel.',
    html:'<table><tr><th>Präposition</th><th>Kasus</th><th>Beispiel</th></tr>' +
@@ -127,19 +131,19 @@ grammar: [
    '<p>A full description: Gehen Sie <b>geradeaus</b> <b>bis zur</b> Kreuzung. Dann <b>links</b> und <b>über die</b> Brücke. Gehen Sie <b>durch den</b> Park und <b>an der</b> Kirche <b>vorbei</b>. Die Haltestelle ist <b>gegenüber vom</b> Supermarkt.</p>' +
    '<div class="tip">Use the order: zuerst … dann … danach … am Ende. And use the imperative for strangers: <b>Gehen Sie</b> / <b>Fahren Sie</b>. For friends: <b>Geh</b> / <b>Fahr</b>.</div>',
    items:[
-    {t:'gap', q:'Gehen Sie ___ den Park. (through)', a:['durch']},
-    {t:'gap', q:'Fahren Sie ___ die Brücke. (across)', a:['über']},
-    {t:'mc', q:'Gehen Sie ___ Rathaus vorbei.', o:['am','an das','um das'], a:0},
-    {t:'mc', q:'Gehen Sie immer geradeaus bis ___ Ampel.', o:['zum','zur','zu die'], a:1},
-    {t:'mc', q:'Fahren Sie die Donau ___.', o:['entlang','vorbei','durch'], a:0},
-    {t:'gap', q:'Die Apotheke ist gegenüber ___ Bahnhof. (von + dem)', a:['vom']},
-    {t:'mc', q:'Wir sind ___ den See herum gefahren.', o:['um','durch','an'], a:0},
-    {t:'order', w:'Gehen Sie durch den Park und dann über die Brücke'}
+    {t:'gap', q:'Gehen Sie ___ den Park. (through)', a:['durch'], e:'durch + Akkusativ = through: durch den Park.', why:{'über':'über = over / across. Through a park → durch.', 'um':'um … herum = around. Through → durch.'}},
+    {t:'gap', q:'Fahren Sie ___ die Brücke. (across)', a:['über'], e:'über + Akkusativ = across: über die Brücke.', why:{'durch':'You cross a bridge → über.'}},
+    {t:'mc', q:'Gehen Sie ___ Rathaus vorbei.', o:['am','an das','um das'], a:0, e:'an … vorbei + Dativ: an dem = am Rathaus vorbei.'},
+    {t:'mc', q:'Gehen Sie immer geradeaus bis ___ Ampel.', o:['zum','zur','zu die'], a:1, e:'bis zu + Dativ; die Ampel → zu der = zur.'},
+    {t:'mc', q:'Fahren Sie die Donau ___.', o:['entlang','vorbei','durch'], a:0, e:'Along a river: die Donau entlang (entlang comes after the noun).'},
+    {t:'gap', q:'Die Apotheke ist gegenüber ___ Bahnhof. (von + dem)', a:['vom|von dem|dem'], e:'gegenüber von + Dativ: von dem = vom Bahnhof. (gegenüber dem Bahnhof is also correct.)', why:{'von':'der Bahnhof is masculine: von dem = vom.', 'von der':'der Bahnhof is masculine: von dem = vom.'}},
+    {t:'mc', q:'Wir sind ___ den See herum gefahren.', o:['um','durch','an'], a:0, e:'um … herum + Akkusativ = around: um den See herum.'},
+    {t:'order', w:'Gehen Sie durch den Park und dann über die Brücke', alt:['Gehen Sie über die Brücke und dann durch den Park'], e:'durch + Akkusativ (den Park), über + Akkusativ (die Brücke).'}
   ], more:[
-    {t:'gap', q:'Geh an ___ Kirche vorbei. (die)', a:['der']},
-    {t:'gap', q:'Wir fahren durch ___ Stadt. (die)', a:['die']},
-    {t:'mc', q:'Das Café ist ___ der Post.', o:['gegenüber','entlang','durch'], a:0},
-    {t:'gap', q:'Fahr bis ___ Kreisverkehr und dann rechts. (zu + dem)', a:['zum']}
+    {t:'gap', q:'Geh an ___ Kirche vorbei. (die)', a:['der'], e:'an … vorbei + Dativ; die Kirche → an der Kirche vorbei.', why:{'die':'an … vorbei takes the Dativ: der Kirche.', 'dem':'die Kirche is feminine → der.'}},
+    {t:'gap', q:'Wir fahren durch ___ Stadt. (die)', a:['die'], e:'durch + Akkusativ; die Stadt stays die.', why:{'der':'durch takes the Akkusativ: die Stadt.'}},
+    {t:'mc', q:'Das Café ist ___ der Post.', o:['gegenüber','entlang','durch'], a:0, e:'gegenüber + Dativ = opposite: gegenüber der Post.'},
+    {t:'gap', q:'Fahr bis ___ Kreisverkehr und dann rechts. (zu + dem)', a:['zum|zu dem'], e:'bis zu + Dativ: zu dem = zum Kreisverkehr.', why:{'zur':'der Kreisverkehr is masculine → zum.', 'zu':'Join zu + dem: zum.'}}
   ]}
 ],
 
@@ -194,7 +198,7 @@ diktat: { id:'k6-dik', s:[
 
 lesen: [
  { id:'k6-l1', title:'Lesen 1: Wie kommen Sie zur Arbeit?', kind:'Zeitungsartikel · Ingolstädter Wochenblatt', instr:'Lies den Artikel. Richtig oder falsch? Oder wähle die richtige Antwort.',
-   text:'Wie kommen die Mitarbeiter einer großen Firma in Ingolstadt jeden Morgen zur Arbeit? Das wollte unsere Zeitung wissen. Bei einer Umfrage mit 400 Kollegen kam heraus: 45 Prozent fahren mit dem Auto, 30 Prozent mit dem Fahrrad, 20 Prozent mit Bus und Bahn und nur 5 Prozent gehen zu Fuß. Wir haben drei von ihnen gefragt.\n\nFrau Berger (58) wohnt 25 Kilometer von der Firma entfernt. „Mit dem Bus brauche ich über eine Stunde, weil ich zweimal umsteigen muss. Mit dem Auto sind es 30 Minuten, wenn kein Stau ist. Aber ich überlege, ob ich mir ein E-Bike kaufe. Die Firma bezahlt einen Teil.“\n\nRavi (24) pendelt jeden Tag von München. „Ich fahre mit dem Regionalzug, das dauert ungefähr eine Stunde. Mit dem Deutschlandticket ist das nicht so teuer. Im Zug lese ich oder ich lerne Deutsch. Nur wenn der Zug Verspätung hat, ärgere ich mich.“\n\nMira (31) wohnt in der Altstadt. „Ich fahre mit dem Fahrrad, das sind nur zehn Minuten, am Fluss entlang und über die Brücke. Ich weiß nicht, warum so viele Kollegen mit dem Auto kommen. Sie stehen im Stau und suchen dann noch einen Parkplatz!“',
+   text:'Wie kommen die Mitarbeiter einer großen Firma in Ingolstadt jeden Morgen zur Arbeit? Das wollte unsere Zeitung wissen. Bei einer Umfrage unter 400 Mitarbeiterinnen und Mitarbeitern kam heraus: 45 Prozent fahren mit dem Auto, 30 Prozent mit dem Fahrrad, 20 Prozent mit Bus und Bahn und nur 5 Prozent gehen zu Fuß. Wir haben drei von ihnen gefragt.\n\nFrau Berger (58) arbeitet in der Personalabteilung und wohnt 25 Kilometer von der Firma entfernt. „Mit dem Bus brauche ich über eine Stunde, weil ich zweimal umsteigen muss. Mit dem Auto sind es 30 Minuten, wenn kein Stau ist. Aber ich überlege, ob ich mir ein E-Bike kaufe. Die Firma bezahlt einen Teil.“\n\nRavi (24) pendelt jeden Tag von München. „Ich fahre mit dem Regionalzug, das dauert ungefähr eine Stunde. Mit dem Deutschlandticket ist das nicht so teuer. Im Zug lese ich oder ich lerne Deutsch. Nur wenn der Zug Verspätung hat, ärgere ich mich.“\n\nMira (31) wohnt in der Altstadt. „Ich fahre mit dem Fahrrad, das sind nur zehn Minuten, am Fluss entlang und über die Brücke. Ich weiß nicht, warum so viele Kollegen mit dem Auto kommen. Sie stehen im Stau und suchen dann noch einen Parkplatz!“',
    gloss:[['die Umfrage','survey'],['herauskommen','to turn out (as a result)'],['entfernt','away (distance)'],['überlegen','to think about, consider'],['der Teil','part']],
    items:[
     {t:'mc', q:'Welches Verkehrsmittel benutzen die meisten Kollegen?', o:['das Auto','das Fahrrad','Bus und Bahn'], a:0},
@@ -272,26 +276,26 @@ aussprache: { id:'k6-aus', title:'Lange Wörter',
   ]},
 
 test: { id:'k6-test', items:[
- {t:'mc', q:'Wo wartet man auf den Bus?', o:['an der Haltestelle','im Parkhaus','an der Kreuzung'], a:0},
- {t:'gap', q:'Ich muss am Hauptbahnhof ___. Dann nehme ich die U-Bahn. (umsteigen)', a:['umsteigen']},
- {t:'mc', q:'Welches Wort passt nicht?', o:['Straßenbahn','U-Bahn','Führerschein','S-Bahn'], a:2},
- {t:'gap', q:'Auf der Autobahn ist ein langer ___. Wir stehen seit einer Stunde. (traffic jam)', a:['Stau']},
- {t:'mc', q:'Die Ampel ist rot. Man muss …', o:['warten.','abbiegen.','tanken.'], a:0},
- {t:'gap', q:'Wissen Sie, wo der Bahnhof ___? (sein)', a:['ist']},
- {t:'mc', q:'Kommt der Zug pünktlich? → Wissen Sie, ___ der Zug pünktlich kommt?', o:['ob','dass','wo'], a:0},
- {t:'mc', q:'Welcher Satz ist richtig?', o:['Können Sie mir sagen, wann fährt der Bus?','Können Sie mir sagen, wann der Bus fährt?','Können Sie mir sagen, ob wann der Bus fährt?'], a:1},
- {t:'gap', q:'Ich weiß nicht, ob ich hier ___ muss. (aussteigen)', a:['aussteigen']},
- {t:'order', w:'Weißt du, wie lange die Fahrt dauert?'},
- {t:'gap', q:'Gehen Sie ___ den Park. (through)', a:['durch']},
- {t:'gap', q:'Fahren Sie ___ die Brücke. (across)', a:['über']},
- {t:'mc', q:'Gehen Sie ___ Kirche vorbei.', o:['an der','an die','durch die'], a:0},
- {t:'mc', q:'Gehen Sie bis ___ Kreuzung.', o:['zum','zur','zu den'], a:1},
- {t:'gap', q:'Die Bank ist gegenüber ___ Bahnhof. (von + dem)', a:['vom']},
- {t:'mc', q:'Gehen Sie die Hauptstraße ___.', o:['entlang','durch','vorbei'], a:0},
- {t:'mc', q:'Welcher Artikel? ___ Kinderspielplatz', o:['der','die','das'], a:0},
- {t:'tf', q:'Mit dem Deutschlandticket kann man in ganz Deutschland Bus und Regionalzug fahren.', a:true},
- {t:'mc', q:'Was ist ein „Jobrad“?', o:['ein Fahrrad über die Firma','ein Auto für die Arbeit','ein Ticket für den Bus'], a:0},
- {t:'order', w:'Ich fahre jeden Tag mit dem Fahrrad zur Arbeit'}
+ {t:'mc', q:'Wo wartet man auf den Bus?', o:['an der Haltestelle','im Parkhaus','an der Kreuzung'], a:0, e:'You wait for the bus at the stop: an der Haltestelle.'},
+ {t:'gap', q:'Ich muss am Hauptbahnhof ___. Dann nehme ich die U-Bahn. (umsteigen)', a:['umsteigen'], e:'Change to the U-Bahn → umsteigen (the infinitive after muss).'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['Straßenbahn','U-Bahn','Führerschein','S-Bahn'], a:2, e:'Straßenbahn, U-Bahn and S-Bahn are transport. der Führerschein = driving licence.'},
+ {t:'gap', q:'Auf der Autobahn ist ein langer ___. Wir stehen seit einer Stunde. (traffic jam)', a:['Stau'], e:'der Stau = traffic jam.'},
+ {t:'mc', q:'Die Ampel ist rot. Man muss …', o:['warten.','abbiegen.','tanken.'], a:0, e:'A red light → you have to wait.'},
+ {t:'gap', q:'Wissen Sie, wo der Bahnhof ___? (sein)', a:['ist'], e:'Indirect question → ist at the end.', why:{'sind':'der Bahnhof → ist.'}},
+ {t:'mc', q:'Kommt der Zug pünktlich? → Wissen Sie, ___ der Zug pünktlich kommt?', o:['ob','dass','wo'], a:0, e:'A yes/no question → ob.'},
+ {t:'mc', q:'Welcher Satz ist richtig?', o:['Können Sie mir sagen, wann fährt der Bus?','Können Sie mir sagen, wann der Bus fährt?','Können Sie mir sagen, ob wann der Bus fährt?'], a:1, e:'Indirect question → the verb (fährt) goes to the end.'},
+ {t:'gap', q:'Ich weiß nicht, ob ich hier ___ muss. (aussteigen)', a:['aussteigen'], e:'A separable verb before the modal at the end: aussteigen muss.', why:{'aus':'The whole verb goes before muss: aussteigen muss.', 'steige aus':'In an ob-clause: aussteigen muss at the end.'}},
+ {t:'order', w:'Weißt du, wie lange die Fahrt dauert?', e:'wie lange … dauert at the end.'},
+ {t:'gap', q:'Gehen Sie ___ den Park. (through)', a:['durch'], e:'through → durch + Akkusativ.', why:{'über':'Through a park → durch.'}},
+ {t:'gap', q:'Fahren Sie ___ die Brücke. (across)', a:['über'], e:'across → über + Akkusativ.', why:{'durch':'Across a bridge → über.'}},
+ {t:'mc', q:'Gehen Sie ___ Kirche vorbei.', o:['an der','an die','durch die'], a:0, e:'an … vorbei + Dativ; die Kirche → an der Kirche vorbei.'},
+ {t:'mc', q:'Gehen Sie bis ___ Kreuzung.', o:['zum','zur','zu den'], a:1, e:'bis zu + Dativ; die Kreuzung → zu der = zur.'},
+ {t:'gap', q:'Die Bank ist gegenüber ___ Bahnhof. (von + dem)', a:['vom|von dem|dem'], e:'gegenüber von + Dativ: von dem = vom Bahnhof.', why:{'von':'der Bahnhof is masculine: von dem = vom.'}},
+ {t:'mc', q:'Gehen Sie die Hauptstraße ___.', o:['entlang','durch','vorbei'], a:0, e:'die Straße entlang = along the street.'},
+ {t:'mc', q:'Welcher Artikel? ___ Kinderspielplatz', o:['der','die','das'], a:0, e:'In a compound the last word decides: der Spielplatz → der Kinderspielplatz.'},
+ {t:'tf', q:'Mit dem Deutschlandticket kann man in ganz Deutschland Bus und Regionalzug fahren.', a:true, e:'The Deutschlandticket covers local buses, trams and regional trains in all of Germany (not ICE).'},
+ {t:'mc', q:'Was ist ein „Jobrad“?', o:['ein Fahrrad über die Firma','ein Auto für die Arbeit','ein Ticket für den Bus'], a:0, e:'A Jobrad is a bike that you lease through your employer.'},
+ {t:'order', w:'Ich fahre jeden Tag mit dem Fahrrad zur Arbeit', alt:['Ich fahre mit dem Fahrrad jeden Tag zur Arbeit'], e:'Usual order: time (jeden Tag), manner (mit dem Fahrrad), place (zur Arbeit).'}
 ]}
 };
 

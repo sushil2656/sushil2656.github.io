@@ -20,7 +20,7 @@ culture: { title: 'Landeskunde: Mit der Bahn und im Job', html:
 
 vocab: [
  // Berufe
- {id:'k5-001', de:'der Beruf', pl:'die Berufe', en:'job, profession', ex:'Was sind Sie von Beruf?', g:'Berufe'},
+ {id:'k5-001', de:'der Beruf', pl:'die Berufe', en:'profession, occupation', ex:'Was sind Sie von Beruf?', g:'Berufe'},
  {id:'k5-002', de:'beruflich', en:'professional(ly), for work', ex:'Was machen Sie beruflich?', g:'Berufe'},
  {id:'k5-003', de:'der Traumberuf', pl:'die Traumberufe', en:'dream job', ex:'Mein Traumberuf ist Pilotin.', g:'Berufe'},
  {id:'k5-004', de:'der Bankkaufmann / die Bankkauffrau', pl:'die Bankkaufleute', en:'bank clerk', ex:'Frau Lingen ist Bankkauffrau.', g:'Berufe'},
@@ -35,10 +35,10 @@ vocab: [
  {id:'k5-013', de:'der Werkstudent / die Werkstudentin', pl:'die Werkstudenten', en:'working student', ex:'Anil arbeitet als Werkstudent bei einer IT-Firma.', g:'Berufe'},
  {id:'k5-014', de:'der Chef / die Chefin', pl:'die Chefs', en:'boss', ex:'Meine Chefin ist heute nicht im Büro.', g:'Berufe'},
  {id:'k5-015', de:'der Kunde / die Kundin', pl:'die Kunden', en:'customer, client', ex:'Ein wichtiger Kunde kommt heute.', g:'Berufe'},
- {id:'k5-016', de:'selbstständig', en:'self-employed', ex:'Frau Berger ist seit zehn Jahren selbstständig.', g:'Berufe'},
+ {id:'k5-016', de:'selbstständig', en:'self-employed', ex:'Mein Onkel hat ein kleines Restaurant. Er ist seit zehn Jahren selbstständig.', g:'Berufe'},
  // Arbeit
- {id:'k5-017', de:'die Arbeit', pl:'die Arbeiten', en:'work, job', ex:'Die Arbeit macht mir Spaß.', g:'Arbeit'},
- {id:'k5-018', de:'die Stelle', pl:'die Stellen', en:'position, job', ex:'Ist die Stelle noch frei?', g:'Arbeit'},
+ {id:'k5-017', de:'die Arbeit', pl:'die Arbeiten', en:'work (the activity / the workplace)', ex:'Die Arbeit macht mir Spaß.', g:'Arbeit'},
+ {id:'k5-018', de:'die Stelle', pl:'die Stellen', en:'position, job opening', ex:'Ist die Stelle noch frei?', g:'Arbeit'},
  {id:'k5-019', de:'sich bewerben (um + Akk.)', f:'er bewirbt sich, hat sich beworben', en:'to apply (for)', ex:'Ich bewerbe mich um eine Stelle als Werkstudent.', g:'Arbeit'},
  {id:'k5-020', de:'die Bewerbung', pl:'die Bewerbungen', en:'application', ex:'Ich habe fünf Bewerbungen geschrieben.', g:'Arbeit'},
  {id:'k5-021', de:'das Vorstellungsgespräch', pl:'die Vorstellungsgespräche', en:'job interview', ex:'Morgen habe ich ein Vorstellungsgespräch.', g:'Arbeit'},
@@ -47,7 +47,7 @@ vocab: [
  {id:'k5-024', de:'das Gehalt', pl:'die Gehälter', en:'salary', ex:'Das Gehalt ist gut.', g:'Arbeit'},
  {id:'k5-025', de:'Vollzeit', en:'full-time', ex:'Nach dem Studium möchte ich Vollzeit arbeiten.', g:'Arbeit'},
  {id:'k5-026', de:'Teilzeit', en:'part-time', ex:'Sie arbeitet Teilzeit, 25 Stunden pro Woche.', g:'Arbeit'},
- {id:'k5-027', de:'die Schicht', pl:'die Schichten', en:'shift', ex:'Heute habe ich die Frühschicht.', g:'Arbeit'},
+ {id:'k5-027', de:'die Schicht', pl:'die Schichten', en:'shift', ex:'Heute habe ich Frühschicht.', g:'Arbeit'},
  {id:'k5-028', de:'der Feierabend', en:'end of the working day', ex:'Endlich Feierabend!', g:'Arbeit'},
  {id:'k5-029', de:'das Homeoffice', en:'working from home', ex:'Freitags arbeite ich im Homeoffice.', g:'Arbeit'},
  {id:'k5-030', de:'die Besprechung', pl:'die Besprechungen', en:'meeting', ex:'Die Besprechung beginnt um zehn.', g:'Arbeit'},
@@ -56,14 +56,14 @@ vocab: [
  {id:'k5-033', de:'reparieren', f:'hat repariert', en:'to repair', ex:'Kannst du meinen Computer reparieren?', g:'Arbeit'},
  {id:'k5-034', de:'beraten', f:'er berät, hat beraten', en:'to advise', ex:'Sie berät die Kunden in der Bank.', g:'Arbeit'},
  {id:'k5-035', de:'das Werkzeug', pl:'die Werkzeuge', en:'tool(s)', ex:'Der Mechaniker braucht sein Werkzeug.', g:'Arbeit'},
- {id:'k5-036', de:'wechseln', f:'hat gewechselt', en:'to change', ex:'Viele Menschen wechseln ihren Beruf.', g:'Arbeit'},
+ {id:'k5-036', de:'wechseln', f:'hat gewechselt', en:'to change (job, money), to switch', ex:'Viele Menschen wechseln ihren Beruf.', g:'Arbeit'},
  {id:'k5-037', de:'zufrieden (mit + Dat.)', en:'satisfied (with)', ex:'Bist du mit deiner Arbeit zufrieden?', g:'Arbeit'},
  // Mit der Bahn
- {id:'k5-038', de:'die Fahrkarte', pl:'die Fahrkarten', en:'ticket', ex:'Zwei Fahrkarten nach Wiesbaden, bitte.', g:'Mit der Bahn'},
+ {id:'k5-038', de:'die Fahrkarte', pl:'die Fahrkarten', en:'ticket (bus, train)', ex:'Zwei Fahrkarten nach Wiesbaden, bitte.', g:'Mit der Bahn'},
  {id:'k5-039', de:'hin und zurück', en:'return (there and back)', ex:'Einfach oder hin und zurück?', g:'Mit der Bahn'},
  {id:'k5-040', de:'einfach', en:'one-way; simple', ex:'Einmal einfach nach München, bitte.', g:'Mit der Bahn'},
- {id:'k5-041', de:'umsteigen', f:'ist umgestiegen', en:'to change (trains)', ex:'Sie müssen in Mannheim umsteigen.', g:'Mit der Bahn'},
- {id:'k5-042', de:'das Gleis', pl:'die Gleise', en:'platform, track', ex:'Der Zug fährt auf Gleis 5.', g:'Mit der Bahn'},
+ {id:'k5-041', de:'umsteigen', f:'ist umgestiegen', en:'to change (trains, buses)', ex:'Sie müssen in Mannheim umsteigen.', g:'Mit der Bahn'},
+ {id:'k5-042', de:'das Gleis', pl:'die Gleise', en:'platform, track', ex:'Der Zug fährt von Gleis 5 ab.', g:'Mit der Bahn'},
  {id:'k5-043', de:'die Abfahrt', pl:'die Abfahrten', en:'departure', ex:'Abfahrt ist um 9.37 Uhr.', g:'Mit der Bahn'},
  {id:'k5-044', de:'die Ankunft', pl:'die Ankünfte', en:'arrival', ex:'Ankunft in Wiesbaden: 11.33 Uhr.', g:'Mit der Bahn'},
  {id:'k5-045', de:'ankommen', f:'ist angekommen', en:'to arrive', ex:'Wann kommen wir in Wiesbaden an?', g:'Mit der Bahn'},
@@ -74,7 +74,7 @@ vocab: [
  {id:'k5-050', de:'das Abteil', pl:'die Abteile', en:'compartment', ex:'Im Abteil sitzen nur sechs Personen.', g:'Mit der Bahn'},
  {id:'k5-051', de:'der Großraumwagen', pl:'die Großraumwagen', en:'open-plan carriage', ex:'Im Großraumwagen ist es oft laut.', g:'Mit der Bahn'},
  {id:'k5-052', de:'am Fenster / am Gang', en:'by the window / on the aisle', ex:'Am liebsten sitze ich am Fenster.', g:'Mit der Bahn'},
- {id:'k5-053', de:'die Klasse', pl:'die Klassen', en:'class', ex:'Wir fahren zweiter Klasse.', g:'Mit der Bahn'},
+ {id:'k5-053', de:'die Klasse', pl:'die Klassen', en:'class (1st / 2nd class on a train)', ex:'Wir fahren zweiter Klasse.', g:'Mit der Bahn'},
  {id:'k5-054', de:'das Reisezentrum', pl:'die Reisezentren', en:'travel centre (ticket office)', ex:'Im Reisezentrum stehen nur zwei Leute.', g:'Mit der Bahn'},
  // Am Telefon
  {id:'k5-055', de:'anrufen', f:'hat angerufen', en:'to call (on the phone)', ex:'Ich rufe dich heute Abend an.', g:'Am Telefon'},
@@ -83,7 +83,7 @@ vocab: [
  {id:'k5-058', de:'ausrichten', f:'hat ausgerichtet', en:'to pass on (a message)', ex:'Kann ich etwas ausrichten?', g:'Am Telefon'},
  {id:'k5-059', de:'erreichen', f:'hat erreicht', en:'to reach (someone)', ex:'Sie können mich bis 17 Uhr erreichen.', g:'Am Telefon'},
  {id:'k5-060', de:'die Durchwahl', pl:'die Durchwahlen', en:'direct dial (extension)', ex:'Die Durchwahl ist 509.', g:'Am Telefon'},
- {id:'k5-061', de:'die Nachricht', pl:'die Nachrichten', en:'message', ex:'Ich habe dir eine Nachricht geschrieben.', g:'Am Telefon'},
+ {id:'k5-061', de:'die Nachricht', pl:'die Nachrichten', en:'message; (pl.) the news', ex:'Ich habe dir eine Nachricht geschrieben.', g:'Am Telefon'},
  {id:'k5-062', de:'am Apparat', en:'speaking (on the phone)', ex:'Firma Scholz, Maria Scholz am Apparat.', g:'Am Telefon'},
  {id:'k5-063', de:'Auf Wiederhören!', en:'Goodbye! (on the phone)', ex:'Vielen Dank. Auf Wiederhören!', g:'Am Telefon'},
  {id:'k5-064', de:'buchstabieren', f:'hat buchstabiert', en:'to spell', ex:'Können Sie Ihren Namen bitte buchstabieren?', g:'Am Telefon'},
@@ -99,21 +99,36 @@ grammar: [
    '<tr><td>Akkusativ</td><td>einen nett<span class="hl">en</span> Chef</td><td>eine nett<span class="hl">e</span> Chefin</td><td>ein nett<span class="hl">es</span> Team</td><td>meine nett<span class="hl">en</span> Kollegen</td></tr>' +
    '<tr><td>Dativ</td><td>einem nett<span class="hl">en</span> Chef</td><td>einer nett<span class="hl">en</span> Chefin</td><td>einem nett<span class="hl">en</span> Team</td><td>meinen nett<span class="hl">en</span> Kollegen</td></tr></table>' +
    '<p>Compare: <b>der</b> neu<b>e</b> Job → <b>ein</b> neu<b>er</b> Job. <b>das</b> neu<b>e</b> Handy → <b>ein</b> neu<b>es</b> Handy. The ending -er / -es „copies“ the missing ending of the article: d<b>er</b> → neu<b>er</b>, da<b>s</b> → neu<b>es</b>.</p>' +
-   '<div class="tip">Trick: only three special places: <b>-er</b> (masculine Nominativ) and <b>-es</b> (neutral Nominativ and Akkusativ). Feminine Nom/Akk is <b>-e</b>. All the rest is <b>-en</b>.</div>',
+   '<div class="tip">Trick: only three special places: <b>-er</b> (masculine Nominativ) and <b>-es</b> (neutral Nominativ and Akkusativ). Feminine Nom/Akk is <b>-e</b>. All the rest is <b>-en</b>. (Plural without any article: <b>-e</b>, gute Freunde.)</div>',
    items:[
-    {t:'gap', q:'Frau Lingen ist eine freundlich___ Bankkauffrau.', a:['e']},
-    {t:'gap', q:'Das ist ein interessant___ Beruf.', a:['er'], e:'der Beruf, Nominativ: ein … -er.'},
-    {t:'gap', q:'Ich suche einen neu___ Job.', a:['en']},
-    {t:'gap', q:'Sie hat ein groß___ Büro.', a:['es'], e:'das Büro, Akkusativ: ein … -es.'},
-    {t:'gap', q:'Er arbeitet mit einem alt___ Computer.', a:['en']},
-    {t:'mc', q:'Mein ___ Kollege kommt aus Pokhara.', o:['neue','neuer','neuen'], a:1},
+    {t:'gap', q:'Frau Lingen ist eine freundlich___ Bankkauffrau.', a:['e'], e:'eine + feminine noun in the Nominativ → -e.', why:{'en':'Nominativ feminine after eine: -e.', 'er':'-er is masculine Nominativ (ein netter Mann). Bankkauffrau is feminine: -e.'}},
+    {t:'gap', q:'Das ist ein interessant___ Beruf.', a:['er'], e:'der Beruf, Nominativ: ein … -er.', why:{'e':'ein shows no gender, so the adjective must: masculine Nominativ → -er.', 'en':'Nominativ masculine after ein → -er.'}},
+    {t:'gap', q:'Ich suche einen neu___ Job.', a:['en'], e:'einen (Akkusativ masculine) → -en.', why:{'er':'-er is Nominativ. Akkusativ masculine (einen) → -en.', 'e':'After einen the ending is -en.'}},
+    {t:'gap', q:'Sie hat ein groß___ Büro.', a:['es'], e:'das Büro, Akkusativ: ein … -es.', why:{'e':'ein shows no gender; neuter Akkusativ → -es.', 'en':'das Büro, Akkusativ neuter after ein → -es.'}},
+    {t:'gap', q:'Er arbeitet mit einem alt___ Computer.', a:['en'], e:'mit + Dativ → -en after einem.', why:{'em':'einem already shows the Dativ; the adjective takes -en.', 'er':'Dativ → always -en.', 'e':'Dativ → -en.'}},
+    {t:'mc', q:'Mein ___ Kollege kommt aus Pokhara.', o:['neue','neuer','neuen'], a:1, e:'mein (no ending) + masculine Nominativ → the adjective shows it: mein neuer Kollege.'},
     {t:'mc', q:'Wir haben keine ___ Ideen.', o:['gute','guten','guter'], a:1, e:'kein + plural: -en.'},
-    {t:'order', w:'Anil hat einen interessanten Job in Ingolstadt'}
+    {t:'order', w:'Anil hat einen interessanten Job in Ingolstadt', alt:['Anil hat in Ingolstadt einen interessanten Job'], e:'einen interessanten Job: Akkusativ masculine → -en.'}
   ], more:[
-    {t:'gap', q:'Ein gut___ Mechaniker ist schwer zu finden.', a:['er']},
-    {t:'gap', q:'Wir wohnen in einer klein___ Wohnung.', a:['en']},
-    {t:'gap', q:'Das ist mein neu___ Handy.', a:['es']},
-    {t:'mc', q:'Sie arbeitet bei ___ Firma in München.', o:['einer großen','eine große','einem großen'], a:0}
+    {t:'gap', q:'Ein gut___ Mechaniker ist schwer zu finden.', a:['er'], e:'ein + masculine Nominativ → -er.', why:{'e':'ein shows no gender; the adjective needs -er.', 'en':'Nominativ masculine after ein → -er.'}},
+    {t:'gap', q:'Wir wohnen in einer klein___ Wohnung.', a:['en'], e:'in + Dativ (Wo?) → einer kleinen.', why:{'e':'Dativ after einer → -en.'}},
+    {t:'gap', q:'Das ist mein neu___ Handy.', a:['es'], e:'mein + neuter noun in the Nominativ → -es.', why:{'e':'mein has no ending, so the adjective shows the neuter: -es.'}},
+    {t:'mc', q:'Sie arbeitet bei ___ Firma in München.', o:['einer großen','eine große','einem großen'], a:0, e:'bei + Dativ; die Firma → einer großen Firma.'},
+    {t:'gap', q:'Ich habe einen neu___ Kollegen aus Pokhara.', a:['en'], e:'einen (Akkusativ masculine) → -en.', why:{'er':'Akkusativ masculine after einen → -en.', 'e':'After einen the ending is -en.'}},
+    {t:'gap', q:'Der neu___ Kollege kommt aus Pokhara.', a:['e'], e:'der already shows the gender → the adjective takes -e.', why:{'er':'After der the adjective takes -e. -er comes after ein: ein neuer Kollege.'}},
+    {t:'gap', q:'Das ist ein schön___ Büro.', a:['es'], e:'ein + neuter noun (Nominativ) → -es.', why:{'e':'After ein the adjective shows the neuter: -es.'}},
+    {t:'gap', q:'Das schön___ Büro ist im dritten Stock.', a:['e'], e:'das already shows the neuter → -e.', why:{'es':'das already shows the neuter; the adjective takes -e.'}},
+    {t:'gap', q:'Sie arbeitet in einem groß___ Krankenhaus.', a:['en'], e:'in + Dativ (Wo?) → einem großen.', why:{'es':'Dativ → -en.', 'em':'einem shows the Dativ; the adjective takes -en.'}},
+    {t:'gap', q:'Wir suchen eine freundlich___ Verkäuferin.', a:['e'], e:'eine, Akkusativ feminine → -e.', why:{'en':'Feminine Akkusativ after eine → -e.'}},
+    {t:'gap', q:'Gut___ Mechaniker sind schwer zu finden.', a:['e'], e:'Plural with no article → -e: gute Mechaniker.', why:{'en':'No article in the plural → -e. With die / keine / meine → -en.'}},
+    {t:'gap', q:'Ich habe keine gut___ Ideen für die Präsentation.', a:['en'], e:'keine + plural → -en.', why:{'e':'After keine (plural) → -en.'}},
+    {t:'gap', q:'Mit meinem alt___ Laptop kann ich nicht arbeiten.', a:['en'], e:'mit + Dativ → meinem alten Laptop.', why:{'e':'Dativ → -en.', 'er':'Dativ → -en.'}},
+    {t:'gap', q:'Der Chef spricht mit den neu___ Werkstudenten.', a:['en'], e:'mit + Dativ plural → den neuen Werkstudenten.', why:{'e':'Dativ plural → -en.'}},
+    {t:'mc', q:'Jonas hat in der Nachtschicht ___ Gehalt.', o:['ein gutes','ein guter','ein gute'], a:0, e:'das Gehalt, Akkusativ neuter after ein → -es: ein gutes Gehalt.'},
+    {t:'mc', q:'Ich arbeite für ___ Chefin.', o:['eine nette','einer netten','ein netter'], a:0, e:'für + Akkusativ; die Chefin → eine nette Chefin.'},
+    {t:'mc', q:'Hast du ___ Bewerbung schon abgeschickt?', o:['deine neue','deiner neuen','deinen neuen'], a:0, e:'abschicken + Akkusativ; die Bewerbung → deine neue.'},
+    {t:'mc', q:'Das ist der Laptop von ___ Kollegin.', o:['meiner neuen','meine neue','meinem neuen'], a:0, e:'von + Dativ; die Kollegin → meiner neuen.'},
+    {t:'order', w:'Anil hat einen kleinen Schreibtisch am Fenster', alt:['Anil hat am Fenster einen kleinen Schreibtisch'], e:'einen kleinen Schreibtisch: Akkusativ masculine → -en.'}
   ]},
  { id:'k5-g2', vid:{id:'HLBQveKnADU',t:'German Grammar: Akkusativ-Präpositionen (für, ohne …)',min:11}, easy:'<b>ohne</b> (without) is always followed by the <b>Akkusativ</b>: ohne <b>einen</b> Kaffee, ohne <b>meinen</b> Laptop. <b>mit</b> (with) is always followed by the <b>Dativ</b>: mit <b>einem</b> Kollegen, mit <b>der</b> Bahn, mit <b>meinen</b> Freunden. Adjectives follow the usual endings: ohne einen guten Plan, mit einem guten Freund.', vids:[{"id": "X6db08GLuHw", "t": "German Grammar: Dativ-Präpositionen (mit, bei …)", "c": "Learn German"}, {"id": "auGmdw3eX4A", "t": "Accusative prepositions, A1 (English)", "c": "lingoni GERMAN"}], a1t:'Prepositions with Akkusativ and Dativ', a1:'<p>Some prepositions always take the <b>Akkusativ</b>, others always the <b>Dativ</b>. Learn them as lists.</p><table><tr><th>+ Akkusativ</th><th>+ Dativ</th></tr><tr><td><b>für</b> (for) · <b>ohne</b> (without) · <b>durch</b> (through) · <b>gegen</b> (against) · <b>um</b> (around, at)</td><td><b>mit</b> (with) · <b>bei</b> (at, near) · <b>nach</b> (after, to) · <b>von</b> (from, of) · <b>zu</b> (to) · <b>aus</b> (from, out of) · <b>seit</b> (since)</td></tr></table><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>ohne (Akk.)</td><td>ohne den / einen</td><td>ohne die / eine</td><td>ohne das / ein</td><td>ohne die / –</td></tr><tr><td>mit (Dat.)</td><td>mit dem / einem</td><td>mit der / einer</td><td>mit dem / einem</td><td>mit den / – (+n)</td></tr></table>', title:'ohne + Akkusativ, mit + Dativ', instr:'Ergänze den Artikel oder die Endung.',
    html:'<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr>' +
@@ -122,19 +137,19 @@ grammar: [
    '<p>Typical: Ich gehe nie <b>ohne meinen</b> Laptop aus dem Haus. Ich fahre <b>mit dem</b> Zug / <b>mit der</b> Bahn / <b>mit dem</b> Fahrrad. Er arbeitet <b>mit einem</b> alten Computer.</p>' +
    '<div class="tip">Opposites: <b>mit</b> Milch ↔ <b>ohne</b> Milch. Without an article (Kaffee ohne Zucker, mit Milch) you see no case at all, that is easy. With an article, check: ohne → <b>den/einen</b>, mit → <b>dem/einem</b>.</div>',
    items:[
-    {t:'gap', q:'Ich fahre jeden Tag mit ___ Fahrrad zur Arbeit. (das)', a:['dem']},
-    {t:'gap', q:'Ohne ___ Laptop kann ich nicht arbeiten. (mein)', a:['meinen']},
-    {t:'gap', q:'Sie telefoniert mit ___ Kundin. (eine)', a:['einer']},
-    {t:'mc', q:'Er geht nie ohne ___ Kaffee ins Büro.', o:['einen','einem','ein'], a:0},
+    {t:'gap', q:'Ich fahre jeden Tag mit ___ Fahrrad zur Arbeit. (das)', a:['dem'], e:'mit + Dativ; das Fahrrad → dem.', why:{'das':'mit always takes the Dativ: das → dem.', 'den':'den is Akkusativ m. or Dativ plural. das Fahrrad → dem.'}},
+    {t:'gap', q:'Ohne ___ Laptop kann ich nicht arbeiten. (mein)', a:['meinen'], e:'ohne + Akkusativ; der Laptop → meinen.', why:{'meinem':'ohne takes the Akkusativ, not the Dativ: meinen.', 'mein':'Masculine Akkusativ needs -en: meinen.'}},
+    {t:'gap', q:'Sie telefoniert mit ___ Kundin. (eine)', a:['einer'], e:'mit + Dativ; die Kundin → einer.', why:{'eine':'mit needs the Dativ: feminine → einer.', 'einem':'-em is for m/n nouns. die Kundin → einer.'}},
+    {t:'mc', q:'Er geht nie ohne ___ Kaffee ins Büro.', o:['einen','einem','ein'], a:0, e:'ohne + Akkusativ; der Kaffee → einen.'},
     {t:'mc', q:'Ich arbeite gern mit ___ Kollegen zusammen.', o:['meine','meinen','meiner'], a:1, e:'mit + Dativ plural: meinen Kollegen.'},
-    {t:'gap', q:'Wir fahren mit ___ Bahn nach Wiesbaden. (die)', a:['der']},
+    {t:'gap', q:'Wir fahren mit ___ Bahn nach Wiesbaden. (die)', a:['der'], e:'mit + Dativ; die Bahn → der.', why:{'die':'mit + Dativ: die → der.', 'dem':'Bahn is feminine → der.'}},
     {t:'mc', q:'Ein Mechaniker ohne ___ Werkzeug? Unmöglich!', o:['sein','seinem','seinen'], a:0, e:'das Werkzeug, Akkusativ: sein.'},
-    {t:'order', w:'Ich fahre mit einem alten Fahrrad zur Uni'}
+    {t:'order', w:'Ich fahre mit einem alten Fahrrad zur Uni', alt:['Ich fahre zur Uni mit einem alten Fahrrad'], e:'mit + Dativ: einem alten Fahrrad (adjective -en).'}
   ], more:[
-    {t:'gap', q:'Ohne ___ Fahrkarte darf man nicht in den Zug. (eine)', a:['eine']},
-    {t:'gap', q:'Er spricht mit ___ Chef. (sein)', a:['seinem']},
-    {t:'mc', q:'Kaffee mit oder ohne ___?', o:['Milch','der Milch','einer Milch'], a:0},
-    {t:'gap', q:'Ich wohne mit zwei nett___ Studenten zusammen.', a:['en']}
+    {t:'gap', q:'Ohne ___ Fahrkarte darf man nicht in den Zug. (eine)', a:['eine'], e:'ohne + Akkusativ; feminine Akkusativ = eine.', why:{'einer':'ohne takes the Akkusativ: eine.'}},
+    {t:'gap', q:'Er spricht mit ___ Chef. (sein)', a:['seinem'], e:'mit + Dativ; der Chef → seinem.', why:{'seinen':'mit needs the Dativ: seinem.', 'seiner':'der Chef is masculine → seinem.'}},
+    {t:'mc', q:'Kaffee mit oder ohne ___?', o:['Milch','der Milch','einer Milch'], a:0, e:'Uncountable things after mit / ohne usually have no article: mit Milch.'},
+    {t:'gap', q:'Ich wohne mit zwei nett___ Studenten zusammen.', a:['en'], e:'Dativ plural, no article (only a number) → -en: mit zwei netten Studenten.', why:{'e':'After mit (Dativ) plural adjectives take -en.'}}
   ]},
  { id:'k5-g3', vid:{id:'9TgTYAeKnP0',t:'A2 Lesson 15: Das Verb „werden“',min:10}, easy:'<b>werden</b> = to become / to get. Ich <b>werde</b> Ingenieurin. Es <b>wird</b> kalt. Careful with the irregular forms: du <b>wirst</b>, er <b>wird</b>. Perfekt with <b>sein</b>: Sie <b>ist</b> Ärztin <b>geworden</b>. Bonus for B1: werden + infinitive talks about the future: Ich <b>werde</b> dich <b>anrufen</b>.', vids:[{"id": "Sa0whvtYau8", "t": "A2 Lesson 45: Traumberufe und Berufswünsche", "c": "Learn German"}], a1t:'sein and haben: the other two key verbs', a1:'<p><b>sein</b>, <b>haben</b> and <b>werden</b> are the three most important German verbs. All three are irregular.</p><table><tr><th></th><th>sein</th><th>haben</th><th>werden</th></tr><tr><td>ich</td><td>bin</td><td>habe</td><td>werde</td></tr><tr><td>du</td><td>bist</td><td>hast</td><td><b>wirst</b></td></tr><tr><td>er / sie / es</td><td>ist</td><td>hat</td><td><b>wird</b></td></tr><tr><td>wir</td><td>sind</td><td>haben</td><td>werden</td></tr><tr><td>ihr</td><td>seid</td><td>habt</td><td>werdet</td></tr><tr><td>sie / Sie</td><td>sind</td><td>haben</td><td>werden</td></tr><tr><td>Perfekt</td><td>ist gewesen</td><td>hat gehabt</td><td>ist geworden</td></tr></table><p>Jobs come <b>without article</b>: Ich bin Student. Ich werde Ingenieur. But with an adjective: Ich bin ein <b>guter</b> Student.</p>', title:'Das Verb werden', instr:'Ergänze die richtige Form von „werden“.',
    html:'<table><tr><th>werden</th><th>Präsens</th><th>Beispiel</th></tr>' +
@@ -147,19 +162,23 @@ grammar: [
    '<table><tr><th>werden +</th><th>Beispiel</th></tr><tr><td>Beruf (no article)</td><td>Mira wird Ärztin.</td></tr><tr><td>Adjektiv</td><td>Das Wetter wird schön. Er wird müde.</td></tr><tr><td>Zahl / Alter</td><td>Lena wird 30.</td></tr><tr><td>Perfekt: ist geworden</td><td>Jonas ist Ingenieur geworden.</td></tr></table>' +
    '<div class="tip">Don\'t confuse: <b>werden</b> = to become. English „will“ is often just the present tense in German: Ich <b>rufe</b> dich morgen <b>an</b>. And <b>bekommen</b> = to get / receive, not „become“! Ich bekomme ein Geschenk.</div>',
    items:[
-    {t:'gap', q:'Was ___ du nach dem Studium? (werden)', a:['wirst']},
-    {t:'gap', q:'Im Winter ___ es früh dunkel. (werden)', a:['wird']},
-    {t:'gap', q:'Ich möchte Programmierer ___. (werden)', a:['werden']},
-    {t:'gap', q:'Wir ___ immer besser in Deutsch. (werden)', a:['werden']},
-    {t:'mc', q:'Jonas ist Ingenieur ___.', o:['geworden','gewordet','geworden sein'], a:0},
-    {t:'mc', q:'Sie ___ nächste Woche 25.', o:['wird','werdet','wirst'], a:0},
+    {t:'gap', q:'Was ___ du nach dem Studium? (werden)', a:['wirst'], e:'du → wirst (irregular: du wirst, er wird).', why:{'werdest':'du → wirst.', 'wird':'wird is for er/sie/es. du → wirst.'}},
+    {t:'gap', q:'Im Winter ___ es früh dunkel. (werden)', a:['wird'], e:'es → wird.', why:{'werdet':'werdet is for ihr. es → wird.', 'wirst':'wirst is for du. es → wird.'}},
+    {t:'gap', q:'Ich möchte Programmierer ___. (werden)', a:['werden'], e:'After möchte the infinitive goes to the end: werden.'},
+    {t:'gap', q:'Wir ___ immer besser in Deutsch. (werden)', a:['werden'], e:'wir → werden.', why:{'werdet':'werdet is for ihr. wir → werden.'}},
+    {t:'mc', q:'Jonas ist Ingenieur ___.', o:['geworden','gewordet','geworden sein'], a:0, e:'Perfekt of werden: ist + geworden.'},
+    {t:'mc', q:'Sie ___ nächste Woche 25.', o:['wird','werdet','wirst'], a:0, e:'sie (she) → wird. 25 werden = to turn 25.'},
     {t:'mc', q:'Ich ___ jeden Monat mein Gehalt.', o:['werde','bekomme','wird'], a:1, e:'bekommen = to get / receive.'},
-    {t:'order', w:'Meine Schwester ist Krankenpflegerin geworden'}
+    {t:'order', w:'Meine Schwester ist Krankenpflegerin geworden', e:'werden takes sein in the Perfekt: ist … geworden.'}
   ], more:[
-    {t:'gap', q:'Ihr ___ bestimmt gute Kollegen. (werden)', a:['werdet']},
-    {t:'gap', q:'Er ___ nervös, wenn er telefonieren muss. (werden)', a:['wird']},
-    {t:'mc', q:'Mein Traum: Ich ___ Pilotin.', o:['werde','bekomme','wird'], a:0},
-    {t:'gap', q:'Das Wetter ist schön ___. (werden, Partizip)', a:['geworden']}
+    {t:'gap', q:'Ihr ___ bestimmt gute Kollegen. (werden)', a:['werdet'], e:'ihr → werdet.', why:{'werden':'ihr → werdet.', 'wird':'wird is for er/sie. ihr → werdet.'}},
+    {t:'gap', q:'Er ___ nervös, wenn er telefonieren muss. (werden)', a:['wird'], e:'er → wird. (In the wenn-clause muss goes to the end.)', why:{'werdet':'er → wird.', 'wirst':'wirst is for du. er → wird.'}},
+    {t:'mc', q:'Mein Traum: Ich ___ Pilotin.', o:['werde','bekomme','wird'], a:0, e:'ich → werde. werden = to become; bekommen = to receive.'},
+    {t:'gap', q:'Das Wetter ist schön ___. (werden, Partizip)', a:['geworden'], e:'Perfekt of werden: ist geworden.', why:{'gewordet':'werden is irregular: geworden.', 'worden':'worden is only used for the passive. Here: geworden.'}},
+    {t:'gap', q:'Jonas ___ nach der Ausbildung Mechatroniker geworden. (Perfekt: haben oder sein?)', a:['ist'], e:'werden takes sein in the Perfekt: er ist geworden.', why:{'hat':'werden forms the Perfekt with sein: ist geworden.'}},
+    {t:'gap', q:'Früher ___ Frau Berger Sekretärin, heute arbeitet sie in der Personalabteilung. (sein, Präteritum)', a:['war'], e:'sein in the past: sie war.', why:{'ist':'ist is present. Früher → war.'}},
+    {t:'gap', q:'Ich habe die Stelle bekommen, weil ich schon viel Erfahrung ___. (haben, Präteritum)', a:['hatte'], e:'haben in the past: ich hatte, at the end of the weil-clause.', why:{'habe':'The story is in the past → hatte.'}},
+    {t:'order', pre:'Ich glaube,', w:'dass Mira eine sehr gute Ärztin wird', e:'dass → wird at the very end.'}
   ]}
 ],
 
@@ -211,7 +230,7 @@ diktat: { id:'k5-dik', s:[
 
 lesen: [
  { id:'k5-l1', title:'Lesen 1: Drei Menschen, drei Berufe', kind:'Firmenzeitung · Unsere Kollegen stellen sich vor', instr:'Lies die drei Texte. Wer ist das? Richtig oder falsch?',
-   text:'Frau Berger, 58: Ich arbeite seit 25 Jahren in der Firma, zuerst als Sekretärin, heute in der Personalabteilung. Ich habe ein kleines Büro mit einem großen Fenster. Ich helfe neuen Kollegen, wenn sie Fragen zum Vertrag oder zum Urlaub haben. Mein Tipp: Ohne einen guten Kaffee beginne ich keinen Arbeitstag!\n\nJonas, 27: Ich habe eine Ausbildung als Mechatroniker gemacht. Jetzt arbeite ich in der Produktion, in drei Schichten. Die Nachtschicht ist anstrengend, aber das Gehalt ist besser. Mein Traum? Ich möchte Ingenieur werden. Darum studiere ich jetzt nebenbei an einer Fernuniversität. Das ist ein harter Weg, aber ich schaffe das!\n\nAnil, 26: Ich komme aus Nepal und mache einen Master in Ingolstadt. Hier bin ich Werkstudent in der IT, 18 Stunden pro Woche. Ich helfe den Kollegen, wenn ihr Laptop nicht funktioniert oder ein Programm Probleme macht. Am Anfang war das Telefonieren auf Deutsch sehr schwer, aber ich werde jeden Tag besser. Meine Kollegen sind sehr geduldig mit mir.',
+   text:'Frau Berger, 58: Ich arbeite seit 25 Jahren in der Firma, zuerst als Sekretärin, heute in der Personalabteilung. Ich habe ein kleines Büro mit einem großen Fenster. Ich helfe neuen Kollegen, wenn sie Fragen zum Vertrag oder zum Urlaub haben. Mein Tipp: Ohne einen guten Kaffee beginne ich keinen Arbeitstag!\n\nJonas, 27: Ich habe eine Ausbildung zum Mechatroniker gemacht. Jetzt arbeite ich in der Produktion, in drei Schichten. Die Nachtschicht ist anstrengend, aber das Gehalt ist besser. Mein Traum? Ich möchte Ingenieur werden. Darum studiere ich jetzt nebenbei an einer Fernuniversität. Das ist ein harter Weg, aber ich schaffe das!\n\nAnil, 26: Ich komme aus Nepal und mache einen Master in Ingolstadt. Hier bin ich Werkstudent in der IT, 18 Stunden pro Woche. Ich helfe den Kollegen, wenn ihr Laptop nicht funktioniert oder ein Programm Probleme macht. Am Anfang war das Telefonieren auf Deutsch sehr schwer, aber ich werde jeden Tag besser. Meine Kollegen sind sehr geduldig mit mir.',
    gloss:[['die Personalabteilung','HR department'],['der Vertrag','contract'],['die Ausbildung','vocational training'],['die Fernuniversität','distance-learning university'],['geduldig','patient']],
    items:[
     {t:'mc', q:'Wer arbeitet am längsten in der Firma?', o:['Frau Berger','Jonas','Anil'], a:0},
@@ -241,10 +260,10 @@ schreiben: [
    phrases:['Zurzeit studiere ich … / arbeite ich als …','Mein Traumberuf ist …','Ich möchte … werden, weil …','Ein guter … muss …','Man arbeitet mit …','Ohne … geht es nicht.','Ich hoffe, dass …'],
    model:'Zurzeit studiere ich Business Analytics und arbeite als Werkstudent. Mein Traumberuf ist Datenanalyst. Ich möchte Datenanalyst werden, weil ich gern mit Zahlen arbeite und Probleme löse. Ein guter Analyst braucht viel Geduld und eine klare Sprache. Man arbeitet mit Excel, SQL und Power BI. Ohne gute Deutschkenntnisse ist es in Deutschland aber schwer. Darum lerne ich jeden Tag. Ich hoffe, dass ich nach dem Studium eine interessante Stelle finde.' },
  { id:'k5-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Liebe Frau …,)'],['(angerufen|Anruf)','i',1,'Who called (… hat angerufen)'],['(zurückrufen|ruf|erreichen)','i',1,'What the person should do (zurückrufen …)'],['\\b\\d','g',1,'A time or a number'],['(Grüße|Gruß)','i',1,'Closing']], title:'Schreiben 2: Eine Telefonnotiz für die Kollegin', min:30,
-   task:'Du arbeitest im Büro. Ein Kunde hat für deine Kollegin Frau Berger angerufen. Sie war nicht da. Schreib ihr eine kurze Nachricht (30 bis 50 Wörter).',
-   points:['Wer hat angerufen? Wann?','Was ist das Problem?','Was soll Frau Berger machen?','Wie und bis wann kann man den Kunden erreichen?'],
+   task:'Du arbeitest im Büro. Ein Bewerber hat für deine Kollegin Frau Berger aus der Personalabteilung angerufen. Sie war nicht da. Schreib ihr eine kurze Nachricht (30 bis 50 Wörter).',
+   points:['Wer hat angerufen? Wann?','Was ist das Problem?','Was soll Frau Berger machen?','Wie und bis wann kann man den Bewerber erreichen?'],
    phrases:['Liebe Frau Berger,','heute um … hat … angerufen.','Er/Sie hat ein Problem mit …','Bitte rufen Sie … zurück.','Sie erreichen ihn/sie unter …','… bis … Uhr.','Viele Grüße'],
-   model:'Liebe Frau Berger,\nheute um 10.30 Uhr hat Herr Jeschke von der Firma Scholz angerufen. Er hat eine Frage zu seiner Rechnung. Bitte rufen Sie ihn heute noch zurück. Sie erreichen ihn bis 17 Uhr unter der Durchwahl 509.\nViele Grüße\nAnil' }
+   model:'Liebe Frau Berger,\nheute um 10.30 Uhr hat Herr Jeschke angerufen. Er hat sich als Werkstudent beworben und hat eine Frage zum Vorstellungsgespräch am Montag. Bitte rufen Sie ihn heute noch zurück. Sie erreichen ihn bis 17 Uhr unter 0176 2384 519.\nViele Grüße\nAnil' }
 ],
 
 sprechen: [
@@ -263,8 +282,8 @@ sprechen: [
  { id:'k5-s3', t:'role', title:'Rollenspiel: Am Fahrkartenschalter', sit:'Person A möchte am Wochenende mit dem Zug von Ingolstadt nach Hamburg fahren und kauft eine Fahrkarte im Reisezentrum. Person B arbeitet am Schalter.',
    a:{ who:'Kunde / Kundin', tasks:['Sag, wohin und wann du fahren möchtest.','Frag, ob du umsteigen musst.','Sag, wo du sitzen möchtest.','Frag nach dem Preis und bezahle.'] },
    b:{ who:'Mitarbeiter/in der Bahn', tasks:['Frag: Einfach oder hin und zurück?','Nenn Abfahrt, Gleis, Umstieg und Ankunft.','Frag nach Klasse, Platz und BahnCard.','Nenn den Preis und wünsch eine gute Reise.'] },
-   phrases:['Eine Fahrkarte nach …, bitte.','Einfach oder hin und zurück?','Der Zug fährt um … Uhr auf Gleis …','Sie müssen in … umsteigen.','Ich möchte einen Platz am Fenster reservieren.','Haben Sie eine BahnCard?','Das macht … Euro.','Gute Reise!'],
-   model:[{s:'B', t:'Guten Tag, was kann ich für Sie tun?'},{s:'A', t:'Guten Tag. Ich möchte am Samstag nach Hamburg fahren, hin und zurück.'},{s:'B', t:'Um 8.12 Uhr fährt ein ICE auf Gleis 3. Sie müssen in Nürnberg umsteigen und sind um 13.05 Uhr in Hamburg.'},{s:'A', t:'Gut. Kann ich einen Platz reservieren, am liebsten am Fenster?'},{s:'B', t:'Gern. Erste oder zweite Klasse? Haben Sie eine BahnCard?'},{s:'A', t:'Zweite Klasse, und leider habe ich keine BahnCard. Was kostet das?'},{s:'B', t:'Mit Sparpreis 79 Euro, hin und zurück. Gute Reise!'}] },
+   phrases:['Eine Fahrkarte nach …, bitte.','Einfach oder hin und zurück?','Der Zug fährt um … Uhr von Gleis … ab.','Sie müssen in … umsteigen.','Ich möchte einen Platz am Fenster reservieren.','Haben Sie eine BahnCard?','Das macht … Euro.','Gute Reise!'],
+   model:[{s:'B', t:'Guten Tag, was kann ich für Sie tun?'},{s:'A', t:'Guten Tag. Ich möchte am Samstag nach Hamburg fahren, hin und zurück.'},{s:'B', t:'Um 8.12 Uhr fährt ein ICE von Gleis 3 ab. Sie müssen in Nürnberg umsteigen und sind um 13.05 Uhr in Hamburg.'},{s:'A', t:'Gut. Kann ich einen Platz reservieren, am liebsten am Fenster?'},{s:'B', t:'Gern. Erste oder zweite Klasse? Haben Sie eine BahnCard?'},{s:'A', t:'Zweite Klasse, und leider habe ich keine BahnCard. Was kostet das?'},{s:'B', t:'Mit Sparpreis 79 Euro, hin und zurück. Gute Reise!'}] },
  { id:'k5-s4', opt:true, t:'talk', title:'Monolog: Mein Beruf, mein Traumberuf', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Arbeit oder deinem Studium und deinem Traumberuf (1 bis 2 Minuten).',
    points:['Was machst du jetzt? Wo? Wie viele Stunden?','Was gefällt dir, was gefällt dir nicht?','Was ist dein Traumberuf? Was möchtest du werden?','Was musst du dafür noch lernen?','Wie sieht dein Arbeitstag in 10 Jahren aus?'],
    model:'Zurzeit studiere ich in Ingolstadt, und am Wochenende arbeite ich in einem Hotel. Die Arbeit ist anstrengend, aber ich habe sehr nette Kollegen, und ich lerne viel Deutsch. Nicht so gut gefällt mir, dass ich oft früh aufstehen muss. Mein Traumberuf ist Datenanalystin. Ich möchte in einer großen Firma mit einem internationalen Team arbeiten. Dafür muss ich noch besser Deutsch lernen und mehr Erfahrung mit SQL sammeln. In zehn Jahren arbeite ich vielleicht drei Tage im Büro und zwei Tage im Homeoffice.' }
@@ -278,7 +297,7 @@ aussprache: { id:'k5-aus', title:'m oder n?',
   instr:'m oder n? Wähle den Buchstaben und sag das Wort dann laut.',
   items:[
    {t:'mc', q:'_ittag (noon)', o:['m','n'], a:0},
-   {t:'mc', q:'Ba_k (bank)', o:['m','n'], a:1},
+   {t:'mc', q:'Bah_ (railway)', o:['m','n'], a:1},
    {t:'mc', q:'Ter_in (appointment)', o:['m','n'], a:0},
    {t:'mc', q:'u_steigen (to change trains)', o:['m','n'], a:0},
    {t:'mc', q:'A_kunft (arrival)', o:['m','n'], a:1},
@@ -288,26 +307,26 @@ aussprache: { id:'k5-aus', title:'m oder n?',
   ]},
 
 test: { id:'k5-test', items:[
- {t:'mc', q:'Wer repariert Autos?', o:['der Mechaniker','der Friseur','der Koch'], a:0},
- {t:'gap', q:'Ich arbeite nur 20 Stunden pro Woche, also ___. (part-time)', a:['Teilzeit']},
- {t:'mc', q:'Welches Wort passt nicht?', o:['Bewerbung','Vorstellungsgespräch','Gleis','Stelle'], a:2},
- {t:'gap', q:'Einfach oder hin und ___?', a:['zurück']},
- {t:'mc', q:'Der Zug fährt nicht direkt. Sie müssen in Mannheim ___.', o:['umsteigen','aussteigen','einsteigen'], a:0},
- {t:'mc', q:'Herr Weis ist nicht da. Kann ich etwas ___?', o:['ausrichten','anrufen','verbinden'], a:0},
- {t:'gap', q:'Sie ist eine sehr gut___ Ärztin.', a:['e']},
- {t:'gap', q:'Das ist ein neu___ Kollege.', a:['er']},
- {t:'gap', q:'Ich habe ein klein___ Büro.', a:['es']},
- {t:'gap', q:'Wir suchen einen freundlich___ Mitarbeiter.', a:['en']},
- {t:'mc', q:'Er arbeitet bei ___ Firma.', o:['einer großen','eine große','einem großen'], a:0},
- {t:'gap', q:'Ich fahre mit ___ Bus. (der)', a:['dem']},
- {t:'gap', q:'Ohne ___ Handy gehe ich nicht aus dem Haus. (mein)', a:['mein']},
- {t:'mc', q:'Kaffee ohne ___ Zucker, bitte.', o:['–','dem','einem'], a:0},
- {t:'gap', q:'Was ___ du nach dem Studium? (werden)', a:['wirst']},
- {t:'gap', q:'Es ___ kalt. (werden)', a:['wird']},
- {t:'mc', q:'Mira ist Ärztin ___.', o:['geworden','gewesen worden','gewerdet'], a:0},
- {t:'tf', q:'Bei „mit dem Zug“ sind die Lippen am Ende von „dem“ geschlossen.', a:true},
- {t:'mc', q:'Was ist die BahnCard?', o:['eine Karte für Rabatt bei der Bahn','eine Fahrkarte für einen Tag','ein Ausweis für Studenten'], a:0},
- {t:'order', w:'Ich möchte nach dem Studium Ingenieurin werden'}
+ {t:'mc', q:'Wer repariert Autos?', o:['der Mechaniker','der Friseur','der Koch'], a:0, e:'der Mechaniker repairs cars. A Friseur cuts hair, a Koch cooks.'},
+ {t:'gap', q:'Ich arbeite nur 20 Stunden pro Woche, also ___. (part-time)', a:['Teilzeit|in Teilzeit'], e:'20 hours a week = part-time = Teilzeit. Full-time = Vollzeit.'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['Bewerbung','Vorstellungsgespräch','Gleis','Stelle'], a:2, e:'Bewerbung, Vorstellungsgespräch and Stelle are about jobs. das Gleis = platform.'},
+ {t:'gap', q:'Einfach oder hin und ___?', a:['zurück'], e:'hin und zurück = there and back (a return ticket).'},
+ {t:'mc', q:'Der Zug fährt nicht direkt. Sie müssen in Mannheim ___.', o:['umsteigen','aussteigen','einsteigen'], a:0, e:'The train is not direct → you change trains: umsteigen.'},
+ {t:'mc', q:'Herr Weis ist nicht da. Kann ich etwas ___?', o:['ausrichten','anrufen','verbinden'], a:0, e:'Kann ich etwas ausrichten? = Can I take a message?'},
+ {t:'gap', q:'Sie ist eine sehr gut___ Ärztin.', a:['e'], e:'eine + feminine noun in the Nominativ → -e.', why:{'er':'Ärztin is feminine → -e.', 'en':'Nominativ feminine → -e.'}},
+ {t:'gap', q:'Das ist ein neu___ Kollege.', a:['er'], e:'ein + masculine Nominativ → -er.', why:{'e':'After ein the adjective shows the masculine: -er.', 'en':'Nominativ masculine → -er.'}},
+ {t:'gap', q:'Ich habe ein klein___ Büro.', a:['es'], e:'ein + neuter Akkusativ → -es.', why:{'e':'After ein the adjective shows the neuter: -es.'}},
+ {t:'gap', q:'Wir suchen einen freundlich___ Mitarbeiter.', a:['en'], e:'einen (Akkusativ masculine) → -en.', why:{'er':'Akkusativ after einen → -en.', 'e':'After einen the ending is -en.'}},
+ {t:'mc', q:'Er arbeitet bei ___ Firma.', o:['einer großen','eine große','einem großen'], a:0, e:'bei + Dativ; die Firma → einer großen Firma.'},
+ {t:'gap', q:'Ich fahre mit ___ Bus. (der)', a:['dem'], e:'mit + Dativ; der Bus → dem.', why:{'den':'mit needs the Dativ: dem.', 'der':'mit + Dativ: der → dem.'}},
+ {t:'gap', q:'Ohne ___ Handy gehe ich nicht aus dem Haus. (mein)', a:['mein'], e:'ohne + Akkusativ; das Handy → mein (no ending).', why:{'meinem':'ohne takes the Akkusativ: mein Handy.', 'meinen':'das Handy is neuter: mein.'}},
+ {t:'mc', q:'Kaffee ohne ___ Zucker, bitte.', o:['–','dem','einem'], a:0, e:'Zucker is uncountable: ohne Zucker, no article.'},
+ {t:'gap', q:'Was ___ du nach dem Studium? (werden)', a:['wirst'], e:'du → wirst.', why:{'wird':'du → wirst.', 'werdest':'du → wirst.'}},
+ {t:'gap', q:'Es ___ kalt. (werden)', a:['wird'], e:'es → wird.', why:{'werdet':'es → wird.', 'wirst':'wirst is for du. es → wird.'}},
+ {t:'mc', q:'Mira ist Ärztin ___.', o:['geworden','gewesen worden','gewerdet'], a:0, e:'Perfekt of werden: ist geworden.'},
+ {t:'tf', q:'Bei „mit dem Zug“ sind die Lippen am Ende von „dem“ geschlossen.', a:true, e:'For m the lips close (dem). For n they stay open.'},
+ {t:'mc', q:'Was ist die BahnCard?', o:['eine Karte für Rabatt bei der Bahn','eine Fahrkarte für einen Tag','ein Ausweis für Studenten'], a:0, e:'With a BahnCard you get a discount on train tickets.'},
+ {t:'order', w:'Ich möchte nach dem Studium Ingenieurin werden', e:'möchte in position 2, the infinitive werden at the end.'}
 ]}
 };
 

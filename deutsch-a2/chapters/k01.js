@@ -38,7 +38,7 @@ vocab: [
  {id:'k1-017', de:'schneiden', f:'hat geschnitten', en:'to cut', ex:'Schneid bitte die Zwiebeln klein.', g:'Küche und Kochen'},
  {id:'k1-018', de:'schälen', f:'hat geschält', en:'to peel', ex:'Zuerst schälst du die Kartoffeln.', g:'Küche und Kochen'},
  {id:'k1-019', de:'mischen', f:'hat gemischt', en:'to mix', ex:'Misch das Mehl mit dem Wasser.', g:'Küche und Kochen'},
- {id:'k1-020', de:'probieren', f:'hat probiert', en:'to try, to taste', ex:'Probier mal! Ist es zu scharf?', g:'Küche und Kochen'},
+ {id:'k1-020', de:'probieren', f:'hat probiert', en:'to try (food), to sample', ex:'Probier mal! Ist es zu scharf?', g:'Küche und Kochen'},
  {id:'k1-021', de:'die Zwiebel', pl:'die Zwiebeln', en:'onion', ex:'Beim Zwiebelschneiden muss ich weinen.', g:'Küche und Kochen'},
  {id:'k1-022', de:'der Knoblauch', en:'garlic', ex:'Ich mag viel Knoblauch im Essen.', g:'Küche und Kochen'},
  {id:'k1-023', de:'das Mehl', en:'flour', ex:'Für den Teig brauchst du Mehl und Wasser.', g:'Küche und Kochen'},
@@ -50,7 +50,7 @@ vocab: [
  {id:'k1-028', de:'salzig', en:'salty', ex:'Die Suppe ist zu salzig.', g:'Geschmack'},
  {id:'k1-029', de:'bitter', en:'bitter', ex:'Kaffee ohne Zucker ist bitter.', g:'Geschmack'},
  {id:'k1-030', de:'lecker', en:'tasty, delicious', ex:'Mmh, das ist richtig lecker!', g:'Geschmack'},
- {id:'k1-031', de:'schmecken', f:'hat geschmeckt', en:'to taste (good)', ex:'Schmeckt dir das Essen?', g:'Geschmack'},
+ {id:'k1-031', de:'schmecken', f:'hat geschmeckt', en:'to taste (good): es schmeckt', ex:'Schmeckt dir das Essen?', g:'Geschmack'},
  {id:'k1-032', de:'riechen', f:'hat gerochen', en:'to smell', ex:'Hier riecht es nach frischem Brot.', g:'Geschmack'},
  // Essgewohnheiten
  {id:'k1-033', de:'die Mahlzeit', pl:'die Mahlzeiten', en:'meal', ex:'Das Mittagessen ist meine wichtigste Mahlzeit.', g:'Essgewohnheiten'},
@@ -66,11 +66,11 @@ vocab: [
  {id:'k1-043', de:'vegan', en:'vegan', ex:'Gibt es hier auch etwas Veganes?', g:'Essgewohnheiten'},
  {id:'k1-044', de:'die Süßigkeiten', en:'sweets (plural)', ex:'Kinder lieben Süßigkeiten.', g:'Essgewohnheiten'},
  {id:'k1-045', de:'gesund', en:'healthy', ex:'Ich möchte gesünder essen.', g:'Essgewohnheiten'},
- {id:'k1-046', de:'ungesund', en:'unhealthy', ex:'Pommes jeden Tag sind ungesund.', g:'Essgewohnheiten'},
+ {id:'k1-046', de:'ungesund', en:'unhealthy', ex:'Jeden Tag Pommes ist ungesund.', g:'Essgewohnheiten'},
  {id:'k1-047', de:'der Hunger', en:'hunger', ex:'Ich habe großen Hunger.', g:'Essgewohnheiten'},
  {id:'k1-048', de:'der Durst', en:'thirst', ex:'Hast du Durst? Hier ist Wasser.', g:'Essgewohnheiten'},
  {id:'k1-049', de:'satt', en:'full (after eating)', ex:'Danke, ich bin satt.', g:'Essgewohnheiten'},
- {id:'k1-050', de:'die Kantine', pl:'die Kantinen', en:'canteen', ex:'In der Kantine ist das Essen billig.', g:'Essgewohnheiten'},
+ {id:'k1-050', de:'die Kantine', pl:'die Kantinen', en:'canteen (at work)', ex:'In der Kantine ist das Essen billig.', g:'Essgewohnheiten'},
  {id:'k1-051', de:'die Brotzeit', en:'snack / cold meal (Bavaria)', ex:'Um zehn machen wir Brotzeit.', g:'Essgewohnheiten'},
  {id:'k1-052', de:'selten', en:'rarely', ex:'Ich esse selten Fisch.', g:'Essgewohnheiten'},
  {id:'k1-053', de:'meistens', en:'mostly, usually', ex:'Meistens koche ich selbst.', g:'Essgewohnheiten'},
@@ -81,24 +81,24 @@ vocab: [
  {id:'k1-057', de:'das Hauptgericht', pl:'die Hauptgerichte', en:'main course', ex:'Das Hauptgericht war super.', g:'Im Restaurant'},
  {id:'k1-058', de:'der Nachtisch', pl:'die Nachtische', en:'dessert', ex:'Zum Nachtisch gibt es Eis.', g:'Im Restaurant'},
  {id:'k1-059', de:'die Rechnung', pl:'die Rechnungen', en:'bill', ex:'Die Rechnung, bitte!', g:'Im Restaurant'},
- {id:'k1-060', de:'das Trinkgeld', en:'tip', ex:'In Deutschland gibt man etwa zehn Prozent Trinkgeld.', g:'Im Restaurant'},
+ {id:'k1-060', de:'das Trinkgeld', en:'tip (money for the waiter)', ex:'In Deutschland gibt man etwa zehn Prozent Trinkgeld.', g:'Im Restaurant'},
  {id:'k1-061', de:'der Kellner', pl:'die Kellner', en:'waiter', ex:'Der Kellner bringt die Getränke.', g:'Im Restaurant'},
  {id:'k1-062', de:'die Kellnerin', pl:'die Kellnerinnen', en:'waitress', ex:'Die Kellnerin ist sehr freundlich.', g:'Im Restaurant'},
  {id:'k1-063', de:'der Gast', pl:'die Gäste', en:'guest', ex:'Heute Abend sind viele Gäste da.', g:'Im Restaurant'},
- {id:'k1-064', de:'reservieren', f:'hat reserviert', en:'to reserve', ex:'Ich möchte einen Tisch für zwei reservieren.', g:'Im Restaurant'},
+ {id:'k1-064', de:'reservieren', f:'hat reserviert', en:'to reserve, to book', ex:'Ich möchte einen Tisch für zwei reservieren.', g:'Im Restaurant'},
  {id:'k1-065', de:'dunkel', en:'dark', ex:'Im Dunkelrestaurant ist es ganz dunkel.', g:'Im Restaurant'},
  // Gefühle
  {id:'k1-066', de:'sich freuen auf', f:'hat sich gefreut', en:'to look forward to', ex:'Ich freue mich auf das Wochenende.', g:'Gefühle'},
  {id:'k1-067', de:'sich freuen über', f:'hat sich gefreut', en:'to be happy about', ex:'Sie freut sich über das Geschenk.', g:'Gefühle'},
  {id:'k1-068', de:'sich ärgern über', f:'hat sich geärgert', en:'to be annoyed about', ex:'Er ärgert sich über den kalten Kaffee.', g:'Gefühle'},
  {id:'k1-069', de:'sich fühlen', f:'hat sich gefühlt', en:'to feel', ex:'Ich fühle mich heute nicht gut.', g:'Gefühle'},
- {id:'k1-070', de:'sich wundern', f:'hat sich gewundert', en:'to be surprised, to wonder', ex:'Ich wundere mich, dass du kein Fleisch isst.', g:'Gefühle'},
+ {id:'k1-070', de:'sich wundern', f:'hat sich gewundert', en:'to wonder, to be amazed', ex:'Ich wundere mich, dass du kein Fleisch isst.', g:'Gefühle'},
  {id:'k1-071', de:'sich setzen', f:'hat sich gesetzt', en:'to sit down', ex:'Setzen Sie sich bitte!', g:'Gefühle'},
  {id:'k1-072', de:'sich beeilen', f:'hat sich beeilt', en:'to hurry', ex:'Beeil dich, das Essen wird kalt!', g:'Gefühle'},
  {id:'k1-073', de:'sich entspannen', f:'hat sich entspannt', en:'to relax', ex:'Beim Kochen kann ich mich entspannen.', g:'Gefühle'},
  {id:'k1-074', de:'glücklich', en:'happy', ex:'Nach dem Essen bin ich glücklich.', g:'Gefühle'},
  {id:'k1-075', de:'traurig', en:'sad', ex:'Warum bist du so traurig?', g:'Gefühle'},
- {id:'k1-076', de:'wütend', en:'angry', ex:'Der Gast ist wütend, weil das Essen kalt ist.', g:'Gefühle'},
+ {id:'k1-076', de:'wütend', en:'angry, furious', ex:'Der Gast ist wütend, weil das Essen kalt ist.', g:'Gefühle'},
  {id:'k1-077', de:'überrascht', en:'surprised', ex:'Ich bin überrascht: Das ist ja lecker!', g:'Gefühle'}
 ],
 
@@ -110,57 +110,57 @@ grammar: [
    '<div class="tip">* In Dativ plural the noun also gets an <b>-n</b>: mit meinen Freunde<b>n</b>, mit seinen Kinder<b>n</b>. Not when the plural already ends in -n or -s: mit meinen Eltern, mit unseren Autos.</div>' +
    '<ul><li>Ich koche oft mit mein<b>er</b> Freundin.</li><li>Am Sonntag essen wir bei unser<b>en</b> Nachbarn.</li><li>Das Rezept ist von sein<b>em</b> Vater.</li><li>Schmeckt dein<b>em</b> Bruder das Essen?</li></ul>',
    items:[
-    {t:'gap', q:'Ich gehe heute mit ___ Freundin ins Restaurant. (mein)', a:['meiner']},
-    {t:'gap', q:'Am Wochenende essen wir bei ___ Eltern. (unser)', a:['unseren']},
-    {t:'gap', q:'Anil telefoniert mit ___ Bruder in Kathmandu. (sein)', a:['seinem']},
-    {t:'gap', q:'Lena wohnt seit zwei Jahren mit ___ Hund in Ingolstadt. (ihr)', a:['ihrem']},
-    {t:'gap', q:'Wie geht es ___ Kind? (Ihr)', a:['Ihrem'], e:'Formal Ihr is capitalised.'},
-    {t:'mc', q:'Das Essen schmeckt ___ Kindern.', o:['ihre','ihren','ihrem'], a:1, e:'Plural Dativ: -en.'},
+    {t:'gap', q:'Ich gehe heute mit ___ Freundin ins Restaurant. (mein)', a:['meiner'], e:'mit + Dativ; die Freundin is feminine → mein + -er = meiner.', why:{'meine':'meine is Nominativ/Akkusativ. After mit (+ Dativ) feminine takes -er: meiner.', 'meinem':'-em is for der/das nouns. Freundin is feminine: meiner.', 'meinen':'meinen is Akkusativ masculine or Dativ plural. One Freundin (feminine) → meiner.'}},
+    {t:'gap', q:'Am Wochenende essen wir bei ___ Eltern. (unser)', a:['unseren'], e:'bei + Dativ; Eltern is plural → unser + -en = unseren.', why:{'unsere':'unsere is Nominativ/Akkusativ plural. bei needs Dativ: plural -en → unseren.', 'unserem':'-em is singular (m/n). Eltern is plural: unseren.', 'unser':'bei + Dativ plural needs an ending: unseren.'}},
+    {t:'gap', q:'Anil telefoniert mit ___ Bruder in Kathmandu. (sein)', a:['seinem'], e:'mit + Dativ; der Bruder is masculine → sein + -em = seinem.', why:{'seinen':'seinen is Akkusativ (or Dativ plural). mit + Dativ, der Bruder → seinem.', 'seiner':'-er is feminine Dativ. Bruder is masculine: seinem.', 'sein':'mit needs Dativ: der Bruder → seinem.'}},
+    {t:'gap', q:'Lena wohnt seit zwei Jahren mit ___ Hund in Ingolstadt. (ihr)', a:['ihrem'], e:'mit + Dativ; der Hund is masculine → ihr + -em = ihrem.', why:{'ihren':'ihren is Akkusativ masculine. After mit use Dativ: ihrem Hund.', 'ihrer':'-er is for feminine nouns. der Hund → ihrem.', 'seinem':'Lena is a woman, so her = ihr: ihrem Hund.'}},
+    {t:'gap', q:'Wie geht es ___ Kind? (Ihr)', a:['Ihrem'], e:'es geht + Dativ; das Kind is neuter → Ihrem. Formal Ihr (your) is written with a capital I.', why:{'ihr':'es geht + Dativ: das Kind → Ihrem.', 'ihren':'ihren is Akkusativ m. or Dativ plural. One Kind (neuter) → Ihrem.', 'ihrer':'-er is feminine. das Kind is neuter: Ihrem.'}},
+    {t:'mc', q:'Das Essen schmeckt ___ Kindern.', o:['ihre','ihren','ihrem'], a:1, e:'schmecken + Dativ; plural Kindern → ihren (Dativ plural: article -en, noun -n).'},
     {t:'mc', q:'Der Kuchen ist von ___ Mutter.', o:['eurem','eure','eurer'], a:2, e:'die Mutter → Dativ: eurer (euer drops the e).'},
     {t:'mc', q:'Ich helfe ___ Bruder beim Kochen.', o:['meinen','meinem','meiner'], a:1, e:'helfen + Dativ; der Bruder → meinem.'}
   ], more:[
-    {t:'gap', q:'Das Rezept habe ich von ___ Oma. (mein)', a:['meiner']},
-    {t:'gap', q:'Kochst du oft mit ___ Freunden? (dein)', a:['deinen']},
-    {t:'gap', q:'Wir bedanken uns bei ___ Lehrerin. (unser)', a:['unserer']},
-    {t:'gap', q:'Gehört das Messer ___ Mitbewohner? (dein)', a:['deinem']}
+    {t:'gap', q:'Das Rezept habe ich von ___ Oma. (mein)', a:['meiner'], e:'von + Dativ; die Oma is feminine → meiner.', why:{'meine':'von needs Dativ. Feminine Dativ: meiner.', 'meinem':'-em is for der/das nouns. die Oma → meiner.'}},
+    {t:'gap', q:'Kochst du oft mit ___ Freunden? (dein)', a:['deinen'], e:'mit + Dativ plural → deinen Freunden (article -en, noun -n).', why:{'deine':'deine is Nominativ/Akkusativ plural. mit + Dativ plural → deinen.', 'deinem':'-em is singular. Freunden is plural: deinen.'}},
+    {t:'gap', q:'Wir bedanken uns bei ___ Lehrerin. (unser)', a:['unserer'], e:'bei + Dativ; die Lehrerin is feminine → unser + -er = unserer.', why:{'unsere':'bei needs Dativ. Feminine Dativ: unserer.', 'unserem':'-em is for der/das nouns. die Lehrerin → unserer.'}},
+    {t:'gap', q:'Gehört das Messer ___ Mitbewohner? (dein)', a:['deinem'], e:'gehören + Dativ; der Mitbewohner is masculine → deinem.', why:{'deinen':'gehören takes Dativ, not Akkusativ: deinem.', 'dein':'gehören + Dativ: der Mitbewohner → deinem.'}}
   ]},
  { id:'k1-g2', vid:{id:'_hO3rtPz1x0',t:'ja, nein oder doch? Was ist richtig?',min:3}, easy:'<b>Ja</b> = yes to a normal question. <b>Nein</b> = no. <b>Doch</b> = yes, but only when the question has <b>nicht</b> or <b>kein</b> in it and you disagree with it. Isst du kein Fleisch? – <b>Doch!</b> (= Yes, I do eat meat.)', vids:[{"id": "4hy7eJEmwKU", "t": "Ja, nein, doch: wann sage ich was? (Deutsch)", "c": "Deutsch global"}], a1t:'nicht or kein?', a1:'<p><b>kein</b> negates a noun with <b>ein</b> or no article: Ich habe ein Auto. → Ich habe <b>kein</b> Auto. Ich esse Fleisch. → Ich esse <b>kein</b> Fleisch.</p><p><b>nicht</b> negates everything else: verbs, adjectives, nouns with der/die/das or a possessive: Ich koche <b>nicht</b>. Das ist <b>nicht</b> scharf. Das ist <b>nicht</b> mein Teller.</p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Nominativ</td><td>kein</td><td>keine</td><td>kein</td><td>keine</td></tr><tr><td>Akkusativ</td><td>kein<span class="hl">en</span></td><td>keine</td><td>kein</td><td>keine</td></tr><tr><td>Dativ</td><td>kein<span class="hl">em</span></td><td>kein<span class="hl">er</span></td><td>kein<span class="hl">em</span></td><td>kein<span class="hl">en</span></td></tr></table>', title:'Ja, nein oder doch?', instr:'Antworte mit Ja, Nein oder Doch.',
    html:'<p>Answering a <b>positive</b> question is easy: <b>Ja</b> or <b>Nein</b>.</p><p>But when the question is <b>negative</b> (with <b>nicht</b> or <b>kein</b>) and you want to say <b>yes, the opposite is true</b>, you say <span class="hl">Doch</span>.</p>' +
    '<table><tr><th>Frage</th><th>positive Antwort</th><th>negative Antwort</th></tr><tr><td>Isst du Fleisch?</td><td><b>Ja</b>, ich esse Fleisch.</td><td><b>Nein</b>, ich esse kein Fleisch.</td></tr><tr><td>Isst du <b>kein</b> Fleisch?</td><td><span class="hl">Doch</span>, ich esse Fleisch.</td><td><b>Nein</b>, ich esse kein Fleisch.</td></tr><tr><td>Hast du <b>nicht</b> gekocht?</td><td><span class="hl">Doch</span>, ich habe gekocht.</td><td><b>Nein</b>, ich habe nicht gekocht.</td></tr></table>' +
    '<div class="tip">Tip: After a negative question, <b>Ja</b> is almost never correct. Think: Doch = “Yes, actually I do!”</div>',
    items:[
-    {t:'mc', q:'Trinkst du keinen Kaffee? (Du trinkst gern Kaffee.)', o:['Ja','Nein','Doch'], a:2},
-    {t:'mc', q:'Magst du scharfes Essen? (Du magst es sehr.)', o:['Ja','Nein','Doch'], a:0},
-    {t:'mc', q:'Hast du keinen Hunger? (Du hast keinen Hunger.)', o:['Ja','Nein','Doch'], a:1},
-    {t:'mc', q:'Kommt Jenisha nicht zum Essen? (Sie kommt.)', o:['Ja','Nein','Doch'], a:2},
-    {t:'mc', q:'Ist die Suppe nicht fertig? (Sie ist fertig.)', o:['Ja','Nein','Doch'], a:2},
-    {t:'gap', q:'Isst du kein Gemüse? ___, ich esse viel Gemüse.', a:['Doch']},
-    {t:'gap', q:'Schmeckt dir das Curry? ___, es ist super.', a:['Ja']},
-    {t:'gap', q:'Hast du nicht reserviert? ___, ich habe es vergessen. Entschuldigung!', a:['Nein']}
+    {t:'mc', q:'Trinkst du keinen Kaffee? (Du trinkst gern Kaffee.)', o:['Ja','Nein','Doch'], a:2, e:'Negative question (keinen), but your answer is positive → Doch.'},
+    {t:'mc', q:'Magst du scharfes Essen? (Du magst es sehr.)', o:['Ja','Nein','Doch'], a:0, e:'Normal question, positive answer → Ja. Doch only answers a negative question.'},
+    {t:'mc', q:'Hast du keinen Hunger? (Du hast keinen Hunger.)', o:['Ja','Nein','Doch'], a:1, e:'You agree with the negative: Nein, ich habe keinen Hunger.'},
+    {t:'mc', q:'Kommt Jenisha nicht zum Essen? (Sie kommt.)', o:['Ja','Nein','Doch'], a:2, e:'Negative question (nicht), but she does come → Doch, sie kommt.'},
+    {t:'mc', q:'Ist die Suppe nicht fertig? (Sie ist fertig.)', o:['Ja','Nein','Doch'], a:2, e:'nicht in the question, but the soup is ready → Doch, sie ist fertig.'},
+    {t:'gap', q:'Isst du kein Gemüse? ___, ich esse viel Gemüse.', a:['Doch'], e:'kein-question, positive answer → Doch, ich esse viel Gemüse.'},
+    {t:'gap', q:'Schmeckt dir das Curry? ___, es ist super.', a:['Ja'], e:'Normal question, positive answer → Ja.'},
+    {t:'gap', q:'Hast du nicht reserviert? ___, ich habe es vergessen. Entschuldigung!', a:['Nein'], e:'You confirm the negative (you did not reserve) → Nein.'}
   ], more:[
-    {t:'mc', q:'Kochst du heute? (Du kochst nicht.)', o:['Ja','Nein','Doch'], a:1},
-    {t:'gap', q:'Gibt es hier kein vegetarisches Gericht? ___, es gibt zwei.', a:['Doch']}
+    {t:'mc', q:'Kochst du heute? (Du kochst nicht.)', o:['Ja','Nein','Doch'], a:1, e:'Normal question, negative answer → Nein, ich koche heute nicht.'},
+    {t:'gap', q:'Gibt es hier kein vegetarisches Gericht? ___, es gibt zwei.', a:['Doch'], e:'Negative question (kein), but there are two → Doch.'}
   ]},
- { id:'k1-g3', vid:{id:'WGMXaRe6UKA',t:'B1 Lesson 1: Reflexive verbs and pronouns',min:11}, easy:'Some verbs need a small word for myself / yourself: ich freue <b>mich</b>, du freust <b>dich</b>, er freut <b>sich</b>. The small word always matches the person and comes right after the verb. Only er, sie, es and sie/Sie use <b>sich</b>.', vids:[{"id": "idPMk0PQ1Kc", "t": "Reflexive verbs in German (English)", "c": "lingoni GERMAN"}], a1t:'Personalpronomen in all cases', a1:'<p>Reflexive pronouns are the Akkusativ pronouns, except <b>sich</b> for er/sie/es and sie/Sie.</p><table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th><th>Reflexiv</th></tr><tr><td>ich</td><td>mich</td><td>mir</td><td>mich</td></tr><tr><td>du</td><td>dich</td><td>dir</td><td>dich</td></tr><tr><td>er</td><td>ihn</td><td>ihm</td><td><span class="hl">sich</span></td></tr><tr><td>sie</td><td>sie</td><td>ihr</td><td><span class="hl">sich</span></td></tr><tr><td>es</td><td>es</td><td>ihm</td><td><span class="hl">sich</span></td></tr><tr><td>wir</td><td>uns</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td><td>ihnen / Ihnen</td><td><span class="hl">sich</span></td></tr></table><p>Beispiel: Ich sehe <b>ihn</b>. Ich helfe <b>ihm</b>. Er wäscht <b>sich</b>.</p>', title:'Reflexive Verben', instr:'Ergänze das Reflexivpronomen.',
+ { id:'k1-g3', vid:{id:'WGMXaRe6UKA',t:'B1 Lesson 1: Reflexive verbs and pronouns',min:11}, easy:'Some verbs need a small word for myself / yourself: ich freue <b>mich</b>, du freust <b>dich</b>, er freut <b>sich</b>. The small word always matches the person and comes right after the verb (ich freue <b>mich</b>). In questions and after inversion it comes after the subject pronoun: Freust du <b>dich</b>? Heute fühle ich <b>mich</b> gut. Only er, sie, es and sie/Sie use <b>sich</b>.', vids:[{"id": "idPMk0PQ1Kc", "t": "Reflexive verbs in German (English)", "c": "lingoni GERMAN"}], a1t:'Personalpronomen in all cases', a1:'<p>Reflexive pronouns are the Akkusativ pronouns, except <b>sich</b> for er/sie/es and sie/Sie.</p><table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th><th>Reflexiv</th></tr><tr><td>ich</td><td>mich</td><td>mir</td><td>mich</td></tr><tr><td>du</td><td>dich</td><td>dir</td><td>dich</td></tr><tr><td>er</td><td>ihn</td><td>ihm</td><td><span class="hl">sich</span></td></tr><tr><td>sie</td><td>sie</td><td>ihr</td><td><span class="hl">sich</span></td></tr><tr><td>es</td><td>es</td><td>ihm</td><td><span class="hl">sich</span></td></tr><tr><td>wir</td><td>uns</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td><td>ihnen / Ihnen</td><td><span class="hl">sich</span></td></tr></table><p>Beispiel: Ich sehe <b>ihn</b>. Ich helfe <b>ihm</b>. Er wäscht <b>sich</b>.</p>', title:'Reflexive Verben', instr:'Ergänze das Reflexivpronomen.',
    html:'<p>Some verbs need a <b>reflexive pronoun</b> (myself, yourself…). In English it often disappears, in German it must be there: <i>Ich freue <b>mich</b>.</i> = I am happy.</p>' +
    '<table><tr><th>Person</th><th>sich freuen</th></tr><tr><td>ich</td><td>freue <span class="hl">mich</span></td></tr><tr><td>du</td><td>freust <span class="hl">dich</span></td></tr><tr><td>er / sie / es</td><td>freut <span class="hl">sich</span></td></tr><tr><td>wir</td><td>freuen <span class="hl">uns</span></td></tr><tr><td>ihr</td><td>freut <span class="hl">euch</span></td></tr><tr><td>sie / Sie</td><td>freuen <span class="hl">sich</span></td></tr></table>' +
    '<p>Only <b>er/sie/es</b> and <b>sie/Sie</b> use <b>sich</b>. The others look like the normal Akkusativ pronouns.</p>' +
    '<p>Common ones: sich freuen <b>auf</b> (future) / <b>über</b> (now, past), sich ärgern über, sich fühlen, sich setzen, sich beeilen, sich entspannen, sich interessieren für, sich treffen, sich waschen, sich duschen.</p>' +
    '<div class="tip">Word order: the pronoun comes right after the conjugated verb: Ich freue <b>mich</b> sehr. In a question or after inversion: Freust du <b>dich</b>? / Heute freue ich <b>mich</b>. In the Perfekt all reflexive verbs use <b>haben</b>: Ich habe <b>mich</b> gefreut.</div>',
    items:[
-    {t:'gap', q:'Ich freue ___ auf das Abendessen.', a:['mich']},
-    {t:'gap', q:'Freust du ___ auf die Party?', a:['dich']},
-    {t:'gap', q:'Lena ärgert ___ über den Kellner.', a:['sich']},
-    {t:'gap', q:'Setzt ___ bitte, das Essen ist fertig! (ihr)', a:['euch']},
-    {t:'gap', q:'Beim Kochen entspanne ich ___.', a:['mich']},
+    {t:'gap', q:'Ich freue ___ auf das Abendessen.', a:['mich'], e:'ich → mich. The reflexive pronoun matches the subject.'},
+    {t:'gap', q:'Freust du ___ auf die Party?', a:['dich'], e:'du → dich. In a question it comes after the subject: Freust du dich?'},
+    {t:'gap', q:'Lena ärgert ___ über den Kellner.', a:['sich'], e:'er / sie / es → sich. Lena = sie → sich.'},
+    {t:'gap', q:'Setzt ___ bitte, das Essen ist fertig! (ihr)', a:['euch'], e:'ihr → euch. Imperative for ihr: Setzt euch!'},
+    {t:'gap', q:'Beim Kochen entspanne ich ___.', a:['mich'], e:'Inversion: verb, subject (ich), then the pronoun: entspanne ich mich.'},
     {t:'order', w:'Ich freue mich über das Geschenk', e:'Pronoun right after the verb.'},
     {t:'order', w:'Heute fühle ich mich nicht gut', e:'Inversion: verb second, subject, then pronoun.'},
-    {t:'mc', q:'Ich freue mich ___ den Urlaub nächsten Monat.', o:['über','auf','für'], a:1, e:'Future → sich freuen auf.'}
+    {t:'mc', q:'Ich freue mich ___ den Urlaub im nächsten Monat.', o:['über','auf','für'], a:1, e:'Something in the future → sich freuen auf. sich freuen über is for something you already have.'}
   ], more:[
-    {t:'gap', q:'Wir treffen ___ um acht vor dem Restaurant.', a:['uns']},
-    {t:'gap', q:'Frau Berger, setzen Sie ___ doch!', a:['sich']},
-    {t:'gap', q:'Anil und Lena interessieren ___ für vegane Küche.', a:['sich']},
-    {t:'order', w:'Wir haben uns sehr gefreut'}
+    {t:'gap', q:'Wir treffen ___ um acht vor dem Restaurant.', a:['uns'], e:'wir → uns: Wir treffen uns.'},
+    {t:'gap', q:'Frau Berger, setzen Sie ___ doch!', a:['sich'], e:'Formal Sie → sich (lower case): Setzen Sie sich!'},
+    {t:'gap', q:'Anil und Lena interessieren ___ für vegane Küche.', a:['sich'], e:'Anil und Lena = sie (plural) → sich.'},
+    {t:'order', w:'Wir haben uns sehr gefreut', e:'Reflexive verbs take haben in the Perfekt; the pronoun follows haben: Wir haben uns gefreut.'}
   ]},
  { id:'k1-g4', vid:{id:'nymodKZcdpU',t:'A2 Lesson 4: weil (da) vs denn',min:13}, easy:'<b>weil</b> = because. After weil, the verb jumps to the very end: Ich bleibe zu Hause, weil ich krank <b>bin</b>. Always put a comma before weil. (denn also means because, but there the verb stays in position 2.)', vids:[{"id": "tieLjXTm3xc", "t": "Nebensatz mit weil, A2 (English)", "c": "Germany 4Students"}, {"id": "1euupeVi82o", "t": "weil vs denn: the verb position trick (English)", "c": "VisualGerman"}], a1t:'Word order in a normal sentence', a1:'<p>In a main clause the conjugated verb is always in <b>position 2</b>:</p><table><tr><th>1</th><th>2 (Verb)</th><th>…</th><th>End</th></tr><tr><td>Ich</td><td><span class="vend">koche</span></td><td>heute</td><td></td></tr><tr><td>Heute</td><td><span class="vend">koche</span></td><td>ich</td><td></td></tr><tr><td>Ich</td><td><span class="vend">stehe</span></td><td>um sieben</td><td>auf</td></tr><tr><td>Ich</td><td><span class="vend">möchte</span></td><td>Momos</td><td>kochen</td></tr><tr><td>Ich</td><td><span class="vend">habe</span></td><td>Momos</td><td>gekocht</td></tr></table><p><b>und, aber, oder, denn</b> do not change the word order (position 0): Ich koche, <b>denn</b> ich <span class="vend">habe</span> Hunger. <b>weil</b> is different: it sends the verb to the end.</p>', title:'Nebensatz mit weil', instr:'Verbinde die Sätze mit „weil“. Das Verb geht ans Ende.',
    html:'<p><b>weil</b> = because. It starts a <b>subordinate clause</b> (Nebensatz). In a Nebensatz the conjugated verb goes to the <span class="vend">end</span>.</p>' +
@@ -168,18 +168,22 @@ grammar: [
    '<ul><li>Separable verbs stay together at the end: …, weil ich früh <b>aufstehe</b>.</li><li>With a modal verb the modal is last: …, weil ich abnehmen <b>möchte</b>.</li><li>Perfekt: the helping verb is last: …, weil ich nichts gegessen <b>habe</b>.</li></ul>' +
    '<div class="tip">There is always a <b>comma</b> before weil. To answer a „Warum?“ question you can start with weil: Warum isst du so wenig? – Weil ich keinen Hunger habe. If the weil-clause comes first, the main clause starts with the verb: Weil es regnet, <b>bleiben</b> wir zu Hause.</div>',
    items:[
-    {t:'order', pre:'Ich esse heute in der Kantine,', w:'weil ich keine Zeit zum Kochen habe'},
-    {t:'order', pre:'Lena trinkt keinen Kaffee,', w:'weil sie dann nicht schlafen kann'},
-    {t:'order', pre:'Wir sind müde,', w:'weil wir sehr früh aufgestanden sind'},
-    {t:'gap', q:'Ich bestelle die Suppe, weil sie nicht so scharf ___. (sein)', a:['ist']},
-    {t:'gap', q:'Sie isst kein Brot, weil sie abnehmen ___. (möchten)', a:['möchte']},
-    {t:'gap', q:'Ich habe Hunger, weil ich heute nicht ___ ___. (frühstücken, Perfekt)', a:['gefrühstückt','habe']},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich lerne Deutsch, weil ich möchte in Deutschland arbeiten.','Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.','Ich lerne Deutsch, weil möchte ich in Deutschland arbeiten.'], a:1},
+    {t:'order', pre:'Ich esse heute in der Kantine,', w:'weil ich keine Zeit zum Kochen habe', alt:['weil ich zum Kochen keine Zeit habe'], e:'weil sends the conjugated verb (habe) to the end.'},
+    {t:'order', pre:'Lena trinkt keinen Kaffee,', w:'weil sie dann nicht schlafen kann', e:'Modal verb in a weil-clause: the infinitive first, then kann at the very end.'},
+    {t:'order', pre:'Wir sind müde,', w:'weil wir sehr früh aufgestanden sind', e:'Perfekt in a weil-clause: participle, then sind at the very end.'},
+    {t:'gap', q:'Ich bestelle die Suppe, weil sie nicht so scharf ___. (sein)', a:['ist'], e:'weil → verb at the end: …, weil sie nicht so scharf ist.', why:{'sind':'die Suppe = sie (singular) → ist.', 'ist sie':'In a weil-clause there is no inversion: weil sie nicht so scharf ist.'}},
+    {t:'gap', q:'Sie isst kein Brot, weil sie abnehmen ___. (möchten)', a:['möchte'], e:'Modal verb at the end of the weil-clause: abnehmen möchte. sie (she) → möchte.', why:{'möchtet':'möchtet is for ihr. sie (she) → möchte.', 'möchten':'möchten is for wir / sie (they). sie (she) → möchte.'}},
+    {t:'gap', q:'Ich habe Hunger, weil ich heute nicht ___ ___. (frühstücken, Perfekt)', a:['gefrühstückt','habe'], e:'Perfekt in a weil-clause: participle first, then habe at the very end.', why:{'habe … gefrühstückt':'In a weil-clause the conjugated verb goes last: gefrühstückt habe.', 'hat … gefrühstückt':'Order and person: ich → gefrühstückt habe.'}},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich lerne Deutsch, weil ich möchte in Deutschland arbeiten.','Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.','Ich lerne Deutsch, weil möchte ich in Deutschland arbeiten.'], a:1, e:'weil sends the conjugated verb (möchte) to the very end, after the infinitive.'},
     {t:'mc', q:'Welcher Satz ist richtig?', o:['Weil es regnet, wir bleiben zu Hause.','Weil es regnet, bleiben wir zu Hause.','Weil regnet es, bleiben wir zu Hause.'], a:1, e:'Nebensatz first → the main clause starts with the verb.'}
   ], more:[
-    {t:'order', pre:'Anil kauft im Asia-Laden ein,', w:'weil es dort gute Gewürze gibt'},
-    {t:'gap', q:'Er geht nicht ins Restaurant, weil er kein Geld ___. (haben)', a:['hat']},
-    {t:'gap', q:'Wir kochen zusammen, weil das mehr Spaß ___. (machen)', a:['macht']}
+    {t:'order', pre:'Anil kauft im Asia-Laden ein,', w:'weil es dort gute Gewürze gibt', e:'es gibt → in a weil-clause gibt goes to the end.'},
+    {t:'gap', q:'Er geht nicht ins Restaurant, weil er kein Geld ___. (haben)', a:['hat'], e:'weil → verb at the end; er → hat.', why:{'habt':'habt is for ihr. er → hat.', 'haben':'er needs the 3rd person form: hat.'}},
+    {t:'gap', q:'Wir kochen zusammen, weil das mehr Spaß ___. (machen)', a:['macht'], e:'The subject is das (= es) → macht, at the end of the weil-clause.', why:{'machen':'The subject is das (it), not wir: das macht Spaß.'}},
+    {t:'gap', q:'Gestern ___ ich für meine Freunde Momos gekocht. (Perfekt: haben oder sein?)', a:['habe'], e:'kochen takes haben in the Perfekt: ich habe gekocht.', why:{'bin':'kochen is not a movement → haben: ich habe gekocht.'}},
+    {t:'gap', q:'Nach dem Essen ___ wir noch an der Donau spazieren gegangen. (Perfekt: haben oder sein?)', a:['sind'], e:'gehen is a movement → Perfekt with sein: wir sind gegangen.', why:{'haben':'Movement from A to B (gehen) → sein: wir sind gegangen.'}},
+    {t:'gap', q:'Ich ___ gestern Abend keinen Hunger. Ich habe vorher zu viel Kuchen gegessen. (haben, Präteritum)', a:['hatte'], e:'haben in the past: ich hatte. Germans say hatte more often than habe gehabt.', why:{'habe':'habe is present. Past (gestern) → hatte.'}},
+    {t:'order', pre:'Ich war gestern sehr müde,', w:'weil ich nicht gut geschlafen habe', e:'weil + Perfekt: the participle (geschlafen) first, then habe at the very end.'}
   ]}
 ],
 
@@ -206,7 +210,7 @@ hoeren: [
    items:[
     {t:'tf', q:'Lisa hat angerufen und abgesagt.', a:false},
     {t:'tf', q:'Der Mann denkt zuerst, vielleicht hatte Lisa einen Unfall.', a:true},
-    {t:'mc', q:'Welcher Tag ist wirklich?', o:['Dienstag','Mittwoch','Donnerstag'], a:1},
+    {t:'mc', q:'Welcher Tag ist heute wirklich?', o:['Dienstag','Mittwoch','Donnerstag'], a:1},
     {t:'mc', q:'Wann kommt Lisa zum Essen?', o:['heute','morgen','nächste Woche'], a:1}
    ]},
  { id:'k1-h1', opt:true, title:'Hören 1: Was gibt es heute?', sit:'Anil und Lena sind Kollegen. Sie stehen in der Kantine in Ingolstadt und schauen auf das Tagesmenü.',
@@ -253,21 +257,21 @@ hoeren: [
     {t:'tf', q:'Für Jonas hat das Essen im Dunkeln intensiver geschmeckt.', a:true},
     {t:'mc', q:'Wie viel kostet das Menü?', o:['19 Euro','39 Euro','49 Euro'], a:2}
    ]},
- { id:'k1-h3', opt:true, title:'Hören 3: Eine Nachricht auf der Mailbox', sit:'Frau Berger, Anils Nachbarin, spricht auf seine Mailbox.',
+ { id:'k1-h3', opt:true, title:'Hören 3: Eine Nachricht auf der Mailbox', sit:'Frau Maier, Anils Nachbarin, spricht auf seine Mailbox.',
    lines:[
-    {s:'Frau Berger', t:'Hallo Herr Sharma, hier ist Monika Berger aus dem zweiten Stock.'},
-    {s:'Frau Berger', t:'Ich wollte mich noch einmal für die Momos bedanken. Sie waren wirklich köstlich! Mein Mann und ich haben uns sehr gefreut.'},
-    {s:'Frau Berger', t:'Ich habe eine Bitte: Können Sie mir das Rezept geben? Am Sonntag hat meine Tochter Geburtstag, und ich möchte die Momos für die Gäste machen.'},
-    {s:'Frau Berger', t:'Ich habe aber eine Frage. Kann ich auch Gemüse statt Fleisch nehmen? Meine Tochter ist nämlich Vegetarierin.'},
-    {s:'Frau Berger', t:'Rufen Sie mich doch bitte zurück. Meine Nummer ist null acht vier eins, fünf sieben, drei zwei, zwei neun. Oder klingeln Sie einfach bei mir. Ich bin heute ab vier Uhr zu Hause. Vielen Dank und bis bald!'}
+    {s:'Frau Maier', t:'Hallo Herr Sharma, hier ist Gerda Maier aus dem zweiten Stock.'},
+    {s:'Frau Maier', t:'Ich wollte mich noch einmal für die Momos bedanken. Sie waren wirklich köstlich! Mein Mann und ich haben uns sehr gefreut.'},
+    {s:'Frau Maier', t:'Ich habe eine Bitte: Können Sie mir das Rezept geben? Am Sonntag hat meine Tochter Geburtstag, und ich möchte die Momos für die Gäste machen.'},
+    {s:'Frau Maier', t:'Ich habe aber eine Frage. Kann ich auch Gemüse statt Fleisch nehmen? Meine Tochter ist nämlich Vegetarierin.'},
+    {s:'Frau Maier', t:'Rufen Sie mich doch bitte zurück. Meine Nummer ist null acht vier eins, fünf sieben, drei zwei, zwei neun. Oder klingeln Sie einfach bei mir. Ich bin heute ab vier Uhr zu Hause. Vielen Dank und bis bald!'}
    ],
    items:[
-    {t:'mc', q:'Warum ruft Frau Berger an?', o:['Sie möchte sich beschweren.','Sie möchte das Rezept für die Momos.','Sie lädt Anil ein.'], a:1},
-    {t:'tf', q:'Frau Berger hat die Momos schon gegessen.', a:true},
-    {t:'mc', q:'Wer hat am Sonntag Geburtstag?', o:['ihr Mann','ihre Tochter','Frau Berger'], a:1},
-    {t:'mc', q:'Was möchte Frau Berger statt Fleisch nehmen?', o:['Fisch','Käse','Gemüse'], a:2},
-    {t:'tf', q:'Frau Berger ist heute erst ab vier Uhr zu Hause.', a:true},
-    {t:'write', q:'Wie ist ihre Telefonnummer? (nur Ziffern)', a:'0841573229|0841 57 32 29|0841 573229'}
+    {t:'mc', q:'Warum ruft Frau Maier an?', o:['Sie möchte sich beschweren.','Sie möchte das Rezept für die Momos.','Sie lädt Anil ein.'], a:1},
+    {t:'tf', q:'Frau Maier hat die Momos schon gegessen.', a:true},
+    {t:'mc', q:'Wer hat am Sonntag Geburtstag?', o:['ihr Mann','ihre Tochter','Frau Maier'], a:1},
+    {t:'mc', q:'Was möchte Frau Maier statt Fleisch nehmen?', o:['Fisch','Käse','Gemüse'], a:2},
+    {t:'tf', q:'Frau Maier ist heute erst ab vier Uhr zu Hause.', a:true},
+    {t:'write', q:'Wie ist ihre Telefonnummer? (nur Ziffern)', a:'0841573229|0841 57 32 29|0841 573229|0841/573229|0841-573229|0841 / 573229|0841/57 32 29|0841-57 32 29|0841 5732 29|0841 57 3229|(0841) 573229|(0841) 57 32 29|08 41 57 32 29'}
    ]}
 ],
 diktat: { id:'k1-dik', s:[
@@ -293,13 +297,13 @@ lesen: [
     {t:'mc', q:'Was macht Priya am Wochenende gern?', o:['Sie geht ins Restaurant.','Sie lädt Freunde zum Essen ein.','Sie macht Brotzeit.'], a:1}
    ]},
  { id:'k1-l2', title:'Lesen 2: Ein Rezept von Anil', kind:'Blog · „Anil kocht in Bayern“', instr:'Lies das Rezept und beantworte die Fragen.',
-   text:'Gemüse-Momos für sechs Personen. Ihr braucht: 500 Gramm Mehl, Wasser, ein bisschen Salz, einen Kohl, zwei Karotten, zwei Zwiebeln, Knoblauch, frischen Ingwer, Öl und Gewürze.\n\nZuerst mischt ihr das Mehl mit Wasser und Salz. Der Teig muss weich sein. Dann lasst ihr ihn eine halbe Stunde liegen. In der Zeit schneidet ihr das Gemüse ganz klein und mischt es mit Knoblauch, Ingwer, Öl und Gewürzen.\n\nJetzt macht ihr aus dem Teig kleine, dünne Kreise. In die Mitte kommt ein Löffel Gemüse. Dann schließt ihr die Momos. Das ist am Anfang schwierig, aber nach zehn Momos könnt ihr es! Zum Schluss kocht ihr die Momos fünfzehn Minuten im Dampf.\n\nMein Tipp: Momos schmecken am besten mit einer scharfen Tomatensoße. Und kocht sie mit Freunden zusammen, weil das viel mehr Spaß macht. Guten Appetit!',
-   gloss:[['der Teig','dough'],['der Kohl','cabbage'],['der Ingwer','ginger'],['der Kreis','circle'],['schließen','to close'],['der Dampf','steam']],
+   text:'Gemüse-Momos für sechs Personen. Ihr braucht: 500 Gramm Mehl, Wasser, ein bisschen Salz, einen Kohl, zwei Karotten, zwei Zwiebeln, Knoblauch, frischen Ingwer, Öl und Gewürze.\n\nZuerst mischt ihr das Mehl mit Wasser und Salz. Der Teig muss weich sein. Dann lasst ihr ihn eine halbe Stunde liegen. In der Zeit schneidet ihr das Gemüse ganz klein und mischt es mit Knoblauch, Ingwer, Öl und Gewürzen.\n\nJetzt macht ihr aus dem Teig kleine, dünne Kreise. In die Mitte kommt ein Löffel Gemüse. Dann schließt ihr die Momos. Das ist am Anfang schwierig, aber nach zehn Momos könnt ihr es! Zum Schluss dämpft ihr die Momos fünfzehn Minuten.\n\nMein Tipp: Momos schmecken am besten mit einer scharfen Tomatensoße. Und kocht sie mit Freunden zusammen, weil das viel mehr Spaß macht. Guten Appetit!',
+   gloss:[['der Teig','dough'],['der Kohl','cabbage'],['der Ingwer','ginger'],['der Kreis','circle'],['schließen','to close'],['dämpfen','to steam (cook over hot water)']],
    items:[
     {t:'tf', q:'Das Rezept ist für sechs Personen.', a:true},
     {t:'tf', q:'In den Momos ist Fleisch.', a:false},
     {t:'tf', q:'Der Teig muss eine Stunde liegen.', a:false, e:'eine halbe Stunde'},
-    {t:'tf', q:'Man kocht die Momos im Dampf.', a:true},
+    {t:'tf', q:'Zum Schluss brät man die Momos in der Pfanne.', a:false, e:'Man dämpft die Momos fünfzehn Minuten.'},
     {t:'mc', q:'Was ist der erste Schritt?', o:['das Gemüse schneiden','Mehl, Wasser und Salz mischen','die Momos schließen'], a:1},
     {t:'mc', q:'Was kommt in die Mitte von jedem Kreis?', o:['ein Löffel Gemüse','Tomatensoße','ein Stück Ingwer'], a:0},
     {t:'mc', q:'Warum soll man Momos mit Freunden kochen?', o:['weil es schneller geht','weil das mehr Spaß macht','weil man viel Teig braucht'], a:1}
@@ -336,12 +340,12 @@ sprechen: [
    a:{ who:'Gast', tasks:['Begrüße die Kellnerin / den Kellner.','Frag nach einem Gericht ohne Fleisch.','Bestell ein Getränk und ein Hauptgericht.','Beschwer dich höflich: Das Essen ist kalt.','Bezahl und gib Trinkgeld.'] },
    b:{ who:'Kellner / Kellnerin', tasks:['Begrüße den Gast und gib ihm die Speisekarte.','Empfiehl zwei vegetarische Gerichte.','Frag nach dem Getränk.','Entschuldige dich und bring neues Essen.','Bring die Rechnung (z. B. 23,80 €).'] },
    phrases:['Guten Abend, ein Tisch für zwei, bitte.','Haben Sie auch etwas ohne Fleisch?','Ich hätte gern …','Entschuldigung, mein Essen ist leider kalt.','Das tut mir leid. Ich bringe Ihnen sofort ein neues.','Zahlen, bitte!','Das macht 23,80 Euro.','Stimmt so.'],
-   model:[{s:'Kellnerin', t:'Guten Abend! Hier ist die Speisekarte.'},{s:'Gast', t:'Danke. Haben Sie auch etwas ohne Fleisch?'},{s:'Kellnerin', t:'Ja, die Gemüselasagne oder die Käsespätzle. Beides ist sehr beliebt.'},{s:'Gast', t:'Dann hätte ich gern die Käsespätzle und ein Wasser, bitte.'},{s:'Kellnerin', t:'Gern.'},{s:'Gast', t:'Entschuldigung, mein Essen ist leider kalt.'},{s:'Kellnerin', t:'Oh, das tut mir leid. Ich bringe Ihnen sofort ein neues.'},{s:'Gast', t:'Zahlen, bitte!'},{s:'Kellnerin', t:'Das macht zwölf Euro achtzig.'},{s:'Gast', t:'Machen Sie vierzehn Euro. Stimmt so.'}] },
+   model:[{s:'Kellnerin', t:'Guten Abend! Hier ist die Speisekarte.'},{s:'Gast', t:'Danke. Haben Sie auch etwas ohne Fleisch?'},{s:'Kellnerin', t:'Ja, die Gemüselasagne oder die Käsespätzle. Beides ist sehr beliebt.'},{s:'Gast', t:'Dann hätte ich gern die Käsespätzle und ein Wasser, bitte.'},{s:'Kellnerin', t:'Gern.'},{s:'Gast', t:'Entschuldigung, mein Essen ist leider kalt.'},{s:'Kellnerin', t:'Oh, das tut mir leid. Ich bringe Ihnen sofort ein neues.'},{s:'Gast', t:'Zahlen, bitte!'},{s:'Kellnerin', t:'Das macht dreiundzwanzig Euro achtzig.'},{s:'Gast', t:'Machen Sie fünfundzwanzig Euro. Stimmt so.'}] },
  { id:'k1-s5', t:'role', title:'Rollenspiel: Auf der Party bei Anil', sit:'Ihr seid zu dritt oder zu zweit auf Anils Dal-Bhat-Party. A stellt eine Person vor (oder sich selbst). B vermutet etwas über die Person und fragt nach. Tauscht dann die Rollen.',
    a:{ who:'Du stellst vor', tasks:['Stell deine Freundin / deinen Freund vor: Name, Herkunft, Beruf.','Sag, was sie / er gern isst.','Antworte auf die Vermutungen: Ja, genau. / Nein, … / Doch, …','Frag B: Und woher kennst du Anil?'] },
    b:{ who:'Du vermutest', tasks:['Begrüße die beiden.','Vermute etwas: Vielleicht … / Ich glaube, … / Ist sie vielleicht …?','Frag nach (eine negative Frage: Isst du kein …?).','Erzähl, woher du Anil kennst.'] },
    phrases:['Darf ich vorstellen? Das ist meine Freundin Jenisha.','Das ist Jonas, ein Freund von mir.','Freut mich! / Sehr angenehm.','Ich glaube, du kommst auch aus Nepal, oder?','Vielleicht bist du Studentin?','Isst du kein Fleisch? – Doch, aber nur Hähnchen.','Woher kennst du Anil?','Wir arbeiten zusammen.'],
-   model:[{s:'A', t:'Hallo Lena! Darf ich vorstellen? Das ist meine Freundin Jenisha.'},{s:'B', t:'Hallo Jenisha, freut mich! Ich glaube, du kommst auch aus Nepal, oder?'},{s:'A', t:'Ja, genau. Sie kommt aus Kathmandu.'},{s:'B', t:'Und vielleicht studierst du hier in Ingolstadt?'},{s:'A', t:'Nein, sie macht eine Ausbildung als Pflegefachfrau.'},{s:'B', t:'Toll! Isst du kein Dal Bhat? Dein Teller ist leer.'},{s:'A', t:'Doch, sie hat schon zwei Teller gegessen!'},{s:'B', t:'Ha! Ich kenne Anil übrigens von der Arbeit. Wir sind Kollegen.'}] },
+   model:[{s:'A', t:'Hallo Lena! Darf ich vorstellen? Das ist meine Freundin Jenisha.'},{s:'B', t:'Hallo Jenisha, freut mich! Ich glaube, du kommst auch aus Nepal, oder?'},{s:'A', t:'Ja, genau. Sie kommt aus Kathmandu.'},{s:'B', t:'Und vielleicht studierst du hier in Ingolstadt?'},{s:'A', t:'Nein, sie macht eine Ausbildung zur Pflegefachfrau.'},{s:'B', t:'Toll! Isst du kein Dal Bhat? Dein Teller ist leer.'},{s:'A', t:'Doch, sie hat schon zwei Teller gegessen!'},{s:'B', t:'Ha! Ich kenne Anil übrigens von der Arbeit. Wir sind Kollegen.'}] },
  { id:'k1-s4', opt:true, t:'talk', title:'Monolog: Ein Restaurant vorstellen', sit:'Stell deinem Partner dein Lieblingsrestaurant oder Lieblingscafé vor (1 bis 2 Minuten). Der Partner stellt danach zwei Fragen.',
    points:['Wie heißt es, wo ist es?','Was für Essen gibt es dort?','Was isst du dort am liebsten?','Warum gehst du gern dorthin? (weil …)','Wie sind die Preise?'],
    model:'Mein Lieblingsrestaurant heißt „Himalaya“ und ist in der Altstadt von Ingolstadt. Dort gibt es nepalesisches und indisches Essen. Am liebsten esse ich dort Momos mit scharfer Soße. Ich gehe gern dorthin, weil das Essen fast wie zu Hause schmeckt und weil die Kellner sehr freundlich sind. Die Preise sind nicht so hoch. Ein Hauptgericht kostet etwa zwölf Euro. Ich freue mich immer, wenn Freunde mitkommen.' }
@@ -365,26 +369,26 @@ aussprache: { id:'k1-aus', title:'ch wie in „ich“ oder ch wie in „acht“'
   ]},
 
 test: { id:'k1-test', items:[
- {t:'mc', q:'Wie heißt „fork“?', o:['der Löffel','die Gabel','das Messer'], a:1},
- {t:'mc', q:'Die Suppe ist zu ___. Ich brauche Wasser!', o:['süß','salzig','satt'], a:1},
- {t:'gap', q:'Danke, ich möchte nichts mehr. Ich bin ___.', a:['satt']},
- {t:'mc', q:'Welches Wort passt nicht?', o:['der Topf','die Pfanne','die Rechnung','der Herd'], a:2},
- {t:'mc', q:'Am Ende im Restaurant sagt man:', o:['Die Speisekarte, bitte!','Die Rechnung, bitte!','Der Nachtisch, bitte!'], a:1},
- {t:'gap', q:'Ich fahre mit ___ Bruder nach München. (mein)', a:['meinem']},
- {t:'gap', q:'Das Geschenk ist von ___ Eltern. (unser)', a:['unseren']},
- {t:'gap', q:'Sie spricht oft mit ___ Mutter. (ihr)', a:['ihrer']},
- {t:'mc', q:'Hast du keinen Durst? (Du hast Durst.)', o:['Ja','Nein','Doch'], a:2},
- {t:'mc', q:'Kommst du nicht mit? (Du kommst nicht mit.)', o:['Ja','Nein','Doch'], a:1},
- {t:'gap', q:'Wir freuen ___ auf die Ferien.', a:['uns']},
- {t:'gap', q:'Ärgerst du ___ über das Wetter?', a:['dich']},
- {t:'mc', q:'Ich freue mich ___ dein Geschenk. Danke!', o:['auf','über','für'], a:1},
- {t:'order', pre:'Ich frühstücke nicht,', w:'weil ich morgens keinen Hunger habe'},
- {t:'order', pre:'Er kommt zu spät,', w:'weil er den Bus verpasst hat'},
- {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich koche selbst, weil es ist billiger.','Ich koche selbst, weil es billiger ist.','Ich koche selbst, weil billiger es ist.'], a:1},
- {t:'tf', q:'In „Kuchen“ spricht man ch wie in „ich“.', a:false},
+ {t:'mc', q:'Wie heißt „fork“?', o:['der Löffel','die Gabel','das Messer'], a:1, e:'die Gabel = fork, der Löffel = spoon, das Messer = knife.'},
+ {t:'mc', q:'Die Suppe ist zu ___. Ich brauche Wasser!', o:['süß','salzig','satt'], a:1, e:'salzig = salty, so you need water. süß = sweet, satt = full.'},
+ {t:'gap', q:'Danke, ich möchte nichts mehr. Ich bin ___.', a:['satt'], e:'satt = full after eating: Ich bin satt.'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['der Topf','die Pfanne','die Rechnung','der Herd'], a:2, e:'Topf, Pfanne and Herd are in the kitchen. Die Rechnung is the bill.'},
+ {t:'mc', q:'Am Ende im Restaurant sagt man:', o:['Die Speisekarte, bitte!','Die Rechnung, bitte!','Der Nachtisch, bitte!'], a:1, e:'At the end you pay: Die Rechnung, bitte! (or: Zahlen, bitte!)'},
+ {t:'gap', q:'Ich fahre mit ___ Bruder nach München. (mein)', a:['meinem'], e:'mit + Dativ; der Bruder (m) → meinem.', why:{'meinen':'mit takes Dativ: der Bruder → meinem.', 'meiner':'-er is feminine. Bruder is masculine: meinem.', 'mein':'mit + Dativ needs an ending: meinem.'}},
+ {t:'gap', q:'Das Geschenk ist von ___ Eltern. (unser)', a:['unseren'], e:'von + Dativ plural → unseren Eltern.', why:{'unsere':'von needs Dativ. Plural Dativ → unseren.', 'unserem':'Eltern is plural → unseren.'}},
+ {t:'gap', q:'Sie spricht oft mit ___ Mutter. (ihr)', a:['ihrer'], e:'mit + Dativ; die Mutter (f) → ihrer.', why:{'ihre':'mit needs Dativ. Feminine Dativ → ihrer.', 'ihrem':'-em is for der/das nouns. die Mutter → ihrer.'}},
+ {t:'mc', q:'Hast du keinen Durst? (Du hast Durst.)', o:['Ja','Nein','Doch'], a:2, e:'Negative question (keinen), positive answer → Doch.'},
+ {t:'mc', q:'Kommst du nicht mit? (Du kommst nicht mit.)', o:['Ja','Nein','Doch'], a:1, e:'You agree with the negative: Nein, ich komme nicht mit.'},
+ {t:'gap', q:'Wir freuen ___ auf die Ferien.', a:['uns'], e:'wir → uns: Wir freuen uns.'},
+ {t:'gap', q:'Ärgerst du ___ über das Wetter?', a:['dich'], e:'du → dich: Ärgerst du dich?'},
+ {t:'mc', q:'Ich freue mich ___ dein Geschenk. Danke!', o:['auf','über','für'], a:1, e:'Something you already got (the present) → sich freuen über.'},
+ {t:'order', pre:'Ich frühstücke nicht,', w:'weil ich morgens keinen Hunger habe', e:'weil → the conjugated verb (habe) at the end.'},
+ {t:'order', pre:'Er kommt zu spät,', w:'weil er den Bus verpasst hat', e:'Perfekt in a weil-clause: participle, then hat at the very end.'},
+ {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich koche selbst, weil es ist billiger.','Ich koche selbst, weil es billiger ist.','Ich koche selbst, weil billiger es ist.'], a:1, e:'weil → the conjugated verb (ist) at the end: weil es billiger ist.'},
+ {t:'tf', q:'In „Kuchen“ spricht man ch wie in „ich“.', a:false, e:'After a, o, u, au, ch is the throat sound (Kuchen). After i, e, ä, ö, ü it is soft (ich).'},
  {t:'mc', q:'Isst du gern Fisch? Nein, ich esse ___ Fisch.', o:['nicht','kein','keinen'], a:2, e:'der Fisch → Akkusativ: keinen.'},
- {t:'gap', q:'Er hat großen ___. Er möchte etwas trinken.', a:['Durst']},
- {t:'mc', q:'Was sagt der Kellner?', o:['Was darf ich Ihnen bringen?','Was kostet das?','Ich bin satt.'], a:0}
+ {t:'gap', q:'Er hat großen ___. Er möchte etwas trinken.', a:['Durst'], e:'He wants to drink → der Durst. Hunger is for food.'},
+ {t:'mc', q:'Was sagt der Kellner?', o:['Was darf ich Ihnen bringen?','Was kostet das?','Ich bin satt.'], a:0, e:'Was darf ich Ihnen bringen? is the waiter’s polite question.'}
 ]}
 };
 
