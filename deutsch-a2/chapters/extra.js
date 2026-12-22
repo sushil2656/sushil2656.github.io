@@ -10,7 +10,8 @@
     5: 'w w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a l g3',
     6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w',
     7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l',
-    8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a'
+    8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
+    9: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -59,7 +60,12 @@
       points: [['Sagen Sie, welchen Sport Sie machen möchten und warum.', 'Say which sport you want to do and why.'], ['Fragen Sie nach Tag und Uhrzeit.', 'Ask about the day and time.'], ['Fragen Sie, was Sie mitbringen sollen.', 'Ask what you should bring.']],
       phrases: [['Sehr geehrte Frau Vogel,', 'Dear Ms Vogel,'], ['ich möchte gern … spielen, weil …', 'I would like to play … because …'], ['Ich sitze viel, deshalb …', 'I sit a lot, so …'], ['Wann ist das Training?', 'When is the training?'], ['Was soll ich mitbringen?', 'What should I bring?'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrte Frau Vogel,\nich möchte gern in Ihrem Verein Volleyball spielen. Bei der Arbeit sitze ich viel, deshalb brauche ich mehr Bewegung. Kann ich ein Probetraining machen? An welchem Tag und um wie viel Uhr ist das Training? Was soll ich mitbringen?\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Ms Vogel,\nI would like to play volleyball in your club. I sit a lot at work, so I need more exercise. Can I do a trial session? On which day and at what time is the training? What should I bring?\nYours sincerely\nAnil Sharma'],
-      chk: [['(Volleyball|Fußball|Tennis|Yoga|Sport|schwimmen|klettern|Basketball|Badminton|turnen|spielen)', 'i', 1, 'Which sport you want to do'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['(wann|Uhr|Tag)', 'i', 1, 'Day and time'], ['(mitbringen|brauche|brauchen)', 'i', 1, 'What you should bring']] }
+      chk: [['(Volleyball|Fußball|Tennis|Yoga|Sport|schwimmen|klettern|Basketball|Badminton|turnen|spielen)', 'i', 1, 'Which sport you want to do'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['(wann|Uhr|Tag)', 'i', 1, 'Day and time'], ['(mitbringen|brauche|brauchen)', 'i', 1, 'What you should bring']] },
+    9: { task: ['In Ihrer Wohnung ist die Heizung kaputt. Schreiben Sie eine E-Mail an Ihren Vermieter, Herrn Sommer (30 bis 40 Wörter).', 'The heating in your flat is broken. Write an email to your landlord, Herr Sommer (30 to 40 words).'],
+      points: [['Beschreiben Sie das Problem. Seit wann gibt es das Problem?', 'Describe the problem. Since when has there been a problem?'], ['Bitten Sie höflich um eine Reparatur.', 'Politely ask for a repair.'], ['Sagen Sie, wann Sie zu Hause sind.', 'Say when you are at home.']],
+      phrases: [['Sehr geehrter Herr Sommer,', 'Dear Mr Sommer,'], ['seit … ist die Heizung kaputt.', 'the heating has been broken since …'], ['Könnten Sie bitte … schicken?', 'Could you please send …?'], ['Ich bin ab … Uhr zu Hause.', 'I am at home from … o’clock.'], ['Vielen Dank für Ihre Hilfe.', 'Thank you very much for your help.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrter Herr Sommer,\nseit Montag ist die Heizung in meiner Wohnung kaputt, und es ist sehr kalt. Könnten Sie bitte schnell einen Techniker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause. Vielen Dank für Ihre Hilfe.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Mr Sommer,\nthe heating in my flat has been broken since Monday, and it is very cold. Could you please send a technician quickly? I am at home every day from 4 pm. Thank you very much for your help.\nYours sincerely\nAnil Sharma'],
+      chk: [['(kaputt|funktioniert nicht|kalt|defekt)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|Würden Sie)', 'i', 1, 'A polite request (Könnten Sie …?)'], ['(Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|morgen)', 'i', 1, 'When you are at home']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
