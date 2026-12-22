@@ -12,7 +12,8 @@
     7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l',
     8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
     9: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
-    10: 'w w w w w w g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 g3 g3 l a'
+    10: 'w w w w w w g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 g3 g3 l a',
+    11: 'w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g2 g3 g3 g3 g3 l a'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -71,7 +72,12 @@
       points: [['Sagen Sie, was Sie bestellt haben.', 'Say what you ordered.'], ['Beschreiben Sie das Problem.', 'Describe the problem.'], ['Sagen Sie, was Sie möchten.', 'Say what you would like.']],
       phrases: [['Sehr geehrte Damen und Herren,', 'Dear Sir or Madam,'], ['ich habe zwei Karten für … bestellt.', 'I ordered two tickets for …'], ['Leider habe ich Karten bekommen, die …', 'Unfortunately I received tickets that …'], ['Könnten Sie mir bitte … schicken?', 'Could you please send me …?'], ['Das Konzert ist schon am …', 'The concert is already on …'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrte Damen und Herren,\nletzte Woche habe ich bei Ihnen zwei Sitzplätze für das Jazzkonzert am 12. Mai bestellt. Leider habe ich Karten bekommen, die für den 13. Mai sind. Könnten Sie mir bitte schnell die richtigen Karten schicken? Vielen Dank!\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Sir or Madam,\nlast week I ordered two seats for the jazz concert on 12 May from you. Unfortunately I received tickets that are for 13 May. Could you please send me the right tickets quickly? Thank you very much!\nYours sincerely\nAnil Sharma'],
-      chk: [['(bestellt|gekauft)', 'i', 1, 'What you ordered (Perfekt)'], ['(leider|falsch|Problem)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|möchte|bitte)', 'i', 1, 'What you would like']] }
+      chk: [['(bestellt|gekauft)', 'i', 1, 'What you ordered (Perfekt)'], ['(leider|falsch|Problem)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|möchte|bitte)', 'i', 1, 'What you would like']] },
+    11: { task: ['Sie haben am Mittwoch einen Termin bei Ihrer Zahnärztin, Frau Dr. Seidel, aber Sie können nicht kommen. Schreiben Sie eine E-Mail an die Praxis (30 bis 40 Wörter).', 'You have an appointment with your dentist, Dr Seidel, on Wednesday but cannot come. Write an email to the practice (30 to 40 words).'],
+      points: [['Sagen Sie den Termin ab und nennen Sie einen Grund.', 'Cancel the appointment and give a reason.'], ['Bitten Sie um einen neuen Termin.', 'Ask for a new appointment.'], ['Sagen Sie, wann Sie Zeit hätten.', 'Say when you would have time.']],
+      phrases: [['Sehr geehrte Frau Dr. Seidel,', 'Dear Dr Seidel,'], ['leider muss ich meinen Termin am … absagen, weil …', 'unfortunately I have to cancel my appointment on … because …'], ['Ich hätte gern einen neuen Termin.', 'I would like to have a new appointment.'], ['Am besten wäre für mich …', 'The best for me would be …'], ['Ich freue mich auf Ihre Antwort.', 'I look forward to your reply.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrte Frau Dr. Seidel,\nleider muss ich meinen Termin am Mittwoch um 10 Uhr absagen, weil ich eine Prüfung habe. Ich hätte gern einen neuen Termin. Am besten wäre für mich Freitag ab 14 Uhr. Ich freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Dr Seidel,\nunfortunately I have to cancel my appointment on Wednesday at 10 am because I have an exam. I would like to have a new appointment. The best for me would be Friday from 2 pm. I look forward to your reply.\nYours sincerely\nAnil Sharma'],
+      chk: [['(absagen|nicht kommen|verschieben)', 'i', 1, 'You cancel the appointment'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['neue[nr]? Termin|anderen Termin', 'i', 1, 'A new appointment'], ['(Montag|Dienstag|Donnerstag|Freitag|Uhr|Woche)', 'i', 1, 'When you would have time']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
