@@ -1,6 +1,6 @@
 /* Kapitel 8: Sportlich, sportlich! Original material written for this site. */
 (window.KAP = window.KAP || {})[8] = {
-n: 8, title: 'Sportlich, sportlich!', en: 'Sporty, sporty!', hours: 10,
+n: 8, title: 'Sportlich, sportlich!', en: 'Sport and fans', hours: 10,
 intro: 'In diesem Kapitel geht es um Sport und Freizeit: Welcher Sport passt zu dir, und wie jubeln Fans? Du sagst, dass du dich freust, etwas hoffst oder enttäuscht bist. Du machst Vorschläge, verabredest dich und berichtest von einem Ausflug. In der Grammatik lernst du deshalb und trotzdem und Verben mit Dativ und Akkusativ: Ich schenke dir einen Ball.',
 goals: [
  ['über Sport und Hobbys sprechen', 'talk about sport and hobbies'],
@@ -132,7 +132,7 @@ grammar: [
     {t:'mc', q:'Ich rufe ___ heute Abend an.', o:['dir','du','dich'], a:2, e:'anrufen + Akkusativ: dich.'},
     {t:'mc', q:'Der Trainer hat gefragt, aber niemand hat ___ geantwortet.', o:['ihm','ihn','er'], a:0, e:'antworten + Dativ: ihm.'}
   ]},
- { id:'k8-g3', easy:'When one of the two objects is a <b>pronoun</b> (mir, dir, ihn, es …), the short word comes first. The rule to remember: the thing as a pronoun (<b>ihn, sie, es</b>) comes <b>before the person</b>, near the verb: Ich gebe <b>es</b> dir. Gibst du <b>es</b> mir? Ich gebe <b>ihn</b> meinem Bruder.', vids:[], a1t:'Personalpronomen', a1:'<table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr><tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr><tr><td>er</td><td>ihn</td><td>ihm</td></tr><tr><td>sie</td><td>sie</td><td>ihr</td></tr><tr><td>es</td><td>es</td><td>ihm</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td><td>ihnen / Ihnen</td></tr></table>', title:'Ich gebe es dir: Pronomen', instr:'Ergänze das Pronomen oder ordne den Satz.',
+ { id:'k8-g3', easy:'When you use a <b>short word</b> (mir, dir, ihn, es …) instead of a name or a thing, it is called a pronoun. The short word comes first. The rule to remember: the thing as a pronoun (<b>ihn, sie, es</b>) comes <b>before the person</b>, near the verb: Ich gebe <b>es</b> dir. Gibst du <b>es</b> mir? Ich gebe <b>ihn</b> meinem Bruder.', vids:[], a1t:'Personalpronomen', a1:'<table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr><tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr><tr><td>er</td><td>ihn</td><td>ihm</td></tr><tr><td>sie</td><td>sie</td><td>ihr</td></tr><tr><td>es</td><td>es</td><td>ihm</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td><td>ihnen / Ihnen</td></tr></table>', title:'Ich gebe es dir: Pronomen', instr:'Ergänze das Pronomen oder ordne den Satz.',
    html:'<table><tr><th></th><th>Verb</th><th>1st</th><th>2nd</th></tr>' +
    '<tr><td>two nouns</td><td>Ich gebe</td><td>meinem Bruder (Dat.)</td><td>den Ball (Akk.).</td></tr>' +
    '<tr><td>person = pronoun</td><td>Ich gebe</td><td><span class="hl">ihm</span> (Dat.)</td><td>den Ball (Akk.).</td></tr>' +
@@ -208,7 +208,7 @@ lesen: [
    text:'FC Donau gegen SV Nordstadt, Endstand 2 : 3\n\nlena_volley: Was für ein Spiel! Bis zur 80. Minute haben wir 2 zu 0 geführt, und dann das! Ich bin total enttäuscht. Trotzdem: Danke an die Mannschaft, ihr habt super gekämpft. Nächste Woche gewinnen wir bestimmt!\n\nMax_P: Die Mannschaft trainiert zu wenig, deshalb verliert sie am Ende immer. Und das Ticket hat 38 Euro gekostet! Für so ein Spiel gebe ich kein Geld mehr aus. Beim nächsten Mal sehe ich mir das Spiel zu Hause an.\n\nAnil_S: Das war mein erster Besuch in einem deutschen Stadion, und ich bin begeistert! Die Fans haben von der ersten bis zur letzten Minute gesungen. Mein Kollege Jonas hat mir einen Schal geliehen und mir die Lieder erklärt. Ich verstehe jetzt, warum die Leute Fußball lieben. Hoffentlich bekomme ich bald wieder Karten!\n\nNordlicht77: Drei Tore in zehn Minuten, das war der schönste Tag in diesem Jahr! Sechs Stunden sind wir mit dem Bus gefahren, und es hat die ganze Zeit geregnet. Das war uns egal. Liebe Donau-Fans, ihr wart sehr nett zu uns. Viel Glück für die nächsten Spiele!',
    gloss:[['der Endstand','final score'],['führen','to be in the lead'],['kämpfen','to fight'],['ausgeben','to spend (money)'],['der Schal','scarf']],
    items:[
-    {t:'mc', q:'Wer ist Fan von SV Nordstadt?', o:['Max_P','Nordlicht77','lena_volley'], a:1},
+    {t:'mc', q:'Wer ist Fan vom SV Nordstadt?', o:['Max_P','Nordlicht77','lena_volley'], a:1},
     {t:'mc', q:'Wie fühlt sich Lena?', o:['Sie ist enttäuscht, hat aber Hoffnung.','Sie ist wütend auf die Mannschaft.','Sie ist glücklich.'], a:0},
     {t:'tf', q:'Max findet das Ticket zu teuer.', a:true},
     {t:'tf', q:'Anil war schon oft im Stadion.', a:false, e:'Es war sein erster Besuch in einem deutschen Stadion.'},
@@ -265,8 +265,8 @@ sprechen: [
 ],
 
 aussprache: { id:'k8-aus', title:'r und l',
-  html:'<p><b>l</b>: the tip of your tongue touches the top behind your front teeth, and the sound stays light and clear: <b>l</b>ang, Ba<b>ll</b>, Spie<b>l</b>.</p><p><b>r</b> at the start of a word or syllable is made <b>in the throat</b>, like a soft gargle; the tip of the tongue stays down: <b>r</b>ot, t<b>r</b>ainieren, Ve<b>r</b>ein. At the end of a word, <b>-er</b> is not an r at all: it sounds like a short “a”: Spiel<b>er</b>, imm<b>er</b>, Train<b>er</b>.</p><p>Mixing them up changes the meaning: <b>R</b>and ↔ <b>L</b>and, <b>R</b>eise ↔ <b>l</b>eise, He<b>rr</b>en ↔ he<b>ll</b>en.</p><div class="tip">Practise r with water: gargle for a moment, then without water, then say ra, ro, ru. If you roll the r with your tongue, everyone still understands you.</div>',
-  groups:[ {label:'r', words:['rot','Reise','Ruhe','Brücke','trainieren','Verein','Sport','Rad']},
+  html:'<p><b>l</b>: the tip of your tongue touches the top behind your front teeth, and the sound stays light and clear: <b>l</b>ang, Ba<b>ll</b>, Spie<b>l</b>.</p><p><b>r</b> at the start of a word or syllable is made <b>in the throat</b>, like a soft gargle; the tip of the tongue stays down: <b>r</b>ot, t<b>r</b>ainieren, fah<b>r</b>en. At the end of a word, <b>-er</b> is not an r at all: it sounds like a short “a”: Spiel<b>er</b>, imm<b>er</b>, Train<b>er</b>.</p><p>Mixing them up changes the meaning: <b>R</b>and ↔ <b>L</b>and, <b>R</b>eise ↔ <b>l</b>eise, He<b>rr</b>en ↔ he<b>ll</b>en.</p><div class="tip">Practise r with water: gargle for a moment, then without water, then say ra, ro, ru. If you roll the r with your tongue, everyone still understands you.</div>',
+  groups:[ {label:'r', words:['rot','Reise','Ruhe','Brücke','trainieren','fahren','Regel','Rad']},
            {label:'l', words:['laut','leise','Ball','Spiel','klettern','Helm','Halle','Luzern']} ],
   tongue:'Lara rudert lieber langsam, Rolf rudert richtig rasant.',
   instr:'r oder l? Wähle den Buchstaben und sag das Wort dann laut.',

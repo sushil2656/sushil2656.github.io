@@ -6,7 +6,7 @@
     'k1-hb2': 'der Moderator=presenter|das Schiff=ship|der Anfang=beginning|schwer=difficult|die Natur=nature|Ski fahren=to ski',
     'k1-hb3': 'warten=to wait|absagen=to cancel|der Unfall=accident|vielleicht=maybe|der Mittwoch=Wednesday|falsch=wrong',
     'k2-hb1': 'das Klassentreffen=class reunion|die Kunst=art|das Studium=university studies|aufhören=to stop, to quit|der Altenpfleger=carer for the elderly|der Studienplatz=place at university',
-    'k2-hb2': 'unterwegs=on the way|der Mitbewohner=flatmate|die Tasse=cup|der Kühlschrank=fridge|das Regal=shelf|die Uhr=clock',
+    'k2-hb2': 'unterwegs=travelling, on the way|der Mitbewohner=flatmate|die Tasse=cup|der Kühlschrank=fridge|das Regal=shelf|die Uhr=clock',
     'k3-hb1': 'die Umfrage=survey|die Zeitung=newspaper|das Büro=office|herunterladen=to download|der Fernseher=TV set|selten=rarely',
     'k3-hb2': 'das Gerät=device|wichtig=important|die Spielekonsole=games console|die Hausaufgabe=homework|der Enkel=grandchild|genauso … wie=just as … as',
     'k3-hb3': 'der Fotograf=photographer|die Landschaft=landscape|das Licht=light|zu spät=too late|die Freizeit=free time|am häufigsten=most often',

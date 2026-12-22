@@ -9,7 +9,7 @@ goals: [
  ['kurze Zeitungsmeldungen verstehen', 'understand short news items'],
  ['ein Bild beschreiben', 'describe a picture'],
  ['genauer fragen: Was für ein Film ist das?', 'ask more precisely: What kind of film is that?'],
- ['Personen und Dinge genauer beschreiben (Relativsätze)', 'describe people and things more precisely (relative clauses)'],
+ ['Personen und Dinge genauer beschreiben (Relativsätze)', 'describe people and things more precisely (Relativsätze)'],
  ['bei Rückfragen richtig betonen', 'use the right melody when asking back']
 ],
 culture: { title: 'Landeskunde: Musik, Museen und Rekorde', html:
@@ -96,18 +96,18 @@ grammar: [
     {t:'mc', q:'___ Konzert war das? – Ein Klavierkonzert.', o:['Welches','Was für ein','Was für einen'], a:1, e:'The answer has ein → question about the type: Was für ein Konzert (das).'},
     {t:'mc', q:'___ Karte nehmen Sie, die für 20 oder die für 30 Euro?', o:['Was für eine','Welcher','Welche'], a:2, e:'You choose between two known tickets → welche (die Karte).'},
     {t:'mc', q:'Was für ___ spielst du? – Gitarre und Klavier.', o:['Instrumente','ein Instrumente','einen Instrument'], a:0, e:'Plural → no article.'},
-    {t:'order', w:'Was für einen Schauspieler suchen Sie', e:'der Schauspieler, Akkusativ → einen; the verb comes right after the question phrase.'},
+    {t:'order', w:'Was für einen Schauspieler suchen Sie', alt:['Was suchen Sie für einen Schauspieler'], e:'der Schauspieler, Akkusativ → einen; the verb comes right after the question phrase.'},
     {t:'order', w:'Was für ein Bild hängt in deinem Zimmer', e:'das Bild, Nominativ → ein.'}
   ], more:[
     {t:'gap', q:'Was für ein___ Stimme hat der Sänger? – Eine tiefe.', a:['e'], e:'die Stimme, Akkusativ → eine.', why:{'en':'die Stimme is feminine → eine.'}},
     {t:'gap', q:'Was für ein___ Platz haben Sie? – Einen Stehplatz.', a:['en'], e:'der Platz, Akkusativ → einen.', why:{'er':'haben + Akkusativ → einen.'}},
     {t:'mc', q:'___ Lied findest du besser, das erste oder das zweite?', o:['Was für ein','Welches','Welche'], a:1, e:'A choice from two known songs → welches (das Lied).'},
     {t:'mc', q:'Was für Leute waren dort? – ___', o:['Die Leute.','Viele Studenten und Familien.','Ja, Leute.'], a:1, e:'The question asks about the type of people.'},
-    {t:'order', w:'Was für Filme siehst du am liebsten', e:'Plural → no ein.'}
+    {t:'order', w:'Was für Filme siehst du am liebsten', alt:['Was siehst du am liebsten für Filme'], e:'Plural → no ein.'}
   ]},
  { id:'k10-g2', vid:{id:'4kPheLr2Ux0',t:'A2 Lesson 23: Indefinitpronomen',min:11}, easy:'Words for people and things you don’t name. People: <b>man</b> (one, people in general), <b>jemand</b> (somebody), <b>niemand</b> (nobody). Things: <b>alles</b> (everything), <b>etwas</b> (something), <b>nichts</b> (nothing). The verb is always singular: <b>Man sagt</b>, <b>niemand weiß</b>. niemand and nichts are already negative: don’t add nicht or kein.', vids:[], a1t:'nicht oder kein?', a1:'<table><tr><th>Word</th><th>negates</th><th>Example</th></tr><tr><td><b>kein</b></td><td>a noun with ein or without article</td><td>Ich habe <b>keine</b> Karte. Ich habe <b>keine</b> Zeit.</td></tr><tr><td><b>nicht</b></td><td>verbs, adjectives, nouns with der / mein</td><td>Ich komme <b>nicht</b>. Das ist <b>nicht</b> teuer. Das ist <b>nicht</b> mein Platz.</td></tr></table><p>kein has the same endings as ein (keinen, keine, keinem …).</p>', title:'man, jemand, niemand, alles, etwas, nichts', instr:'Welches Wort passt?',
    html:'<table><tr><th></th><th>+</th><th>?</th><th>–</th></tr><tr><td>Personen</td><td><b>alle</b> (everybody, plural!)</td><td><b>jemand</b></td><td><b>niemand</b></td></tr><tr><td>Dinge</td><td><b>alles</b></td><td><b>etwas</b></td><td><b>nichts</b></td></tr></table>' +
-   '<table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr><tr><td>man</td><td>ein<span class="hl">en</span></td><td>ein<span class="hl">em</span></td></tr><tr><td>jemand</td><td>jemand(<span class="hl">en</span>)</td><td>jemand(<span class="hl">em</span>)</td></tr><tr><td>niemand</td><td>niemand(<span class="hl">en</span>)</td><td>niemand(<span class="hl">em</span>)</td></tr><tr><td colspan="3">alles, etwas and nichts never change</td></tr></table>' +
+   '<table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr><tr><td>man</td><td>ein<span class="hl">en</span></td><td>ein<span class="hl">em</span></td></tr><tr><td>jemand</td><td>jemand(<span class="hl">en</span>)</td><td>jemand(<span class="hl">em</span>)</td></tr><tr><td>niemand</td><td>niemand(<span class="hl">en</span>)</td><td>niemand(<span class="hl">em</span>)</td></tr><tr><td colspan="3">etwas and nichts never change; alles: mit all<b>em</b> (Dativ)</td></tr></table>' +
    '<p><b>man</b> is not der Mann! It means “you, people, one”: Hier darf <b>man</b> nicht rauchen. Then keep using man, not er: Wenn <b>man</b> müde ist, sollte <b>man</b> schlafen.</p>' +
    '<div class="tip">In spoken German etwas becomes <b>was</b>: Willst du <b>was</b> trinken? And: <b>alle</b> sind da (people, plural verb), <b>alles</b> ist da (things, singular verb).</div>',
    items:[
@@ -126,14 +126,14 @@ grammar: [
     {t:'mc', q:'Wenn man krank ist, ___ zu Hause bleiben.', o:['sollte man','sollte er','sollen man'], a:0, e:'Keep using man, with a singular verb.'},
     {t:'gap', q:'Möchten Sie noch ___ trinken? – Nein danke, das ist alles.', a:['etwas|was'], e:'A thing → etwas.', why:{'jemand':'jemand is for people → etwas.'}}
   ]},
- { id:'k10-g3', vid:{id:'6CtW6EvAV4A',t:'A2 Lesson 18: Relativsätze im Nominativ',min:11}, easy:'A relative clause gives more information about a noun: Das ist <b>der Sänger, der</b> in Wien wohnt. (… the singer <b>who</b> lives in Vienna). In the Nominativ the word is simply <b>der, die, das, die</b>: the same as the article of the noun. There is always a comma, and the verb goes to the end.', vids:[{id:'DZAXKc7eU8g',t:'A2 Lesson 37: Bildbeschreibung (for describing pictures)',c:'Learn German'}], a1t:'der, die, das: the gender decides', a1:'<p>For relative clauses you need the gender of the noun. A few endings help:</p><table><tr><th>der</th><th>die</th><th>das</th></tr><tr><td>-er (people: Sänger)</td><td>-in (Sängerin)</td><td>-chen (Mädchen)</td></tr><tr><td>days, months</td><td>-ung (Ausstellung)</td><td>-ment (Instrument)</td></tr><tr><td></td><td>-heit, -keit</td><td>Ge- (often: Gemälde)</td></tr><tr><td></td><td>-tion, -sion, -tät, -schaft</td><td>infinitives (das Singen)</td></tr></table>', title:'Relativsätze im Nominativ', instr:'Ergänze der, die oder das. Oder ordne den Satz.',
+ { id:'k10-g3', vid:{id:'6CtW6EvAV4A',t:'A2 Lesson 18: Relativsätze im Nominativ',min:11}, easy:'A Relativsatz is a sentence part with who, that or which. It tells you more about a noun: Das ist <b>der Sänger, der</b> in Wien wohnt. (… the singer <b>who</b> lives in Vienna). In the Nominativ the word is simply <b>der, die, das, die</b>: the same as the article of the noun. There is always a comma, and the verb goes to the end.', vids:[{id:'DZAXKc7eU8g',t:'A2 Lesson 37: Bildbeschreibung (for describing pictures)',c:'Learn German'}], a1t:'der, die, das: the gender decides', a1:'<p>For Relativsätze you need the gender of the noun. A few endings help:</p><table><tr><th>der</th><th>die</th><th>das</th></tr><tr><td>-er (people: Sänger)</td><td>-in (Sängerin)</td><td>-chen (Mädchen)</td></tr><tr><td>days, months</td><td>-ung (Ausstellung)</td><td>-ment (Instrument)</td></tr><tr><td></td><td>-heit, -keit</td><td>Ge- (often: Gemälde)</td></tr><tr><td></td><td>-tion, -sion, -tät, -schaft</td><td>infinitives (das Singen)</td></tr></table>', title:'Relativsätze im Nominativ', instr:'Ergänze der, die oder das. Oder ordne den Satz.',
    html:'<table><tr><th></th><th>Nomen</th><th>Relativsatz</th></tr>' +
    '<tr><td>maskulin</td><td>Das ist <b>der</b> Mann,</td><td><span class="hl">der</span> Gitarre spielt.</td></tr>' +
    '<tr><td>feminin</td><td>Das ist <b>die</b> Frau,</td><td><span class="hl">die</span> so schön singt.</td></tr>' +
    '<tr><td>neutral</td><td>Das ist <b>das</b> Lied,</td><td><span class="hl">das</span> mir gefällt.</td></tr>' +
    '<tr><td>Plural</td><td>Das sind <b>die</b> Leute,</td><td><span class="hl">die</span> vorne stehen.</td></tr></table>' +
    '<p>How it works: Das ist der Mann. <b>Er</b> spielt Gitarre. → Das ist der Mann, <b>der</b> Gitarre <b>spielt</b>. The word “er” becomes “der”, and the verb moves to the end.</p>' +
-   '<p>The clause can stand in the middle: Der Mann, <b>der dort steht</b>, ist mein Bruder.</p>' +
+   '<p>The Relativsatz can stand in the middle: Der Mann, <b>der dort steht</b>, ist mein Bruder.</p>' +
    '<div class="tip">English uses who, which, that. German always looks at the <b>noun before the comma</b>: der → der, die → die, das → das. Never use “wer” or “was” here: der Mann, <s>wer</s> <b>der</b> singt.</div>',
    items:[
     {t:'gap', q:'Das ist der Sänger, ___ in Wien wohnt.', a:['der'], e:'der Sänger → der.', why:{'wer':'wer is only for questions. der Sänger → der.', 'dass':'dass = that (He says that …). Here: der.'}},
@@ -223,7 +223,7 @@ lesen: [
 ],
 
 schreiben: [
- { id:'k10-w1', chk:[[',\\s+(der|die|das)\\s[^.!?,]+','g',1,'A relative clause (…, der / die / das …)'],['(Band|Sänger|Musiker|Gruppe|Rapper|Orchester|Chor)','i',1,'Who you introduce'],['(weil|denn|gefällt|gefallen|mag|liebe|finde)','gi',2,'Your opinion and a reason']], title:'Schreiben 1: Meine Lieblingsband', min:40,
+ { id:'k10-w1', chk:[[',\\s+(der|die|das)\\s[^.!?,]+','g',1,'A Relativsatz (…, der / die / das …)'],['(Band|Sänger|Musiker|Gruppe|Rapper|Orchester|Chor)','i',1,'Who you introduce'],['(weil|denn|gefällt|gefallen|mag|liebe|finde)','gi',2,'Your opinion and a reason']], title:'Schreiben 1: Meine Lieblingsband', min:40,
    task:'Stell in einem Musikforum deine Lieblingsband oder deine Lieblingssängerin vor (50 bis 70 Wörter).',
    points:['Wer ist das? Woher kommt er/sie?','Was für Musik machen sie?','Warum gefällt dir die Musik? Benutze einen Relativsatz (…, der/die …).','Hast du sie schon live gesehen?'],
    phrases:['Meine Lieblingsband heißt …','Das ist eine Band, die …','Sie machen …musik.','Der Sänger, der …, hat eine tolle Stimme.','Mir gefällt, dass …','Am besten finde ich das Lied …'],
@@ -293,7 +293,7 @@ test: { id:'k10-test', items:[
  {t:'gap', q:'Ich suche eine Wohnung, ___ nicht so teuer ist.', a:['die'], e:'die Wohnung → die.', why:{'der':'die Wohnung is feminine → die.', 'das':'die Wohnung is feminine → die.'}},
  {t:'mc', q:'Das ist das Lied, ___', o:['das mir gefällt.','das gefällt mir.','dass mir gefällt.'], a:0, e:'das Lied → das (one s), verb at the end.'},
  {t:'order', pre:'Das sind die Leute,', w:'die neben uns wohnen', e:'Plural → die; the verb at the end.'},
- {t:'order', w:'Der Mann, der dort steht, ist Schauspieler', e:'The relative clause stands right after der Mann, between commas.'},
+ {t:'order', w:'Der Mann, der dort steht, ist Schauspieler', e:'The Relativsatz stands right after der Mann, between commas.'},
  {t:'mc', q:'Was ist die „Lange Nacht der Museen“?', o:['Die Museen sind bis nach Mitternacht offen.','Man schläft im Museum.','Ein Film über Museen.'], a:0, e:'Once a year many museums stay open late.'},
  {t:'mc', q:'„Er kommt um neun.“ – „WANN kommt er?“ Die Stimme geht am Ende …', o:['nach unten','nach oben','gar nicht'], a:1, e:'Asking back → the voice goes up.'}
 ]}

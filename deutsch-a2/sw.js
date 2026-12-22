@@ -1,9 +1,9 @@
 /* Offline support for Deutsch A2 zu zweit.
    Site files: opened from the saved copy at once. A new version (V below) is fetched as a whole in the background.
    Firebase scripts and fonts: cached on first use. Firestore itself keeps progress offline and syncs later. */
-const V = 'a2-v35';
+const V = 'a2-v36';
 const CORE = ['./', 'index.html', 'style.css', 'look.css', 'art.js', 'app.js', 'firebase-config.js', 'manifest.json',
-  'chapters/k01.js', 'chapters/k02.js', 'chapters/k03.js', 'chapters/k04.js', 'chapters/k05.js', 'chapters/k06.js', 'chapters/k07.js', 'chapters/k08.js', 'chapters/k09.js', 'chapters/k10.js', 'chapters/k11.js', 'chapters/k12.js', 'chapters/extra.js', 'chapters/hoerhilfe.js', 'chapters/notiz.js', 'chapters/exam.js', 'chapters/plus.js', 'i18n/k01.js', 'i18n/k02.js', 'i18n/k03.js', 'i18n/k04.js', 'i18n/k05.js', 'i18n/k06.js', 'i18n/k07.js', 'i18n/k08.js', 'i18n/k09.js', 'i18n/k10.js', 'i18n/k11.js', 'i18n/k12.js', 'daily.js', 'audio.js',
+  'chapters/k01.js', 'chapters/k02.js', 'chapters/k03.js', 'chapters/k04.js', 'chapters/k05.js', 'chapters/k06.js', 'chapters/k07.js', 'chapters/k08.js', 'chapters/k09.js', 'chapters/k10.js', 'chapters/k11.js', 'chapters/k12.js', 'chapters/extra.js', 'chapters/hoerhilfe.js', 'chapters/notiz.js', 'chapters/satz.js', 'chapters/exam.js', 'chapters/plus.js', 'i18n/k01.js', 'i18n/k02.js', 'i18n/k03.js', 'i18n/k04.js', 'i18n/k05.js', 'i18n/k06.js', 'i18n/k07.js', 'i18n/k08.js', 'i18n/k09.js', 'i18n/k10.js', 'i18n/k11.js', 'i18n/k12.js', 'i18n/mehr.js', 'daily.js', 'audio.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   ...Array.from({ length: 12 }, (x, i) => `icons/map/${i + 1}.webp`)];
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
