@@ -8,7 +8,8 @@
     3: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a a w g3',
     4: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 w l l a',
     5: 'w w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a l g3',
-    6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w'
+    6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w',
+    7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -47,7 +48,12 @@
       points: [['Sagen Sie, was Sie wann bestellt haben.', 'Say what you ordered and when.'], ['Fragen Sie, wann die Karte kommt.', 'Ask when the pass will arrive.'], ['Fragen Sie, wie Sie bis dahin fahren können.', 'Ask how you can travel until then.']],
       phrases: [['Sehr geehrte Damen und Herren,', 'Dear Sir or Madam,'], ['vor zwei Wochen habe ich … bestellt.', 'two weeks ago I ordered …'], ['Können Sie mir sagen, wann …?', 'Can you tell me when …?'], ['Ich weiß nicht, ob …', 'I don’t know whether …'], ['Vielen Dank für Ihre Hilfe.', 'Thank you very much for your help.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrte Damen und Herren,\nvor zwei Wochen habe ich eine Jahreskarte bestellt, aber sie ist noch nicht angekommen. Können Sie mir sagen, wann die Karte kommt? Ich weiß auch nicht, ob ich bis dahin ein normales Ticket kaufen muss. Vielen Dank für Ihre Hilfe.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Sir or Madam,\ntwo weeks ago I ordered a yearly pass but it has not arrived yet. Can you tell me when the pass will come? I also don’t know whether I have to buy a normal ticket until then. Thank you very much for your help.\nYours sincerely\nAnil Sharma'],
-      chk: [['(bestellt|gekauft)', 'i', 1, 'What you ordered (Perfekt)'], ['(sagen|weiß|wissen)[^.!?]*, (wann|ob|wie|wo)', 'i', 1, 'An indirect question (…, wann … / ob …)'], ['(Ticket|Fahrkarte|fahren)', 'i', 1, 'How you can travel until then']] }
+      chk: [['(bestellt|gekauft)', 'i', 1, 'What you ordered (Perfekt)'], ['(sagen|weiß|wissen)[^.!?]*, (wann|ob|wie|wo)', 'i', 1, 'An indirect question (…, wann … / ob …)'], ['(Ticket|Fahrkarte|fahren)', 'i', 1, 'How you can travel until then']] },
+    7: { task: ['Sie möchten an der Volkshochschule einen Deutschkurs machen. Schreiben Sie eine E-Mail an Herrn Keller von der Kursberatung (30 bis 40 Wörter).', 'You would like to take a German course at the adult education centre. Write an email to Herr Keller at the course office (30 to 40 words).'],
+      points: [['Sagen Sie, warum Sie schreiben und wie gut Sie Deutsch sprechen.', 'Say why you are writing and how good your German is.'], ['Fragen Sie nach Kursen am Abend.', 'Ask about evening courses.'], ['Fragen Sie nach dem Preis.', 'Ask about the price.']],
+      phrases: [['Sehr geehrter Herr Keller,', 'Dear Mr Keller,'], ['ich möchte gern einen Deutschkurs machen, weil …', 'I would like to take a German course because …'], ['Ich habe schon … gelernt.', 'I have already learned …'], ['Ab wann gibt es Kurse am Abend?', 'When do evening courses start?'], ['Wie viel kostet …?', 'How much is …?'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrter Herr Keller,\nich möchte gern einen Deutschkurs machen, weil ich im Sommer die Prüfung B1 machen will. A2 habe ich schon gelernt. Ab wann gibt es Kurse am Abend? Und wie viel kostet ein Kurs für Studierende?\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Mr Keller,\nI would like to take a German course because I want to take the B1 exam in the summer. I have already learned A2. When do evening courses start? And how much is a course for students?\nYours sincerely\nAnil Sharma'],
+      chk: [['(Kurs|Deutschkurs)', 'i', 1, 'The course you want'], ['(Abend|abends)', 'i', 1, 'Evening courses'], ['(kostet|kosten|Preis|teuer)', 'i', 1, 'The price']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
