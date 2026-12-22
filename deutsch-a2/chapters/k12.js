@@ -14,7 +14,7 @@ goals: [
  ['Aussagen als Fragen sprechen: Du kommst?', 'say statements as questions: You’re coming?']
 ],
 culture: { title: 'Landeskunde: Feste, gutes Benehmen und du oder Sie', html:
- '<p>In den deutschsprachigen Ländern gibt es viele <b>Bräuche</b>, und fast jede Region hat eigene. Im Februar feiert man im Rheinland <b>Karneval</b>, in Bayern heißt das Fest <b>Fasching</b> und in Basel <b>Fasnacht</b>. In Bayern steht im Mai in vielen Dörfern ein großer <b>Maibaum</b>. Im Herbst danken die Menschen auf dem Land beim <b>Erntedankfest</b> für Obst, Gemüse und Brot. Am 11. November gehen Kinder am Abend mit bunten <b>Laternen</b> durch die Straßen.</p>' +
+ '<p>In den deutschsprachigen Ländern gibt es viele <b>Bräuche</b>, und fast jede Region hat eigene. Im Februar oder März feiert man im Rheinland <b>Karneval</b>, in Bayern heißt das Fest <b>Fasching</b> und in Basel <b>Fasnacht</b>. In Bayern steht im Mai in vielen Dörfern ein großer <b>Maibaum</b>. Im Herbst danken die Menschen auf dem Land beim <b>Erntedankfest</b> für Obst, Gemüse und Brot. Am 11. November gehen Kinder am Abend mit bunten <b>Laternen</b> durch die Straßen.</p>' +
  '<p>Ein paar Regeln helfen im Alltag: Vor dem Essen sagt man „Guten Appetit“. Beim <b>Anstoßen</b> sieht man sich in die Augen und sagt „Prost“ oder „Zum Wohl“. Zu einer Einladung bringt man eine Kleinigkeit mit, zum Beispiel Blumen oder Schokolade. In vielen Wohnungen zieht man die Schuhe aus. Frag einfach: „Soll ich die Schuhe ausziehen?“</p>' +
  '<p><b>Du oder Sie?</b> Zu Kindern, Freunden, der Familie und anderen Studierenden sagt man <b>du</b>. Zu fremden Erwachsenen, beim Arzt und auf dem Amt sagt man <b>Sie</b>. In vielen Firmen duzen sich heute alle, in anderen nicht. Das Du bietet normalerweise die ältere Person oder die Chefin an: „Wollen wir uns duzen?“ Bist du nicht sicher? Dann ist <b>Sie</b> immer richtig.</p>' },
 
@@ -141,7 +141,7 @@ grammar: [
     {t:'mc', q:'Er friert, ___ er eine dicke Jacke trägt.', o:['weil','obwohl','damit'], a:1, e:'You don’t expect it: thick jacket, but cold → obwohl.'},
     {t:'mc', q:'Sie lernt viel. ___ hat sie eine schlechte Note bekommen.', o:['Trotzdem','Obwohl','Deshalb'], a:0, e:'You don’t expect it, and the verb (hat) comes directly after → Trotzdem.'},
     {t:'gap', q:'Ich gehe zur Arbeit, ___ ich krank bin. (although)', a:['obwohl'], e:'although = obwohl, the verb goes to the end.', why:{'trotzdem':'The verb (bin) is at the end → obwohl.', 'weil':'weil = because. Here you need although → obwohl.'}},
-    {t:'gap', q:'Ich kann nicht kommen, ___ ich arbeiten muss. (because)', a:['weil','da'], e:'A reason, the verb at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here it is at the end → weil.', 'deshalb':'deshalb = that’s why. Here you need because → weil.'}},
+    {t:'gap', q:'Ich kann nicht kommen, ___ ich arbeiten muss. (because)', a:['weil|da'], e:'A reason, the verb at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here it is at the end → weil.', 'deshalb':'deshalb = that’s why. Here you need because → weil.'}},
     {t:'mc', q:'Obwohl es spät ist, ___.', o:['wir noch tanzen','noch wir tanzen','tanzen wir noch'], a:2, e:'After the obwohl part the main sentence starts with the verb.'},
     {t:'mc', q:'Der Bus kommt nicht, ___ nehmen wir ein Taxi.', o:['deshalb','weil','obwohl'], a:0, e:'The result, and the verb comes directly after → deshalb.'},
     {t:'order', w:'Wir gehen spazieren, obwohl es regnet', e:'obwohl + subject, the verb at the end.'},

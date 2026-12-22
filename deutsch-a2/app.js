@@ -31,6 +31,7 @@ const IC = {
   tick: '<path d="M5 13l5 5 9-11"/>', check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>', note: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
   chev: '<path d="M6 9l6 6 6-6"/>', right: '<path d="M9 6l6 6-6 6"/>', play: '<path d="M7 4l13 8-13 8z"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', fire: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z"/>',
+  bell: '<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>', cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 21c0-2 1-3 3-3s3 1 3 3"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>'
 };
 const applyTheme = () => { let t = ''; try { t = localStorage.getItem('a2:theme') || ''; } catch (e) { } if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
@@ -146,7 +147,7 @@ function save(n, delay = 800) {
   const v = A.cache[n]; if (!v) return;
   if (A.mode !== 'cloud') { try { localStorage.setItem(lsKey(n), JSON.stringify(v)); } catch (e) { } return; }
   if (A.unsure[n]) { setSync('Not saved (no connection when loading)', true); return; }
-  A.dirty[n] = 1; const at = Date.now() + delay; if (A.tm[n] && A.at[n] <= at && A.at[n] > Date.now()) return; /* a save is already coming sooner */
+  A.dirty[n] = 1; const at = Date.now() + delay; if (A.tm[n] && A.at[n] <= at) return; /* a save is already coming sooner */
   clearTimeout(A.tm[n]); A.at[n] = at; A.tm[n] = setTimeout(() => flush(n), delay);
 }
 async function flush(n) {
@@ -167,7 +168,7 @@ let boardLast = '', boardTm;
 async function boardData() {
   const st = await getDoc('stats'), day = await dayRec(), sk = await streak();
   const ch = {}; for (const n of Object.keys(KAP)) ch[n] = Math.round((await chProg(+n)).pct * 100);
-  return { name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch };
+  return { name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch, ...await duelData() };
 }
 function pushBoard(now) {
   if (isGuest()) return;
@@ -556,7 +557,7 @@ function checkItem(li, it, set) {
     $$('.opt', li).forEach(x => x.classList.toggle('right', +$('input', x).value === right));
   } else if (it.t === 'order') {
     const got = $$('.ans .tile', li).map(b => b.textContent).join(' ');
-    ok = [it.w, ...(it.alt || [])].some(w => norm(w) === norm(got)); sol = (it.pre ? esc(it.pre) + ' ' : '') + `<mark>${esc(it.w)}</mark>${dot(it.w)}`;
+    ok = [it.w, ...(it.alt || [])].some(w => norm(w).toLowerCase() === norm(got).toLowerCase()); sol = (it.pre ? esc(it.pre) + ' ' : '') + `<mark>${esc(it.w)}</mark>${dot(it.w)}`;
   } else if (it.t === 'dik') {
     const v = $('input', li).value; const r = judge(v, it.s); ok = r > 0 || wordScore(v, it.s) === 1 && words(v).length === words(it.s).length; almost = ok && r < 2; sol = diffHTML(v, it.s);
   } else if (it.t === 'write') {
@@ -632,14 +633,15 @@ async function showHome() {
       <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${cur} · ${pc} % done</p><div class="bar"><i style="width:${pc}%"></i></div>
       <a class="btn sun big" href="${chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${pc ? 'Weiter' : 'Los geht’s'}${ns ? `<small>${LABEL[ns]} · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
   <section class="daily">
-    <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>of ${goal} min</b><small>studied today</small></span></a>
-    <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>${due ? `${due} word${due > 1 ? 's' : ''}` : 'No words'}</b><small>to review now</small></span></a>
-    <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : '#mix'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? `${mist} mistake${mist > 1 ? 's' : ''}` : 'Mix it up'}</b><small>${mist ? 'to fix today' : '10 mixed questions'}</small></span></a>
-    <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n} day${sk.n === 1 ? '' : 's'}</b><small>${sk.todayOk ? 'in a row, today is done' : sk.n ? 'in a row, 10 min keeps it' : '10 min starts a streak'}</small></span></div>
+    <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>Today</b><small>goal ${goal} min</small></span></a>
+    <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>Words</b><small>${due ? `${due} to review` : 'all reviewed'}</small></span></a>
+    <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : '#mix'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? 'Mistakes' : 'Mix'}</b><small>${mist ? `${mist} to fix` : 'quick quiz'}</small></span></a>
+    <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n ? `${sk.n} day${sk.n === 1 ? '' : 's'}` : 'Streak'}</b><small>${sk.todayOk ? 'done today' : sk.n ? '10 min left' : '10 min a day'}</small></span></div>
   </section>
+  <section id="together"></section>
   <section class="journey"><div class="jhead"><h2>Your journey through A2</h2><p>Twelve stops, then the exam. Tap one to open it.</p></div><div id="map"></div>
     <div class="goal" data-c="x"><a class="gcard" href="#pruefung"><span class="gpic">${window.SCENE(13)}</span><span class="gt"><small>The goal</small><b>Goethe A2 practice exam</b><em>${xv ? `${xv.tot} of 100 points` : 'all four parts, with points'}</em></span>${ic('right')}</a><a class="gcard b" href="#b1"><span class="gb1">B1</span><span class="gt"><small>After A2</small><b>The bridge to B1</b><em>are you ready?</em></span>${ic('right')}</a></div></section>`;
-  drawMap();
+  drawMap(); await renderDuel();
 }
 /* the route: medallions on a winding path, redrawn when the width changes */
 function drawMap() {
@@ -686,23 +688,22 @@ async function showProgress() {
     <div class="stat"><b>${totalH < 1 ? Math.round(totalH * 60) + '<i>min</i>' : totalH.toFixed(1) + '<i>h</i>'}</b><small>of ${target} h to A2</small></div>
     <div class="stat"><b>${words}</b><small>words learned</small></div><div class="stat"><b>${sk.n}</b><small>day streak</small></div></div>
   <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
-  ${isGuest() ? '' : '<h2>Wir zwei</h2><div class="pair" id="board"></div>'}
+  ${isGuest() ? '' : `<a class="topic" href="#duell" style="margin-top:18px"><span class="tn">${spot('cup')}</span><span class="t"><b>Das Duell</b><small>This week, you and ${esc(PEOPLE.find(p => p !== A.name) || 'your partner')}</small></span>${ic('right')}</a>`}
   <h2>Your A2 skills</h2><div class="card skl">${sk6.map(([k, v]) => `<div class="sk"><span class="ssp">${spot(k)}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>
   <p class="note">The Goethe A2 exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep the four bars close together. Then try the <a href="#pruefung">practice exam</a>.</p>
   <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
   <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`;
-  if (A.mode !== 'cloud') A.board = localBoard(); renderBoard();
 }
 async function days7() { let n = 0; for (let i = 0; i < 7; i++) if (((await peekDay(addDays(ymd(), -i))).s || 0) > 300) n++; return n; }
 async function pace7() {
   let s = 0; for (let i = 0; i < 7; i++) s += (await peekDay(addDays(ymd(), -i))).s || 0;
   return s / 3600 / 7;
 }
-function renderBoard() {
-  placePins();
+function renderBoard(only) {
+  placePins(); if (!only) renderDuel();
   const el = $('#board'); if (!el) return;
   const me = A.board.find(b => b.id === A.uid), st = A.cache.stats, dc = (A.cache['days-' + ymd().slice(0, 7)] || {}).d || {}; if (me && st) Object.assign(me, { ch: A.myCh || me.ch, xp: st.xp || 0, totalMin: Math.floor((st.sec || 0) / 60), date: ymd(), todayMin: Math.floor(((dc[String(+ymd().slice(8))] || {}).s || 0) / 60) });
-  const list = A.board.slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const list = A.board.filter(b => PEOPLE.includes(b.name)).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   if (!list.length) { el.innerHTML = '<p class="note">No data yet. As soon as you both study, your progress appears here.</p>'; return; }
   el.innerHTML = list.map(b => {
     const today = b.date === ymd() ? b.todayMin : 0;
@@ -1173,7 +1174,7 @@ async function showPractice(kind, fresh) {
 /* ---- settings ---- */
 async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
-  main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'notizen' })}<div class="page settings"><div class="card"><h2>Studying</h2>
+  main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'gear' })}<div class="page settings">${await pushCard()}<div class="card"><h2>Studying</h2>
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
@@ -1191,7 +1192,7 @@ async function showSettings() {
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
     <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
   const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
-  $$('.settings select, .settings input').forEach(x => x.addEventListener('change', upd));
+  $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
 }
 
 /* ---------------- quick help (free: local word list + hand-off to ChatGPT / Claude / dictionary) ---------------- */
@@ -1291,7 +1292,7 @@ document.addEventListener('click', async e => {
     catch (err) { res.textContent = err === 'not-allowed' ? 'Microphone is not allowed.' : 'That did not work. Try again?'; }
     b.disabled = false;
   }
-  else if (act === 'logout') { flushAll(); if (A.mode === 'cloud') { try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } location.hash = ''; location.reload(); }
+  else if (act === 'logout') { if (PUSH.can() && Notification.permission === 'granted') { await PUSH.off(); await flush('push'); } flushAll(); if (A.mode === 'cloud') { try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } location.hash = ''; location.reload(); }
   else if (act === 'export') {
     const out = {}; for (const k of Object.keys(A.cache)) out[k] = A.cache[k];
     try { await navigator.clipboard.writeText(JSON.stringify(out)); toast('Backup copied'); } catch (err) { toast('Copy failed'); }
@@ -1337,7 +1338,7 @@ async function showExam(k) {
     const got = Object.values(p).reduce((a, x) => a + (x || 0), 0);
     main().innerHTML = `<section class="hero ch"><div class="scene">${window.SCENE(13)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
       <h1>Goethe A2 practice exam</h1><p class="ps">${v ? `${v.tot} of 100 points · ${v.ok ? 'passed' : 'not passed yet'}` : n ? `${n} of 4 parts done · ${rnd(got)} points so far` : 'Four parts, about 1 hour 45 minutes. You can stop after each part.'}</p><div class="bar"><i style="width:${n * 25}%"></i></div></div></div></section>
-    <section class="tiles">${XP.map(([id, l, m]) => { const x = p[id], cur = open && open[0] === id; return `<a class="st${x != null ? ' done' : ''}${cur ? ' cur' : ''}" href="#pruefung-${id}">${spot(id)}<span class="stt"><b>${l}</b><small>${x != null ? `${x} of 25 points` : m + ' minutes'}</small></span>${x != null ? `<i class="mk">${ic('tick')}</i>` : cur ? `<span class="go">Start ${ic('arrow')}</span>` : ''}</a>`; }).join('')}</section>
+    <section class="tiles x4">${XP.map(([id, l, m]) => { const x = p[id], cur = open && open[0] === id; return `<a class="st${x != null ? ' done' : ''}${cur ? ' cur' : ''}" href="#pruefung-${id}">${spot(id)}<span class="stt"><b>${l}</b><small>${x != null ? `${x} of 25 points` : m + ' minutes'}</small></span>${x != null ? `<i class="mk">${ic('tick')}</i>` : cur ? `<span class="go">Start ${ic('arrow')}</span>` : ''}</a>`; }).join('')}</section>
     <div class="page">${v ? `<div class="card xres ${v.ok ? 'ok' : ''}"><div class="ring" style="--p:${v.tot}"><b class="score">${v.tot}</b></div><div><h2>${v.ok ? 'Bestanden!' : 'Noch nicht ganz'}</h2><p>Lesen, Hören and Schreiben: <b>${v.wr} of 75</b> (you need 45). Sprechen: <b>${p.sprechen} of 25</b> (you need 15).</p><p class="note">${v.ok ? 'Schreiben and Sprechen are your own marks, so stay a little careful.' : `Start with your weakest part: ${XP.reduce((a, x) => p[x[0]] < p[a[0]] ? x : a)[1]}.`}</p></div></div>` : ''}
       <h2>How the real exam works</h2><div class="card"><ul class="points xfacts"><li><b>4 parts, 25 points each.</b> Lesen 30 min, Hören 30 min, Schreiben 30 min, Sprechen about 15 min with a partner.</li><li><b>You pass with 60 of 100.</b> At least 45 of 75 in the first three parts together, and at least 15 of 25 in Sprechen.</li><li>No dictionary and no phone.</li></ul></div>
       <h2>Two more complete exams, free</h2><div class="card"><p class="sit">Official papers from the Goethe-Institut with audio. Print them, or read them on the laptop, and sit at a table with a clock.</p><div class="vids">${EX.links.sets.map(s => `<div class="vid xset"><span class="t"><b>${esc(s.t)}</b><small>all four parts</small></span><a class="btn sm" href="${s.pdf}" target="_blank" rel="noopener">Paper</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio</a></div>`).join('')}</div><p class="note">Links not working? Everything is on the <a href="${EX.links.page}" target="_blank" rel="noopener">Goethe practice page</a>.</p></div>
@@ -1420,15 +1421,156 @@ document.addEventListener('click', async e => {
   else if (act === 'xclear') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really delete my answers and points? Tap again'; return; } d.a = {}; d.r = {}; d.s = {}; d.t = {}; save('exam'); XP.forEach(x => { xSet(x[0]); try { sessionStorage.removeItem('a2:sl:x-' + x[0]); } catch (err) { } }); showExam(); scrollTo(0, 0); }
 });
 
+/* ---------------- the duel: one week, two learners, most XP wins ---------------- */
+const mondayOf = s => { const [y, m, d] = s.split('-').map(Number); return addDays(s, -((new Date(y, m - 1, d).getDay() + 6) % 7)); };
+const STAKES = [['kocht am Sonntag.', 'cooks on Sunday.'], ['macht den Abwasch.', 'does the dishes.'], ['bezahlt den Kaffee.', 'pays for the coffee.'], ['macht das Frühstück.', 'makes breakfast.'], ['putzt das Bad.', 'cleans the bathroom.'], ['spricht einen Abend nur Deutsch.', 'speaks only German for one evening.']];
+const NUDGES = [['Los, du schaffst das!', 'Come on, you can do it!'], ['Ich hole dich ein!', 'I’m catching up with you!'], ['Super gemacht!', 'Well done!'], ['Heute gewinne ich!', 'Today I win!'], ['Lernen wir zusammen?', 'Shall we study together?'], ['Danach trinken wir einen Kaffee!', 'After that we’ll have a coffee!']];
+/* what the partner may see about my weeks and days; everything is counted from my own day records */
+async function duelData() {
+  const t = ymd(), first = addDays(mondayOf(t), -77), wk = {}, days = {}, act = [];
+  for (let d = t, i = 0; d >= first; d = addDays(d, -1), i++) { const r = await peekDay(d), m = mondayOf(d); if (r.xp) wk[m] = (wk[m] || 0) + r.xp; if (i < 7 && (r.xp || r.s)) days[d] = [r.xp || 0, Math.floor((r.s || 0) / 60)]; if ((r.s || 0) >= STREAK_SEC) act.push(d); }
+  const q = await getDoc('daily'), a = (q.a || {})[t], s = await getDoc('duel');
+  return { wk, days, act, dq: a ? { d: t, ok: a.ok ? 1 : 0 } : null, stakes: s.stakes || {}, nudges: (s.nudges || []).filter(x => Date.now() - x.at < 2 * 864e5), nudge: s.nudge || null };
+}
+const partner = () => (A.board || []).find(b => b.name && b.name !== A.name && PEOPLE.includes(b.name));
+const num = x => Math.max(0, Math.round(+x || 0)), cap = s => s[0].toUpperCase() + s.slice(1);
+const pNo = nm => PEOPLE.indexOf(nm) === 1 ? 2 : 1;
+const avatar = (nm, win) => `<span class="av p${pNo(nm)}">${esc(nm[0])}${win ? `<i class="crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></i>` : ''}</span>`;
+async function duelState() {
+  const me = await boardData(), ot = partner() || { name: PEOPLE.find(p => p !== A.name) || 'Partner', none: 1 }, t = ymd(), m = mondayOf(t);
+  const X = (b, w) => num((b.wk || {})[w]), my = X(me, m), his = X(ot, m), left = 7 - dayDiff(m, t);
+  const firstOf = b => Object.keys(b.wk || {}).sort()[0] || '9';
+  const weeks = [...new Set([...Object.keys(me.wk || {}), ...Object.keys(ot.wk || {})])].filter(w => /^\d{4}-\d\d-\d\d$/.test(w) && w < m && ot.wk && w >= firstOf(me) && w >= firstOf(ot)).sort();
+  const won = weeks.filter(w => X(me, w) > X(ot, w)).length, lost = weeks.filter(w => X(me, w) < X(ot, w)).length;
+  const oa = Array.isArray(ot.act) ? ot.act : [], both = d => me.act.includes(d) && oa.includes(d);
+  let team = 0, d = both(t) ? t : addDays(t, -1); while (both(d)) { team++; d = addDays(d, -1); }
+  /* a stake holds from its week on, until somebody chooses another one */
+  const stakeOf = w => [me, ot].flatMap(b => Object.entries(b.stakes || {})).filter(([k, x]) => k <= w && x && STAKES[x.i]).sort((a, b) => b[0].localeCompare(a[0]) || num(b[1].at) - num(a[1].at)).map(x => x[1])[0] || null;
+  return { me, ot, t, m, my, his, left, won, lost, team, teamToday: both(t), stake: stakeOf(m), stakeOf, X };
+}
+const leftTxt = n => n === 1 ? 'last day' : `${n} days left`;
+function duelLine(s) {
+  const o = esc(s.ot.name), d = s.my - s.his;
+  if (s.ot.none || !s.ot.wk) return `${o} has not opened the new version yet.${s.my ? '' : ' A good moment to take the lead.'}`;
+  if (!s.my && !s.his) return 'A fresh week, 0 to 0. Who starts?';
+  if (!d) return 'A draw! The next exercise decides.';
+  if (d > 0) return `You are ${d} XP ahead. ${s.left === 1 ? 'Hold on until tonight!' : `${o} can still catch you.`}`;
+  return `${o} is ${-d} XP ahead. ${-d <= 10 ? 'A few exercises are enough to catch up.' : -d <= 60 ? 'One lesson is enough to catch up.' : 'A lesson or a chapter test gives the most.'}`;
+}
+const tug = s => { const v = s.my + s.his ? Math.max(8, Math.min(92, s.my / (s.my + s.his) * 100)) : 50; return `<div class="tug" role="img" aria-label="${s.my} to ${s.his} XP"><i class="p${pNo(s.me.name)}" style="width:${v}%"></i><i class="p${pNo(s.ot.name)}" style="width:${100 - v}%"></i></div>`; };
+const sides = s => `<div class="vs"><div>${avatar(s.me.name, s.my > s.his)}<b>${s.my}</b><small>You · XP</small></div><div>${avatar(s.ot.name, s.his > s.my)}<b>${s.his}</b><small>${esc(s.ot.name)} · XP</small></div></div>`;
+/* the two cards on Home */
+async function dailyCard() {
+  const q = window.DAILY.daily(ymd()), a = ((await getDoc('daily')).a || {})[q.d], o = !isGuest() && partner(), od = o && o.dq && o.dq.d === q.d ? o.dq : null;
+  return `<a class="qday${a ? ' done' : ''}" href="#frage"><span class="k">${a ? a.ok ? 'Richtig! +10 XP' : 'Answered' : 'Frage des Tages'}</span><b lang="de">${esc(q.q)}</b><small>${a ? `The answer: ${esc(q.o[q.a])}` : od ? `${esc(o.name)} has already answered` : 'One tap, ten seconds, +10 XP'}</small>${a ? `<i class="mk">${ic('tick')}</i>` : `<span class="go">${ic('arrow')}</span>`}</a>`;
+}
+async function duelCard() { const s = await duelState(); return `<a class="dcard" href="#duell"><span class="k">Das Duell <em>${leftTxt(s.left)}</em></span>${sides(s)}${tug(s)}<small>${duelLine(s)}</small></a>`; }
+async function nudgeBand() {
+  const o = partner(), all = ((o && o.nudges) || []).filter(n => n && NUDGES[n.i] && Date.now() - n.at < 2 * 864e5); if (!all.length) return '';
+  const s = await getDoc('duel'), list = all.filter(n => n.at > (s.seen || 0)).slice(-3); if (!list.length) return '';
+  return `<div class="nband">${avatar(o.name)}<div class="says"><small>${esc(o.name)} says</small>${list.map(n => `<p><b lang="de">${esc(NUDGES[n.i][0])}</b><span class="tr">${esc(NUDGES[n.i][1])}</span></p>`).join('')}</div><button class="bx" data-act="nseen" data-at="${Math.max(...list.map(n => num(n.at)))}" aria-label="Close">×</button></div>`;
+}
+async function pushAsk() { let no = 0; try { no = localStorage.getItem('a2:nopush'); } catch (e) { } if (no || !PUSH.can() || !A.pushKey || Notification.permission === 'denied') return ''; if (Notification.permission === 'granted' && ((await getDoc('push')).subs || {})[PUSH.dev()]) return '';
+  return `<div class="nband ask"><span class="nb">${ic('bell')}</span><p><b>One small question a day?</b><small>A riddle or a word on your phone. That is all.</small></p><button class="btn sm" data-act="pushon">Yes, please</button><button class="bx" data-act="nopush" aria-label="No, thanks">×</button></div>`; }
+async function renderDuel() {
+  if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
+  else if ($('#duelpage')) showDuel(true);
+}
+async function showDuel(quiet) {
+  if (isGuest()) { location.hash = ''; return; }
+  if (!quiet) setNav('duell'); const s = await duelState(), o = esc(s.ot.name), D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], dx = (b, i) => num(((b.days || {})[addDays(s.m, i)] || [])[0]);
+  const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => ymd(new Date(x.at)) === s.t).length;
+  const [nb, scr, open] = [await nudgeBand(), scrollY, !!$('#duelpage details[open]')]; if (quiet && !$('#duelpage')) return;
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Das Duell', sub: `Most XP from Monday to Sunday wins. ${cap(leftTxt(s.left))}.`, spot: 'cup' }) + `<div class="page" id="duelpage">${nb}
+  <div class="card dbig">${sides(s)}${tug(s)}<p class="dl">${duelLine(s)}</p>
+    <div class="wdays">${D.map((n, i) => { const a = dx(s.me, i), b = dx(s.ot, i), on = addDays(s.m, i) === s.t; return `<div class="${on ? 'on' : ''}" title="${n}: you ${a}, ${o} ${b} XP"><span><i class="p${pNo(s.me.name)}" style="height:${a ? Math.max(8, a / top * 100) : 0}%"></i><i class="p${pNo(s.ot.name)}" style="height:${b ? Math.max(8, b / top * 100) : 0}%"></i></span><small>${n}</small></div>`; }).join('')}</div></div>
+  <div class="tri"><div class="stat"><b>${s.won}<i>:</i>${s.lost}</b><small>weeks won, you and ${o}</small></div><div class="stat"><b>${s.team}</b><small>${s.team === 1 ? 'day' : 'days'} in a row you both studied${s.team && !s.teamToday ? ', keep it today' : ''}</small></div>
+    <div class="stat"><b>${lm || lo ? `${lm}<i>:</i>${lo}` : '–'}</b><small>${lm || lo ? lm === lo ? 'last week, a draw' : `last week, ${lm > lo ? 'you' : o} won` : 'last week, no points'}</small></div></div>
+  <h2>What is at stake?</h2><div class="card"><p class="stk" lang="de">Wer verliert, <b>${s.stake ? esc(STAKES[s.stake.i][0]) : '…'}</b></p>${s.stake ? `<span class="tr">The loser ${esc(STAKES[s.stake.i][1])}</span>` : '<p class="note" style="margin:0">Choose one. It counts for both of you.</p>'}
+    ${s.stake ? '<details class="fold"' + (open ? ' open' : '') + '><summary>Change it</summary>' : ''}<div class="chips">${STAKES.map(([d], i) => `<button class="chip${s.stake && s.stake.i === i ? ' on' : ''}" data-act="stake" data-i="${i}" lang="de">${esc(d.replace('.', ''))}</button>`).join('')}</div>${s.stake ? '</details>' : ''}</div>
+  <h2>Send ${o} a message</h2><div class="card"><div class="nudges">${NUDGES.map(([d, e], i) => `<button data-act="nudge" data-i="${i}" ${sent >= 3 ? 'disabled' : ''}><b lang="de">${esc(d)}</b><span class="tr">${esc(e)}</span></button>`).join('')}</div><p class="note" style="margin-bottom:0">${sent >= 3 ? 'That was number three. More tomorrow.' : `${o} sees it on the start page${sent ? `. ${3 - sent} left today` : ', up to three a day'}.`}</p></div>
+  <h2>How you get points</h2><div class="card"><ul class="points"><li><b>Question of the day:</b> 10 XP</li><li><b>Each finished lesson step:</b> 20 XP</li><li><b>Exercises, words, texts and speaking:</b> from 1 XP</li><li><b>A finished chapter:</b> 100 XP</li></ul></div>
+  <h2>Wir zwei</h2><div class="pair" id="board"></div></div>`;
+  if (quiet) scrollTo(0, scr); renderBoard(true);
+}
+/* Monday: who won last week? Shown once. */
+async function weekWinner() {
+  if (isGuest() || !partner() || $('.finmodal')) return; const s = await duelState(), last = addDays(s.m, -7), sd = await getDoc('duel'); if (sd.ws === last || !s.ot.wk) return;
+  const a = s.X(s.me, last), b = s.X(s.ot, last); if (!$('#together') || $('.finmodal') || !a && !b) return; const o = esc(s.ot.name), win = a > b;
+  const stake = s.stakeOf(last);
+  const d = document.createElement('div'); d.className = 'finmodal wwin'; d.dataset.w = last; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Last week’s result');
+  d.innerHTML = `<div class="fincard"><div class="wav">${avatar(a === b ? s.me.name : win ? s.me.name : s.ot.name, a !== b)}</div><h2>${a === b ? 'Unentschieden!' : win ? 'Du hast gewonnen!' : `${o} hat gewonnen!`}</h2><p>${a === b ? `A draw with ${a} XP each.` : `Last week ended ${Math.max(a, b)} to ${Math.min(a, b)} XP.`}</p>${stake && a !== b ? `<p class="stk" lang="de">Wer verliert, <b>${esc(STAKES[stake.i][0])}</b></p><p class="note">${win ? `So it is ${o}’s turn.` : 'So it is your turn.'}</p>` : ''}<button class="btn sun big full" data-act="finclose">New week, new duel</button></div>`;
+  document.body.appendChild(d); $('button', d).focus(); if (win) confetti(90);
+}
+async function showDaily(day) {
+  setNav(''); const q = window.DAILY.daily(day || ymd()), doc = await getDoc('daily'); doc.a = doc.a || {}; const a = doc.a[q.d], o = !isGuest() && partner(), od = o && o.dq && o.dq.d === q.d ? o.dq : null;
+  const past = Array.from({ length: 6 }, (_, i) => window.DAILY.daily(addDays(q.d, -i - 1))).filter(x => doc.a[x.d]);
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
+    <div class="dqo">${q.o.map((x, i) => `<button data-act="dq" data-i="${i}" data-d="${q.d}" ${a ? 'disabled' : ''} class="${a ? i === q.a ? 'ok' : a.v === i ? 'bad' : '' : ''}">${esc(x)}</button>`).join('')}</div>
+    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${esc(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span class="tr">${esc(q.en)}</span></p></div>
+    ${o ? `<div class="dqp">${avatar(o.name)}<p>${od ? od.ok ? `${esc(o.name)} got it right too.`.replace(' too', a.ok ? ' too' : '') : a.ok ? `${esc(o.name)} got it wrong. This one goes to you!` : `${esc(o.name)} got it wrong as well.` : `${esc(o.name)} has not answered yet.`}</p><a class="btn sm ghost" href="#duell">Das Duell</a></div>` : ''}${q.d === ymd() ? `<a class="btn full big" href="#">Continue learning ${ic('arrow')}</a>` : '<button class="btn sun full big" data-act="dqtoday">Today’s question</button>'}` : `<p class="note" style="margin:16px 0 0">${od ? `${esc(o.name)} has already answered. You will see the result after your answer.` : 'You have one try. A new question comes tomorrow.'}</p>`}</div>
+    ${past.length ? `<details class="fold card"><summary>Questions from the last few days</summary><div class="dqpast">${past.map(x => `<p><i class="${doc.a[x.d].ok ? 'ok' : 'bad'}">${doc.a[x.d].ok ? '✓' : '✕'}</i><span><b lang="de">${esc(x.q)}</b><br>${esc(x.o[x.a])}<small>${esc(x.e)}</small></span></p>`).join('')}</div></details>` : ''}</div>`;
+}
+/* ---------------- the daily notification (Web Push). The sender runs on GitHub, see .github/a2-push ---------------- */
+const PUSH = {
+  can: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && A.mode === 'cloud' && !isGuest(),
+  dev: () => { let d = localStorage.getItem('a2:dev'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 12); localStorage.setItem('a2:dev', d); } return d; },
+  want: v => { if (v === undefined) return localStorage.getItem('a2:pushon') === '1'; if (v) { localStorage.setItem('a2:pushon', '1'); localStorage.removeItem('a2:nopush'); } else localStorage.removeItem('a2:pushon'); }, /* this device wants it, also when the server had to drop its address */
+  bytes: s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)),
+  reg: () => Promise.race([navigator.serviceWorker.ready, sleep(8000).then(() => { throw new Error('sw'); })]),
+  async on() { /* called straight from the tap: iPhones only show the question then */
+    const p = await Notification.requestPermission(); if (p !== 'granted') { toast(p === 'denied' ? 'Notifications are blocked. You can allow them in your phone settings.' : 'No problem. You can turn it on later in Settings.'); return false; }
+    try { await PUSH.sync(true); PUSH.want(1); toast('Done! One question a day from now on.'); return true; } catch (e) { toast('That did not work. Please try again in a moment.'); return false; }
+  },
+  async sync(make) {
+    if (!PUSH.can() || !A.pushKey || Notification.permission !== 'granted') return; const d = await getDoc('push'), id = PUSH.dev(); d.subs = d.subs || {}; if (!make && !d.subs[id] && !PUSH.want()) return;
+    const r = await PUSH.reg(); let s = await r.pushManager.getSubscription(); const key = PUSH.bytes(A.pushKey);
+    if (s && s.options.applicationServerKey && String(new Uint8Array(s.options.applicationServerKey)) !== String(key)) { await s.unsubscribe(); s = null; }
+    s = s || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); const j = s.toJSON(), old = d.subs[id];
+    if (!old || old.e !== j.endpoint || old.p !== j.keys.p256dh) { d.subs[id] = { e: j.endpoint, p: j.keys.p256dh, a: j.keys.auth, at: Date.now() }; if (d.h == null) d.h = 18; save('push', 0); }
+  },
+  async off() { PUSH.want(0); const d = await getDoc('push'), id = PUSH.dev(); if (d.subs && d.subs[id]) { delete d.subs[id]; save('push', 0); } try { const s = await (await PUSH.reg()).pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) { } },
+  async show() { const q = window.DAILY.daily(ymd()), r = await PUSH.reg(); await r.showNotification(q.q, { body: q.hook, icon: 'icons/icon-192.png', tag: 'a2-day', data: { u: '#frage' }, lang: 'de' }); }
+};
+async function pushCard() {
+  if (isGuest()) return ''; const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone, d = await getDoc('push');
+  let h; const on = PUSH.can() && Notification.permission === 'granted' && d.subs && d.subs[PUSH.dev()];
+  if (iOS && !app) h = '<ol class="how2"><li>In Safari tap Share, then <b>Add to Home Screen</b>.</li><li>Open the site from the new icon and log in once.</li><li>Come back to this page there and turn the notification on.</li></ol>';
+  else if (!PUSH.can()) h = '<p class="note">This browser cannot show notifications. Try Chrome, Edge or Safari.</p>';
+  else if (!A.pushKey) h = '<p class="note">Almost ready. The sender still has to be switched on, then the button appears here.</p>';
+  else if (Notification.permission === 'denied') h = '<p class="note">Notifications are blocked for this site. Allow them in your phone or browser settings, then come back.</p>';
+  else if (!on) h = '<button class="btn" data-act="pushon">Turn it on</button>';
+  else h = `<label>When?<select id="sPush">${[[7.5, 'Morning, 7:30'], [12, 'Lunch break, 12:00'], [18, 'After work, 18:00'], [20, 'Evening, 20:00']].map(([v, l]) => `<option value="${v}" ${v === (d.h ?? 18) ? 'selected' : ''}>${l}</option>`).join('')}</select></label><div class="row"><button class="btn ghost" data-act="pushtest">Show an example</button><button class="btn ghost" data-act="pushoff">Turn it off</button></div>`;
+  return `<div class="card" id="pushcard"><h2>One question a day</h2><p class="note">A small riddle, word or saying arrives on this ${iOS || /Android/.test(navigator.userAgent) ? 'phone' : 'device'}. If you have already answered it, it stays quiet.</p>${h}</div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act;
+  if (act === 'pushon') { b.disabled = true; const ok = await PUSH.on(); b.disabled = false; if (ok || Notification.permission === 'denied') { if ($('#pushcard')) $('#pushcard').outerHTML = await pushCard(); else renderDuel(); } }
+  else if (act === 'nopush') { try { localStorage.setItem('a2:nopush', 1); } catch (x) { } renderDuel(); toast('You can turn it on later in Settings.'); }
+  else if (act === 'pushtest') PUSH.show().catch(() => toast('That did not work. Please try again.'));
+  else if (act === 'pushoff') { await PUSH.off(); localStorage.setItem('a2:nopush', '1'); $('#pushcard').outerHTML = await pushCard(); toast('Notifications are off'); }
+  else if (act === 'nseen') { const s = await getDoc('duel'); s.seen = +b.dataset.at; save('duel'); b.closest('.nband').remove(); }
+  else if (act === 'stake') { const s = await getDoc('duel'); s.stakes = Object.fromEntries(Object.entries(s.stakes || {}).sort().slice(-4)); s.stakes[mondayOf(ymd())] = { i: +b.dataset.i, at: Date.now() }; $$('#duelpage details').forEach(x => x.open = false); save('duel'); await showDuel(true); pushBoard(true); }
+  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= 3) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); pushBoard(true); toast('Sent!'); }
+  else if (act === 'dqtoday') { await showDaily(); scrollTo(0, 0); }
+  else if (act === 'finclose' && b.closest('.wwin')) { const s = await getDoc('duel'); s.ws = b.closest('.wwin').dataset.w; save('duel'); }
+  else if (act === 'dq') { const q = window.DAILY.daily(b.dataset.d), doc = await getDoc('daily'); doc.a = doc.a || {}; if (doc.a[q.d]) return showDaily(q.d); const v = +b.dataset.i, ok = v === q.a; doc.a[q.d] = { v, ok }; save('daily', 0); await addXP(ok ? 10 : 2); if (ok) confetti(40); await showDaily(q.d); pushBoard(true); }
+});
+document.addEventListener('change', async e => { if (e.target.id !== 'sPush') return; e.stopPropagation(); const d = await getDoc('push'); d.h = +e.target.value; save('push', 0); toast('Saved'); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.go) return; if (location.hash === e.data.go) route(); else location.hash = e.data.go; });
+/* opened again on another day: show the new day */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && A.uid && A.day && A.day !== ymd() && ['', '#', '#frage', '#duell'].includes(location.hash) && !$('.focus')) route(); });
+
 /* ---------------- routing ---------------- */
 async function route() {
-  if (!A.uid) return;
-  stopSpeak(); toast.clear(); closeFocus(true); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
+  if (!A.uid) return; A.day = ymd();
+  stopSpeak(); toast.clear(); closeFocus(true); if ($('.finmodal.wwin')) $('.finmodal.wwin').remove(); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
   const h = decodeURIComponent(location.hash.slice(1));
   const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
   if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
   else if (/^pruefung(-|$)/.test(h)) await showExam(h.slice(9));
   else if (h === 'b1') await showBridge();
+  else if (h === 'duell' || h === 'frage') { CUR = { n: 0, sec: '' }; await (h === 'frage' ? showDaily() : showDuel()); }
   else if (h === 'fortschritt') { CUR = { n: 0, sec: '' }; await showProgress(); }
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
@@ -1442,7 +1584,7 @@ addEventListener('hashchange', route);
 
 /* ---------------- login ---------------- */
 async function afterLogin() {
-  document.body.classList.remove('out');
+  document.body.classList.remove('out'); document.body.classList.toggle('guest', isGuest());
   if (A.mode === 'cloud') {
     await loadAll();
     if (!A.col) for (const n of ['settings', 'stats', 'mist', 'exam', 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
@@ -1460,7 +1602,7 @@ async function afterLogin() {
   updateLevel();
   if (A.mode === 'cloud') {
     setSync('synced');
-    if (!isGuest()) A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); }, () => { });
+    if (!isGuest()) A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pushKey = k && k.data().key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
   } else { setSync('this device only'); A.board = localBoard(); }
   pushBoard(true);
   await route();

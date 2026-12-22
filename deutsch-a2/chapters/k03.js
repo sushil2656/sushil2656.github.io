@@ -136,19 +136,19 @@ grammar: [
    '<tr><td>gern</td><td>lieber</td><td>am <span class="hl">liebsten</span></td></tr>' +
    '<tr><td>hoch</td><td>höher</td><td>am <span class="hl">höchsten</span></td></tr>' +
    '<tr><td>nah</td><td>näher</td><td>am <span class="hl">nächsten</span></td></tr></table>' +
-   '<div class="tip">After <b>d, t, s, ß, z, sch</b> add an extra <b>e</b>: am ält<b>e</b>sten, am nett<b>e</b>sten, am heiß<b>e</b>sten. Exceptions: am größten, and words in -end: am spannendsten. Before a noun (Nominativ): <b>der</b> schnellste Laptop, <b>die</b> beste App, <b>das</b> billigste Handy. Which form? Ask: is a noun right after it? Then der / die / das …ste. If not, am …sten.</div>',
+   '<div class="tip">After <b>d, t, s, ß, z, sch</b> add an extra <b>e</b>: am ält<b>e</b>sten, am nett<b>e</b>sten, am heiß<b>e</b>sten. Exceptions: am größten, and words in -end and -isch: am spannendsten, am praktischsten. Before a noun (Nominativ): <b>der</b> schnellste Laptop, <b>die</b> beste App, <b>das</b> billigste Handy. Which form? Ask: is a noun right after it? Then der / die / das …ste. If not, am …sten.</div>',
    items:[
     {t:'gap', q:'Von allen Geräten ist mein Smartphone ___. (wichtig)', a:['am wichtigsten|das wichtigste'], e:'After sein, without a noun: am + -sten → am wichtigsten.'},
-    {t:'gap', q:'Welcher Film hat dir ___ gefallen? (gut)', a:['am besten'], e:'gut → besser → am besten.'},
-    {t:'gap', q:'Ich sehe ___ Krimis. (gern)', a:['am liebsten'], e:'gern → lieber → am liebsten.'},
-    {t:'gap', q:'Wer von euch telefoniert ___? (viel)', a:['am meisten'], e:'viel → mehr → am meisten.'},
+    {t:'gap', q:'Welcher Film hat dir ___ gefallen? (gut, Superlativ)', a:['am besten'], e:'gut → besser → am besten.'},
+    {t:'gap', q:'Ich sehe ___ Krimis. (gern, Superlativ)', a:['am liebsten'], e:'gern → lieber → am liebsten.'},
+    {t:'gap', q:'Wer von euch telefoniert ___? (viel, Superlativ)', a:['am meisten'], e:'viel → mehr → am meisten.'},
     {t:'gap', q:'Der Bus ist schnell, der Zug ist schneller, aber das Flugzeug ist ___. (schnell)', a:['am schnellsten|das schnellste'], e:'Superlative after sein: am schnellsten.'},
     {t:'mc', q:'Das ist der ___ Laptop im Geschäft.', o:['billigste','am billigsten','billiger'], a:0, e:'A noun follows (Laptop) → der billigste.'},
     {t:'mc', q:'Welcher Star war ___?', o:['am nettesten','am nettsten','der nettest'], a:0, e:'nett ends in t → extra e: am nettesten.'},
     {t:'order', w:'Am liebsten sehe ich Komödien mit meinen Freunden', alt:['Am liebsten sehe ich mit meinen Freunden Komödien'], e:'Am liebsten in position 1, then the verb, then the subject.'}
   ], more:[
     {t:'gap', q:'Der Mount Everest ist der ___ Berg der Welt. (hoch)', a:['höchste'], e:'hoch → höher → am höchsten. With der + noun: der höchste Berg.', why:{'höchsten':'After der in the Nominativ singular the ending is -e: der höchste Berg.', 'hohe':'A superlative needs -st-: der höchste.'}},
-    {t:'gap', q:'Im Dezember sind die Tage ___. (kurz)', a:['am kürzesten'], e:'kurz → kürzer → am kürzesten (umlaut, and -esten after z).'},
+    {t:'gap', q:'Im Dezember sind die Tage ___. (kurz, Superlativ)', a:['am kürzesten'], e:'kurz → kürzer → am kürzesten (umlaut, and -esten after z).'},
     {t:'mc', q:'Welches Café ist ___?', o:['am nächsten','am nahsten','am näher'], a:0, e:'nah is irregular: nah → näher → am nächsten.'},
     {t:'gap', q:'Das ist die ___ App für Deutsch. (gut)', a:['beste'], e:'die + superlative + noun: die beste App (ending -e).', why:{'besten':'After die (Nominativ singular) the ending is -e: die beste App.', 'am besten':'A noun follows (App), so use the article form: die beste.'}}
   ]},

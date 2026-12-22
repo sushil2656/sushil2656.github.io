@@ -5,7 +5,7 @@
 --teal:light-dark(#0e8a7e,#2fb3a5);--c:var(--teal);--cs:light-dark(#e3f4f1,#173a37);--cink:light-dark(#0a6d63,#7fd8cd);
 --gold:#f5b83d;--gold2:light-dark(#fff4d9,#3a321e);--red:light-dark(#d23f47,#ff7d7d);
 --ok:light-dark(#1d8a4c,#5ad18f);--okbg:light-dark(#e6f6ec,#173326);--badbg:light-dark(#fdecec,#3a1f22);
---der:light-dark(#2563d8,#7ea6ff);--die:light-dark(#d23f47,#ff7d7d);--das:light-dark(#2b9a3e,#6fd47f);
+--der:light-dark(#2563d8,#7ea6ff);--die:light-dark(#d23f47,#ff7d7d);--das:light-dark(#237f34,#6fd47f);
 --head:'Inter Tight',Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:var(--head);
 --r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

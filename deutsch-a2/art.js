@@ -263,6 +263,9 @@
     notizen: `${R(20, 14, 56, 68, w, 7)}${R(20, 14, 12, 68, c, 5)}${L('M42 32h24M42 44h24M42 56h16', d, 4, 'opacity=".5"')}`,
     ueberblick: `${P('M12 26l24-8 24 8 24-8v52l-24 8-24-8-24 8z', w)}${P('M36 18l24 8v52l-24-8z', c, 'opacity=".35"')}${L('M20 60q14-20 28-10t26-14', d, 4, 'stroke-dasharray="1 9"')}${P('M66 22a11 11 0 0 1 11 11q0 8-11 18-11-10-11-18a11 11 0 0 1 11-11z', y)}${C(66, 33, 4, d)}`,
     fehler: `${C(46, 50, 32, w)}${C(46, 50, 32, c, 'opacity=".25"')}${C(46, 50, 21, w)}${C(46, 50, 11, c)}${L('M46 50L74 22', d, 5)}${P('M70 14l4 9 9 4-9 7-8-8z', y)}`,
+    gear: `<g fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"><path d="M18 28h60M18 48h60M18 68h60"/></g>${C(60, 28, 10, y)}${C(34, 48, 10, y)}${C(66, 68, 10, y)}`,
+    cup: `<path d="M28 26H16c0 16 6 23 17 25M68 26h12c0 16-6 23-17 25" fill="none" stroke="${y}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 16h44v22c0 14-9 23-22 23S26 52 26 38z" fill="${y}"/><path d="M42 58h12v14H42z" fill="${c}"/><path d="M32 71h32a4 4 0 0 1 4 4v7H28v-7a4 4 0 0 1 4-4z" fill="${c}"/><path d="M48 25l3.600 7.300 8 1.200-5.800 5.600 1.400 8-7.200-3.800-7.200 3.800 1.400-8-5.800-5.600 8-1.200z" fill="${w}"/>`,
+    frage: `${R(14, 16, 68, 56, c, 18)}<path d="M36 68h22L44 86z" fill="${c}"/><path d="M38 38c0-14 21-14 21-1 0 9-11 8-11 17" fill="none" stroke="${y}" stroke-width="8" stroke-linecap="round"/>${C(48, 64, 5, y)}`,
     mix: `${R(12, 34, 34, 34, c, 9, 'transform="rotate(-10 29 51)"')}${R(46, 26, 38, 38, y, 10, 'transform="rotate(10 65 45)"')}<g transform="rotate(-10 29 51)">${C(22, 44, 3.500, w)}${C(36, 58, 3.500, w)}${C(29, 51, 3.500, w)}</g><g transform="rotate(10 65 45)">${C(56, 36, 4, d)}${C(74, 54, 4, d)}${C(56, 54, 4, d)}${C(74, 36, 4, d)}</g>`
   };
   window.SPOT = n => `<svg class="spot" viewBox="0 0 96 96" aria-hidden="true">${SP[n] || SP.ueberblick}</svg>`;

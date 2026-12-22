@@ -65,7 +65,7 @@ vocab: [
  {id:'k6-041', de:'entlang (+ Akk.)', en:'along', ex:'Fahren Sie die Donau entlang.', g:'Der Weg'},
  {id:'k6-042', de:'gegenüber (von + Dat.)', en:'opposite', ex:'Die Apotheke ist gegenüber vom Bahnhof.', g:'Der Weg'},
  {id:'k6-043', de:'bis zu (+ Dat.)', en:'as far as, up to', ex:'Gehen Sie bis zur Ampel.', g:'Der Weg'},
- {id:'k6-044', de:'um … herum (+ Akk.)', en:'around', ex:'Wir sind um den See herum gefahren.', g:'Der Weg'},
+ {id:'k6-044', de:'um … herum (+ Akk.)', en:'around', ex:'Wir sind um den See herumgefahren.', g:'Der Weg'},
  {id:'k6-045', de:'die Brücke', pl:'die Brücken', en:'bridge', ex:'Die Brücke geht über die Donau.', g:'Der Weg'},
  {id:'k6-046', de:'die Ecke', pl:'die Ecken', en:'corner', ex:'Das Café ist gleich um die Ecke.', g:'Der Weg'},
  {id:'k6-047', de:'das Rathaus', pl:'die Rathäuser', en:'town hall', ex:'Das Rathaus steht am Marktplatz.', g:'Der Weg'},
@@ -137,7 +137,7 @@ grammar: [
     {t:'mc', q:'Gehen Sie immer geradeaus bis ___ Ampel.', o:['zum','zur','zu die'], a:1, e:'bis zu + Dativ; die Ampel → zu der = zur.'},
     {t:'mc', q:'Fahren Sie die Donau ___.', o:['entlang','vorbei','durch'], a:0, e:'Along a river: die Donau entlang (entlang comes after the noun).'},
     {t:'gap', q:'Die Apotheke ist gegenüber ___ Bahnhof. (von + dem)', a:['vom|von dem|dem'], e:'gegenüber von + Dativ: von dem = vom Bahnhof. (gegenüber dem Bahnhof is also correct.)', why:{'von':'der Bahnhof is masculine: von dem = vom.', 'von der':'der Bahnhof is masculine: von dem = vom.'}},
-    {t:'mc', q:'Wir sind ___ den See herum gefahren.', o:['um','durch','an'], a:0, e:'um … herum + Akkusativ = around: um den See herum.'},
+    {t:'mc', q:'Wir sind ___ den See herumgefahren.', o:['um','durch','an'], a:0, e:'um … herum + Akkusativ = around: um den See herum.'},
     {t:'order', w:'Gehen Sie durch den Park und dann über die Brücke', alt:['Gehen Sie über die Brücke und dann durch den Park'], e:'durch + Akkusativ (den Park), über + Akkusativ (die Brücke).'}
   ], more:[
     {t:'gap', q:'Geh an ___ Kirche vorbei. (die)', a:['der'], e:'an … vorbei + Dativ; die Kirche → an der Kirche vorbei.', why:{'die':'an … vorbei takes the Dativ: der Kirche.', 'dem':'die Kirche is feminine → der.'}},

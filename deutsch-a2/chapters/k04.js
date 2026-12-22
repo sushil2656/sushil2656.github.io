@@ -15,7 +15,7 @@ goals: [
 ],
 culture: { title: 'Landeskunde: Feste im Norden', html:
  '<p>Im Norden von Deutschland gibt es viele große Feste am Wasser. Das bekannteste ist die <b>Kieler Woche</b> in Kiel, immer in der letzten ganzen Woche im Juni. Sie ist das größte Segelfest der Welt: Tausende Segler kommen mit ihren Booten. Aber die meisten Besucher kommen wegen der Konzerte, der Stände mit Essen aus vielen Ländern und des großen Feuerwerks am Ende. Der Eintritt ist frei.</p>' +
- '<p>In Hamburg feiert man jedes Jahr im Mai den <b>Hafengeburtstag</b>: Viele Schiffe fahren durch den Hafen, es gibt Musik und Essen. Und in Bremen gibt es im Oktober den <b>Freimarkt</b>, ein sehr altes Volksfest mit Karussells, ähnlich wie das Oktoberfest in München. Die Leute rufen dort „Ischa Freimaak!“ (Plattdeutsch für „Es ist ja Freimarkt!“).</p>' +
+ '<p>In Hamburg feiert man jedes Jahr im Mai den <b>Hafengeburtstag</b>: Viele Schiffe fahren durch den Hafen, es gibt Musik und Essen. Und in Bremen gibt es im Oktober den <b>Freimarkt</b>, ein sehr altes Volksfest mit Karussells, ähnlich wie das Oktoberfest in München. Die Leute rufen dort „Ischa Freimaak!“ (Bremer Dialekt für „Das ist ja Freimarkt!“).</p>' +
  '<p>Bei privaten Festen ist in Deutschland vieles anders als in Nepal oder Indien: Zu einer Geburtstagsparty bringt man ein kleines Geschenk oder Blumen mit. Achtung: Man gratuliert <b>nicht vor</b> dem Geburtstag, das bringt nach altem Glauben Pech! Wer Geburtstag hat, lädt oft selbst ein und bringt im Büro Kuchen für die Kollegen mit. Auf eine Einladung antwortet man, ob man kommt oder nicht, und zwar rechtzeitig. Und wer nicht kommen kann, sagt kurz, warum.</p>' },
 
 vocab: [

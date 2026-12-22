@@ -179,7 +179,7 @@ grammar: [
     {t:'mc', q:'Das dauert lange: ___ zwei Stunden!', o:['bis','ab','über'], a:2, e:'longer than two hours → über.'},
     {t:'gap', q:'Ab ___ 1. März habe ich einen neuen Job. (der)', a:['dem'], e:'ab + Dativ: der 1. März → ab dem 1. März.', why:{'den':'ab takes the Dativ, not the Akkusativ: dem.', 'der':'ab takes the Dativ: der → dem.'}},
     {t:'gap', q:'Anil lernt schon über ein___ Monat für die Prüfung.', a:['en'], e:'über + Akkusativ; der Monat → über einen Monat.', why:{'em':'über (time) takes the Akkusativ: einen.', 'e':'der Monat is masculine → einen.'}},
-    {t:'gap', q:'Bis ___ Prüfung habe ich noch drei Tage. (die)', a:['zur'], e:'bis + noun with article → bis zu + Dativ: bis zur Prüfung.', why:{'die':'With an article you need zu: bis zur Prüfung.', 'zum':'die Prüfung is feminine → zur.'}},
+    {t:'gap', q:'Bis ___ Prüfung habe ich noch drei Tage. (die)', a:['zur|zu der'], e:'bis + noun with article → bis zu + Dativ: bis zur Prüfung.', why:{'die':'With an article you need zu: bis zur Prüfung.', 'zum':'die Prüfung is feminine → zur.'}},
     {t:'mc', q:'___ einem Jahr wohne ich in Ingolstadt. (Ich wohne immer noch hier.)', o:['Ab','Seit','Bis'], a:1, e:'It started in the past and still goes on → seit + Dativ.'},
     {t:'order', w:'Ab morgen lerne ich jeden Tag eine Stunde', alt:['Ich lerne ab morgen jeden Tag eine Stunde','Ab morgen lerne ich eine Stunde jeden Tag'], e:'Ab morgen is position 1, so the verb comes next: lerne ich.'}
   ], more:[

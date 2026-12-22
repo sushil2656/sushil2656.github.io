@@ -14,7 +14,7 @@ goals: [
  ['den Satzakzent richtig setzen', 'put the sentence stress in the right place']
 ],
 culture: { title: 'Landeskunde: Hausordnung und Haustiere', html:
- '<p>In vielen Häusern in Deutschland gibt es eine <b>Hausordnung</b>. Dort steht zum Beispiel, wann es ruhig sein soll. Die <b>Nachtruhe</b> dauert meistens von 22 bis 6 Uhr, und der Sonntag ist <b>Ruhetag</b>. Dann sollte man nicht bohren und nicht laut sein. In manchen Häusern putzen die Mieter abwechselnd die Treppe, im Süden heißt das oft <b>Kehrwoche</b>. Und wenn man eine Party macht, hängt man vorher einen Zettel ins Treppenhaus. Das finden die Nachbarn freundlich.</p>' +
+ '<p>In vielen Häusern in Deutschland gibt es eine <b>Hausordnung</b>. Dort steht zum Beispiel, wann es ruhig sein soll. Die <b>Nachtruhe</b> dauert meistens von 22 bis 6 Uhr, und der Sonntag ist <b>Ruhetag</b>. Dann sollte man nicht bohren und nicht laut sein. In manchen Häusern putzen die Mieter abwechselnd die Treppe, in Baden-Württemberg heißt das oft <b>Kehrwoche</b>. Und wenn man eine Party macht, hängt man vorher einen Zettel ins Treppenhaus. Das finden die Nachbarn freundlich.</p>' +
  '<p>Wichtig ist auch der <b>Müll</b>: Papier, Bio, Plastik, Glas und Restmüll kommen in verschiedene Tonnen oder Container. Flaschen mit <b>Pfand</b> bringt man zurück in den Supermarkt und bekommt 8 bis 25 Cent.</p>' +
  '<p>Die Deutschen lieben <b>Haustiere</b>: In fast jedem zweiten Haushalt lebt ein Tier. Am beliebtesten sind Katzen, danach kommen Hunde. Für einen Hund bezahlt man in den meisten Städten <b>Hundesteuer</b>. In einer Mietwohnung sollte man vorher den Vermieter fragen, wenn man einen Hund oder eine Katze haben möchte. Kleine Tiere wie Hamster oder Fische sind normalerweise erlaubt.</p>' },
 
@@ -138,15 +138,15 @@ grammar: [
     {t:'mc', q:'„Er ging nach Hause.“ Wie heißt der Infinitiv?', o:['geben','gehen','ginnen'], a:1, e:'gehen → ging.'},
     {t:'mc', q:'„Sie fand den Schlüssel.“ Das heißt:', o:['Sie hat den Schlüssel gefunden.','Sie findet den Schlüssel.','Sie hat den Schlüssel verloren.'], a:0, e:'fand = hat gefunden.'},
     {t:'gap', q:'Früher ___ ich in Pokhara. (wohnen)', a:['wohnte'], e:'Regular verb: wohn + te.', why:{'wohne':'Früher = the past → wohnte.', 'wohntet':'ich → wohnte.'}},
-    {t:'gap', q:'Plötzlich ___ ein Hund um die Ecke. (kommen)', a:['kam'], e:'kommen → kam, irregular, no ending for er.', why:{'kamte':'Irregular: kam, without -te.', 'kommte':'kommen is irregular: kam.', 'kamt':'No ending for er/sie/es: kam.'}},
+    {t:'gap', q:'Plötzlich ___ ein Hund um die Ecke. (kommen, Präteritum)', a:['kam'], e:'kommen → kam, irregular, no ending for er.', why:{'kamte':'Irregular: kam, without -te.', 'kommte':'kommen is irregular: kam.', 'kamt':'No ending for er/sie/es: kam.'}},
     {t:'gap', q:'Früher ___ es hier ein kleines Kino. (geben)', a:['gab'], e:'es gibt → es gab.', why:{'gebte':'geben is irregular: gab.', 'gibt':'Früher = the past → gab.'}},
     {t:'mc', q:'Mira ___ zwei Stunden im Park, dann ___ sie nach Hause.', o:['blieb … ging','bleibte … gehte','blieb … gang'], a:0, e:'bleiben → blieb, gehen → ging.'},
     {t:'mc', q:'Wo findet man das Präteritum besonders oft?', o:['in Geschichten und Zeitungen','in einer kurzen Nachricht an Freunde','in einem Dialog beim Bäcker'], a:0, e:'Präteritum is typical for written stories and news.'},
     {t:'order', w:'Wir sahen die Katze auf dem Dach', alt:['Auf dem Dach sahen wir die Katze'], e:'sehen → sah, wir sahen. The verb is in position 2.'}
   ], more:[
     {t:'mc', q:'„Wir sprachen lange.“ Infinitiv?', o:['springen','sprechen','suchen'], a:1, e:'sprechen → sprach.'},
-    {t:'gap', q:'Die Kinder ___ im Hof. (spielen)', a:['spielten'], e:'Regular: spiel + ten (plural).', why:{'spielte':'die Kinder is plural → spielten.'}},
-    {t:'gap', q:'Der Hund ___ weg. (laufen)', a:['lief'], e:'laufen → lief.', why:{'laufte':'laufen is irregular: lief.', 'läufte':'laufen is irregular: lief.'}},
+    {t:'gap', q:'Die Kinder ___ im Hof. (spielen, Präteritum)', a:['spielten'], e:'Regular: spiel + ten (plural).', why:{'spielte':'die Kinder is plural → spielten.'}},
+    {t:'gap', q:'Der Hund ___ weg. (laufen, Präteritum)', a:['lief'], e:'laufen → lief.', why:{'laufte':'laufen is irregular: lief.', 'läufte':'laufen is irregular: lief.'}},
     {t:'mc', q:'Ich ___, das ist die richtige Tür.', o:['denkte','dachte','dacht'], a:1, e:'denken → dachte (irregular stem, but with -te).'},
     {t:'mc', q:'Welche Form ist richtig?', o:['er gingt','er gehte','er ging'], a:2, e:'er ging: no ending for ich and er/sie/es.'}
   ]}

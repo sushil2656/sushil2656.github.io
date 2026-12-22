@@ -123,7 +123,7 @@ grammar: [
     {t:'gap', q:'Ich habe Angst vor d___ Hund. (der)', a:['em'], e:'Angst haben vor + Dativ: vor dem Hund.', why:{'en':'vor takes the Dativ here → dem Hund.'}},
     {t:'order', w:'Wir freuen uns auf das Wochenende', alt:['Auf das Wochenende freuen wir uns'], e:'sich freuen auf: the reflexive word uns comes after the verb.'}
   ], more:[
-    {t:'gap', q:'Wir müssen ___ unsere Pläne sprechen. (about)', a:['über'], e:'sprechen über + Akkusativ (a topic).', why:{'mit':'mit is for the person. A topic → über.', 'von':'Possible in spoken German, but here we practise sprechen über.'}},
+    {t:'gap', q:'Wir müssen ___ unsere Pläne sprechen. (about)', a:['über'], e:'sprechen über + Akkusativ (a topic).', why:{'mit':'mit is for the person. A topic → über.', 'von':'von needs the Dativ (von unseren Plänen). Here you see the Akkusativ unsere Pläne → über.'}},
     {t:'gap', q:'Er hat ___ dem Rauchen aufgehört.', a:['mit'], e:'aufhören mit + Dativ.', why:{'von':'aufhören mit.'}},
     {t:'mc', q:'Vielen Dank! Ich habe mich sehr ___ gefreut.', o:['auf dein Geschenk','über dein Geschenk','für dein Geschenk'], a:1, e:'Something you already have: sich freuen über.'},
     {t:'mc', q:'Erinnerst du dich ___ unseren Lehrer?', o:['an','von','auf'], a:0, e:'sich erinnern an + Akkusativ.'},
@@ -286,7 +286,7 @@ test: { id:'k11-test', items:[
  {t:'mc', q:'Schnell, der Zug fährt gleich! Wir müssen uns ___.', o:['beeilen','ausruhen','erinnern'], a:0, e:'sich beeilen = to hurry.'},
  {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (to postpone)', a:['verschieben'], e:'einen Termin verschieben = to move an appointment.'},
  {t:'mc', q:'Mit 66 hört Herr Lang auf zu arbeiten. Er geht in ___.', o:['Zukunft','Rente','Ausbildung'], a:1, e:'in Rente gehen = to retire.'},
- {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___.', o:['faul','eilig','rechtzeitig'], a:2, e:'rechtzeitig = in good time.'},
+ {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___ da.', o:['faul','eilig','rechtzeitig'], a:2, e:'rechtzeitig = in good time.'},
  {t:'mc', q:'„Besser spät als nie“ sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'Better late than never.'},
  {t:'gap', q:'Ich ___ gern mehr Freizeit. (haben)', a:['hätte'], e:'A wish: haben → hätte gern.', why:{'hatte':'Without the dots it is the past → hätte.', 'würde':'mehr Freizeit haben → hätte gern.'}},
  {t:'gap', q:'Wir ___ jetzt gern am Strand. (sein)', a:['wären'], e:'A wish: sein → wir wären gern.', why:{'waren':'Without the dots it is the past → wären.', 'wäre':'wir → wären.'}},

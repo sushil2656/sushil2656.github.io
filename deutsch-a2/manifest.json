@@ -2,6 +2,7 @@
   "name": "Deutsch A2 zu zweit",
   "short_name": "A2 zu zweit",
   "description": "German A2 study app for two learners",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
