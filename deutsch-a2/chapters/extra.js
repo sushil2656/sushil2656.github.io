@@ -11,7 +11,8 @@
     6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w',
     7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l',
     8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
-    9: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a'
+    9: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
+    10: 'w w w w w w g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 g3 g3 l a'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -65,7 +66,12 @@
       points: [['Beschreiben Sie das Problem. Seit wann gibt es das Problem?', 'Describe the problem. Since when has there been a problem?'], ['Bitten Sie höflich um eine Reparatur.', 'Politely ask for a repair.'], ['Sagen Sie, wann Sie zu Hause sind.', 'Say when you are at home.']],
       phrases: [['Sehr geehrter Herr Sommer,', 'Dear Mr Sommer,'], ['seit … ist die Heizung kaputt.', 'the heating has been broken since …'], ['Könnten Sie bitte … schicken?', 'Could you please send …?'], ['Ich bin ab … Uhr zu Hause.', 'I am at home from … o’clock.'], ['Vielen Dank für Ihre Hilfe.', 'Thank you very much for your help.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrter Herr Sommer,\nseit Montag ist die Heizung in meiner Wohnung kaputt, und es ist sehr kalt. Könnten Sie bitte schnell einen Techniker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause. Vielen Dank für Ihre Hilfe.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Mr Sommer,\nthe heating in my flat has been broken since Monday, and it is very cold. Could you please send a technician quickly? I am at home every day from 4 pm. Thank you very much for your help.\nYours sincerely\nAnil Sharma'],
-      chk: [['(kaputt|funktioniert nicht|kalt|defekt)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|Würden Sie)', 'i', 1, 'A polite request (Könnten Sie …?)'], ['(Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|morgen)', 'i', 1, 'When you are at home']] }
+      chk: [['(kaputt|funktioniert nicht|kalt|defekt)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|Würden Sie)', 'i', 1, 'A polite request (Könnten Sie …?)'], ['(Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|morgen)', 'i', 1, 'When you are at home']] },
+    10: { task: ['Sie haben im Internet zwei Konzertkarten bestellt, aber Sie haben die falschen Karten bekommen. Schreiben Sie eine E-Mail an „TicketDirekt“ (30 bis 40 Wörter).', 'You ordered two concert tickets online but received the wrong ones. Write an email to "TicketDirekt" (30 to 40 words).'],
+      points: [['Sagen Sie, was Sie bestellt haben.', 'Say what you ordered.'], ['Beschreiben Sie das Problem.', 'Describe the problem.'], ['Sagen Sie, was Sie möchten.', 'Say what you would like.']],
+      phrases: [['Sehr geehrte Damen und Herren,', 'Dear Sir or Madam,'], ['ich habe zwei Karten für … bestellt.', 'I ordered two tickets for …'], ['Leider habe ich Karten bekommen, die …', 'Unfortunately I received tickets that …'], ['Könnten Sie mir bitte … schicken?', 'Could you please send me …?'], ['Das Konzert ist schon am …', 'The concert is already on …'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrte Damen und Herren,\nletzte Woche habe ich bei Ihnen zwei Sitzplätze für das Jazzkonzert am 12. Mai bestellt. Leider habe ich Karten bekommen, die für den 13. Mai sind. Könnten Sie mir bitte schnell die richtigen Karten schicken? Vielen Dank!\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Sir or Madam,\nlast week I ordered two seats for the jazz concert on 12 May from you. Unfortunately I received tickets that are for 13 May. Could you please send me the right tickets quickly? Thank you very much!\nYours sincerely\nAnil Sharma'],
+      chk: [['(bestellt|gekauft)', 'i', 1, 'What you ordered (Perfekt)'], ['(leider|falsch|Problem)', 'i', 1, 'The problem'], ['(Könnten Sie|Können Sie|möchte|bitte)', 'i', 1, 'What you would like']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
