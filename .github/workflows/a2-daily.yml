@@ -1,0 +1,29 @@
+name: Deutsch A2 daily question
+on:
+  schedule: # every 30 minutes by day; the script sends once, at the time each learner chose (Europe/Berlin)
+    - cron: '7,37 7-22 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/a2-push/**', '.github/workflows/a2-daily.yml']
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: a2-daily
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: node .github/a2-push/send.mjs
+      - name: Keep the schedule on # GitHub pauses schedules after 60 quiet days
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/a2-daily.yml/enable"
