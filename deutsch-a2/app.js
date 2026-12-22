@@ -40,26 +40,38 @@ const CH_COL = Array(13).fill('var(--teal)');
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 const artFor = n => window.SCENE(KAP[n] ? n : 0), spot = k => window.SPOT(k);
 const SECINFO = {
-  woerter: ['Wortschatz', 'Small portions. Each word comes back just before you would forget it.'],
+  woerter: ['Wortschatz', 'The important words first. Tap, listen, tick. Then the quiz.'],
   grammatik: ['Grammatik', 'Watch the short video, read the rule, then practise. One topic at a time.'],
-  hoeren: ['Hören', 'Real voices: play the track from your book audio, then answer.'],
+  hoeren: ['Hören', 'First a short film, then the tracks from your book with word help.'],
   lesen: ['Lesen', 'Read once without a dictionary, then answer.'],
   schreiben: ['Schreiben', 'Write one short text, then get it corrected.'],
   sprechen: ['Sprechen', 'Out loud and together. Then swap roles.'],
   test: ['Kapiteltest', 'Everything mixed, no help, no English. 70 % to pass.'],
-  notizen: ['Notizen', 'Copy these notes into your notebook by hand, or print them.'],
+  notizen: ['Notizen', 'The words and the grammar of this chapter on one sheet. Copy it by hand or print it.'],
   ueberblick: ['Überblick', 'What this chapter is about, and a bit of culture.']
 };
-const LH = (o) => `<header class="lh"><div class="lhin"><a class="lback" href="${o.back}" aria-label="${esc(o.backL)}">${ic('back')}<span>${esc(o.backL)}</span></a><div class="lt"><h1>${o.title}</h1>${o.sub ? `<p>${o.sub}</p>` : ''}</div><span class="lspot">${spot(o.spot)}</span></div></header>`;
+// where a long word may break on a small phone
+const SHY = 'Vorstellungs-gespräch Klassen-treffen Geschäfts-leitung Hals-schmerzen Anruf-beantworter Rechnungs-programm Telefon-nummer vorbei-kommen Lieblings-musik normaler-weise Sehenswürdig-keit Studenten-wohnheim zusammen-wohnen Sprach-nachricht Haupt-darsteller Geburtstags-feier Bank-kauf Program-mierer Kranken-pfleger Kranken-schwester Werk-student Großraum-wagen Weg-beschreibung Stadt-besichtigung Aufmerk-samkeit Schau-spieler Vor-bereitung konzen-trieren ent-schuldigen be-schweren interes-sieren Verbindungs-wörter Wechsel-präpositionen Possessiv-artikel Positions-verben'.split(' ').map(w => [new RegExp(w.replace('-', ''), 'gi'), w.indexOf('-')]);
+const shy = h => SHY.reduce((t, [re, i]) => t.replace(re, m => m.slice(0, i) + '\u00AD' + m.slice(i)), h);
+const LH = (o) => `<header class="lh"><div class="lhin"><a class="lback" href="${o.back}" aria-label="${esc(o.backL)}">${ic('back')}<span>${esc(o.backL)}</span></a><div class="lt"><h1>${shy(o.title)}</h1>${o.sub ? `<p>${o.sub}</p>` : ''}</div><span class="lspot">${spot(o.spot)}</span></div></header>`;
 const secHead = (k, K) => { if (!SECINFO[k]) return ''; const m = K && MINS(K), t = m ? (k === 'sprechen' ? m.sprechen + m.aussprache : m[k]) : 0;
   return LH({ back: '#k' + K.n, backL: 'Kapitel ' + K.n, title: esc(SECINFO[k][0]), sub: `${esc(SECINFO[k][1])}${t ? ` About ${t} min.` : ''}`, spot: k }); };
 /* one small step at a time: a lesson is a row of slides with one Next button */
 const slides = (key, list) => { A.sl = { key, list, i: 0 }; return `<nav class="stepper" aria-label="Steps">${list.map((s, i) => `<button data-act="slide" data-i="${i}" class="${s.x ? 'xt' : ''}">${esc(s.l)}</button>`).join('')}</nav><div class="stage">${list.map((s, i) => `<section class="slide" data-s="${i}" hidden>${s.h}</section>`).join('')}</div>`; };
 async function markSteps() { setBar(); const S = A.sl; if (!S || !$('.stepper')) return; const p = await getDoc('prog-k' + CUR.n); $$('.stepper button').forEach((b, i) => { const d = S.list[i] && S.list[i].d; b.classList.toggle('done', !!(d && d(p))); }); }
+/* a table must never be cut off: first a little tighter, and if it is still too wide it can be swiped, with the first column fixed */
+function fitTables() {
+  const T = $$('.gram table').filter(t => t.offsetParent); T.forEach(t => t.classList.remove('tight', 'swipe', 'end'));
+  const wide = t => t.scrollWidth - t.clientWidth > 1, t1 = T.filter(wide); t1.forEach(t => t.classList.add('tight'));
+  t1.filter(wide).forEach(t => t.classList.add('swipe'));
+}
+document.addEventListener('toggle', fitTables, true); window.addEventListener('resize', fitTables);
+document.addEventListener('scroll', e => { const t = e.target; if (t.classList && t.classList.contains('swipe')) t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 3); }, true);
 function goSlide(i, quiet) {
   const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
   $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
   $$('.stepper button').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); const n = b.parentElement; n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+  fitTables();
   const sp = $('.stepper'); if (sp) sp.classList.toggle('fit', i === S.list.length - 1 || sp.scrollWidth <= sp.clientWidth + 2);
   try { sessionStorage.setItem('a2:sl:' + S.key, i); } catch (e) { }
   const nx = S.list[i + 1], b = $('#nextbtn'), more = nx && (!nx.x || S.list[i].x);
@@ -248,29 +260,42 @@ function speakOne(text, v = 0, rate = 1) {
     speechSynthesis.speak(u);
   });
 }
-/* real human word recordings (Wikimedia Commons), see audio.js */
-const AUD = window.AUDIO || {};
+/* real human word recordings (Wikimedia Commons), see audio.js. Vocabulary never uses the computer voice. */
+const AUD = window.AUDIO || {}, VIA = window.AUDIO_VIA || {};
 const wordKey = de => String(de).replace(/^(der|die|das)\s+/, '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
-const hasRec = de => !!AUD[wordKey(de)];
-const recUrl = de => { const p = AUD[wordKey(de)][0]; return 'https://upload.wikimedia.org/wikipedia/commons/transcoded/' + p + '/' + p.split('/').pop() + '.mp3'; };
+const recKeys = de => { const k = wordKey(de); return AUD[k] ? [k] : VIA[k] || []; };
+const hasRec = de => recKeys(de).length > 0;
+const recUrl = k => { const m = /^(..)\d+(?: (.*))?$/.exec(AUD[k]), f = m[2] || 'De-' + encodeURIComponent(k) + '.ogg'; return `https://upload.wikimedia.org/wikipedia/commons/transcoded/${m[1][0]}/${m[1]}/${f}/${f}.mp3`; };
+/* the words of an open lesson are kept on the device: they start at once and also work offline */
+const HOLD = {};
+async function warm(list) {
+  if (!('caches' in window)) return; const run = warm.run = (warm.run || 0) + 1;
+  try { const c = await caches.open('a2-words');
+    for (const k of new Set(list.flatMap(recKeys))) { if (run !== warm.run) return; if (HOLD[k]) continue;
+      const u = recUrl(k); let x = await c.match(u); if (!x) { x = await fetch(u); if (!x.ok) { if (x.status === 429) return; continue; } await c.put(u, x.clone()); }
+      HOLD[k] = URL.createObjectURL(await x.blob()); } } catch (e) { }
+}
 let curAudio = null;
-function playRec(de) {
+function playKey(k) {
   return new Promise(res => {
-    const a = curAudio = new Audio(recUrl(de)); let done = false; const fin = ok => { if (!done) { done = true; res(ok); } };
-    a.onended = () => fin(true); a.onerror = () => fin(false); setTimeout(() => fin(!a.paused || a.ended), 6000);
+    const a = curAudio = new Audio(HOLD[k] || recUrl(k)); let done = false; const fin = ok => { if (!done) { done = true; res(ok); } };
+    a.onended = () => fin(true); a.onerror = () => fin(false); a.onpause = () => { if (!a.ended && curAudio !== a) fin(false); }; setTimeout(() => fin(!a.paused || a.ended), 7000);
     a.play().catch(() => fin(false));
   });
 }
-async function sayWord(de, ex) {
-  stopSpeak(); const run = TTS.run; TTS.busy = true;
-  let ok = false; if (hasRec(de)) ok = await playRec(de);
-  if (run !== TTS.run) return;
-  if (!ok) await speakOne(de);
-  if (ex && run === TTS.run) { await sleep(350); await speakOne(ex); }
-  if (run === TTS.run) TTS.busy = false;
+async function playRec(de) { const run = TTS.run; for (const k of recKeys(de)) { if (run !== TTS.run) return false; if (!await playKey(k)) return false; } return run === TTS.run; }
+/* true when the word was played to the end */
+async function sayWord(de) {
+  stopSpeak(); const run = TTS.run; TTS.busy = true; let ok = false;
+  if (hasRec(de)) { ok = await playRec(de); if (!ok && run === TTS.run) toast('The recording did not load. Are you online?'); }
+  else { await speakOne(de); ok = true; }
+  if (run !== TTS.run) return false; TTS.busy = false; return ok;
 }
-const sayW = (de, ex, label = 'Anhören') => `<button class="say${hasRec(de) ? ' real' : ''}" data-act="sayw" data-w="${esc(de)}"${ex ? ` data-x="${esc(ex)}"` : ''} aria-label="${esc(label)}" title="${hasRec(de) ? 'Real voice recording' : 'Computer voice'}"></button>`;
-function stopSpeak() { if (curAudio) { curAudio.pause(); curAudio = null; } TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
+/* plurals and Perfekt forms have recordings too; without one it stays quiet */
+const formRec = t => hasRec(t) ? t : (x => hasRec(x) ? x : '')(String(t || '').replace(/\s*\(.*?\)/g, '').trim().split(/\s+/).pop());
+const sayForm = t => { const x = formRec(t); return x ? sayWord(x) : stopSpeak(); };
+const sayW = (de, label = 'Listen') => `<button class="say${hasRec(de) ? ' real' : ''}" data-act="sayw" data-w="${esc(de)}" aria-label="${esc(label)}: ${esc(de)}" title="${hasRec(de) ? 'Real voice' : 'Computer voice'}"></button>`;
+function stopSpeak() { if (curAudio) { const a = curAudio; curAudio = null; a.pause(); } TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
 async function playLines(lines, btn, gap = 350) {
   stopSpeak(); const run = TTS.run; TTS.busy = true; btn && btn.classList.add('playing');
   const voiceOf = {}; let nv = 0;
@@ -337,7 +362,7 @@ function clozeOf(v) {
 const words = s => fold(String(s)).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
 function wordScore(said, target) { const t = words(target), s = new Set(words(said)); return t.length ? t.filter(w => s.has(w)).length / t.length : 0; }
 function artClass(de) { const m = /^(der|die|das)\s/.exec(de); return m ? 'art-' + m[1] : ''; }
-function deHTML(de) { const m = /^(der|die|das)\s(.*)$/.exec(de); return m ? `<span class="art-${m[1]}">${m[1]}</span> ${esc(m[2])}` : esc(de); }
+const deHTML = de => String(de).split(' / ').map(x => { const m = /^(der|die|das)(\s.*)?$/.exec(x); return m ? `<span class="art-${m[1]}">${m[1]}</span>${esc(m[2] || '')}` : esc(x); }).join(' / ');
 const toast = (t) => {
   const q = toast.q = toast.q || []; if (q.includes(t)) return; q.push(t); if (q.length > 3) q.splice(1, 1); if (toast.busy) return;
   const next = () => { const m = q.shift(); const el = $('#toast'); if (!m) { toast.busy = 0; el.classList.remove('on'); return; } toast.busy = 1; el.textContent = m; el.classList.add('on'); setTimeout(next, q.length ? 1700 : 2200); };
@@ -391,7 +416,7 @@ async function chProg(n) {
   const ex = p.ex || {}, c = s.c || {};
   const sc = ids => ids.length ? ids.reduce((a, id) => a + ((ex[id] || 0) >= 0.7 ? 1 : (ex[id] || 0)), 0) / ids.length : 1;
   const parts = {
-    woerter: Math.min(1, coreOf(K).filter(v => c[v.id]).length / coreOf(K).length),
+    woerter: coreOf(K).reduce((a, v) => a + (c[v.id] ? 1 : (p.vh || {})[v.id] ? .5 : 0), 0) / coreOf(K).length, /* heard = half, right in the quiz = all */
     grammatik: sc(K.grammar.map(g => g.id)),
     hoeren: sc([...req(K.hoeren).map(h => h.id), K.diktat.id]),
     lesen: sc(req(K.lesen).map(x => x.id)),
@@ -411,7 +436,7 @@ function itemHTML(set, it, i) {
     const parts = it.q.split('___'); h = parts.map((p, k) => esc(p) + (k < parts.length - 1 ? `<input class="gap" data-g="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${k + 1}" style="width:${Math.max(4, (String(it.a[k]).split('|')[0].length + 2))}ch">` : '')).join('');
   } else if (it.t === 'mc' || it.t === 'tf') {
     const o = it.t === 'tf' ? ['richtig', 'falsch'] : it.o, mixO = it.t === 'mc' && !o.includes('Nein') && (set.free || /-(g\d+(-x)?|test)$/.test(set.id)), ord = o.map((_, k) => k);
-    const qh = T(it.q); h = `<div class="q">${qh}${set.quiet && qh.includes('class="tr"') ? '<button class="qen" data-act="qen" aria-label="Show English for this question">EN</button>' : ''}</div><div class="opts">${(mixO ? shuffle(ord) : ord).map(k => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${esc(o[k])}</span></label>`).join('')}</div>`;
+    const qh = T(it.q); h = `<div class="q">${qh}${set.quiet && qh.includes('class="tr"') ? '<button class="qen" data-act="qen" aria-label="Show English for this question">EN</button>' : ''}${set.easy && it.t === 'mc' && o.length > 2 ? '<button class="qen half" data-act="half" aria-label="Take away one wrong answer">50:50</button>' : ''}</div><div class="opts">${(mixO ? shuffle(ord) : ord).map(k => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${esc(o[k])}</span></label>`).join('')}</div>`;
   } else if (it.t === 'order') {
     const toks = it.w.split(' ');
     h = `${it.pre ? `<div>${esc(it.pre)}</div>` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
@@ -604,7 +629,7 @@ const stepVal = (pr, k) => k === 'sprechen' ? (pr.parts.sprechen + pr.parts.auss
 const stepMin = (K, k) => { const m = MINS(K); return k === 'sprechen' ? m.sprechen + m.aussprache : m[k]; };
 function stepSub(K, k) {
   const r = a => req(a).length;
-  const d = { woerter: `${coreOf(K).length} words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} tracks + Diktat`, lesen: `${r(K.lesen)} texts`,
+  const d = { woerter: `${coreOf(K).length} important words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} tracks + Diktat`, lesen: `${r(K.lesen)} texts`,
     schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + Aussprache', test: `${K.test.items.length} questions` }[k];
   return `${d} · ${stepMin(K, k)} min`;
 }
@@ -811,25 +836,19 @@ const VIEWS = {
   },
 
   async woerter(K, el) {
-    const { s } = await cardPool(K.n); const t = ymd(); const seg = A.vseg === 'extra' ? 'extra' : 'core';
-    const core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v));
-    const learnedC = core.filter(v => s.c[v.id]).length;
-    const due = K.vocab.filter(v => s.c[v.id] && s.c[v.id].d <= t).length;
-    const set = await getDoc('settings'), day = await dayRec();
-    const arr = seg === 'extra' ? extra : core, fresh = arr.filter(v => !s.c[v.id]).length;
-    const batch = Math.min(fresh, Math.max(5, (set.newPer || 15) - (day.n || 0)));
+    const { s } = await cardPool(K.n), p = await getDoc('prog-k' + K.n), core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v)), parts = wordParts(K);
+    const known = core.filter(v => s.c[v.id]).length, hrd = core.filter(v => heard(v, p, s)).length, all = p => core.every(v => heard(v, p, s));
+    const L = parts.map((g, i) => ({ l: g.l, q: 1, d: p => g.w.every(v => heard(v, p, s)), h: `<div class="card wles"><div class="wlh"><h2 lang="de">${esc(g.t)}</h2><b class="wn">${g.w.filter(v => heard(v, p, s)).length}/${g.w.length}</b></div>
+      <p class="sit">Tap a word, listen and say it out loud. Then it gets its tick.</p><div class="wrows">${g.w.map(v => wRow(v, p, s)).join('')}</div>
+      <div class="row wtools"><button class="btn sm" data-act="hearall">${ic('play')} Play all</button><button class="btn sm ghost" data-act="wcover" aria-pressed="false">Hide the English</button></div></div>` }));
+    L.push({ l: 'Quiz', q: 1, d: p => (p.wq || 0) > 0 && all(p), h: `<div class="card learn"><h2>Now test yourself</h2><p class="sit">Random words from this chapter: hear them, understand them, write them. Every right word is learned, and the points count in the ranking.</p>
+      <div class="big3"><b>${known}<i>/${core.length}</i></b><span>words learned</span></div><div class="bar"><i style="width:${Math.round(known / core.length * 100)}%"></i></div>
+      ${hrd < 5 ? '<p class="note">Listen to at least 5 words first. Then the quiz opens.</p>' : ''}<div class="two2"><button class="btn sun big" data-act="wquiz" data-n="5" ${hrd < 5 ? 'disabled' : ''}>5 words<small>2 minutes</small></button><button class="btn big" data-act="wquiz" data-n="10" ${hrd < 5 ? 'disabled' : ''}>10 words<small>4 minutes</small></button></div>
+      <p class="note legend"><i class="wtk h">${ic('tick')}</i> heard <i class="wtk k">${ic('tick')}</i> learned, right in the quiz</p></div>${await wordRank()}` });
     const tg = (act, sp, b, sm) => `<button class="gt3" data-act="${act}">${spot(sp)}<b>${b}</b><small>${sm}</small></button>`;
-    el.innerHTML = secHead('woerter', K) + `<div class="page">
-    <div class="card learn"><div class="big3"><b>${learnedC}<i>/${core.length}</i></b><span>core words learned</span></div><div class="bar"><i style="width:${Math.round(learnedC / core.length * 100)}%"></i></div>
-    <button class="btn full big" data-act="learn" ${fresh ? '' : 'disabled'}>${fresh ? `Learn ${batch} new words` : seg === 'core' ? 'All core words started' : 'All extra words started'}</button></div>
-    <div class="games">${`<a class="gt3" href="#wiederholen">${spot('woerter')}<b>Review</b><small>${due ? `${due} waiting` : 'nothing due'}</small></a>`}${tg('artikel', 'grammatik', 'der, die, das', 'guess the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>
-    <div class="h2row"><h2>Word list</h2>${extra.length ? `<div class="seg" role="tablist"><button data-act="vseg" data-v="core" class="${seg === 'core' ? 'on' : ''}">Core ${core.length}</button><button data-act="vseg" data-v="extra" class="${seg === 'extra' ? 'on' : ''}">Extra ${extra.length}</button></div>` : ''}</div>
-    ${seg === 'extra' ? '<p class="note">Optional words for the exam and for daily life. A few are A1 words you may already know.</p>' : ''}
-    <input class="vsearch" id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words">
-    <div class="vlist card" id="vlist">${K.vocab.map(v => vItem(v, s.c[v.id], false, isCore(K, v) ? '' : 'xw')).join('')}</div>
-    <p class="note legend"><span class="art-der">der</span> blue · <span class="art-die">die</span> pink · <span class="art-das">das</span> green · tap a word for an example</p></div>`;
-    const filt = () => { const q = fold($('#vsearch').value.trim()); $$('.vi', el).forEach(x => { x.hidden = q ? !fold(x.dataset.k).includes(q) : x.classList.contains('xw') !== (seg === 'extra'); }); };
-    $('#vsearch').addEventListener('input', filt); filt();
+    L.push({ l: 'Games', x: 1, h: optHead() + `<div class="games g2">${tg('artikel', 'grammatik', 'der, die, das', 'choose the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>` });
+    if (extra.length) L.push({ l: 'Extra words', x: 1, h: optHead() + `<div class="card wles"><h2>${extra.length} extra words</h2><p class="sit">For the exam and for daily life. Words you listen to also come up in the quiz.</p><div class="wrows">${extra.map(v => wRow(v, p, s)).join('')}</div></div>` });
+    el.innerHTML = secHead('woerter', K) + slides('k' + K.n + '-woerter', L); warm(core.map(v => v.de));
   },
 
   async grammatik(K, el, sub) {
@@ -852,19 +871,25 @@ const VIEWS = {
   },
 
   async hoeren(K, el) {
-    const BK = { KB: 'Kursbuch', AB: 'Arbeitsbuch' };
-    const src = async h => h.buch ? `<div class="trk"><span class="tape">${spot('buch')}</span><span class="t"><small>${BK[h.buch.b] || h.buch.b}</small><b>${trk(h.buch.t)}</b><small>${esc(h.buch.note || '')}</small></span></div>
-        <ol class="how2"><li>${/^\d/.test(h.buch.t) ? 'Play it' : 'The track number is printed next to this exercise in your book. Play it'} from your CD or the free Klett MP3s. <a href="#k${K.n}-buch">Where?</a></li><li>First time: who is talking, and about what?</li><li>Second time: answer the questions.</li></ol>`
-      : h.yt ? await watchHTML(K, { id: h.id, vid: h.yt }, 'Watch, then answer', h.yt.c || 'DW Deutsch lernen')
-      : h.lines ? `<div class="script dlg">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>` : '';
-    const one = async h => ({ l: h.buch ? trk(h.buch.t.replace(/ (bis|und) /, (m, w) => w === 'bis' ? '–' : ' + ')) : h.title.length > 24 ? h.title.slice(0, 22) + '…' : h.title, x: !!h.opt, q: 1, d: exDone(h.id), h: `${blockStart(h)}<div class="card"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>${await src(h)}</div>
-      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}` });
-    const L = await Promise.all(req(K.hoeren).map(one));
+    const BK = { KB: 'Kursbuch', AB: 'Arbeitsbuch' }, KL = window.KLETT || { play: {}, text: {} };
+    const wordsOf = h => { const w = (window.HOERW || {})[h.id]; return w ? `<p class="kick">Know these words first. Tap to hear them.</p><div class="hw">${w.map(([d, e]) => hasRec(d) ? `<button data-act="sayw" data-w="${esc(d)}" aria-label="Listen: ${esc(d)}"><b lang="de">${shy(deHTML(d))}</b><small>${esc(e)}</small></button>` : `<span><b lang="de">${shy(deHTML(d))}</b><small>${esc(e)}</small></span>`).join('')}</div>` : ''; };
+    const src = async h => { if (!h.buch) return h.yt ? await watchHTML(K, { id: h.id, vid: h.yt }, 'Watch, then answer', h.yt.c || 'DW Deutsch lernen') : h.lines ? `<div class="script dlg">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>` : '';
+      const pl = KL.play[h.id], tx = KL.text[h.buch.b + (K.n < 7 ? 1 : 2)];
+      return `${wordsOf(h)}<div class="trk"><span class="tape">${spot('buch')}</span><span class="t"><small>${BK[h.buch.b] || h.buch.b}</small><b>${trk(h.buch.t)}</b><small>${esc(h.buch.note || '')}</small></span></div>
+        ${pl ? `<p class="kick">Play it here, free from Klett</p><div class="chips">${pl.map(([n, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${ic('play')} ${esc(n)}</a>`).join('')}</div>` : ''}
+        <ol class="how2"><li>${pl ? 'Tap a track, or play it from your CD.' : (/^\d/.test(h.buch.t) ? 'Play it' : 'The track number is printed next to this exercise in your book. Play it') + ` from your CD or the free Klett MP3s. <a href="#k${K.n}-buch">Where?</a>`}</li><li>First time: only find out who is talking and where.</li><li>Second time: stop after each part and answer one question.</li><li>Still too fast? <a href="${esc(tx)}" target="_blank" rel="noopener">Read along with Klett's text</a>, Kapitel ${K.n}. Then listen once more without it.</li></ol>`; };
+    const cut = t => t.replace(/Hören \d: /g, ''); let dn = 0;
+    const one = async h => { const dia = !h.buch && !!h.lines, tt = dia ? cut(T(h.title)) : T(h.title); return { l: h.buch ? trk(h.buch.t.replace(/ (bis|und) /, (m, w) => w === 'bis' ? '–' : ' + ')) : dia ? 'Dialog ' + (++dn) : h.title, x: !!h.opt, q: 1, d: exDone(h.id), h: `${blockStart(h)}<div class="card"><h2>${tt}</h2><p class="sit">${T(h.sit)}</p>${dia ? '<p class="note">No audio here: read it out loud together, each of you takes a role.</p>' : ''}${await src(h)}</div>
+      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true, easy: true })}` }; };
+    const film = async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}${d.l ? `<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>` : ''}`;
+    const dw = K.dw || [], L = [];
+    if (dw.length) L.push({ l: 'Warm-up', d: p => (p.vw || {})['k' + K.n + '-dw0'], h: `<div class="card"><h2>Start easy: a short film</h2><p class="sit">Real actors, clear German, about 2 minutes. You see what happens, so you understand much more.</p>${await film(dw[0], 0)}
+      <ol class="how2"><li>First time: just watch. Who is there? Where are they?</li><li>Second time: turn on the German subtitles (CC).</li><li>Tell each other in two or three German sentences what happened.</li></ol></div>` });
+    L.push(...await Promise.all(req(K.hoeren).map(one)));
     L.push({ l: 'Diktat', q: 1, d: exDone(K.diktat.id), h: `<div class="card"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p></div>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}` });
-    L.push(...await Promise.all(optOf(K.hoeren).map(one)));
-    if (K.dw && K.dw.length) L.push({ l: 'Nicos Weg', x: 1, h: optHead() + `<div class="card"><h2>Echte Stimmen: Nicos Weg</h2><p class="sit">Free short DW episodes with real actors, about 2 minutes each. Watch once without subtitles, then once with German subtitles (CC button). DW also has free exercises and the transcript.</p>` +
-        (await Promise.all(K.dw.map(async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>`))).join('') + '</div>' });
-    el.innerHTML = secHead('hoeren', K) + slides('k' + K.n + '-hoeren', L);
+    for (const h of optOf(K.hoeren)) L.push(await one(h));
+    if (dw.length > 1) L.push({ l: 'More films', x: 1, h: optHead() + `<div class="card"><h2>More of Nicos Weg</h2><p class="sit">The same free DW series, chosen for this chapter.</p>` + (await Promise.all(dw.slice(1).map((d, i) => film(d, i + 1)))).join('') + '</div>' });
+    el.innerHTML = secHead('hoeren', K) + slides('k' + K.n + '-hoeren', L); warm(req(K.hoeren).flatMap(h => ((window.HOERW || {})[h.id] || []).map(w => w[0])));
   },
 
   async buch(K) {
@@ -912,16 +937,18 @@ const VIEWS = {
 
   async sprechen(K, el) {
     const p = await getDoc('prog-k' + K.n); const done = p.s || {};
+    const who = w => /^Person [AB]$/.test(w) ? '' : ': ' + T(w).replace(/Person [AB]: /g, '');
     const SPL = { shadow: 'Repeat', role: 'Role play', cards: 'Cards', talk: 'Talk' }, L = [...req(K.sprechen), ...optOf(K.sprechen)].map(x => {
       let body = '';
-      if (x.t === 'shadow') body = `<p class="sit">Listen and repeat each sentence straight away.${SR ? ' Tap the microphone to check if your browser understands you.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}" aria-label="Say it: check your pronunciation">${ic('mic')}</button><span class="note" data-res></span>` : ''}${!SR && REC ? `<button class="btn sm ghost" data-act="rec" data-max="12">Record</button><span class="recout"></span>` : ''}</li>`).join('')}</ol>`;
-      if (x.t === 'role') body = `<p class="sit">${T(x.sit)}</p><div class="roles"><div class="role"><h4>A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
+      if (x.t === 'shadow') body = `<p class="sit">Listen and repeat each sentence straight away. (Computer voice. For the real melody, repeat a sentence from the film in Hören.)${SR ? ' Tap the microphone to check if your browser understands you.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}" aria-label="Say it: check your pronunciation">${ic('mic')}</button><span class="note" data-res></span>` : ''}${!SR && REC ? `<button class="btn sm ghost" data-act="rec" data-max="12">Record</button><span class="recout"></span>` : ''}</li>`).join('')}</ol>`;
+      if (x.t === 'role') body = `<p class="sit">${T(x.sit)}</p><div class="roles"><div class="role"><h4>A${who(x.a.who)}</h4><ul class="tk">${x.a.tasks.map(t => `<li data-act="tk">${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>B${who(x.b.who)}</h4><ul class="tk">${x.b.tasks.map(t => `<li data-act="tk">${T(t)}</li>`).join('')}</ul></div></div>
+        <ol class="how2"><li>Read the example dialogue out loud together.</li><li>Close it. Play the scene with the useful phrases only.</li><li>Swap roles and speak freely. Your partner taps each task you have done.</li></ol>
         <details class="fold"><summary>Useful phrases</summary><div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details>
         <button class="btn teal" data-act="solo" data-x="${esc(x.id)}">${ic('mic')} Practise alone</button>
         <details class="fold"><summary>Example dialogue</summary><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Play</button></div><div class="script">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
       if (x.t === 'cards') body = `<p class="sit">${T(x.sit)}</p><div class="kcard" id="kc-${esc(x.id)}"><span class="th">${T(x.theme)}</span><span class="wd">?</span></div><button class="btn teal" data-act="draw" data-x="${esc(x.id)}">Draw a card</button>
         <details class="fold"><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
-      if (x.t === 'talk') body = `<p class="sit">${T(x.sit)}</p><ul class="points">${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="90">${ic('mic')} Record 90 seconds</button><span class="recout"></span></div>` : '<p class="note">Speak for 1 to 2 minutes.</p>'}
+      if (x.t === 'talk') body = `<p class="sit">${T(x.sit)}</p><ul class="tk">${x.points.map(t => `<li data-act="tk">${T(t)}</li>`).join('')}</ul><p class="note">One or two sentences for each point are enough. Tap a point when you have said it.</p>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="90">${ic('mic')} Record 90 seconds</button><span class="recout"></span></div>` : '<p class="note">Speak for 1 to 2 minutes.</p>'}
         <details class="fold"><summary>Example</summary><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Play</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
       return { l: SPL[x.t] || 'Speak', x: !!x.opt, q: 1, d: p => (p.s || {})[x.id], h: `${blockStart(x)}<div class="card"><h2>${T(x.title)}</h2>${body}<div class="row fin1"><button class="btn${done[x.id] ? ' ghost' : ''}" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>` };
     });
@@ -936,7 +963,7 @@ const VIEWS = {
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = `<div class="noprint">${secHead('notizen', K)}</div><div class="page">` + sheetHTML(K) + `<div class="noprint"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
+    el.innerHTML = `<div class="noprint">${secHead('notizen', K)}</div><div class="page">` + sheetHTML(K) + `<div class="noprint"><h2>Meine Notizen</h2><p class="note">Your own notes from class. Saved automatically.</p>
       <textarea id="notes" style="min-height:300px" aria-label="Notes">${esc(nt.text || '')}</textarea>
       <h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
       <form id="addw" class="settings" style="margin-top:0;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German">
@@ -953,31 +980,33 @@ const VIEWS = {
     el.innerHTML = `${secHead('test', K)}<div class="page">${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}</div>`;
   }
 };
+/* one page per chapter for the notebook: the important words and the grammar, nothing else */
+const red = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+function noteTable(t) {
+  const cs = { Nominativ: 'Nom.', Akkusativ: 'Akk.', Dativ: 'Dat.', Genitiv: 'Gen.' };
+  return t.split('\n\n').map(b => { let rows = b.split('\n').map(x => x.split('|').map(c => c.trim())); if (rows[0][0] === 'ich' && rows.length === 2) rows = rows[0].map((p, i) => [p, rows[1][i]]);
+    if (!rows[0][0]) rows.forEach(x => { x[0] = cs[x[0]] || x[0]; }); const head = rows[0][0] !== 'ich' && (/^(der|die|das|Plural)$/.test(rows[0][1] || '') || !rows[0][0] || /^(Hauptsatz|Frage|direkt|Wer\?|Wo\?|\+ Akk|Nominativ|Verb at|Perfekt)/.test(rows[0][0]));
+    return `<div class="ntw"><table class="nt${rows[0].length === 2 && rows[0][0] === 'ich' ? ' ps' : ''}" lang="de">${rows.map((r, i) => `<tr>${r.map((c, k) => i === 0 && head ? `<th>${red(c)}</th>` : `<td${k === 0 && !/[.?,]$|\*/.test(c) && (r.length > 2 || r[0].length < 14) ? ' class="k"' : ''}>${red(c)}</td>`).join('')}</tr>`).join('')}</table></div>`; }).join('');
+}
 function sheetHTML(K) {
-  const core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v)), groups = [...new Set(core.map(v => v.g))];
-  const ph = [...new Set([...K.schreiben.flatMap(x => x.phrases), ...K.sprechen.flatMap(x => x.phrases || [])])];
-  const en = t => (window.EN || {})[t] || '';
+  const nouns = v => /^(der|die|das)\s/.test(v.de), W = { n: [], v: [], x: [] }; coreOf(K).forEach(v => W[nouns(v) ? 'n' : v.f ? 'v' : 'x'].push(v)); const ord = v => ['der', 'die', 'das'].indexOf(v.de.split(' ')[0]); W.n.sort((a, b) => ord(a) - ord(b));
+  const pl = v => shy(esc(v.pl || '')), tab = (h, rows) => `<div class="ntw"><table class="nt nw c${h.length}"><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
   return `<article class="sheet" id="sheet">
-    <header class="shead"><div><p class="kick">Kapitel ${pad(K.n)} · Heft-Notizen</p><h2>${esc(K.title)}</h2><p class="note">${esc(K.en)} · Netzwerk A2</p></div>
-      <div class="row noprint"><button class="btn" data-act="print">${ic('note')} Print or save as PDF</button></div></header>
-    <p class="note noprint">Tip: copy this by hand into your notebook. Writing it yourself helps you remember much better than reading. Colours: <span class="art-der">der</span> blue, <span class="art-die">die</span> pink, <span class="art-das">das</span> green.</p>
-    <section><h3><span class="sn">1</span> Kernwortschatz</h3>
-      <div class="vcols">${groups.map(g => `<div class="vg"><h4>${esc(g)}</h4><table class="vt">${core.filter(v => v.g === g).map(v => `<tr><td class="de">${deHTML(v.de)}${v.pl ? `<span class="pl">, ${esc(v.pl.replace(/^die\s+/, ''))}</span>` : ''}${v.f ? `<span class="pl"> – ${esc(v.f)}</span>` : ''}</td><td class="en">${esc(v.en)}</td></tr>`).join('')}</table></div>`).join('')}</div>
+    <header class="shead"><div><p class="kick">Kapitel ${K.n}</p><h2>${esc(K.title)}</h2></div><button class="btn sm noprint" data-act="print">${ic('note')} Print</button></header>
+    <section><h3><span class="sn">1</span> Wortschatz</h3>
+      ${W.n.length ? `<h4>Nomen</h4>${tab(['Nomen', 'Plural', 'English'], W.n.map(v => `<tr><td><b>${shy(deHTML(v.de))}</b></td><td>${pl(v)}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
+      ${W.v.length ? `<h4>Verben</h4>${tab(['Verb', 'er / sie · Perfekt', 'English'], W.v.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.f)}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
+      ${W.x.length ? `<h4>Andere Wörter</h4>${tab(['Deutsch', 'English'], W.x.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.en)}</td></tr>`))}` : ''}
     </section>
-    ${extra.length ? `<section class="xw"><h4>Extra-Wörter (optional)</h4><p>${extra.map(v => `${deHTML(v.de)} <span class="note">${esc(v.en)}</span>`).join(' · ')}</p></section>` : ''}
     <section><h3><span class="sn">2</span> Grammatik</h3>
-      ${K.grammar.map((g, i) => `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4>${g.easy ? `<p class="easyp"><b>Simply put:</b> ${g.easy}</p>` : ''}${g.a1 ? `<div class="a1print"><p class="kick">A1-Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}<div class="gram">${g.html}</div></div>`).join('')}
+      ${K.grammar.map((g, i) => { const n = (window.NOTIZ || {})[g.id]; if (!n) return ''; return `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4><p class="nr">${esc(n.r)}</p>${noteTable(n.t)}<ul class="ne">${n.e.split('\n').map(x => { const at = x.lastIndexOf(' = '); return `<li><b lang="de">${esc(x.slice(0, at))}</b> <span>${esc(x.slice(at + 3))}</span></li>`; }).join('')}</ul><p class="nm"><b>Merke:</b> ${esc(n.m)}</p></div>`; }).join('')}
     </section>
-    <section><h3><span class="sn">3</span> Wichtige Sätze</h3>
-      <table class="vt ph">${ph.map(t => `<tr><td class="de">${esc(t)}</td><td class="en">${esc(en(t))}</td></tr>`).join('')}</table>
-    </section>
-    <section><h3><span class="sn">4</span> Aussprache: ${esc(K.aussprache.title)}</h3><div class="gram">${K.aussprache.html}</div></section>
   </article>`;
 }
 function vItem(v, st, own, cls = '') {
   const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
   const more = [v.pl ? `Plural: ${esc(v.pl)}` : '', v.f ? esc(v.f) : '', v.ex ? `<i>${T(v.ex)}</i>` : ''].filter(Boolean).join('<br>');
-  return `<div class="vi ${cls}" data-k="${esc(v.de + ' ' + v.en)}" data-act="vopen">${sayW(v.de, v.ex)}<div class="w">${deHTML(v.de)}</div><span class="e">${esc(v.en)}</span><span class="st ${lvl}" title="${lvl}"></span>${more ? `<div class="x">${more}</div>` : ''}</div>`;
+  return `<div class="vi ${cls}" data-k="${esc(v.de + ' ' + v.en)}" data-act="vopen">${sayW(v.de)}<div class="w">${deHTML(v.de)}</div><span class="e">${esc(v.en)}</span><span class="st ${lvl}" title="${lvl}"></span>${more ? `<div class="x">${more}</div>` : ''}</div>`;
 }
 
 /* ---- speaking alone: record yourself, or let the page play your partner ---- */
@@ -1040,7 +1069,7 @@ function askTyped(F, o) {
     const g = skip ? { r: 0, msg: '' } : o.grade(inp.value);
     if (g.alt) { $('#fhint').textContent = synHint(g.alt, o.v); inp.select(); return; }
     closed = true; inp.disabled = true; inp.classList.add(g.r ? 'good' : 'no', g.r ? 'pulse' : 'shake'); $('.uml', FC.el).hidden = true; $('#fhint').textContent = '';
-    if (o.speak) speakOne(o.speak);
+    if (o.speak) sayForm(o.speak);
     F.say(g.r, `<b>${g.r === 2 ? 'Richtig!' : g.r ? 'Right' : skip ? 'Here it is' : 'Not quite'}</b> <span class="big">${o.answer}</span>${g.msg ? `<p>${esc(g.msg)}</p>` : ''}${o.more ? `<p>${o.more}</p>` : ''}`,
       `<button class="btn full" id="fgo">Continue</button>${!g.r && !skip ? '<button class="btn ghost" id="fover">I was right</button>' : g.r === 2 && o.easy ? '<button class="btn ghost" id="feasy">Too easy</button>' : ''}`);
     $('#fgo').onclick = () => o.done(g.r); $('#fgo').focus();
@@ -1051,44 +1080,91 @@ function askTyped(F, o) {
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(false); } };
 }
 
-/* ---- learning new words ---- */
-async function startLearn(K) {
-  const { s } = await cardPool(K.n); const set = await getDoc('settings'); const day = await dayRec();
-  const left = Math.max(5, (set.newPer || 15) - (day.n || 0));
-  const pool = A.vseg === 'extra' ? K.vocab.filter(v => !isCore(K, v)) : coreOf(K);
-  const batch = pool.filter(v => !s.c[v.id]).slice(0, left);
-  if (!batch.length) return toast('All words of this chapter are already started.');
-  const F = openFocus('Learn new words', () => VIEWS.woerter(K, $('#sec')).then(refreshTabs)); let i = 0, right = 0; const quiz = [];
-  const prog = () => F.prog(right, batch.length, `${right}/${batch.length}`);
-  const showCard = () => {
-    const v = batch[i]; prog();
-    F.step(`<div class="prog">New word ${i + 1} of ${batch.length}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${v.pl ? `<div class="note">Plural: ${esc(v.pl)}</div>` : ''}${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}${sayW(v.de, v.ex)}</div>`, '<button class="btn full" id="lnext">Next</button>');
-    sayWord(v.de);
-    $('#lnext').onclick = () => { quiz.push(v); i++; if (quiz.length === 5 || i === batch.length) runQuiz(); else showCard(); };
-    $('#lnext').focus();
+/* ---- the important words as small lessons ---- */
+/* themes of 4 to 8 words: long themes are cut, very short ones join the one before */
+function wordParts(K) {
+  const by = [], out = []; coreOf(K).forEach(v => { let g = by.find(x => x.g === v.g); if (!g) by.push(g = { g: v.g, w: [] }); g.w.push(v); });
+  by.forEach(g => { const a = out[out.length - 1]; if (a && g.w.length < 4) { a.w.push(...g.w); a.t += ' · ' + g.g; } else out.push({ t: g.g, l: g.g, w: [...g.w] }); });
+  return out.flatMap(g => { const n = Math.ceil(g.w.length / 8), z = Math.ceil(g.w.length / n); return Array.from({ length: n }, (_, i) => ({ t: g.t + (n > 1 ? ` ${i + 1}` : ''), l: g.l + (n > 1 ? ` ${i + 1}` : ''), w: g.w.slice(i * z, i * z + z) })); });
+}
+const heard = (v, p, s) => !!((p.vh || {})[v.id] || s.c[v.id]);
+function wRow(v, p, s) {
+  const fm = t => { const x = formRec(t); return x ? `<button class="wf" data-act="sayw" data-w="${esc(x)}" aria-label="Listen: ${esc(t)}">${esc(t)}</button>` : `<span class="wf">${esc(t)}</span>`; };
+  return `<div class="wr${s.c[v.id] ? ' known' : heard(v, p, s) ? ' heard' : ''}" data-act="hear" data-id="${esc(v.id)}"><button class="say real" aria-label="Listen: ${esc(v.de)}"></button>
+    <div class="wt"><b lang="de">${shy(deHTML(v.de))}</b><span class="e">${esc(v.en)}</span>${v.pl || v.f ? `<span class="wfs" lang="de">${v.pl ? fm(v.pl) : ''}${v.f ? fm(v.f) : ''}</span>` : ''}${v.ex ? `<p class="wex" lang="de">${esc(v.ex)}</p>` : ''}</div><i class="wtk">${ic('tick')}</i></div>`;
+}
+/* one tap: play the word, tick it, count it */
+async function hearRow(row) {
+  const K = KAP[CUR.n], v = K && K.vocab.find(x => x.id === row.dataset.id); if (!v) return false;
+  $$('.wr.now').forEach(x => x.classList.remove('now')); row.classList.add('now'); const said = sayWord(v.de);
+  const p = await getDoc('prog-k' + K.n), { s } = await cardPool(K.n); p.vh = p.vh || {};
+  if (!heard(v, p, s)) { p.vh[v.id] = 1; save('prog-k' + K.n, 2500); row.classList.add('heard'); addXP(1, 'c');
+    const box = row.closest('.wles'), rows = $$('.wr', box), n = rows.filter(x => /heard|known/.test(x.className)).length, c = $('.wn', box); if (c) c.textContent = `${n}/${rows.length}`;
+    if (n === rows.length) { confetti(25); refreshTabs(); } }
+  const ok = await said; row.classList.remove('now'); return ok;
+}
+
+/* ---- the word quiz: 5 or 10 random words, points for the ranking ---- */
+async function quizPool(K) {
+  const out = [], seen = new Set();
+  for (const n of K ? [K.n] : Object.keys(KAP).map(Number)) { const { s } = await cardPool(n), p = await getDoc('prog-k' + n);
+    for (const v of KAP[n].vocab) { const k = fold(v.de); if (heard(v, p, s) && !seen.has(k)) { seen.add(k); out.push({ v, n, known: !!s.c[v.id] }); } } }
+  return out;
+}
+/* three wrong meanings: same kind of word, clearly different in English */
+function quizOptions(v, n) {
+  const noun = x => /^(der|die|das)\s/.test(x.de), key = new Set(glossKeys(v.en)), used = new Set([v.en]), out = [];
+  const near = shuffle(KAP[n].vocab), far = shuffle(allVocab());
+  for (const x of [...near.filter(x => noun(x) === noun(v)), ...far.filter(x => noun(x) === noun(v)), ...near]) {
+    if (out.length === 3) break; if (used.has(x.en) || x.de === v.de || glossKeys(x.en).some(k => key.has(k))) continue; used.add(x.en); glossKeys(x.en).forEach(k => key.add(k)); out.push(x.en); }
+  return shuffle([v.en, ...out]);
+}
+async function wordRank() {
+  if (isGuest()) return ''; const d = await getDoc('words'), m = mondayOf(ymd()), o = partner(), nm = o ? o.name : PEOPLE.find(p => p !== A.name) || 'Partner', me = num((d.wk || {})[m]), his = o ? num((o.wq || {})[m]) : 0, top = Math.max(me, his, 1);
+  const li = [[A.name, me, 1], [nm, his, 0]].sort((a, b) => b[1] - a[1]).map(([n, v, my], i) => `<li><span class="pl">${v ? i + 1 : '–'}</span>${avatar(n, v && !i && me !== his)}<span class="t"><b>${my ? 'You' : esc(n)}</b><span class="rb"><i class="p${pNo(n)}" style="width:${v ? Math.max(6, v / top * 100) : 0}%"></i></span></span><b class="pt">${v}</b></li>`).join('');
+  const say = !me && !his ? 'No quiz yet this week. Who starts?' : me > his ? 'You are in front!' : me === his ? 'A draw. The next quiz decides.' : `${his - me} points to catch ${esc(nm)}.`;
+  return `<div class="card wrank"><h2>Word ranking</h2><ol>${li}</ol><p class="note">${say} It starts again every Monday.</p></div>`;
+}
+async function startQuiz(K, size) {
+  const pool = await quizPool(K); if (pool.length < 5) return toast('Listen to at least 5 words in a chapter first.');
+  const a = shuffle(pool.filter(x => !x.known)), b = shuffle(pool.filter(x => x.known)), nNew = Math.min(a.length, Math.max(Math.ceil(size * .7), size - b.length));
+  const q = [...a.slice(0, nNew), ...b.slice(0, size - nNew)], total = q.length;
+  q.forEach((x, i) => { x.k = x.v.de.length > 24 ? 'mean' : x.known ? ['type', 'hear', 'type'][i % 3] : ['hear', 'type', 'mean'][i % 3]; });
+  shuffle(q); warm(q.map(x => x.v.de)); const miss = []; let i = 0, right = 0, pts = 0, xp = 0;
+  const F = openFocus('Word quiz', () => { if (K) VIEWS.woerter(K, $('#sec')).then(() => { startSlides({ href: chapterLink(K.n, 'grammatik'), label: 'Next: Grammatik' }); refreshTabs(); }); else if (location.hash === '#wiederholen') showReview(); updateDueBadge(); });
+  const mark = async (x, ok) => { /* right = learned; a known word that went wrong comes back in the review today */
+    const { s } = await cardPool(x.n), c = s.c[x.v.id];
+    if (ok && (!c || c.d <= ymd())) s.c[x.v.id] = schedule(c, 2); else if (!ok && c) c.d = ymd(); else return; save('srs-k' + x.n);
   };
-  const finish = () => {
-    F.prog(1, 1, `${batch.length}/${batch.length}`); confetti(50); const more = pool.some(v => !s.c[v.id]);
-    F.step(doneCard('Super!', `${batch.length} new words learned. They come back tomorrow, just before you would forget them.`, batch.length * 2),
-      `<a class="btn full" href="${chapterLink(K.n, 'grammatik')}">Next: Grammatik ${ic('arrow')}</a><button class="btn ghost" id="lmore">${more ? 'Learn more words' : 'Back to the words'}</button>`);
-    $('#lmore').onclick = () => { closeFocus(); if (more) startLearn(K); };
+  const done = (x, r) => { const p = !r ? 0 : x.k === 'type' ? r === 1 ? 10 : 15 : 10; if (r) { right++; pts += p; xp += x.k === 'type' ? 3 : 2; } else miss.push(x); mark(x, r); next(); };
+  const pick = x => {
+    const v = x.v, hear = x.k === 'hear';
+    F.step(`<div class="prog">${hear ? 'Listen. What does it mean?' : 'What does it mean?'}</div><div class="face qf">${hear ? `<button class="say real huge" data-act="sayw" data-w="${esc(v.de)}" aria-label="Listen again"></button><div class="de" id="qw" hidden lang="de">${deHTML(v.de)}</div><button class="lk" id="qs">I can't listen now</button>` : `<div class="de" lang="de">${deHTML(v.de)}</div>`}</div><div class="qo">${quizOptions(v, x.n).map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`, '');
+    if (hear) { sayWord(v.de); $('#qs').onclick = () => { $('#qw').hidden = false; $('#qs').hidden = true; }; }
+    $$('.qo button', FC.el).forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === v.en; $$('.qo button', FC.el).forEach(y => { y.disabled = true; if (y.dataset.o === v.en) y.classList.add('good'); }); if (!ok) b.classList.add('no'); if (hear) { $('#qw').hidden = false; $('#qs').hidden = true; } else sayWord(v.de);
+      F.say(ok, `<b>${ok ? 'Richtig!' : 'Not quite'}</b> <span class="big">${deHTML(v.de)}</span><p>${esc(v.en)}</p>${v.ex ? `<p><i lang="de">${esc(v.ex)}</i></p>` : ''}`, '<button class="btn full" id="fgo">Continue</button>'); $('#fgo').onclick = () => done(x, ok ? 2 : 0); $('#fgo').focus();
+    });
   };
-  const runQuiz = () => {
-    const q = shuffle(quiz.splice(0)); let j = 0;
-    const ask = () => {
-      prog();
-      if (j >= q.length) { if (i < batch.length) showCard(); else finish(); return; }
-      const v = q[j++];
-      askTyped(F, { v, top: 'Say it in German' + (/^(der|die|das)\s/.test(v.de) ? ', with the article' : ''), ask: esc(v.en), sub: esc(clozeOf(v)), answer: deHTML(v.de), speak: v.de, grade: x => gradeWord(x, v),
-        done: r => { if (r) { right++; s.c[v.id] = schedule(null, 2); save('srs-k' + K.n); day.n = (day.n || 0) + 1; addXP(2, 'c'); } else q.push(v); ask(); } });
-    };
-    ask();
+  const next = () => {
+    F.prog(i, total); if (i >= total) return finish(); const x = q[i++], v = x.v;
+    if (x.k !== 'type') return pick(x);
+    askTyped(F, { v, top: 'Write it in German' + (/^(der|die|das)\s/.test(v.de) ? ', with the article' : ''), ask: esc(v.en), sub: esc(clozeOf(v)), answer: deHTML(v.de), speak: v.de, grade: g => gradeWord(g, v), done: r => done(x, r) });
   };
-  showCard();
+  const finish = async () => {
+    const d = await getDoc('words'), m = mondayOf(ymd()), was = num((d.wk || {})[m]); d.wk = Object.fromEntries(Object.entries({ ...(d.wk || {}), [m]: was + pts }).sort().slice(-8)); d.n = (d.n || 0) + 1; save('words', 0);
+    if (K) { const p = await getDoc('prog-k' + K.n); p.wq = (p.wq || 0) + 1; save('prog-k' + K.n); } if (xp) await addXP(xp); pushBoard(true); if (!FC) return;
+    F.prog(1, 1, `${total}/${total}`); if (right === total) confetti(90); else if (right / total >= .7) confetti(40);
+    const say = right === total ? 'Perfekt! Every word right.' : right / total >= .7 ? 'Sehr gut! Only a few to look at again.' : right / total >= .4 ? 'A good start. Listen to the words below once more.' : 'Listen to the words again, then try once more.';
+    F.step(`<div class="face done"><div class="de">${right}/${total}</div><p>${say}</p><div class="xps"><span class="xpb">+${pts} points</span>${xp ? `<span class="xpb">+${xp} XP</span>` : ''}</div></div>
+      ${miss.length ? `<div class="card qmiss"><h2>Look at these again</h2>${miss.map(x => `<div class="mw">${sayW(x.v.de)}<span><b lang="de">${deHTML(x.v.de)}</b><small>${esc(x.v.en)}</small></span></div>`).join('')}</div>` : ''}${await wordRank()}`, '<button class="btn full" id="qagain">Play again</button><button class="btn ghost" data-act="fclose">Done</button>');
+    $('#qagain').onclick = () => { closeFocus(); startQuiz(K, size); };
+  };
+  next();
 }
 function startArtikel(K) {
   const nouns = shuffle(K.vocab.filter(v => /^(der|die|das)\s/.test(v.de))).slice(0, 20), miss = [];
-  const F = openFocus('der, die, das', () => VIEWS.woerter(K, $('#sec'))); let i = 0, ok = 0;
+  const F = openFocus('der, die, das', () => startSlides(A.sl && A.sl.end)); let i = 0, ok = 0;
   const ask = async () => {
     if (i >= nouns.length) {
       addXP(ok); if (ok === nouns.length) confetti(50); F.prog(1, 1, `${nouns.length}/${nouns.length}`);
@@ -1113,7 +1189,7 @@ function startForms(K) {
   const q = shuffle(K.vocab.flatMap(v => { const pf = /(hat|ist) ([^,;]+)$/.exec(v.f || ''); return pf ? [{ v, k: 'Perfekt', a: pf[1] + ' ' + pf[2], aux: pf[1] }] : v.pl && /^die /.test(v.pl) ? [{ v, k: 'Plural', a: v.pl }] : []; })
     .sort(() => Math.random() - .5)).slice(0, 12);
   if (!q.length) return toast('No forms to practise here.');
-  const F = openFocus('Plural and Perfekt', () => VIEWS.woerter(K, $('#sec'))); let i = 0, ok = 0; const n = q.length, seen = new Set();
+  const F = openFocus('Plural and Perfekt', () => startSlides(A.sl && A.sl.end)); let i = 0, ok = 0; const n = q.length, seen = new Set();
   const ask = () => {
     if (i >= q.length) { addXP(ok); if (ok === n) confetti(50); F.prog(1, 1, `${n}/${n}`); F.step(doneCard(`${ok}/${n}`, 'right on the first try. A few minutes of this every day makes the forms automatic.', ok), '<button class="btn full" data-act="forms">Again</button><button class="btn ghost" data-act="fclose">Done</button>'); return; }
     const x = q[i++]; F.prog(Math.min(i - 1, n), n);
@@ -1135,6 +1211,7 @@ async function showReview() {
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Review', sub: 'A few minutes here every day is what makes it stick.', spot: 'woerter' }) + `<div class="page">
     <div class="rcards">
     ${card('', 'review', 'woerter', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now', due.length)}
+    ${card('', 'quizall', 'frage', 'Word quiz', '10 random words from all your chapters, with points', '')}
     ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, they come back from tomorrow` : 'Wrong answers land here automatically', mist.length)}
     ${card(mix.length ? '#mix' : '#wiederholen', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
     ${card(`#k${KAP[last] ? last : 1}-buch`, '', 'buch', 'Book tracks', 'Audio numbers for your Netzwerk book, by chapter', '')}
@@ -1176,9 +1253,8 @@ async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
   main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'gear' })}<div class="page settings">${await pushCard()}<div class="card"><h2>Studying</h2>
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
-    <label>Computer voice (for sentences and dialogues)<select id="sVoice">${TTS.voices.length ? TTS.voices.map((v, i) => `<option value="${esc(v.name)}" ${i === 0 ? 'selected' : ''}>${esc(v.name)}${i === 0 && !localStorage.getItem('a2:voice') ? ' (best found)' : ''}</option>`).join('') : '<option>none found</option>'}</select></label>
+    <label>Computer voice (only for sentences, never for words)<select id="sVoice">${TTS.voices.length ? TTS.voices.map((v, i) => `<option value="${esc(v.name)}" ${i === 0 ? 'selected' : ''}>${esc(v.name)}${i === 0 && !localStorage.getItem('a2:voice') ? ' (best found)' : ''}</option>`).join('') : '<option>none found</option>'}</select></label>
     <label>Voice speed<select id="sRate">${[['0.8', 'slow'], ['0.9', 'a bit slower'], ['1', 'normal']].map(([v, l]) => `<option value="${v}" ${String(s.rate || 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <div class="row"><button class="btn ghost" data-act="say" data-t="Hallo! Ich bin deine Stimme für Deutsch. Klingt das gut?">Test the voice</button></div>
     <details class="vtip"><summary>Make the computer voice sound more natural</summary><ul>
@@ -1186,12 +1262,12 @@ async function showSettings() {
       <li><b>Mac:</b> System Settings › Accessibility › Spoken Content › System voice › Manage Voices › German › Anna (Premium).</li>
       <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
       <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
-    <p class="note"><b>Vocabulary words</b> play real human recordings where available (button with a small dot). These are free recordings by Wikimedia Commons contributors (mostly Jeuwre, Kampy, joni, Gbeckmann and others), licensed CC BY-SA / CC BY. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Source</a>. Grammar videos are by the free YouTube course "Learn German" (A1 to B1), played from YouTube.</p></div>
+    <p class="note"><b>Every vocabulary word</b> is spoken by a real person. The recordings come from Wikimedia Commons, the free library behind Wikipedia and Wiktionary.</p><details class="vtip"><summary>Who recorded the words?</summary><p class="note">${(window.AUDIO_BY || []).map(([a, l]) => `${esc(a)} (${esc(l)})`).join(' · ')}. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">All files and licences on Wikimedia Commons</a></p></details><p class="note">Grammar videos are by the free YouTube course "Learn German" (A1 to B1), played from YouTube.</p></div>
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
     <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
-  const upd = () => { s.goal = +$('#sGoal').value; s.newPer = +$('#sNew').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
+  const upd = () => { s.goal = +$('#sGoal').value; s.targetH = Math.max(20, +$('#sTarget').value || 150); s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
 }
 
@@ -1202,7 +1278,7 @@ function helpSearch(q) {
   const box = $('#hres'); const f = fold2(q); if (f.length < 2) { box.innerHTML = ''; return; }
   const hits = allVocab().map(v => { const de = fold2(v.de), en = fold(v.en); const sc = de === f ? 0 : de.startsWith(f) ? 1 : en.split(/[,;()\/ ]+/).includes(f) ? 1 : de.includes(f) ? 2 : en.includes(f) ? 3 : 9; return [sc, v]; })
     .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
-  box.innerHTML = hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de, v.ex)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}<span class="note"> · Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
+  box.innerHTML = hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}<span class="note"> · Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
     : '<p class="note">Not in your chapter words yet.</p>';
 }
 function openHelp() {
@@ -1223,9 +1299,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#helpb
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, K = KAP[CUR.n];
-  if (act === 'sayw') { e.preventDefault(); $$('.say.playing').forEach(x => x.classList.remove('playing')); b.classList.add('playing'); const run0 = TTS.run + 1; await sayWord(b.dataset.w, b.dataset.x); if (TTS.run === run0) b.classList.remove('playing'); }
+  if (act === 'sayw') { e.preventDefault(); $$('.say.playing').forEach(x => x.classList.remove('playing')); b.classList.add('playing'); const run0 = TTS.run + 1; await sayWord(b.dataset.w); if (TTS.run === run0) b.classList.remove('playing'); }
   else if (act === 'say') { e.preventDefault(); stopSpeak(); b.classList.add('playing'); TTS.busy = true; const run = TTS.run; await speakOne(b.dataset.t, 0, +b.dataset.r || 1); if (run === TTS.run) { b.classList.remove('playing'); TTS.busy = false; } }
-  else if (act === 'sayall') { stopSpeak(); const run = TTS.run; b.classList.add('playing'); for (const w of b.dataset.t.split('. ')) { if (run !== TTS.run) break; let ok = hasRec(w) && await playRec(w); if (run !== TTS.run) break; if (!ok) await speakOne(w); await sleep(450); } b.classList.remove('playing'); }
+  else if (act === 'sayall') { stopSpeak(); const run = TTS.run; b.classList.add('playing'); for (const w of b.dataset.t.split('. ')) { if (run !== TTS.run) break; if (hasRec(w)) await playRec(w); else await speakOne(w); if (run !== TTS.run) break; await sleep(450); } b.classList.remove('playing'); }
   else if (act === 'play') { const h = K.hoeren.find(x => x.id === b.dataset.h); const sel = b.parentElement.querySelector('select'); playLines(h.lines.map(l => ({ ...l, r: +sel.value })), b); }
   else if (act === 'playx') { const x = K.sprechen.find(x => x.id === b.dataset.x); playLines(x.t === 'talk' ? [{ s: 'A', t: x.model }] : x.model, b); }
   else if (act === 'stop') stopSpeak();
@@ -1250,7 +1326,6 @@ document.addEventListener('click', async e => {
     w.classList.add('seen'); $('.wmeta b', w).textContent = 'Watched ✓';
   }
   else if (act === 'tog') { const t = $(`[data-tog="${b.dataset.t}"]`); if (t) { t.hidden = !t.hidden; b.classList.toggle('on', !t.hidden); } }
-  else if (act === 'vseg') { A.vseg = b.dataset.v; VIEWS.woerter(K, $('#sec')); }
   else if (act === 'vopen') { if (!e.target.closest('.say')) b.classList.toggle('open'); }
   else if (act === 'slide') goSlide(+b.dataset.i);
   else if (act === 'snext') { e.preventDefault(); goSlide(A.sl.i + 1); }
@@ -1262,10 +1337,16 @@ document.addEventListener('click', async e => {
   else if (act === 'help') { $('#helpbox').hidden ? openHelp() : ($('#helpbox').hidden = true); }
   else if (act === 'helpx') $('#helpbox').hidden = true;
   else if (act === 'ask') askOut(b.dataset.to);
+  else if (act === 'half') { const li = b.closest('li'), it = A.sets[b.closest('.ex').dataset.set].items[+li.dataset.i], w = shuffle($$('.opt', li).filter(o => +$('input', o).value !== it.a && !$('input', o).checked))[0]; if (w && !isDone(li)) w.hidden = true; b.remove(); }
+  else if (act === 'tk') b.classList.toggle('ok');
   else if (act === 'qen') { b.closest('li').classList.toggle('showtr'); b.classList.toggle('on'); }
   else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); saveDraft(b.closest('section.ex')); }
   else if (act === 'can') { const p = await getDoc('prog-k' + CUR.n); p.can = p.can || {}; p.can[b.dataset.i] = b.checked; save('prog-k' + CUR.n); }
-  else if (act === 'learn') startLearn(K);
+  else if (act === 'hear') hearRow(b);
+  else if (act === 'hearall') { for (const x of $$('.wr', b.closest('.wles'))) { x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (!await hearRow(x)) break; await sleep(500); } }
+  else if (act === 'wcover') { const on = b.closest('.wles').classList.toggle('cover'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show the English' : 'Hide the English'; }
+  else if (act === 'wquiz') startQuiz(K, +b.dataset.n);
+  else if (act === 'quizall') startQuiz(null, 10);
   else if (act === 'artikel') startArtikel(K);
   else if (act === 'forms') startForms(K);
   else if (act === 'review') startReview();
@@ -1430,7 +1511,8 @@ async function duelData() {
   const t = ymd(), first = addDays(mondayOf(t), -77), wk = {}, days = {}, act = [];
   for (let d = t, i = 0; d >= first; d = addDays(d, -1), i++) { const r = await peekDay(d), m = mondayOf(d); if (r.xp) wk[m] = (wk[m] || 0) + r.xp; if (i < 7 && (r.xp || r.s)) days[d] = [r.xp || 0, Math.floor((r.s || 0) / 60)]; if ((r.s || 0) >= STREAK_SEC) act.push(d); }
   const q = await getDoc('daily'), a = (q.a || {})[t], s = await getDoc('duel');
-  return { wk, days, act, dq: a ? { d: t, ok: a.ok ? 1 : 0 } : null, stakes: s.stakes || {}, nudges: (s.nudges || []).filter(x => Date.now() - x.at < 2 * 864e5), nudge: s.nudge || null };
+  const w = (await getDoc('words')).wk || {}, wq = Object.fromEntries(Object.entries(w).sort().slice(-2));
+  return { wk, days, act, wq, dq: a ? { d: t, ok: a.ok ? 1 : 0 } : null, stakes: s.stakes || {}, nudges: (s.nudges || []).filter(x => Date.now() - x.at < 2 * 864e5), nudge: s.nudge || null };
 }
 const partner = () => (A.board || []).find(b => b.name && b.name !== A.name && PEOPLE.includes(b.name));
 const num = x => Math.max(0, Math.round(+x || 0)), cap = s => s[0].toUpperCase() + s.slice(1);
@@ -1486,10 +1568,11 @@ async function showDuel(quiet) {
     <div class="wdays">${D.map((n, i) => { const a = dx(s.me, i), b = dx(s.ot, i), on = addDays(s.m, i) === s.t; return `<div class="${on ? 'on' : ''}" title="${n}: you ${a}, ${o} ${b} XP"><span><i class="p${pNo(s.me.name)}" style="height:${a ? Math.max(8, a / top * 100) : 0}%"></i><i class="p${pNo(s.ot.name)}" style="height:${b ? Math.max(8, b / top * 100) : 0}%"></i></span><small>${n}</small></div>`; }).join('')}</div></div>
   <div class="tri"><div class="stat"><b>${s.won}<i>:</i>${s.lost}</b><small>weeks won, you and ${o}</small></div><div class="stat"><b>${s.team}</b><small>${s.team === 1 ? 'day' : 'days'} in a row you both studied${s.team && !s.teamToday ? ', keep it today' : ''}</small></div>
     <div class="stat"><b>${lm || lo ? `${lm}<i>:</i>${lo}` : '–'}</b><small>${lm || lo ? lm === lo ? 'last week, a draw' : `last week, ${lm > lo ? 'you' : o} won` : 'last week, no points'}</small></div></div>
+  ${await wordRank()}
   <h2>What is at stake?</h2><div class="card"><p class="stk" lang="de">Wer verliert, <b>${s.stake ? esc(STAKES[s.stake.i][0]) : '…'}</b></p>${s.stake ? `<span class="tr">The loser ${esc(STAKES[s.stake.i][1])}</span>` : '<p class="note" style="margin:0">Choose one. It counts for both of you.</p>'}
     ${s.stake ? '<details class="fold"' + (open ? ' open' : '') + '><summary>Change it</summary>' : ''}<div class="chips">${STAKES.map(([d], i) => `<button class="chip${s.stake && s.stake.i === i ? ' on' : ''}" data-act="stake" data-i="${i}" lang="de">${esc(d.replace('.', ''))}</button>`).join('')}</div>${s.stake ? '</details>' : ''}</div>
   <h2>Send ${o} a message</h2><div class="card"><div class="nudges">${NUDGES.map(([d, e], i) => `<button data-act="nudge" data-i="${i}" ${sent >= 3 ? 'disabled' : ''}><b lang="de">${esc(d)}</b><span class="tr">${esc(e)}</span></button>`).join('')}</div><p class="note" style="margin-bottom:0">${sent >= 3 ? 'That was number three. More tomorrow.' : `${o} sees it on the start page${sent ? `. ${3 - sent} left today` : ', up to three a day'}.`}</p></div>
-  <h2>How you get points</h2><div class="card"><ul class="points"><li><b>Question of the day:</b> 10 XP</li><li><b>Each finished lesson step:</b> 20 XP</li><li><b>Exercises, words, texts and speaking:</b> from 1 XP</li><li><b>A finished chapter:</b> 100 XP</li></ul></div>
+  <h2>How you get points</h2><div class="card"><ul class="points"><li><b>Question of the day:</b> 10 XP</li><li><b>Each finished lesson step:</b> 20 XP</li><li><b>Word quiz:</b> 2 or 3 XP for every right word</li><li><b>Exercises, texts and speaking:</b> from 1 XP</li><li><b>A finished chapter:</b> 100 XP</li></ul></div>
   <h2>Wir zwei</h2><div class="pair" id="board"></div></div>`;
   if (quiet) scrollTo(0, scr); renderBoard(true);
 }

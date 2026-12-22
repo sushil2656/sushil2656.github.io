@@ -41,4 +41,4 @@ K6 KB: 1.56-1.61 (1c), 1.62 (2), 1.63 Gut gesagt, 1.64 (9a), 1.65 (13d/e Intervi
 Grammar videos K4-K6: K4 wenn TrYNDG5ipvc, Adj. Nom/Akk xxQf741CH-k, Dativ OXuWyGG6-Rg; K5 Adj. ein 60FII1256-s, ohne/mit HLBQveKnADU, werden 9TgTYAeKnP0; K6 indirekte Fragen Rl1f9qLfob4, Weg JsH6DAh0Pqw.
 
 ## A2.2 (K7-K12), used in the chapters
-See the `vid`/`vids` fields in chapters/k07.js to k12.js. K12: damit/um zu QymIz42WLx0, 7PFtwz8kqMc; Relativsatz Akk -ArdZ0v55dM, wAytibSksmo; obwohl usRE0VHXQ6U. No Nicos Weg episodes for K7+ (ids not verified).
+See the `vid`/`vids` fields in chapters/k07.js to k12.js. K12: damit/um zu QymIz42WLx0, 7PFtwz8kqMc; Relativsatz Akk -ArdZ0v55dM, wAytibSksmo; obwohl usRE0VHXQ6U. Nicos Weg ids for K7 to K12 are in chapters/hoerhilfe.js (checked with YouTube oembed).
