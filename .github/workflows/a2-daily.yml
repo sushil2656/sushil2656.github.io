@@ -1,8 +1,7 @@
 name: Deutsch A2 daily question
 on:
-  schedule: # every 30 minutes by day; the script sends once, at the time each learner chose (Europe/Berlin)
-    - cron: '7,37 7-22 * * *'
-      timezone: Europe/Berlin
+  schedule: # every 30 minutes by day; the script works out Berlin time and sends once, at the time each learner chose
+    - cron: '11,41 5-21 * * *' # UTC
   workflow_dispatch:
   push:
     branches: [main]
