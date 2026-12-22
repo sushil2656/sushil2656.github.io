@@ -517,7 +517,7 @@ body.en .quiet .qen{min-height:30px;padding:0 10px}
 /* ================= v23: focus mode, clear feedback, art, laptop columns ================= */
 :root{--die:light-dark(#b8308f,#f58fd3);--shade:0 1px 2px light-dark(rgba(16,24,32,.05),rgba(0,0,0,.25))}
 .back{padding:10px 0;margin:-6px 0 12px}
-h1 .tr,h2 .tr,h3 .tr{display:none!important}
+
 .tile2{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--ink);flex:none}
 .tile2 .ic{width:21px;height:21px}
 .hbtn{width:40px;height:40px}.enpill{min-height:40px}
@@ -665,7 +665,7 @@ body.focusing{overflow:hidden}
 .btn.live{background:var(--red)!important;color:#fff!important}
 .shadow li>.recout{flex:1 1 100%!important}
 @media print{.focus{display:none}}
-body.en h1 .tr,body.en h2 .tr,body.en h3 .tr{display:none!important}
+
 @media(min-width:1080px){.top{padding-left:max(20px,calc((100vw - 1040px)/2));padding-right:max(20px,calc((100vw - 1040px)/2))}.helpbox{right:max(12px,calc((100vw - 1040px)/2))}
 .wide .two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}.s-grammatik h1{margin-bottom:18px}.s-grammatik .watch{margin-top:0}.s-grammatik .gram table{font-size:14px}.s-grammatik .gram th,.s-grammatik .gram td{padding-right:9px}
 .dots button.cur.ok,.dots button.cur.bad{box-shadow:none;height:8px;margin-top:-1.5px}}

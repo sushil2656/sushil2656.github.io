@@ -294,7 +294,7 @@ sprechen: [
 ],
 
 aussprache: { id:'k5-aus', title:'m oder n?',
-  html:'<p><b>m</b> and <b>n</b> are both humming sounds, but your mouth does different things. For <b>m</b> your <b>lips are closed</b>: <b>M</b>ann, ko<b>mm</b>en. For <b>n</b> your lips are open and the <b>tip of your tongue</b> touches the top behind your teeth: <b>N</b>ame, ke<b>nn</b>en.</p><p>Be careful at the end of words, especially in the Dativ: mit de<b>m</b> Zug (lips close!) ↔ mit de<b>n</b> Kindern. ei<b>m</b> / ei<b>n</b> makes a real difference: Ich spreche mit eine<b>m</b> Kollegen.</p><div class="tip">Practise in pairs: dem / den, einem / einen, im / in, Mann / man. Put a finger on your lips: for m they must close.</div>',
+  html:'<p><b>m</b> and <b>n</b> are both humming sounds, but your mouth does different things. For <b>m</b> your <b>lips are closed</b>: <b>M</b>ann, ko<b>mm</b>en. For <b>n</b> your lips are open and the <b>tip of your tongue</b> touches the top behind your teeth: <b>N</b>ame, ke<b>nn</b>en.</p><p>Be careful at the end of words, especially in the Dativ: mit de<b>m</b> Zug (lips close!) ↔ mit de<b>n</b> Kindern. eine<b>m</b> / eine<b>n</b> makes a real difference: Ich spreche mit eine<b>m</b> Kollegen.</p><div class="tip">Practise in pairs: dem / den, einem / einen, im / in, Mann / man. Put a finger on your lips: for m they must close.</div>',
   groups:[ {label:'m', words:['mit','Mann','Montag','Termin','umsteigen','Mechaniker','kommen','Name']},
            {label:'n', words:['nein','neun','Bahn','Kunde','Ankunft','Kino','können','nehmen']} ],
   tongue:'Mein Nachbar Norbert nimmt montags um neun meistens nur noch Nudeln mit.',

@@ -3,7 +3,7 @@
 window.NOTIZ = {
   'k1-g1': { r: 'After mit, bei, von, zu, aus, nach, seit and after helfen, danken, gefallen, gehören, schmecken: Dativ.',
     t: ' | der | die | das | Plural\nNominativ | mein | mein*e* | mein | mein*e*\nDativ | mein*em* | mein*er* | mein*em* | mein*en* + *n*',
-    e: 'Ich koche mit meiner Freundin. = I cook with my girlfriend.\nDas Rezept ist von seinem Vater. = The recipe is from his father.\nWir essen bei unseren Nachbarn. = We eat at our neighbours’.', m: 'Same endings for dein, sein, ihr, unser, euer, Ihr. euer loses an e: eurem.' },
+    e: 'Ich koche mit meiner Freundin. = I cook with my girlfriend.\nDas Rezept ist von seinem Vater. = The recipe is from his father.\nWir essen bei unseren Nachbarn. = We eat at our neighbours’.', m: 'euer loses an e: eurem. The + n means: the noun gets an -n too, mit meinen Freunde*n*.' },
   'k1-g2': { r: 'The question has nicht or kein and you mean yes: say Doch.',
     t: 'Frage | + | –\nIsst du Fleisch? | *Ja*, ich esse Fleisch. | *Nein*, ich esse kein Fleisch.\nIsst du *kein* Fleisch? | *Doch*, ich esse Fleisch. | *Nein*, ich esse kein Fleisch.',
     e: 'Hast du nicht gekocht? – Doch! = Didn’t you cook? – Yes, I did!\nKomm doch mit! = Do come along!', m: 'In the middle of a sentence doch sounds friendly.' },
@@ -74,7 +74,7 @@ window.NOTIZ = {
     t: 'Wer? | Verb | Wem? Dativ | Was? Akkusativ\nIch | schenke | mein*em* Bruder | ein*en* Ball.\nLena | zeigt | ihr*er* Freundin | *die* Stadt.\nWir | geben | *dem* Kind | *das* Eis.',
     e: 'Ich helfe dir. = I help you. (helfen + Dativ)\nIch frage ihn, er antwortet mir. = I ask him, he answers me.', m: 'Two objects: geben, schenken, zeigen, bringen, kaufen, leihen, schicken, erklären, empfehlen. Only Dativ: helfen, danken, antworten, gehören, gefallen, schmecken, passen.' },
   'k8-g3': { r: 'The pronoun comes before the noun. Two pronouns: Akkusativ first.',
-    t: 'two nouns | Ich gebe | meinem Bruder | den Ball.\nperson = pronoun | Ich gebe | *ihm* | den Ball.\nthing = pronoun | Ich gebe | *ihn* | meinem Bruder.\ntwo pronouns | Ich gebe | *ihn* | *ihm*.\n\nWem? | mir | dir | ihm / ihr | uns | euch | ihnen / Ihnen\nWen? | mich | dich | ihn / sie / es | uns | euch | sie / Sie',
+    t: 'two nouns | Ich gebe | meinem Bruder | den Ball.\nperson = pronoun | Ich gebe | *ihm* | den Ball.\nthing = pronoun | Ich gebe | *ihn* | meinem Bruder.\ntwo pronouns | Ich gebe | *ihn* | *ihm*.\n\nWer? | ich | du | er / sie / es | wir | ihr | sie / Sie\nWem? | mir | dir | ihm / ihr | uns | euch | ihnen / Ihnen\nWen? | mich | dich | ihn / sie / es | uns | euch | sie / Sie',
     e: 'Gibst du es mir? = Will you give it to me?', m: 'Learn this one sentence by heart: Gibst du es mir?' },
   'k9-g1': { r: 'Polite requests: könnte + infinitive at the end.',
     t: 'ich | du | er / sie / es | wir | ihr | sie / Sie\nkönnte | könnte*st* | könnte | könnte*n* | könnte*t* | könnte*n*',
@@ -112,4 +112,31 @@ window.NOTIZ = {
   'k12-g3': { r: 'obwohl = although. The verb goes to the end.',
     t: 'Verb at the end | Verb right after it | Normal word order\n*weil* ich müde *bin* | *deshalb gehe* ich ins Bett | *denn* ich *bin* müde\n*obwohl* ich müde *bin* | *trotzdem arbeite* ich | *aber* ich *arbeite*\n*dass*, *ob*, *wenn*, *als*, *damit* | *dann komme* ich | *und*, *oder*',
     e: 'Ich gehe spazieren, obwohl es regnet. = I go for a walk although it is raining.\nObwohl es regnet, gehen wir spazieren. = Although it is raining, we go for a walk.', m: 'weil = normal reason. obwohl = surprise.' }
+};
+
+/* what you need from A1 for this rule: only where the rule does not work without it. r one line, t table (same writing as above) */
+window.NOTIZ_A1 = {
+  'k1-g1': { r: 'Who has it? Take the word from this table. Then add the ending from the table above.', t: 'Person | my, your … | Dativ\nich | mein | mit mein*em* Vater\ndu | dein | mit dein*em* Vater\ner, es | sein | mit sein*em* Vater\nsie (she) | ihr | mit ihr*em* Vater\nwir | unser | mit unser*em* Vater\nihr | euer | mit eur*em* Vater\nsie (they) | ihr | mit ihr*em* Vater\nSie (formal) | Ihr | mit Ihr*em* Vater' },
+  'k1-g2': { r: 'kein goes with a noun: kein Fleisch. nicht goes with everything else: nicht gut, ich koche nicht.' },
+  'k1-g4': { r: 'In a normal sentence the verb is in place 2: Das *ist* gesünder.' },
+  'k2-g1': { r: 'The present, so you know which verb it is:', t: 'Verb | ich, er / sie / es | English\nkönnen | kann | can\nmüssen | muss | must\ndürfen | darf | be allowed to\nwollen | will | want to\nsollen | soll | be supposed to' },
+  'k2-g2': { r: 'der Tisch: auf dem Tisch (Dativ), auf den Tisch (Akkusativ). die Wand: an der Wand, an die Wand. das Bett: auf dem Bett, auf das Bett. All articles are in note 3.' },
+  'k2-g3': { r: 'im = in dem and ins = in das are short forms. You always use them.' },
+  'k3-g3': { r: 'A verb in two parts comes together at the end: Sie *ruft* mich *an*. → dass sie mich *anruft*.' },
+  'k4-g1': { r: 'A verb in two parts comes together at the end: Ich *komme an*. → wenn ich *ankomme*.' },
+  'k4-g2': { r: 'Nominativ: who or what is it, who does it? Akkusativ: whom or what do you see, have, buy? Only der changes: den.' },
+  'k4-g3': { r: 'The articles in the Dativ. You need them after mit, bei, von, zu, aus, nach, seit.', t: 'der | die | das | Plural\n*dem* | *der* | *dem* | *den* + n' },
+  'k5-g1': { r: 'kein, mein, dein, sein, ihr, unser, euer work like ein: mein neuer Job, mein neues Handy.' },
+  'k5-g2': { r: 'With persons: ohne mich, ohne dich, ohne ihn, ohne sie. mit mir, mit dir, mit ihm, mit ihr.' },
+  'k6-g1': { r: 'The question words:', t: 'wo | where\nwohin | where to\nwann | when\nwie lange | how long\nwie viel | how much\nwarum | why\nwer | who' },
+  'k6-g2': { r: 'The articles for the way:', t: ' | der | die | das\nAkkusativ | *den* | *die* | *das*\nDativ | *dem* | *der* | *dem*\n\nzu dem = *zum* | zu der = *zur* | von dem = *vom*' },
+  'k7-g3': { r: 'With a pronoun you say: ich → mein, du → dein, er → sein, sie → ihr. Lenas Fahrrad = ihr Fahrrad.' },
+  'k7-g4': { r: 'You know from A1: um 8 Uhr (clock), am Montag (day), im Mai (month).' },
+  'k8-g2': { r: 'The articles in both cases:', t: ' | der | die | das | Plural\nDativ | *dem* | *der* | *dem* | *den* + n\nAkkusativ | *den* | die | das | die\n\nmein, dein, ein have the same endings: mein*em* Bruder, ein*en* Ball' },
+  'k9-g2': { r: 'war = was, hatte = had. You need them in almost every als-sentence: Als ich klein *war* …' },
+  'k9-g3': { r: 'When you speak, you use the Perfekt: haben or sein + ge…t / ge…en. When you write a story, you use this form.' },
+  'k11-g1': { r: 'ich möchte = I would like. Same idea, you know it from A1: Ich möchte einen Kaffee.' },
+  'k11-g2': { r: 'With persons after the preposition:', t: ' | ich | du | er / sie | wir\nAkkusativ | auf *mich* | auf *dich* | auf *ihn / sie* | auf *uns*\nDativ | mit *mir* | mit *dir* | mit *ihm / ihr* | mit *uns*' },
+  'k11-g3': { r: 'wer = who (Nominativ), wen = whom (Akkusativ), wem = whom (Dativ).' },
+  'k12-g1': { r: 'A verb in two parts takes zu in the middle: einkaufen → ein*zu*kaufen, anrufen → an*zu*rufen.' }
 };

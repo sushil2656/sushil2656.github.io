@@ -39,6 +39,7 @@ applyTheme();
 const CH_COL = Array(13).fill('var(--teal)');
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 const artFor = n => window.SCENE(KAP[n] ? n : 0), spot = k => window.SPOT(k);
+const SECEN = { woerter: 'Vocabulary', grammatik: 'Grammar', hoeren: 'Listening', lesen: 'Reading', schreiben: 'Writing', sprechen: 'Speaking', test: 'Chapter test', notizen: 'Notes', ueberblick: 'Overview' };
 const SECINFO = {
   woerter: ['Wortschatz', 'The important words first. Tap, listen, tick. Then the quiz.'],
   grammatik: ['Grammatik', 'Watch the short video, read the rule, then practise. One topic at a time.'],
@@ -55,9 +56,9 @@ const SHY = 'Vorstellungs-gespräch Klassen-treffen Geschäfts-leitung Hals-schm
 const shy = h => SHY.reduce((t, [re, i]) => t.replace(re, m => m.slice(0, i) + '\u00AD' + m.slice(i)), h);
 const LH = (o) => `<header class="lh"><div class="lhin"><a class="lback" href="${o.back}" aria-label="${esc(o.backL)}">${ic('back')}<span>${esc(o.backL)}</span></a><div class="lt"><h1>${shy(o.title)}</h1>${o.sub ? `<p>${o.sub}</p>` : ''}</div><span class="lspot">${spot(o.spot)}</span></div></header>`;
 const secHead = (k, K) => { if (!SECINFO[k]) return ''; const m = K && MINS(K), t = m ? (k === 'sprechen' ? m.sprechen + m.aussprache : m[k]) : 0;
-  return LH({ back: '#k' + K.n, backL: 'Kapitel ' + K.n, title: esc(SECINFO[k][0]), sub: `${esc(SECINFO[k][1])}${t ? ` About ${t} min.` : ''}`, spot: k }); };
+  return LH({ back: '#k' + K.n, backL: 'Kapitel ' + K.n, title: `${esc(SECINFO[k][0])}<small class="hen">${SECEN[k]}</small>`, sub: `${esc(SECINFO[k][1])}${t ? ` About ${t} min.` : ''}`, spot: k }); };
 /* one small step at a time: a lesson is a row of slides with one Next button */
-const slides = (key, list) => { A.sl = { key, list, i: 0 }; return `<nav class="stepper" aria-label="Steps">${list.map((s, i) => `<button data-act="slide" data-i="${i}" class="${s.x ? 'xt' : ''}">${esc(s.l)}</button>`).join('')}</nav><div class="stage">${list.map((s, i) => `<section class="slide" data-s="${i}" hidden>${s.h}</section>`).join('')}</div>`; };
+const slides = (key, list) => { A.sl = { key, list, i: 0 }; return `<nav class="stepper" aria-label="Steps">${list.map((s, i) => `<button data-act="slide" data-i="${i}" class="${s.x ? 'xt' : ''}">${s.en ? `<span lang="de">${esc(s.l)}<small lang="en">${esc(s.en)}</small></span>` : esc(s.l)}</button>`).join('')}</nav><div class="stage">${list.map((s, i) => `<section class="slide" data-s="${i}" hidden>${s.h}</section>`).join('')}</div>`; };
 async function markSteps() { setBar(); const S = A.sl; if (!S || !$('.stepper')) return; const p = await getDoc('prog-k' + CUR.n); $$('.stepper button').forEach((b, i) => { const d = S.list[i] && S.list[i].d; b.classList.toggle('done', !!(d && d(p))); }); }
 /* a table must never be cut off: first a little tighter, and if it is still too wide it can be swiped, with the first column fixed */
 function fitTables() {
@@ -71,6 +72,7 @@ function goSlide(i, quiet) {
   const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
   $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
   $$('.stepper button').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); const n = b.parentElement; n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+  const gr = S.list[i].g2; if (gr) { $$('.stepper button').forEach((b, k) => { b.hidden = S.list[k].g2 !== gr; }); $$('.grp2 button').forEach(b => { b.classList.toggle('on', +b.dataset.g === gr); b.setAttribute('aria-pressed', +b.dataset.g === gr); }); }
   fitTables();
   const sp = $('.stepper'); if (sp) sp.classList.toggle('fit', i === S.list.length - 1 || sp.scrollWidth <= sp.clientWidth + 2);
   try { sessionStorage.setItem('a2:sl:' + S.key, i); } catch (e) { }
@@ -275,12 +277,13 @@ async function warm(list) {
       const u = recUrl(k); let x = await c.match(u); if (!x) { x = await fetch(u); if (!x.ok) { if (x.status === 429) return; continue; } await c.put(u, x.clone()); }
       HOLD[k] = URL.createObjectURL(await x.blob()); } } catch (e) { }
 }
-let curAudio = null;
+/* one player for everything: once a tap has started it, an iPhone also lets it play the next word */
+const PLAYER = new Audio(); let playEnd = null;
 function playKey(k) {
   return new Promise(res => {
-    const a = curAudio = new Audio(HOLD[k] || recUrl(k)); let done = false; const fin = ok => { if (!done) { done = true; res(ok); } };
-    a.onended = () => fin(true); a.onerror = () => fin(false); a.onpause = () => { if (!a.ended && curAudio !== a) fin(false); }; setTimeout(() => fin(!a.paused || a.ended), 7000);
-    a.play().catch(() => fin(false));
+    if (playEnd) playEnd(false); const t = setTimeout(() => fin(!PLAYER.paused || PLAYER.ended), 7000);
+    const fin = playEnd = ok => { if (playEnd !== fin) return; playEnd = null; clearTimeout(t); PLAYER.onended = PLAYER.onerror = null; res(ok); };
+    PLAYER.onended = () => fin(true); PLAYER.onerror = () => fin(false); PLAYER.src = HOLD[k] || recUrl(k); PLAYER.play().catch(() => fin(false));
   });
 }
 async function playRec(de) { const run = TTS.run; for (const k of recKeys(de)) { if (run !== TTS.run) return false; if (!await playKey(k)) return false; } return run === TTS.run; }
@@ -295,7 +298,7 @@ async function sayWord(de) {
 const formRec = t => hasRec(t) ? t : (x => hasRec(x) ? x : '')(String(t || '').replace(/\s*\(.*?\)/g, '').trim().split(/\s+/).pop());
 const sayForm = t => { const x = formRec(t); return x ? sayWord(x) : stopSpeak(); };
 const sayW = (de, label = 'Listen') => `<button class="say${hasRec(de) ? ' real' : ''}" data-act="sayw" data-w="${esc(de)}" aria-label="${esc(label)}: ${esc(de)}" title="${hasRec(de) ? 'Real voice' : 'Computer voice'}"></button>`;
-function stopSpeak() { if (curAudio) { const a = curAudio; curAudio = null; a.pause(); } TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
+function stopSpeak() { if (playEnd) { const f = playEnd; PLAYER.pause(); f(false); } TTS.run++; TTS.busy = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.say.playing').forEach(b => b.classList.remove('playing')); }
 async function playLines(lines, btn, gap = 350) {
   stopSpeak(); const run = TTS.run; TTS.busy = true; btn && btn.classList.add('playing');
   const voiceOf = {}; let nv = 0;
@@ -307,6 +310,8 @@ async function playLines(lines, btn, gap = 350) {
   }
   if (run === TTS.run) { TTS.busy = false; btn && btn.classList.remove('playing'); }
 }
+/* \b does not know ä, ö, ü and ß; old phones without lookbehind keep the plain pattern */
+const chkRe = (p, f) => { const L = '[A-Za-zÄÖÜäöüß0-9]'; try { return new RegExp(p.replace(/\\b/g, `(?:(?<!${L})(?=${L})|(?<=${L})(?!${L}))`), f); } catch (e) { return new RegExp(p, f); } };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function listen() {
   return new Promise((res, rej) => {
@@ -629,8 +634,8 @@ const stepVal = (pr, k) => k === 'sprechen' ? (pr.parts.sprechen + pr.parts.auss
 const stepMin = (K, k) => { const m = MINS(K); return k === 'sprechen' ? m.sprechen + m.aussprache : m[k]; };
 function stepSub(K, k) {
   const r = a => req(a).length;
-  const d = { woerter: `${coreOf(K).length} important words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} tracks + Diktat`, lesen: `${r(K.lesen)} texts`,
-    schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + Aussprache', test: `${K.test.items.length} questions` }[k];
+  const d = { woerter: `${coreOf(K).length} important words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} tracks + dictation`, lesen: `${r(K.lesen)} texts`,
+    schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + pronunciation', test: `${K.test.items.length} questions` }[k];
   return `${d} · ${stepMin(K, k)} min`;
 }
 const nextStep = pr => STEPS.find(k => stepVal(pr, k) < 1);
@@ -655,8 +660,8 @@ async function showHome() {
   main().innerHTML = `
   <section class="hero"><div class="scene">${artFor(cur)}</div>
     <div class="panel"><div class="pin"><p class="hi">${greet}, ${esc(A.name)}!</p>
-      <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${cur} · ${pc} % done</p><div class="bar"><i style="width:${pc}%"></i></div>
-      <a class="btn sun big" href="${chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${pc ? 'Weiter' : 'Los geht’s'}${ns ? `<small>${LABEL[ns]} · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
+      <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${cur} · ${esc(K.en)}</p><p class="ps">${pc} % done</p><div class="bar"><i style="width:${pc}%"></i></div>
+      <a class="btn sun big" href="${chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${pc ? 'Weiter · go on' : 'Los geht’s · let’s go'}${ns ? `<small>${LABEL[ns]} (${SECEN[ns].toLowerCase()}) · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
   <section class="daily">
     <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>Today</b><small>goal ${goal} min</small></span></a>
     <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>Words</b><small>${due ? `${due} to review` : 'all reviewed'}</small></span></a>
@@ -681,7 +686,7 @@ function drawMap() {
   el.style.height = H + 'px'; el.className = wide ? 'wide' : '';
   el.innerHTML = `<svg class="way" width="${w}" height="${H}" aria-hidden="true"><path class="w0" d="${path(12)}"/><path class="w1" d="${path(12)}"/>${reach > 1 ? `<path class="w2" d="${path(reach)}"/>` : ''}</svg>${deco}` + TOC.map(([n, t, en], i) => {
     const K = KAP[n], pr = M.prs[n], pc = K ? Math.round(pr.pct * 100) : 0, st = !K ? 'soon' : pc >= 100 ? 'done' : n === M.cur ? 'cur' : '', [x, y] = pts[i];
-    const lab = `<span class="sl"><small>Kapitel ${n}</small><b lang="de">${esc(t)}</b><em>${!K ? 'coming next' : pc >= 100 ? 'finished' : pc ? pc + ' %' : fmtH(MINS(K).total)}</em></span>`;
+    const lab = `<span class="sl"><small>Kapitel ${n}</small><b lang="de">${esc(t)}</b><i class="men">${esc(en)}</i><em>${!K ? 'coming next' : pc >= 100 ? 'finished' : pc ? pc + ' %' : fmtH(MINS(K).total)}</em></span>`;
     return `<${K ? `a href="#k${n}"` : 'div'} class="stop ${st}${!wide && i % 2 ? ' flip' : ''}" data-n="${n}" data-c="${n}" style="top:${y}px;${wide ? `left:${x}px` : i % 2 ? `right:${w - x}px` : `left:${x}px`}"><span class="med" style="--p:${pc}"><span class="mi">${K ? `<img src="icons/map/${n}.webp" width="256" height="256" alt="" decoding="async">` : `<b>${n}</b>`}</span>${pc >= 100 ? `<i class="mk">${ic('tick')}</i>` : ''}</span>${lab}</${K ? 'a' : 'div'}>`; }).join('');
   placePins();
 }
@@ -749,7 +754,7 @@ let CUR = { n: 0, sec: '' };
 async function chapterHome(K) {
   const pr = await chProg(K.n), pc = Math.round(pr.pct * 100), cur = nextStep(pr);
   const left = STEPS.reduce((a, k) => a + stepMin(K, k) * (1 - Math.min(1, stepVal(pr, k))), 0);
-  const tile = (k, l, sub, o = {}) => `<a class="st${o.done ? ' done' : ''}${o.cur ? ' cur' : ''}${o.mini ? ' mini' : ''}" href="${chapterLink(K.n, k)}">${spot(k)}<span class="stt"><b>${l}</b><small>${sub}</small>${o.v > 0 && !o.done ? `<span class="bar"><i style="width:${Math.round(o.v * 100)}%"></i></span>` : ''}</span>${o.done ? `<i class="mk">${ic('tick')}</i>` : o.cur ? `<span class="go">${o.v ? 'Weiter' : 'Start'} ${ic('arrow')}</span>` : ''}</a>`;
+  const tile = (k, l, sub, o = {}) => `<a class="st${o.done ? ' done' : ''}${o.cur ? ' cur' : ''}${o.mini ? ' mini' : ''}" href="${chapterLink(K.n, k)}">${spot(k)}<span class="stt"><b>${l}</b>${SECEN[k] && !o.mini ? `<em class="sen">${SECEN[k]}</em>` : ''}<small>${sub}</small>${o.v > 0 && !o.done ? `<span class="bar"><i style="width:${Math.round(o.v * 100)}%"></i></span>` : ''}</span>${o.done ? `<i class="mk">${ic('tick')}</i>` : o.cur ? `<span class="go">${o.v ? 'Go on' : 'Start'} ${ic('arrow')}</span>` : ''}</a>`;
   return `<section class="hero ch"><div class="scene">${artFor(K.n)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
     <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${K.n} · ${esc(K.en)}</p><div class="bar"><i style="width:${pc}%"></i></div><p class="ps" id="pct">${pc} % · ${pc >= 100 ? 'finished' : 'about ' + fmtH(left) + ' left'}</p></div></div></section>
   <section class="tiles">${STEPS.map(k => { const v = stepVal(pr, k); return tile(k, LABEL[k], stepSub(K, k), { v, done: v >= 1, cur: k === cur }); }).join('')}</section>
@@ -836,37 +841,39 @@ const VIEWS = {
   },
 
   async woerter(K, el) {
-    const { s } = await cardPool(K.n), p = await getDoc('prog-k' + K.n), core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v)), parts = wordParts(K);
+    const { s } = await cardPool(K.n), p = await getDoc('prog-k' + K.n), core = coreOf(K), extra = K.vocab.filter(v => !isCore(K, v)), parts = wordParts(core);
     const known = core.filter(v => s.c[v.id]).length, hrd = core.filter(v => heard(v, p, s)).length, all = p => core.every(v => heard(v, p, s));
-    const L = parts.map((g, i) => ({ l: g.l, q: 1, d: p => g.w.every(v => heard(v, p, s)), h: `<div class="card wles"><div class="wlh"><h2 lang="de">${esc(g.t)}</h2><b class="wn">${g.w.filter(v => heard(v, p, s)).length}/${g.w.length}</b></div>
+    const les = (g, x) => ({ l: g.l, en: topicEn(g.l), g2: x ? 2 : 1, ...(x ? { x: 1 } : { q: 1 }), d: p => g.w.every(v => heard(v, p, s)), h: `<div class="card wles"><div class="wlh"><h2 lang="de">${esc(g.t)}<small lang="en">${esc(topicEn(g.t))}</small></h2><b class="wn">${g.w.filter(v => heard(v, p, s)).length}/${g.w.length}</b></div>
       <p class="sit">Tap a word, listen and say it out loud. Then it gets its tick.</p><div class="wrows">${g.w.map(v => wRow(v, p, s)).join('')}</div>
-      <div class="row wtools"><button class="btn sm" data-act="hearall">${ic('play')} Play all</button><button class="btn sm ghost" data-act="wcover" aria-pressed="false">Hide the English</button></div></div>` }));
-    L.push({ l: 'Quiz', q: 1, d: p => (p.wq || 0) > 0 && all(p), h: `<div class="card learn"><h2>Now test yourself</h2><p class="sit">Random words from this chapter: hear them, understand them, write them. Every right word is learned, and the points count in the ranking.</p>
+      <div class="row wtools"><button class="btn sm" data-act="hearall">${ic('play')} Play all</button><button class="btn sm ghost" data-act="wcover" aria-pressed="false">Hide the English</button></div></div>` });
+    const L = parts.map(g => les(g));
+    L.push({ l: 'Quiz', g2: 1, q: 1, d: p => (p.wq || 0) > 0 && all(p), h: `<div class="card learn"><h2>Now test yourself</h2><p class="sit">Random words from this chapter: hear them, understand them, write them. Every right word is learned, and the points count in the ranking.</p>
       <div class="big3"><b>${known}<i>/${core.length}</i></b><span>words learned</span></div><div class="bar"><i style="width:${Math.round(known / core.length * 100)}%"></i></div>
       ${hrd < 5 ? '<p class="note">Listen to at least 5 words first. Then the quiz opens.</p>' : ''}<div class="two2"><button class="btn sun big" data-act="wquiz" data-n="5" ${hrd < 5 ? 'disabled' : ''}>5 words<small>2 minutes</small></button><button class="btn big" data-act="wquiz" data-n="10" ${hrd < 5 ? 'disabled' : ''}>10 words<small>4 minutes</small></button></div>
       <p class="note legend"><i class="wtk h">${ic('tick')}</i> heard <i class="wtk k">${ic('tick')}</i> learned, right in the quiz</p></div>${await wordRank()}` });
     const tg = (act, sp, b, sm) => `<button class="gt3" data-act="${act}">${spot(sp)}<b>${b}</b><small>${sm}</small></button>`;
-    L.push({ l: 'Games', x: 1, h: optHead() + `<div class="games g2">${tg('artikel', 'grammatik', 'der, die, das', 'choose the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>` });
-    if (extra.length) L.push({ l: 'Extra words', x: 1, h: optHead() + `<div class="card wles"><h2>${extra.length} extra words</h2><p class="sit">For the exam and for daily life. Words you listen to also come up in the quiz.</p><div class="wrows">${extra.map(v => wRow(v, p, s)).join('')}</div></div>` });
-    el.innerHTML = secHead('woerter', K) + slides('k' + K.n + '-woerter', L); warm(core.map(v => v.de));
+    L.push({ l: 'Games', g2: 1, x: 1, h: optHead() + `<div class="games g2">${tg('artikel', 'grammatik', 'der, die, das', 'choose the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>` });
+    L.push(...wordParts(extra).map(g => les(g, 1)));
+    const gb = (g, b, n, t) => `<button data-act="wgrp" data-g="${g}"><b>${b}</b><small>${n} · ${t}</small></button>`;
+    el.innerHTML = secHead('woerter', K) + `<div class="grp2">${gb(1, 'Important words', core.length, 'learn these')}${gb(2, 'Extra words', extra.length, 'if you have time')}</div>` + slides('k' + K.n + '-words', L); warm(core.map(v => v.de));
   },
 
   async grammatik(K, el, sub) {
     const i = sub ? +sub - 1 : -1, g = K.grammar[i];
     if (!g) {
       const p = await getDoc('prog-k' + K.n), dn = g => exDone(g.id)(p), first = K.grammar.findIndex(g => !dn(g)), go = first < 0 ? 0 : first;
-      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b>${EN[g.title] ? `<em class="ten">${esc(EN[g.title])}</em>` : ''}<small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
       return { href: `#k${K.n}-grammatik/${go + 1}`, label: first < 0 ? 'Look at topic 1 again' : `Start topic ${go + 1}`, sub: K.grammar[go].title };
     }
     const a1 = g.a1 ? `<details class="fold"><summary>Forgot the A1 part? ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : '';
     const tmp = document.createElement('div'); tmp.innerHTML = g.html; const tabs = $$('table', tmp).map(t => t.outerHTML).join('');
     const L = [];
     if (g.vid) L.push({ l: 'Video', d: p => (p.vw || {})[g.id], h: `<div class="card">${await watchHTML(K, g)}</div>` });
-    L.push({ l: 'Rule', d: p => (p.ex || {})[g.id] !== undefined, h: `<div class="card rule">${g.easy ? `<p class="kick">Simply put</p><p class="simple">${g.easy}</p>` : ''}${tabs ? `<div class="gram gt">${tabs}</div>` : ''}<details class="fold"${tabs || g.easy ? '' : ' open'}><summary>The full rule with examples</summary><div class="gram">${g.html}</div></details>${a1}</div>
+    L.push({ l: 'Rule', d: p => (p.ex || {})[g.id] !== undefined, h: `<div class="card rule">${g.easy ? `<p class="kick">Simply put</p><p class="simple">${g.easy}</p>` : ''}${tabs ? `<div class="gram gt">${tabs}</div>` : ''}${a1Box(g.id)}<details class="fold"${tabs || g.easy ? '' : ' open'}><summary>The full rule with examples</summary><div class="gram">${g.html}</div></details>${a1}</div>
       ${g.vids ? `<details class="fold card"><summary>${g.vid ? 'More videos' : 'Videos'} on this topic</summary><div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>Find more</b><small>YouTube search</small></span></a></div></details>` : ''}` });
     L.push({ l: 'Practise', q: 1, d: exDone(g.id), h: exHTML({ id: g.id, title: '', instr: g.instr, items: g.items }) });
     if (g.more && g.more.length) L.push({ l: 'More practice', x: 1, d: exDone(g.id + '-x'), h: optHead() + exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more }) });
-    el.innerHTML = LH({ back: `#k${K.n}-grammatik`, backL: `Grammatik ${i + 1} of ${K.grammar.length}`, title: esc(g.title), spot: 'grammatik' }) + slides(g.id, L);
+    el.innerHTML = LH({ back: `#k${K.n}-grammatik`, backL: `Grammatik ${i + 1} of ${K.grammar.length}`, title: esc(g.title), sub: esc(EN[g.title] || ''), spot: 'grammatik' }) + slides(g.id, L);
     return i < K.grammar.length - 1 ? { href: `#k${K.n}-grammatik/${i + 2}`, label: 'Next topic', sub: K.grammar[i + 1].title } : { href: chapterLink(K.n, 'hoeren'), label: 'Next: Hören' };
   },
 
@@ -899,6 +906,7 @@ const VIEWS = {
     const done = list.filter(x => p.bd[x.id]).length;
     const sm = $('#buchsum'); if (sm) sm.textContent = list.length ? `${done} of ${list.length} tracks · +15 XP each` : 'Add the tracks from your book';
     box.innerHTML = `<div class="buch"><p>Every audio track for Kapitel ${K.n} in the old Netzwerk A2, with the exercise it belongs to. Play it, do the exercise in your book, then tick it.</p>
+      <p class="note"><b>KB</b> = Kursbuch, the course book. <b>AB</b> = Arbeitsbuch, the workbook. <b>Aufgabe</b> and <b>Übung</b> = exercise.</p>
       <p class="note">Where is the audio? On the CDs in your books. Klett also gives book owners all tracks as free MP3s: <a href="https://www.klett-sprachen.de/netzwerk/r-1/187#reiter=mediathek&niveau=A2" target="_blank" rel="noopener">Klett downloads</a> → "Audios zum Kursbuch" / "Audios zum Arbeitsbuch", with the code on page 2 of your book.</p>
       ${list.length ? ['KB', 'AB'].filter(bk => list.some(x => x.b === bk)).map(bk => `<p class="bgrp">${bk === 'KB' ? 'Kursbuch' : 'Arbeitsbuch'} · ${list.filter(x => x.b === bk && p.bd[x.id]).length} of ${list.filter(x => x.b === bk).length}</p><ul class="blist">${list.filter(x => x.b === bk).map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk">${esc(x.b)}</span><span class="bt"><b>${trk(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`).join('') + (K.buch ? `<p class="note">${/^\d/.test(K.buch[0].t) ? "Track numbers come from Klett's official transcript list for Netzwerk A2. If your CD counts differently, add your own below." : 'These are the exercises with audio in your book. The track number is printed next to each one, with a small CD symbol.'}</p>` : '')
         : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
@@ -930,7 +938,7 @@ const VIEWS = {
       <div class="card"><h2>Get every mistake explained</h2><p class="sit">The ticks only show that you covered the task, and the hints find typical mistakes, not all of them. Copy your text with the task and paste it into Claude or ChatGPT.</p><button class="btn" data-act="wcopy" data-id="${esc(x.id)}">Copy for correction</button></div>` }]; }));
     $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; const x = K.schreiben.find(x => x.id === ta.dataset.w); $(`[data-wc="${ta.dataset.w}"]`, el).textContent = `${n} / ${x ? x.min : ''} words`;
         const ul = $(`[data-chk="${ta.dataset.w}"]`, el);
-        if (x && x.chk && ul) x.chk.forEach((c, i) => { const f = c[1].includes('g') ? c[1] : c[1] + 'g'; const hits = (ta.value.match(new RegExp(c[0], f)) || []).length; ul.children[i].classList.toggle('ok', hits >= c[2]); });
+        if (x && x.chk && ul) x.chk.forEach((c, i) => { const f = c[1].includes('g') ? c[1] : c[1] + 'g'; const hits = (ta.value.match(chkRe(c[0], f)) || []).length; ul.children[i].classList.toggle('ok', hits >= c[2]); });
         const hs = findHints(ta.value.replace(/\S*$/, m => document.activeElement === ta ? '' : m)), hb = $(`[data-hint="${ta.dataset.w}"]`, el); hb.innerHTML = hs.map(([m, msg]) => `<p>${ic('bulb')}<span><q>${esc(m.length > 60 ? m.slice(0, 58) + '…' : m)}</q>${esc(msg)}</span></p>`).join(''); }; upd(); ta.addEventListener('blur', upd);
       ta.addEventListener('input', () => { upd(); w.t[ta.dataset.w] = ta.value; save('write-k' + K.n, 1500); }); });
   },
@@ -956,7 +964,7 @@ const VIEWS = {
     const X = K.aussprache, at = L.filter(s => !s.x).length;
     L.splice(at, 0, { l: 'Aussprache', a: 1, q: 1, d: exDone(X.id), h: `<div class="card"><p class="kick">Aussprache</p><h2>${T(X.title)}</h2><div class="gram">${X.html}</div>
       <div class="agrid">${X.groups.map(g => `<div class="role"><h3>${esc(g.label)}</h3>${g.words.map(w => `<div class="aw">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}<button class="btn sm ghost" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>`).join('')}</div>
-      ${X.tongue ? `<h3 style="margin-top:20px">Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}</div>
+      ${X.tongue ? `<h3 style="margin-top:20px">Zungenbrecher<span class="tr">Tongue twister</span></h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}</div>
       ${exHTML({ id: X.id, title: 'Übung', instr: X.instr, items: X.items })}` });
     el.innerHTML = secHead('sprechen', K) + slides('k' + K.n + '-sprechen', L);
   },
@@ -985,27 +993,29 @@ const red = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 function noteTable(t) {
   const cs = { Nominativ: 'Nom.', Akkusativ: 'Akk.', Dativ: 'Dat.', Genitiv: 'Gen.' };
   return t.split('\n\n').map(b => { let rows = b.split('\n').map(x => x.split('|').map(c => c.trim())); if (rows[0][0] === 'ich' && rows.length === 2) rows = rows[0].map((p, i) => [p, rows[1][i]]);
-    if (!rows[0][0]) rows.forEach(x => { x[0] = cs[x[0]] || x[0]; }); const head = rows[0][0] !== 'ich' && (/^(der|die|das|Plural)$/.test(rows[0][1] || '') || !rows[0][0] || /^(Hauptsatz|Frage|direkt|Wer\?|Wo\?|\+ Akk|Nominativ|Verb at|Perfekt)/.test(rows[0][0]));
+    if (!rows[0][0]) rows.forEach(x => { x[0] = cs[x[0]] || x[0]; }); const head = rows[0][0] !== 'ich' && (/^(der|die|das|Plural)$/.test(rows[0][1] || '') || !rows[0][0] || /^(Hauptsatz|Frage|direkt|Wer\?|Wo\?|\+ Akk|Nominativ|Verb\b|Person$|der$|Perfekt)/.test(rows[0][0]));
     return `<div class="ntw"><table class="nt${rows[0].length === 2 && rows[0][0] === 'ich' ? ' ps' : ''}" lang="de">${rows.map((r, i) => `<tr>${r.map((c, k) => i === 0 && head ? `<th>${red(c)}</th>` : `<td${k === 0 && !/[.?,]$|\*/.test(c) && (r.length > 2 || r[0].length < 14) ? ' class="k"' : ''}>${red(c)}</td>`).join('')}</tr>`).join('')}</table></div>`; }).join('');
 }
+/* the short A1 reminder: on the notes sheet and on the rule page, always open */
+const a1Box = id => { const a = (window.NOTIZ_A1 || {})[id]; return a ? `<div class="a1k"><p><b>From A1:</b> ${red(a.r)}</p>${a.t ? noteTable(a.t) : ''}</div>` : ''; };
 function sheetHTML(K) {
   const nouns = v => /^(der|die|das)\s/.test(v.de), W = { n: [], v: [], x: [] }; coreOf(K).forEach(v => W[nouns(v) ? 'n' : v.f ? 'v' : 'x'].push(v)); const ord = v => ['der', 'die', 'das'].indexOf(v.de.split(' ')[0]); W.n.sort((a, b) => ord(a) - ord(b));
   const pl = v => shy(esc(v.pl || '')), tab = (h, rows) => `<div class="ntw"><table class="nt nw c${h.length}"><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
   return `<article class="sheet" id="sheet">
-    <header class="shead"><div><p class="kick">Kapitel ${K.n}</p><h2>${esc(K.title)}</h2></div><button class="btn sm noprint" data-act="print">${ic('note')} Print</button></header>
-    <section><h3><span class="sn">1</span> Wortschatz</h3>
-      ${W.n.length ? `<h4>Nomen</h4>${tab(['Nomen', 'Plural', 'English'], W.n.map(v => `<tr><td><b>${shy(deHTML(v.de))}</b></td><td>${pl(v)}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
-      ${W.v.length ? `<h4>Verben</h4>${tab(['Verb', 'er / sie · Perfekt', 'English'], W.v.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.f)}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
-      ${W.x.length ? `<h4>Andere Wörter</h4>${tab(['Deutsch', 'English'], W.x.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.en)}</td></tr>`))}` : ''}
+    <header class="shead"><div><p class="kick">Kapitel ${K.n}</p><h2>${esc(K.title)}<small>${esc(K.en)}</small></h2></div><button class="btn sm noprint" data-act="print">${ic('note')} Print</button></header>
+    <section><h3><span class="sn">1</span> Wortschatz <small>words</small></h3>
+      ${W.n.length ? `<h4>Nomen <small>nouns</small></h4>${tab(['Nomen', 'Plural', 'English'], W.n.map(v => `<tr><td><b>${shy(deHTML(v.de))}</b></td><td>${v.pl ? `<i class="lab">Plural: </i>${pl(v)}` : ''}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
+      ${W.v.length ? `<h4>Verben <small>verbs</small></h4>${tab(['Verb', 'Past (Perfekt)', 'English'], W.v.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${wForms(v).map(([l, t]) => l === 'Present' ? `<span class="pr"><i class="lab">Present: </i>${esc(t)}</span>` : `<span class="pa"><i class="lab">${l}: </i>${esc(t)}</span>`).reverse().join('')}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
+      ${W.x.length ? `<h4>Andere Wörter <small>other words</small></h4>${tab(['Deutsch', 'English'], W.x.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.en)}</td></tr>`))}` : ''}
     </section>
-    <section><h3><span class="sn">2</span> Grammatik</h3>
-      ${K.grammar.map((g, i) => { const n = (window.NOTIZ || {})[g.id]; if (!n) return ''; return `<div class="gn"><h4>${i + 1}. ${esc(g.title)}</h4><p class="nr">${esc(n.r)}</p>${noteTable(n.t)}<ul class="ne">${n.e.split('\n').map(x => { const at = x.lastIndexOf(' = '); return `<li><b lang="de">${esc(x.slice(0, at))}</b> <span>${esc(x.slice(at + 3))}</span></li>`; }).join('')}</ul><p class="nm"><b>Merke:</b> ${esc(n.m)}</p></div>`; }).join('')}
+    <section><h3><span class="sn">2</span> Grammatik <small>grammar</small></h3>
+      ${K.grammar.map((g, i) => { const n = (window.NOTIZ || {})[g.id]; if (!n) return ''; return `<div class="gn"><h4>${i + 1}. ${esc(g.title)}${EN[g.title] ? `<small>${esc(EN[g.title])}</small>` : ''}</h4><p class="nr">${esc(n.r)}</p>${noteTable(n.t)}${a1Box(g.id)}<ul class="ne">${n.e.split('\n').map(x => { const at = x.lastIndexOf(' = '); return `<li><b lang="de">${esc(x.slice(0, at))}</b> <span>${esc(x.slice(at + 3))}</span></li>`; }).join('')}</ul><p class="nm"><b>Merke:</b> ${red(n.m)}</p></div>`; }).join('')}
     </section>
   </article>`;
 }
 function vItem(v, st, own, cls = '') {
   const lvl = !st ? 'new' : st.i >= 21 ? 'known' : st.i >= 7 ? 'good' : 'learning';
-  const more = [v.pl ? `Plural: ${esc(v.pl)}` : '', v.f ? esc(v.f) : '', v.ex ? `<i>${T(v.ex)}</i>` : ''].filter(Boolean).join('<br>');
+  const more = [esc(formText(v)), v.ex ? `<i>${T(v.ex)}</i>` : ''].filter(Boolean).join('<br>');
   return `<div class="vi ${cls}" data-k="${esc(v.de + ' ' + v.en)}" data-act="vopen">${sayW(v.de)}<div class="w">${deHTML(v.de)}</div><span class="e">${esc(v.en)}</span><span class="st ${lvl}" title="${lvl}"></span>${more ? `<div class="x">${more}</div>` : ''}</div>`;
 }
 
@@ -1081,24 +1091,33 @@ function askTyped(F, o) {
 }
 
 /* ---- the important words as small lessons ---- */
+const GEN = { 'Küche und Kochen': 'Kitchen and cooking', 'Geschmack': 'Taste', 'Essgewohnheiten': 'Eating habits', 'Im Restaurant': 'At the restaurant', 'Gefühle': 'Feelings', 'Mehr Wörter': 'More words', 'Schule': 'School', 'Fächer': 'School subjects', 'Im Zimmer': 'In the room', 'Positionsverben': 'Verbs of position', 'Neu in der Stadt': 'New in town', 'Medien und Geräte': 'Media and devices', 'Mit Medien': 'Using media', 'Film und Kino': 'Film and cinema', 'Meinung und Vergleich': 'Opinions and comparing', 'Feste und Ereignisse': 'Celebrations and events', 'Einladen und Danken': 'Inviting and thanking', 'Reaktionen': 'Reactions', 'Berufe': 'Jobs', 'Arbeit': 'Work', 'Mit der Bahn': 'By train', 'Am Telefon': 'On the phone', 'Bus und Bahn': 'Bus and train', 'Mit dem Auto': 'By car', 'Der Weg': 'Finding the way', 'Rad und Reise': 'Cycling and travel', 'Lernen': 'Learning', 'Prüfung': 'Exams', 'Rat und Hilfe': 'Advice and help', 'Arbeitsalltag': 'Everyday work', 'Präsentation': 'Giving a talk', 'Jung und Alt': 'Young and old', 'Sport': 'Sport', 'Fans und Spiele': 'Fans and matches', 'Sich verabreden': 'Arranging to meet', 'Ausflug': 'A day trip', 'Haus und Wohnung': 'House and flat', 'Umzug': 'Moving house', 'Nachbarn und Konflikte': 'Neighbours and conflicts', 'Tiere': 'Animals', 'Erzählen': 'Telling a story', 'Musik': 'Music', 'Konzertkarten': 'Concert tickets', 'Bühne und Film': 'Stage and film', 'Zeitung': 'Newspaper', 'Kunst und Bilder': 'Art and pictures', 'Wer und was': 'Who and what', 'Zeit': 'Time', 'Lebensphasen': 'Stages of life', 'Wünsche': 'Wishes', 'Verben mit Präposition': 'Verbs with a preposition', 'Zusammen planen': 'Planning together', 'Sprichwörter': 'Proverbs', 'Feste und Bräuche': 'Celebrations and customs', 'Benehmen': 'Manners', 'du oder Sie': 'du or Sie (informal or formal)', 'Kulturen und Klischees': 'Cultures and clichés', 'Ziele und Verbinden': 'Goals and linking words' };
+const topicEn = t => t.split(' · ').map(x => { const m = /^(.*?)( \d+)?$/.exec(x); return (GEN[m[1]] || '') + (m[2] || ''); }).join(' · ');
 /* themes of 4 to 8 words: long themes are cut, very short ones join the one before */
-function wordParts(K) {
-  const by = [], out = []; coreOf(K).forEach(v => { let g = by.find(x => x.g === v.g); if (!g) by.push(g = { g: v.g, w: [] }); g.w.push(v); });
+function wordParts(list) {
+  const by = [], out = []; list.forEach(v => { let g = by.find(x => x.g === v.g); if (!g) by.push(g = { g: v.g, w: [] }); g.w.push(v); });
   by.forEach(g => { const a = out[out.length - 1]; if (a && g.w.length < 4) { a.w.push(...g.w); a.t += ' · ' + g.g; } else out.push({ t: g.g, l: g.g, w: [...g.w] }); });
   return out.flatMap(g => { const n = Math.ceil(g.w.length / 8), z = Math.ceil(g.w.length / n); return Array.from({ length: n }, (_, i) => ({ t: g.t + (n > 1 ? ` ${i + 1}` : ''), l: g.l + (n > 1 ? ` ${i + 1}` : ''), w: g.w.slice(i * z, i * z + z) })); });
 }
 const heard = (v, p, s) => !!((p.vh || {})[v.id] || s.c[v.id]);
+/* the forms of a word with a clear name: plural, he / she form when it is irregular, past */
+function wForms(v) {
+  const o = v.pl ? [['Plural', v.pl]] : [], f = v.f || ''; if (/^fem\.: /.test(f)) { const [a, b] = f.slice(6).split(', '); o.push(['Woman', a]); if (b) o.push(['Women', b]); return o; }
+  for (const x of f ? f.split(', ') : []) o.push([/^(er|es|sie) /.test(x) ? 'Present' : 'Past', x]); return o;
+}
+const formText = v => wForms(v).map(([l, t]) => `${l}: ${t}`).join(' · ');
 function wRow(v, p, s) {
-  const fm = t => { const x = formRec(t); return x ? `<button class="wf" data-act="sayw" data-w="${esc(x)}" aria-label="Listen: ${esc(t)}">${esc(t)}</button>` : `<span class="wf">${esc(t)}</span>`; };
+  const fm = t => { const x = formRec(t); return x ? `<button class="wf" data-act="sayw" data-w="${esc(x)}" aria-label="Listen: ${esc(t)}">${shy(esc(t))}</button>` : `<span class="wf">${esc(t)}</span>`; }, F = wForms(v);
   return `<div class="wr${s.c[v.id] ? ' known' : heard(v, p, s) ? ' heard' : ''}" data-act="hear" data-id="${esc(v.id)}"><button class="say real" aria-label="Listen: ${esc(v.de)}"></button>
-    <div class="wt"><b lang="de">${shy(deHTML(v.de))}</b><span class="e">${esc(v.en)}</span>${v.pl || v.f ? `<span class="wfs" lang="de">${v.pl ? fm(v.pl) : ''}${v.f ? fm(v.f) : ''}</span>` : ''}${v.ex ? `<p class="wex" lang="de">${esc(v.ex)}</p>` : ''}</div><i class="wtk">${ic('tick')}</i></div>`;
+    <div class="wt"><b lang="de">${shy(deHTML(v.de))}</b><span class="e">${esc(v.en)}</span>${F.length ? `<div class="wfs">${F.map(([l, t]) => `<div><small>${l}</small><span lang="de">${fm(t)}</span></div>`).join('')}</div>` : ''}${v.ex ? `<p class="wex" lang="de">${esc(v.ex)}</p>` : ''}</div><i class="wtk">${ic('tick')}</i></div>`;
 }
 /* one tap: play the word, tick it, count it */
 async function hearRow(row) {
   const K = KAP[CUR.n], v = K && K.vocab.find(x => x.id === row.dataset.id); if (!v) return false;
-  $$('.wr.now').forEach(x => x.classList.remove('now')); row.classList.add('now'); const said = sayWord(v.de);
+  $$('.wr.now').forEach(x => x.classList.remove('now')); row.classList.add('now'); const said = sayWord(v.de); /* the tick never waits for the sound */
+  if (!/heard|known/.test(row.className)) row.classList.add('heard');
   const p = await getDoc('prog-k' + K.n), { s } = await cardPool(K.n); p.vh = p.vh || {};
-  if (!heard(v, p, s)) { p.vh[v.id] = 1; save('prog-k' + K.n, 2500); row.classList.add('heard'); addXP(1, 'c');
+  if (!heard(v, p, s)) { p.vh[v.id] = 1; save('prog-k' + K.n, 2500); addXP(1, 'c');
     const box = row.closest('.wles'), rows = $$('.wr', box), n = rows.filter(x => /heard|known/.test(x.className)).length, c = $('.wn', box); if (c) c.textContent = `${n}/${rows.length}`;
     if (n === rows.length) { confetti(25); refreshTabs(); } }
   const ok = await said; row.classList.remove('now'); return ok;
@@ -1231,7 +1250,7 @@ async function startReview() {
     if (!q.length) { if (okc === total) confetti(60); F.step(doneCard('Fertig!', `${okc} of ${total} right on the first try.`, total), '<button class="btn full" data-act="fclose">Done</button>'); updateDueBadge(); return; }
     const item = q.shift(), v = item.c;
     if (mode === 'erkennen') {
-      F.step(`<div class="prog">Do you know it? · Kapitel ${item.n}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${sayW(v.de)}<div id="back" hidden>${v.f ? `<div class="note">${esc(v.f)}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}</div></div>`, '<button class="btn full" id="show">Show answer</button>');
+      F.step(`<div class="prog">Do you know it? · Kapitel ${item.n}</div><div class="face"><div class="de">${deHTML(v.de)}</div>${sayW(v.de)}<div id="back" hidden>${formText(v) ? `<div class="note">${esc(formText(v))}</div>` : ''}<div class="en">${esc(v.en)}</div>${v.ex ? `<div class="ex">${esc(v.ex)}</div>` : ''}</div></div>`, '<button class="btn full" id="show">Show answer</button>');
       sayWord(v.de);
       $('#show').onclick = () => { $('#back').hidden = false; $('.ffoot', FC.el).innerHTML = `<div class="rate"><button class="btn ghost" data-q="0">Forgot<small>again now</small></button><button class="btn ghost" data-q="1">Hard<small>soon</small></button><button class="btn" data-q="2">Good<small>later</small></button><button class="btn ghost" data-q="3">Easy<small>much later</small></button></div>`; $$('[data-q]', FC.el).forEach(b => b.onclick = () => rate(item, +b.dataset.q)); $('[data-q="2"]', FC.el).focus(); }; $('#show').focus();
     } else askTyped(F, { v, top: `Kapitel ${item.n}${/^(der|die|das)\s/.test(v.de) ? ' · with the article' : ''}`, ask: esc(v.en), sub: esc(clozeOf(v)), answer: deHTML(v.de), speak: v.de, easy: true, more: v.ex ? `<i>${esc(v.ex)}</i>` : '', grade: x => gradeWord(x, v), done: r => rate(item, r === 1 ? 1 : r) });
@@ -1278,7 +1297,7 @@ function helpSearch(q) {
   const box = $('#hres'); const f = fold2(q); if (f.length < 2) { box.innerHTML = ''; return; }
   const hits = allVocab().map(v => { const de = fold2(v.de), en = fold(v.en); const sc = de === f ? 0 : de.startsWith(f) ? 1 : en.split(/[,;()\/ ]+/).includes(f) ? 1 : de.includes(f) ? 2 : en.includes(f) ? 3 : 9; return [sc, v]; })
     .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
-  box.innerHTML = hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de)}<div><div class="w">${deHTML(v.de)}${v.pl ? ` <span class="note">(${esc(v.pl)})</span>` : ''}${v.f ? ` <span class="note">${esc(v.f)}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}<span class="note"> · Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
+  box.innerHTML = hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de)}<div><div class="w">${deHTML(v.de)}${formText(v) ? ` <span class="note">${esc(formText(v))}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${esc(v.ex)}<span class="note"> · Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
     : '<p class="note">Not in your chapter words yet.</p>';
 }
 function openHelp() {
@@ -1343,6 +1362,9 @@ document.addEventListener('click', async e => {
   else if (act === 'tile') { const ord = b.closest('.order'); const inAns = b.parentElement.classList.contains('ans'); (inAns ? $('.pool', ord) : $('.ans', ord)).appendChild(b); saveDraft(b.closest('section.ex')); }
   else if (act === 'can') { const p = await getDoc('prog-k' + CUR.n); p.can = p.can || {}; p.can[b.dataset.i] = b.checked; save('prog-k' + CUR.n); }
   else if (act === 'hear') hearRow(b);
+  else if (act === 'newver') { b.disabled = true; flushAll(); for (let i = 0; i < 20 && (Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean)); i++) await sleep(150); fresh(true); }
+  else if (act === 'trclose') b.parentElement.hidden = true;
+  else if (act === 'wgrp') { const g = +b.dataset.g, p = await getDoc('prog-k' + CUR.n), I = A.sl.list.map((x, i) => i).filter(i => A.sl.list[i].g2 === g); if (A.sl.list[A.sl.i].g2 !== g) goSlide(I.find(i => A.sl.list[i].d && !A.sl.list[i].d(p)) ?? I[0]); }
   else if (act === 'hearall') { for (const x of $$('.wr', b.closest('.wles'))) { x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (!await hearRow(x)) break; await sleep(500); } }
   else if (act === 'wcover') { const on = b.closest('.wles').classList.toggle('cover'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show the English' : 'Hide the English'; }
   else if (act === 'wquiz') startQuiz(K, +b.dataset.n);
@@ -1544,9 +1566,9 @@ const sides = s => `<div class="vs"><div>${avatar(s.me.name, s.my > s.his)}<b>${
 /* the two cards on Home */
 async function dailyCard() {
   const q = window.DAILY.daily(ymd()), a = ((await getDoc('daily')).a || {})[q.d], o = !isGuest() && partner(), od = o && o.dq && o.dq.d === q.d ? o.dq : null;
-  return `<a class="qday${a ? ' done' : ''}" href="#frage"><span class="k">${a ? a.ok ? 'Richtig! +10 XP' : 'Answered' : 'Frage des Tages'}</span><b lang="de">${esc(q.q)}</b><small>${a ? `The answer: ${esc(q.o[q.a])}` : od ? `${esc(o.name)} has already answered` : 'One tap, ten seconds, +10 XP'}</small>${a ? `<i class="mk">${ic('tick')}</i>` : `<span class="go">${ic('arrow')}</span>`}</a>`;
+  return `<a class="qday${a ? ' done' : ''}" href="#frage"><span class="k">${a ? a.ok ? 'Richtig! +10 XP' : 'Answered' : 'Question of the day'}</span><b lang="de">${esc(q.q)}</b><small>${a ? `The answer: ${esc(q.o[q.a])}` : od ? `${esc(o.name)} has already answered` : 'One tap, ten seconds, +10 XP'}</small>${a ? `<i class="mk">${ic('tick')}</i>` : `<span class="go">${ic('arrow')}</span>`}</a>`;
 }
-async function duelCard() { const s = await duelState(); return `<a class="dcard" href="#duell"><span class="k">Das Duell <em>${leftTxt(s.left)}</em></span>${sides(s)}${tug(s)}<small>${duelLine(s)}</small></a>`; }
+async function duelCard() { const s = await duelState(); return `<a class="dcard" href="#duell"><span class="k">The duel <em>${leftTxt(s.left)}</em></span>${sides(s)}${tug(s)}<small>${duelLine(s)}</small></a>`; }
 async function nudgeBand() {
   const o = partner(), all = ((o && o.nudges) || []).filter(n => n && NUDGES[n.i] && Date.now() - n.at < 2 * 864e5); if (!all.length) return '';
   const s = await getDoc('duel'), list = all.filter(n => n.at > (s.seen || 0)).slice(-3); if (!list.length) return '';
@@ -1563,7 +1585,7 @@ async function showDuel(quiet) {
   if (!quiet) setNav('duell'); const s = await duelState(), o = esc(s.ot.name), D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], dx = (b, i) => num(((b.days || {})[addDays(s.m, i)] || [])[0]);
   const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => ymd(new Date(x.at)) === s.t).length;
   const [nb, scr, open] = [await nudgeBand(), scrollY, !!$('#duelpage details[open]')]; if (quiet && !$('#duelpage')) return;
-  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Das Duell', sub: `Most XP from Monday to Sunday wins. ${cap(leftTxt(s.left))}.`, spot: 'cup' }) + `<div class="page" id="duelpage">${nb}
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Das Duell<small class="hen">The duel</small>', sub: `Most XP from Monday to Sunday wins. ${cap(leftTxt(s.left))}.`, spot: 'cup' }) + `<div class="page" id="duelpage">${nb}
   <div class="card dbig">${sides(s)}${tug(s)}<p class="dl">${duelLine(s)}</p>
     <div class="wdays">${D.map((n, i) => { const a = dx(s.me, i), b = dx(s.ot, i), on = addDays(s.m, i) === s.t; return `<div class="${on ? 'on' : ''}" title="${n}: you ${a}, ${o} ${b} XP"><span><i class="p${pNo(s.me.name)}" style="height:${a ? Math.max(8, a / top * 100) : 0}%"></i><i class="p${pNo(s.ot.name)}" style="height:${b ? Math.max(8, b / top * 100) : 0}%"></i></span><small>${n}</small></div>`; }).join('')}</div></div>
   <div class="tri"><div class="stat"><b>${s.won}<i>:</i>${s.lost}</b><small>weeks won, you and ${o}</small></div><div class="stat"><b>${s.team}</b><small>${s.team === 1 ? 'day' : 'days'} in a row you both studied${s.team && !s.teamToday ? ', keep it today' : ''}</small></div>
@@ -1588,7 +1610,7 @@ async function weekWinner() {
 async function showDaily(day) {
   setNav(''); const q = window.DAILY.daily(day || ymd()), doc = await getDoc('daily'); doc.a = doc.a || {}; const a = doc.a[q.d], o = !isGuest() && partner(), od = o && o.dq && o.dq.d === q.d ? o.dq : null;
   const past = Array.from({ length: 6 }, (_, i) => window.DAILY.daily(addDays(q.d, -i - 1))).filter(x => doc.a[x.d]);
-  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages<small class="hen">Question of the day</small>', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
     <div class="dqo">${q.o.map((x, i) => `<button data-act="dq" data-i="${i}" data-d="${q.d}" ${a ? 'disabled' : ''} class="${a ? i === q.a ? 'ok' : a.v === i ? 'bad' : '' : ''}">${esc(x)}</button>`).join('')}</div>
     ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${esc(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span class="tr">${esc(q.en)}</span></p></div>
     ${o ? `<div class="dqp">${avatar(o.name)}<p>${od ? od.ok ? `${esc(o.name)} got it right too.`.replace(' too', a.ok ? ' too' : '') : a.ok ? `${esc(o.name)} got it wrong. This one goes to you!` : `${esc(o.name)} got it wrong as well.` : `${esc(o.name)} has not answered yet.`}</p><a class="btn sm ghost" href="#duell">Das Duell</a></div>` : ''}${q.d === ymd() ? `<a class="btn full big" href="#">Continue learning ${ic('arrow')}</a>` : '<button class="btn sun full big" data-act="dqtoday">Today’s question</button>'}` : `<p class="note" style="margin:16px 0 0">${od ? `${esc(o.name)} has already answered. You will see the result after your answer.` : 'You have one try. A new question comes tomorrow.'}</p>`}</div>
@@ -1647,7 +1669,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ---------------- routing ---------------- */
 async function route() {
   if (!A.uid) return; A.day = ymd();
-  stopSpeak(); toast.clear(); closeFocus(true); if ($('.finmodal.wwin')) $('.finmodal.wwin').remove(); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
+  if (fresh()) return; stopSpeak(); toast.clear(); closeFocus(true); if ($('.finmodal.wwin')) $('.finmodal.wwin').remove(); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
   const h = decodeURIComponent(location.hash.slice(1));
   const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
   if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
@@ -1658,7 +1680,7 @@ async function route() {
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
   else if (h === 'fehler' || h === 'mix') { CUR = { n: 0, sec: '' }; }
-  else { if (fresh()) return; CUR = { n: 0, sec: '' }; await showHome(); }
+  else { CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
   if (m && ['hoeren', 'buch', 'lesen'].includes(m[2])) A.until = Date.now() + (m[2] === 'lesen' ? 5 : 12) * 60000;
   scrollTo(0, 0);
@@ -1739,11 +1761,23 @@ applyEN();
 const toggleEN = () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'German only'); };
 $('#enBtn').addEventListener('click', toggleEN);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
-  /* the site opens from the saved copy; when a newer version has arrived, switch to it the next time Home opens */
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { A.newer = true; if (!location.hash.slice(1) && performance.now() < 15000) fresh(); });
+  const SW = navigator.serviceWorker, had = !!SW.controller; let seen = had, asked = Date.now();
+  window.addEventListener('load', () => SW.register('sw.js', { updateViaCache: 'none' }).catch(() => { }));
+  /* look for a new version whenever the site is opened again, also when the phone kept the page in memory */
+  const look = () => { if (document.visibilityState !== 'visible' || Date.now() - asked < 60000) return; asked = Date.now(); SW.getRegistration().then(x => x && x.update()).catch(() => { }); };
+  document.addEventListener('visibilitychange', look); addEventListener('pageshow', look); setInterval(look, 600000);
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { A.touched = true; }, { once: true, capture: true });
+  /* the page was just opened: switch at once. Somebody is already working: show the bar, and switch when they go to another page */
+  SW.addEventListener('controllerchange', () => { if (!seen) { seen = true; return; } A.newer = true; if (!(!A.touched && !FC && fresh())) newBar(); });
 }
-function fresh() { if (!A.newer || Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean)) return false; A.newer = false; location.reload(); return true; }
+if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+function newBar() { if ($('#newbar')) return; const d = document.createElement('div'); d.id = 'newbar'; d.setAttribute('role', 'status'); d.innerHTML = '<span>A new version is ready.</span><button class="btn sm sun" data-act="newver">Update</button>'; document.body.appendChild(d); }
+function fresh(force) { if (!A.newer) return false; if (!force && (Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean))) { flushAll(); return false; } A.newer = false; location.reload(); return true; }
+/* German must stay German: if a browser translates the page anyway, say how to stop it */
+{
+  const warn = () => { if ($('#trbar') || !(/translated-/.test(document.documentElement.className) || document.querySelectorAll('main font').length > 2)) return; const d = document.createElement('div'); d.id = 'trbar'; d.className = 'notranslate'; d.setAttribute('translate', 'no'); d.innerHTML = '<b>Your browser is translating the German words.</b><span>Turn translation off for this page: tap the page menu in the address bar and choose “Show original”.</span><button class="btn sm sun" data-act="trclose">OK</button>'; document.body.appendChild(d); };
+  new MutationObserver(warn).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); setInterval(warn, 4000);
+}
 window.addEventListener('online', () => { setSync('online'); flushAll(); });
 window.addEventListener('offline', () => setSync('offline: will sync later'));
 (async () => {

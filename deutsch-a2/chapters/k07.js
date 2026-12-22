@@ -68,12 +68,12 @@ vocab: [
  {id:'k7-043', de:'das Projekt', pl:'die Projekte', en:'project', ex:'Das Projekt läuft bis Dezember.', g:'Arbeitsalltag'},
  // Präsentation
  {id:'k7-044', de:'das Thema', pl:'die Themen', en:'topic', ex:'Das Thema von meiner Präsentation ist Nepal.', g:'Präsentation'},
- {id:'k7-045', de:'einen Vortrag halten', f:'er hält, hat gehalten', en:'to give a talk', ex:'Morgen muss ich einen Vortrag halten.', g:'Präsentation'},
+ {id:'k7-045', de:'einen Vortrag halten', f:'er hält einen Vortrag, hat einen Vortrag gehalten', en:'to give a talk', ex:'Morgen muss ich einen Vortrag halten.', g:'Präsentation'},
  {id:'k7-046', de:'die Folie', pl:'die Folien', en:'slide (in a presentation)', ex:'Auf dieser Folie sehen Sie drei Fotos.', g:'Präsentation'},
  {id:'k7-047', de:'das Beispiel', pl:'die Beispiele', en:'example', ex:'Ich gebe Ihnen ein Beispiel.', g:'Präsentation'},
  {id:'k7-048', de:'die Aufmerksamkeit', en:'attention', ex:'Vielen Dank für Ihre Aufmerksamkeit!', g:'Präsentation'},
  {id:'k7-049', de:'der Zuhörer / die Zuhörerin', pl:'die Zuhörer', en:'listener', ex:'Die Zuhörer stellen viele Fragen.', g:'Präsentation'},
- {id:'k7-050', de:'eine Frage stellen', f:'hat gestellt', en:'to ask a question', ex:'Darf ich eine Frage stellen?', g:'Präsentation'},
+ {id:'k7-050', de:'eine Frage stellen', f:'hat eine Frage gestellt', en:'to ask a question', ex:'Darf ich eine Frage stellen?', g:'Präsentation'},
  // Jung und Alt
  {id:'k7-051', de:'vorlesen', f:'er liest vor, hat vorgelesen', en:'to read aloud (to someone)', ex:'Mira liest den Senioren die Zeitung vor.', g:'Jung und Alt'},
  {id:'k7-052', de:'die Generation', pl:'die Generationen', en:'generation', ex:'In dem Haus leben drei Generationen.', g:'Jung und Alt'},

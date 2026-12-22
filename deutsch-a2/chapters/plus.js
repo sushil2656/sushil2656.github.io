@@ -5,7 +5,7 @@
     1: [
       ["die Bohne","die Bohnen","bean","Heute koche ich Reis mit Bohnen.","Today I'm cooking rice with beans."],
       ["das Bonbon","die Bonbons","sweet, candy","Das Kind möchte noch ein Bonbon.","The child would like another sweet."],
-      ["den Tisch decken","","to lay the table","Kannst du bitte den Tisch decken?","Can you lay the table, please?","hat gedeckt"],
+      ["den Tisch decken","","to lay the table","Kannst du bitte den Tisch decken?","Can you lay the table, please?","hat den Tisch gedeckt"],
       ["der Geruch","die Gerüche","smell","Ich mag den Geruch von frischem Brot.","I like the smell of fresh bread."],
       ["der Sinn","die Sinne","sense","Man lernt besser mit allen Sinnen.","You learn better with all your senses."],
       ["der Gedanke","die Gedanken","thought","Das ist ein interessanter Gedanke.","That's an interesting thought."],
@@ -163,7 +163,7 @@
     10: [
       ["auffallen (+ Dat.)","","to stand out, to be noticed","Auf dem Bild ist mir der rote Hut aufgefallen.","In the picture I noticed the red hat.","er fällt auf, ist aufgefallen"],
       ["der Comic","die Comics","comic","Als Kind habe ich gern Comics gelesen.","As a child I liked reading comics."],
-      ["einen Film drehen","","to shoot a film","Sie haben den Film in Wien gedreht.","They shot the film in Vienna.","hat gedreht"],
+      ["einen Film drehen","","to shoot a film","Sie haben den Film in Wien gedreht.","They shot the film in Vienna.","hat einen Film gedreht"],
       ["veröffentlichen","","to publish, to release","Die Band hat ein neues Lied veröffentlicht.","The band has released a new song.","hat veröffentlicht"],
       ["entdecken","","to discover","Wir haben ein tolles Café entdeckt.","We discovered a great café.","hat entdeckt"],
       ["der Konzertsaal","die Konzertsäle","concert hall","Der Konzertsaal hat 800 Plätze.","The concert hall has 800 seats."],

@@ -23,7 +23,7 @@ vocab: [
  {id:'k11-001', de:'die Zeit', pl:'die Zeiten', en:'time', ex:'Hast du heute Abend Zeit?', g:'Zeit'},
  {id:'k11-002', de:'vergehen', f:'ist vergangen', en:'to pass (time)', ex:'Die Zeit vergeht so schnell!', g:'Zeit'},
  {id:'k11-003', de:'die Freizeit', en:'free time', ex:'In meiner Freizeit lese ich gern.', g:'Zeit'},
- {id:'k11-004', de:'sich Zeit nehmen (für + Akk.)', f:'er nimmt sich, hat sich genommen', en:'to make time (for)', ex:'Nimm dir mehr Zeit für dich!', g:'Zeit'},
+ {id:'k11-004', de:'sich Zeit nehmen (für + Akk.)', f:'er nimmt sich Zeit, hat sich Zeit genommen', en:'to make time (for)', ex:'Nimm dir mehr Zeit für dich!', g:'Zeit'},
  {id:'k11-005', de:'sich beeilen', f:'hat sich beeilt', en:'to hurry', ex:'Beeil dich, der Bus kommt!', g:'Zeit'},
  {id:'k11-006', de:'es eilig haben', f:'hat es eilig gehabt', en:'to be in a hurry', ex:'Ich habe es eilig, tut mir leid.', g:'Zeit'},
  {id:'k11-007', de:'pünktlich', en:'on time, punctual', ex:'Jonas ist immer pünktlich.', g:'Zeit'},

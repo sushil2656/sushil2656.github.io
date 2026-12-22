@@ -322,7 +322,7 @@ test: { id:'k3-test', items:[
  {t:'mc', q:'Ich sehe lieber Serien ___ Filme.', o:['als','wie'], a:0, e:'Comparative (lieber) + als.'},
  {t:'gap', q:'Welcher Film war ___? (spannend, Superlativ)', a:['am spannendsten|der spannendste'], e:'Superlative after sein: am spannendsten.'},
  {t:'gap', q:'Ich höre ___ Musik von Johnny Cash. (gern, Superlativ)', a:['am liebsten'], e:'gern → lieber → am liebsten.'},
- {t:'mc', q:'Das ist ___ Handy im Geschäft.', o:['das billigste','am billigsten','das billigere'], a:0, e:'A noun follows (Handy), so use the article form: das billigste Handy.'},
+ {t:'mc', q:'Das ist ___ Handy im Geschäft.', o:['das billigste','am billigsten','billiger als'], a:0, e:'A noun follows (Handy), so use the article form: das billigste Handy.'},
  {t:'gap', q:'Ich glaube, dass der Film um acht ___. (beginnen)', a:['beginnt'], e:'dass → verb at the end; der Film = er → beginnt.', why:{'beginnen':'der Film = er → beginnt.'}},
  {t:'mc', q:'Ich finde, ___ Kinokarten zu teuer sind.', o:['das','dass'], a:1, e:'After ich finde, the conjunction is dass (double s).'},
  {t:'gap', q:'Sie sagt, dass sie mich morgen ___. (anrufen)', a:['anruft'], e:'A separable verb at the end of a dass-clause is one word: anruft.', why:{'ruft an':'At the end of the dass-clause anrufen joins up: anruft.', 'anrufen':'sie (she) → anruft.'}},
