@@ -36,53 +36,7 @@ const applyTheme = () => { let t = ''; try { t = localStorage.getItem('a2:theme'
 applyTheme();
 const CH_COL = Array(13).fill('var(--teal)');
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
-const ART = {
-  1: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5e4f"/><stop offset="1" stop-color="#21463a"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9875c"/><stop offset="1" stop-color="#94653f"/></linearGradient></defs>
-  <circle cx="330" cy="40" r="90" fill="#fff" opacity=".07"/><rect x="0" y="178" width="400" height="82" fill="url(#w1)"/><rect x="0" y="178" width="400" height="6" fill="#c99a6e"/>
-  <ellipse cx="160" cy="214" rx="96" ry="24" fill="#6f4a2c" opacity=".35"/><ellipse cx="160" cy="204" rx="96" ry="26" fill="#f6f2e8"/><ellipse cx="160" cy="202" rx="70" ry="17" fill="#ebe5d6"/>
-  <path d="M110 200c0-30 18-50 50-50s50 20 50 50z" fill="#d79a52"/><path d="M118 196c4-22 20-36 42-36s38 14 42 36" fill="none" stroke="#e7b574" stroke-width="5"/><path d="M135 172l10 14M157 164l8 16M180 168l6 15" stroke="#a96d33" stroke-width="5" stroke-linecap="round"/>
-  <g transform="translate(-28 0)"><ellipse cx="300" cy="222" rx="58" ry="12" fill="#6f4a2c" opacity=".35"/><path d="M246 168h108l-8 30a46 22 0 0 1-92 0z" fill="#f2c14e"/><ellipse cx="300" cy="168" rx="54" ry="13" fill="#e8b23c"/>
-  <circle cx="276" cy="162" r="12" fill="#5c9a5f"/><circle cx="296" cy="156" r="13" fill="#79b86b"/><circle cx="318" cy="161" r="12" fill="#4f8a52"/><circle cx="306" cy="166" r="7" fill="#d9453b"/><circle cx="285" cy="167" r="6" fill="#d9453b"/></g>
-  <g transform="translate(36 4)"><path d="M40 150c0-16 26-18 26 0 0 14-26 22-26 30M66 150c0-16-26-18-26 0 0 14 26 22 26 30" fill="none" stroke="#a8692f" stroke-width="9" stroke-linecap="round"/><circle cx="46" cy="160" r="1.8" fill="#fff"/><circle cx="60" cy="156" r="1.8" fill="#fff"/></g>
-  </svg>`,
-  2: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5e4f"/><stop offset="1" stop-color="#21463a"/></linearGradient></defs>
-  <circle cx="60" cy="230" r="110" fill="#fff" opacity=".06"/><rect x="40" y="26" width="250" height="120" rx="8" fill="#1a3a30" stroke="#b9875c" stroke-width="8"/><path d="M62 62h70M62 84h110M62 106h52" stroke="#f6f2e8" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/><text x="200" y="98" fill="#f2c14e" font-family="Georgia,serif" font-size="40" font-weight="700">1+</text>
-  <rect x="0" y="196" width="400" height="64" fill="#9a6b44"/><rect x="0" y="196" width="400" height="6" fill="#c99a6e"/>
-  <rect x="70" y="170" width="150" height="28" rx="4" fill="#c0362c"/><rect x="80" y="146" width="132" height="26" rx="4" fill="#f2c14e"/><rect x="62" y="124" width="140" height="24" rx="4" fill="#f6f2e8"/><path d="M70 180h134M88 156h112M70 134h122" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
-  <path d="M290 196c-26 0-34-26-28-44 5-15 18-18 28-12 10-6 23-3 28 12 6 18-2 44-28 44z" fill="#d9453b"/><path d="M290 142c0-10 4-16 10-20" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M296 128c8-6 18-4 22 0-6 6-16 6-22 0z" fill="#79b86b"/>
-  <g transform="translate(-60 6) rotate(-24 350 170)"><rect x="300" y="166" width="96" height="12" rx="2" fill="#f2c14e"/><path d="M396 166l16 6-16 6z" fill="#e8d4b0"/><rect x="300" y="166" width="12" height="12" fill="#e99a9a"/></g></svg>`,
-  3: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5e4f"/><stop offset="1" stop-color="#21463a"/></linearGradient></defs>
-  <rect width="400" height="260" fill="url(#a3)"/><circle cx="60" cy="40" r="80" fill="#fff" opacity=".06"/><rect x="0" y="196" width="400" height="64" fill="#1b3a30"/>
-  <rect x="86" y="70" width="170" height="108" rx="8" fill="#e9eef0"/><rect x="94" y="78" width="154" height="92" rx="3" fill="#123b4a"/><path d="M70 178h202l-12 14H82z" fill="#c9d2d6"/>
-  <path d="M150 104l34 20-34 20z" fill="#f2c14e"/><rect x="104" y="156" width="134" height="4" rx="2" fill="#2fb3a5" opacity=".5"/><rect x="104" y="156" width="70" height="4" rx="2" fill="#2fb3a5"/>
-  <rect x="282" y="92" width="52" height="96" rx="9" fill="#151b22"/><rect x="287" y="100" width="42" height="76" rx="3" fill="#f6f2e8"/><rect x="292" y="108" width="24" height="7" rx="3" fill="#2fb3a5"/><rect x="300" y="121" width="24" height="7" rx="3" fill="#d9453b" opacity=".85"/><rect x="292" y="134" width="20" height="7" rx="3" fill="#2fb3a5"/><circle cx="308" cy="182" r="2.5" fill="#566"/>
-  <g transform="translate(300 40) rotate(-12)"><rect width="70" height="44" rx="4" fill="#151b22"/><rect y="-12" width="70" height="12" fill="#f6f2e8"/><path d="M8-12l10 12M26-12l10 12M44-12l10 12" stroke="#151b22" stroke-width="6"/><circle cx="35" cy="24" r="9" fill="none" stroke="#f2c14e" stroke-width="3"/></g>
-  <path d="M30 120c8-10 22-10 30 0M38 128c4-5 10-5 14 0" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="136" r="4" fill="#f2c14e"/></svg>`,
-  4: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f5a"/><stop offset="1" stop-color="#2c5a6e"/></linearGradient></defs>
-  <rect width="400" height="260" fill="url(#a4)"/><rect x="0" y="200" width="400" height="60" fill="#1b4252"/><path d="M0 206q25-6 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#7fc8d1" stroke-width="3" opacity=".5"/>
-  <g stroke-linecap="round" stroke-width="3"><g stroke="#f2c14e"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g><g stroke="#e8667a" transform="translate(-60 -14) scale(.8)"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g><g stroke="#7fc8d1" transform="translate(70 4) scale(.7)"><path d="M300 60v-20M300 60v20M300 60h-20M300 60h20M300 60l-14-14M300 60l14 14M300 60l14-14M300 60l-14 14"/></g></g>
-  <path d="M268 196l26-80v80z" fill="#f6f2e8"/><path d="M298 196v-70l30 70z" fill="#f2c14e"/><path d="M252 198h86l-12 16h-62z" fill="#d9453b"/><path d="M294 116v82" stroke="#e9eef0" stroke-width="3"/>
-  <rect x="70" y="150" width="80" height="58" rx="4" fill="#d9453b"/><rect x="64" y="138" width="92" height="16" rx="3" fill="#e8667a"/><rect x="104" y="138" width="12" height="70" fill="#f2c14e"/><path d="M110 138c-20-22-36-4-18 0M110 138c20-22 36-4 18 0" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"/>
-  <path d="M190 120q6 40-8 86M214 110q-4 50 4 96" fill="none" stroke="#e9eef0" stroke-width="1.5" opacity=".7"/><ellipse cx="190" cy="98" rx="20" ry="25" fill="#2fb3a5"/><path d="M186 122l4 6 4-6z" fill="#2fb3a5"/><ellipse cx="214" cy="84" rx="20" ry="25" fill="#f2c14e"/><path d="M210 108l4 6 4-6z" fill="#f2c14e"/><ellipse cx="184" cy="92" rx="5" ry="9" fill="#fff" opacity=".35"/><ellipse cx="208" cy="78" rx="5" ry="9" fill="#fff" opacity=".35"/>
-  <circle cx="40" cy="40" r="2" fill="#f6f2e8"/><circle cx="120" cy="30" r="1.5" fill="#f6f2e8"/><circle cx="200" cy="24" r="2" fill="#f6f2e8"/><circle cx="370" cy="110" r="1.5" fill="#f6f2e8"/>
-  </svg>`,
-  5: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a5c"/><stop offset="1" stop-color="#22394a"/></linearGradient></defs>
-  <rect width="400" height="260" fill="url(#a5)"/><circle cx="340" cy="50" r="70" fill="#fff" opacity=".06"/><rect x="0" y="206" width="400" height="54" fill="#1a2c38"/><rect x="0" y="210" width="400" height="4" fill="#8a99a3"/><rect x="0" y="222" width="400" height="4" fill="#8a99a3"/>
-  <path d="M40 120h200a40 40 0 0 1 40 40v40H40z" fill="#e9eef0"/><path d="M240 120a40 40 0 0 1 40 40h-40z" fill="#2fb3a5"/><rect x="40" y="186" width="240" height="8" fill="#d9453b"/>
-  <rect x="56" y="134" width="34" height="26" rx="3" fill="#123b4a"/><rect x="100" y="134" width="34" height="26" rx="3" fill="#123b4a"/><rect x="144" y="134" width="34" height="26" rx="3" fill="#123b4a"/><rect x="188" y="134" width="34" height="26" rx="3" fill="#123b4a"/>
-  <circle cx="80" cy="204" r="9" fill="#151b22"/><circle cx="140" cy="204" r="9" fill="#151b22"/><circle cx="220" cy="204" r="9" fill="#151b22"/><circle cx="260" cy="204" r="9" fill="#151b22"/>
-  <g transform="translate(300 128)"><rect x="0" y="14" width="72" height="54" rx="6" fill="#9a6b44"/><path d="M24 14v-8h24v8" fill="none" stroke="#6f4a2c" stroke-width="5"/><rect x="0" y="34" width="72" height="5" fill="#6f4a2c"/><rect x="31" y="30" width="10" height="12" rx="2" fill="#f2c14e"/></g>
-  <g transform="translate(70 34)"><rect width="110" height="44" rx="6" fill="#151b22"/><text x="12" y="29" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#f2c14e">9:37</text><text x="62" y="29" font-family="Inter, sans-serif" font-size="13" fill="#e9eef0">Gl. 5</text></g>
-  </svg>`,
-  6: `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e5546"/><stop offset="1" stop-color="#244538"/></linearGradient></defs>
-  <rect width="400" height="260" fill="url(#a6)"/><circle cx="330" cy="46" r="26" fill="#f2c14e" opacity=".9"/><path d="M0 170q100-40 200 0t200 0v90H0z" fill="#1f3b30"/>
-  <path d="M-10 250C60 200 120 210 170 170S280 110 410 120" fill="none" stroke="#e9eef0" stroke-width="18" stroke-linecap="round" opacity=".9"/><path d="M-10 250C60 200 120 210 170 170S280 110 410 120" fill="none" stroke="#2c5a6e" stroke-width="2" stroke-dasharray="10 10"/>
-  <g transform="translate(150 150)"><circle cx="0" cy="40" r="22" fill="none" stroke="#151b22" stroke-width="6"/><circle cx="70" cy="40" r="22" fill="none" stroke="#151b22" stroke-width="6"/><path d="M0 40l22-36h40l8 36M22 4l14 36h34M54 4l-6-12h-12M62 4l8-14" fill="none" stroke="#d9453b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="40" r="5" fill="#151b22"/></g>
-  <g transform="translate(40 40)"><rect width="16" height="70" rx="3" fill="#151b22"/><circle cx="8" cy="14" r="6" fill="#d9453b"/><circle cx="8" cy="34" r="6" fill="#f2c14e" opacity=".35"/><circle cx="8" cy="54" r="6" fill="#2fb3a5" opacity=".35"/><rect x="6" y="70" width="4" height="60" fill="#151b22"/></g>
-  <g transform="translate(270 54)"><rect width="88" height="40" rx="6" fill="#f6f2e8"/><path d="M12 20h50M50 10l14 10-14 10" fill="none" stroke="#2c5a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="40" width="6" height="40" fill="#e9eef0"/></g>
-  </svg>`,
-};
-const artFor = n => ART[n] || `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="130" r="70" fill="none" stroke="#ffd970" stroke-width="12"/><text x="200" y="152" text-anchor="middle" fill="#f6f2e8" font-family="Georgia,serif" font-size="64" font-weight="700">${n}</text></svg>`;
+const artFor = n => window.SCENE(KAP[n] ? n : 0), spot = k => window.SPOT(k);
 const SECINFO = {
   woerter: ['Wortschatz', 'Small portions. Each word comes back just before you would forget it.'],
   grammatik: ['Grammatik', 'Watch the short video, read the rule, then practise. One topic at a time.'],
@@ -94,9 +48,39 @@ const SECINFO = {
   notizen: ['Notizen', 'Copy these notes into your notebook by hand, or print them.'],
   ueberblick: ['Überblick', 'What this chapter is about, and a bit of culture.']
 };
+const LH = (o) => `<header class="lh"><div class="lhin"><a class="lback" href="${o.back}" aria-label="${esc(o.backL)}">${ic('back')}<span>${esc(o.backL)}</span></a><div class="lt"><h1>${o.title}</h1>${o.sub ? `<p>${o.sub}</p>` : ''}</div><span class="lspot">${spot(o.spot)}</span></div></header>`;
 const secHead = (k, K) => { if (!SECINFO[k]) return ''; const m = K && MINS(K), t = m ? (k === 'sprechen' ? m.sprechen + m.aussprache : m[k]) : 0;
-  return `<a class="back" href="#k${K.n}">${ic('back')} Kapitel ${K.n}</a><div class="sechead"><h1>${esc(SECINFO[k][0])}</h1><p class="sub">${t ? `About ${t} min. ` : ''}${esc(SECINFO[k][1])}</p></div>`; };
-const optHead = () => `<div class="optdiv"><span class="optb">Extra</span><span>Only if you have time. It doesn't count for your progress.</span></div>`;
+  return LH({ back: '#k' + K.n, backL: 'Kapitel ' + K.n, title: esc(SECINFO[k][0]), sub: `${esc(SECINFO[k][1])}${t ? ` About ${t} min.` : ''}`, spot: k }); };
+/* one small step at a time: a lesson is a row of slides with one Next button */
+const slides = (key, list) => { A.sl = { key, list, i: 0 }; return `<nav class="stepper" aria-label="Steps">${list.map((s, i) => `<button data-act="slide" data-i="${i}" class="${s.x ? 'xt' : ''}">${esc(s.l)}</button>`).join('')}</nav><div class="stage">${list.map((s, i) => `<section class="slide" data-s="${i}" hidden>${s.h}</section>`).join('')}</div>`; };
+async function markSteps() { setBar(); const S = A.sl; if (!S || !$('.stepper')) return; const p = await getDoc('prog-k' + CUR.n); $$('.stepper button').forEach((b, i) => { const d = S.list[i] && S.list[i].d; b.classList.toggle('done', !!(d && d(p))); }); }
+function goSlide(i, quiet) {
+  const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
+  $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
+  $$('.stepper button').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); const n = b.parentElement; n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+  try { sessionStorage.setItem('a2:sl:' + S.key, i); } catch (e) { }
+  const nx = S.list[i + 1], b = $('#nextbtn'), more = nx && (!nx.x || S.list[i].x);
+  $('#backbtn').hidden = i === 0;
+  if (more) { b.removeAttribute('href'); b.dataset.act = 'snext'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.innerHTML = `<span>Next<small>${esc(nx.l)}</small></span>${ic('arrow')}`; }
+  else { b.href = S.end.href; delete b.dataset.act; b.removeAttribute('role'); b.innerHTML = nbLabel(S.end); }
+  const xb = $('#xbtn'); if (xb) xb.hidden = more || !nx; setBar(); if (!quiet) scrollTo({ top: 0, behavior: 'instant' });
+}
+/* the bar at the bottom stays quiet until the task on this page is done */
+async function setBar() {
+  const bar = $('.nextbar'), S = A.sl, K = KAP[CUR.n]; if (!bar || !K) return; const p = await getDoc('prog-k' + CUR.n);
+  const s = S && S.list[S.i], open = s ? !!(s.q && s.d && !s.d(p)) : CUR.sec === 'test' && !exDone(K.test.id)(p); bar.classList.toggle('quiet', open);
+  $$('.mine').forEach(m => { const ta = $(`textarea[data-w="${m.dataset.mine}"]`), v = ta ? ta.value.trim() : ''; m.innerHTML = v ? `<p class="kick">Your text</p><p>${esc(v).replace(/\n/g, '<br>')}</p>` : '<p class="note">You have not written anything yet. Go one step back and try it first.</p>'; });
+  const l = $('#nextbtn[data-act=snext] span'); if (l && l.firstChild) l.firstChild.textContent = open ? 'Skip to' : 'Next';
+}
+async function startSlides(end) {
+  const S = A.sl; if (!S) return; S.end = end; const p = await getDoc('prog-k' + CUR.n); let i = -1;
+  try { const v = sessionStorage.getItem('a2:sl:' + S.key); if (v !== null) i = +v; } catch (e) { }
+  if (i < 0 || i >= S.list.length) i = Math.max(0, S.list.findIndex(x => !x.x && x.d && !x.d(p)));
+  await markSteps(); goSlide(i, true);
+}
+const nbLabel = e => { const bk = /^Back/.test(e.label), t = `<span>${esc(e.label)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span>`; return bk ? ic('back') + t : t + ic('arrow'); };
+const exDone = id => p => ((p.ex || {})[id] || 0) >= .7;
+const optHead = () => `<p class="xnote"><span class="optb">Extra</span> Only if you have time. It doesn't count for your progress.</p>`;
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
 const pad = n => String(n).padStart(2, '0');
 const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -454,7 +438,7 @@ function showResult(sec, ok, n) {
   sec.classList.add('fin'); sec.classList.remove('all'); $('.result', sec).hidden = false; $('.exbar', sec).hidden = true;
   $('.score', sec).textContent = `${ok}/${n}`; $('.ring', sec).style.setProperty('--p', pc);
   const free = set && set.free, test = set && /-test$/.test(set.id), first = sec.dataset.fixed;
-  $('.rhead', sec).textContent = first && test ? 'Mistakes fixed' : free && ok < n ? 'Weiter so!' : ok === n ? 'Perfekt!' : pc >= 70 ? 'Gut gemacht!' : 'Fast geschafft';
+  $('.rhead', sec).textContent = first && test ? 'Mistakes fixed' : free && ok < n ? 'Weiter so!' : ok === n ? 'Perfekt!' : pc >= 70 ? 'Gut gemacht!' : pc >= 45 ? 'Fast geschafft' : 'Noch einmal!';
   $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
   $('[data-act=fixbad]', sec).hidden = ok === n; $('[data-act=fixbad]', sec).textContent = `Fix my ${n - ok} mistake${n - ok === 1 ? '' : 's'}`;
   if (test && !first) {
@@ -516,7 +500,7 @@ async function checkSet(sec) {
   const sc = ok / set.items.length; showResult(sec, ok, set.items.length);
   if (set.free) { if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); } if (sc === 1) confetti(50); updateDueBadge(); return; }
   const n = +set.id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n); p.ex = p.ex || {};
-  if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); $('.rnote', sec).insertAdjacentHTML('beforebegin', `<span class="xpb">+${ok * 2} XP</span>`); }
+  if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); if (ok) $('.rnote', sec).insertAdjacentHTML('beforebegin', `<span class="xpb">+${ok * 2} XP</span>`); }
   if (sec.dataset.fixed && set.id === KAP[n].test.id) { /* only the first try counts in a test */ }
   else if (sc > (p.ex[set.id] || 0)) { p.ex[set.id] = Math.round(sc * 100) / 100; save('prog-k' + n); pushBoard(); }
   fillBests(sec); refreshTabs();
@@ -610,32 +594,52 @@ async function curChapter(prs) {
 }
 const STEPIC = { woerter: 'cards', grammatik: 'layers', hoeren: 'head', lesen: 'book', schreiben: 'pen', sprechen: 'mic', test: 'check' };
 async function showHome() {
-  setNav(''); main().classList.add('wide');
+  setNav(''); main().className = 'full';
   const set = await getDoc('settings'), day = await dayRec(), sk = await streak();
   const goal = set.goal || 60, due = (await dueCards()).length, mist = (await dueMistakes()).length;
   const prs = {}; for (const n of Object.keys(KAP)) prs[n] = await chProg(+n);
   const cur = await curChapter(prs), pr = prs[cur], K = KAP[cur], ns = nextStep(pr);
   const mins = Math.floor((day.s || 0) / 60), pc = Math.round(pr.pct * 100);
   const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
-  const soon = TOC.filter(([n]) => !KAP[n]);
-  const plan = [due ? ['#wiederholen', 'cards', `Review ${due} word${due > 1 ? 's' : ''}`, Math.max(1, Math.round(due / 5)), 'review'] : 0, mist ? ['#fehler', 'target', `Fix ${mist} mistake${mist > 1 ? 's' : ''}`, Math.max(1, Math.round(mist / 3))] : 0].filter(Boolean);
+  world(cur); A.map = { cur, prs, w: 0 };
   main().innerHTML = `
-  <div class="hello"><div><p class="kick">${esc(dayDE())}</p><h1>${greet}, ${esc(A.name)}</h1></div>
-    <a class="today" href="#fortschritt" style="--p:${Math.min(100, Math.round(mins / goal * 100))}" aria-label="${mins} of ${goal} minutes today"><span><b id="todayMin">${mins}</b><small>min</small></span></a></div>
-  <div class="cols"><div class="colA">
-  <a class="cont" href="${chapterLink(cur, ns || '')}">
-    <div class="cart">${artFor(cur)}</div>
-    <div class="cbody"><p class="k">Kapitel ${cur}${pc ? ` · ${pc} %` : ''}</p><h2>${esc(K.title)}</h2>
-    <div class="rr"><span class="go">${pc ? 'Weiter' : 'Los geht’s'}${ns ? ': ' + LABEL[ns] : ''} ${ic('arrow')}</span>${ns ? `<small>${stepMin(K, ns)} min</small>` : ''}</div></div></a>
-  ${plan.length ? `<div class="plan"><p class="kick">First, a quick warm-up</p>${plan.map(([h, i, t, m]) => `<a class="prow" href="${h}"><span class="tile2">${ic(i)}</span><b>${t}</b><small>${m} min</small>${ic('right')}</a>`).join('')}</div>` : ''}
-  <p class="streak">${ic('fire')}<span>${sk.n ? `<b>${sk.n} day${sk.n > 1 ? 's' : ''}</b> in a row${sk.todayOk ? '. Today is done.' : '. Study 10 minutes to keep it.'}` : sk.todayOk ? 'Your streak starts today.' : 'Study 10 minutes today to start a streak.'}</span></p>
-  </div><div class="colB">
-  <div class="h2row"><h2>Kapitel</h2><a href="#fortschritt">Your progress</a></div>
-  <div class="list chl">${TOC.filter(([n]) => KAP[n]).map(([n, t]) => { const p = prs[n], pc = Math.round(p.pct * 100);
-    return `<a class="lrow${pc >= 100 ? ' done' : ''}${n === cur ? ' cur' : ''}" href="#k${n}"><span class="thumb">${artFor(n)}</span><span class="t"><small>Kapitel ${n}</small><b>${esc(t)}</b>${pc ? `<span class="bar"><i style="width:${pc}%"></i></span>` : ''}</span><span class="pc">${pc >= 100 ? '✓' : pc ? pc + ' %' : fmtH(MINS(KAP[n]).total)}</span></a>`; }).join('')}</div>
-  ${soon.length ? `<details class="fold soonbox"><summary>A2.2: ${soon.length} more chapters are coming</summary><p class="note">${soon.map(([n, t]) => `${n} ${esc(t)}`).join(' · ')}</p></details>` : ''}
-  </div></div>`;
+  <section class="hero"><div class="scene">${artFor(cur)}</div>
+    <div class="panel"><div class="pin"><p class="hi">${greet}, ${esc(A.name)}!</p>
+      <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${cur} · ${pc} % done</p><div class="bar"><i style="width:${pc}%"></i></div>
+      <a class="btn sun big" href="${chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${pc ? 'Weiter' : 'Los geht’s'}${ns ? `<small>${LABEL[ns]} · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
+  <section class="daily">
+    <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>of ${goal} min</b><small>studied today</small></span></a>
+    <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>${due ? `${due} word${due > 1 ? 's' : ''}` : 'No words'}</b><small>to review now</small></span></a>
+    <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : '#mix'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? `${mist} mistake${mist > 1 ? 's' : ''}` : 'Mix it up'}</b><small>${mist ? 'to fix today' : '10 mixed questions'}</small></span></a>
+    <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n} day${sk.n === 1 ? '' : 's'}</b><small>${sk.todayOk ? 'in a row, today is done' : sk.n ? 'in a row, 10 min keeps it' : '10 min starts a streak'}</small></span></div>
+  </section>
+  <section class="journey"><div class="jhead"><h2>Your journey through A2</h2><p>Twelve stops. Tap one to open it.</p></div><div id="map"></div></section>`;
+  drawMap();
 }
+/* the route: medallions on a winding path, redrawn when the width changes */
+function drawMap() {
+  const el = $('#map'), M = A.map; if (!el || !M) return; const w = el.clientWidth; if (!w || w === M.w) return; M.w = w;
+  const wide = w >= 820, cols = w >= 1100 ? 4 : 3, pts = [], rowH = wide ? 262 : 142;
+  TOC.forEach(([n], i) => { if (wide) { const r = Math.floor(i / cols), c = i % cols, x = (r % 2 ? cols - 1 - c : c); pts.push([(x + .5) / cols * w, 92 + r * rowH + (c % 2 ? 26 : 0)]); } else pts.push([w * (i % 2 ? .74 : .26), 84 + i * rowH]); });
+  const H = pts[pts.length - 1][1] + (wide ? 160 : 104);
+  const seg = (a, b) => { if (wide && Math.abs(a[0] - b[0]) < 5) { const s = a[0] > w / 2 ? 1 : -1, o = Math.min(w / cols * .5, 130); return `C${a[0] + s * o} ${a[1] + 20} ${b[0] + s * o} ${b[1] - 20} ${b[0]} ${b[1]}`; } if (wide) { const m = (a[0] + b[0]) / 2; return `C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`; } const m = (a[1] + b[1]) / 2; return `C${a[0]} ${m} ${b[0]} ${m} ${b[0]} ${b[1]}`; };
+  const path = to => `M${pts[0][0]} ${pts[0][1]}` + pts.slice(1, to).map((p, i) => seg(pts[i], p)).join('');
+  const bits = ['tree', 'church', 'pines', 'lake', 'house', 'mill'], reach = Math.max(1, M.cur);
+  const deco = pts.map((p, i) => { const b = bits[i % 6]; if (wide) { const c = i % cols; return c === cols - 1 ? '' : `<span class="bit" style="left:${(p[0] + pts[i + 1][0]) / 2 - 45}px;top:${Math.min(p[1], pts[i + 1][1]) + 42}px">${BIT(b)}</span>`; } return i === 11 ? '' : `<span class="bit" style="${i % 2 ? 'left:3%' : 'right:3%'};top:${p[1] + 34}px">${BIT(b)}</span>`; }).join('');
+  el.style.height = H + 'px'; el.className = wide ? 'wide' : '';
+  el.innerHTML = `<svg class="way" width="${w}" height="${H}" aria-hidden="true"><path class="w0" d="${path(12)}"/><path class="w1" d="${path(12)}"/>${reach > 1 ? `<path class="w2" d="${path(reach)}"/>` : ''}</svg>${deco}` + TOC.map(([n, t, en], i) => {
+    const K = KAP[n], pr = M.prs[n], pc = K ? Math.round(pr.pct * 100) : 0, st = !K ? 'soon' : pc >= 100 ? 'done' : n === M.cur ? 'cur' : '', [x, y] = pts[i];
+    const lab = `<span class="sl"><small>Kapitel ${n}</small><b lang="de">${esc(t)}</b><em>${!K ? 'coming next' : pc >= 100 ? 'finished' : pc ? pc + ' %' : fmtH(MINS(K).total)}</em></span>`;
+    return `<${K ? `a href="#k${n}"` : 'div'} class="stop ${st}${!wide && i % 2 ? ' flip' : ''}" data-n="${n}" data-c="${n}" style="top:${y}px;${wide ? `left:${x}px` : i % 2 ? `right:${w - x}px` : `left:${x}px`}"><span class="med" style="--p:${pc}"><span class="mi">${K ? artFor(n) : `<b>${n}</b>`}</span>${pc >= 100 ? `<i class="mk">${ic('tick')}</i>` : ''}</span>${lab}</${K ? 'a' : 'div'}>`; }).join('');
+  placePins();
+}
+function placePins() {
+  const M = A.map; if (!$('#map') || !M || isGuest()) return; $$('.pinp').forEach(x => x.remove());
+  const me = A.name, seen = {}; const list = (A.board || []).filter(b => b.name && b.name !== me).map(b => { const ch = b.ch && typeof b.ch === 'object' ? b.ch : {}, on = Object.keys(ch).map(Number).filter(n => KAP[n] && +ch[n] > 0 && +ch[n] < 100).sort((a, b) => b - a)[0] || Object.keys(ch).map(Number).filter(n => KAP[n] && +ch[n] >= 100).length + 1; return [b.name, KAP[on] ? on : 1]; });
+  [[me, M.cur], ...list].slice(0, 3).forEach(([nm, n]) => { const m = $(`.stop[data-n="${n}"] .med`); if (!m) return; const k = seen[n] = (seen[n] || 0) + 1; m.insertAdjacentHTML('beforeend', `<span class="pinp p${PEOPLE.indexOf(nm) === 1 ? 2 : 1} s${k}" title="${esc(nm)} is here">${esc(nm[0])}</span>`); });
+}
+addEventListener('resize', () => { clearTimeout(drawMap.t); drawMap.t = setTimeout(drawMap, 120); });
+const world = n => { document.body.dataset.c = KAP[n] ? n : 0; };
 
 async function showProgress() {
   setNav('fortschritt');
@@ -652,30 +656,25 @@ async function showProgress() {
   for (const n of Object.keys(KAP)) { const { s } = await cardPool(+n); words += Object.keys(s.c).length; const p = await getDoc('prog-k' + n); tracks += Object.values(p.bd || {}).filter(Boolean).length; if (pcts[n] >= 100) chDone++; if ((p.ex || {})[KAP[n].test.id] >= 1) perfect++; }
   const BADGES = [['Erste Wörter', '10 words learned', words >= 10, 'cards'], ['Wortschatz 100', '100 words learned', words >= 100, 'cards'], ['Ohrwurm', '5 book tracks listened', tracks >= 5, 'head'], ['Drei Tage', '3-day streak', sk.n >= 3, 'fire'],
     ['Eine Woche', '7-day streak', sk.n >= 7, 'fire'], ['Fleißig', '10 hours studied', totalH >= 10, 'clock'], ['Kapitel geschafft', 'a chapter at 100 %', chDone >= 1, 'flag'], ['Perfekt', '100 % in a chapter test', perfect >= 1, 'check']];
-  main().innerHTML = `<div class="sechead"><h1>Progress</h1><p class="sub">Today ${Math.floor((day.s || 0) / 60)} min · ${day.xp || 0} XP</p></div>
-  <div class="card"><div class="lvl"><b>Level ${lv}</b><span class="mute">${xp} XP</span></div><div class="bar"><i style="width:${lp}%"></i></div><p class="note" style="margin:0">${lvlStart(lv + 1) - xp} XP to level ${lv + 1}. Every exercise, word and finished step gives XP.</p></div>
-  <div class="pills" style="margin-top:10px">
-    <div class="pill"><b>${totalH < 1 ? Math.round(totalH * 60) + ' min' : totalH.toFixed(1) + ' h'}</b><small>of ${target} h to A2</small></div>
-    <div class="pill"><b>${sk.n}</b><small>day streak (10 min a day)</small></div>
-    <div class="pill"><b>${words}</b><small>words learned</small></div>
-  </div>
-  <p class="note">${pace > 0.01 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study a few days and your finish date appears here.'} Time only counts while you actively study.</p>
-  <h2>Your skills in A2.1</h2><div class="skills">${sk6.map(([k, v]) => `<div class="sk"><span class="tile2">${ic(STEPIC[k])}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Progress', sub: `Level ${lv} · ${xp} XP · ${lvlStart(lv + 1) - xp} XP to level ${lv + 1}`, spot: 'test' }) + `<div class="page">
+  <div class="stats"><div class="stat"><b>${Math.floor((day.s || 0) / 60)}<i>min</i></b><small>today · ${day.xp || 0} XP</small></div>
+    <div class="stat"><b>${totalH < 1 ? Math.round(totalH * 60) + '<i>min</i>' : totalH.toFixed(1) + '<i>h</i>'}</b><small>of ${target} h to A2</small></div>
+    <div class="stat"><b>${words}</b><small>words learned</small></div><div class="stat"><b>${sk.n}</b><small>day streak</small></div></div>
+  <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
+  ${isGuest() ? '' : '<h2>Wir zwei</h2><div class="pair" id="board"></div>'}
+  <h2>Your skills in A2.1</h2><div class="card skl">${sk6.map(([k, v]) => `<div class="sk"><span class="ssp">${spot(k)}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>
   <p class="note">The Goethe A2 exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep the four bars close together.</p>
-  <h2>Your route</h2>
-  <ol class="line">${TOC.map(([n, t]) => KAP[n]
-    ? `<li class="${pcts[n] >= 100 ? 'done' : ''}"><a class="stn${pcts[n] >= 100 ? ' fin' : ''} ${n === next ? 'cur' : ''}" href="#k${n}" style="--p:${pcts[n]}" aria-label="Chapter ${n}: ${esc(t)}, ${pcts[n]} percent"><span>${n}</span></a><span class="lbl" lang="de">${esc(t)}</span></li>`
-    : `<li><span class="stn off"><span>${n}</span></span><span class="lbl soon" lang="de">${esc(t)}</span></li>`).join('')}</ol>
   <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
-  <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
-  ${isGuest() ? '' : '<h2>Wir zwei</h2><div class="pair" id="board"></div>'}`;
+  <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`;
   if (A.mode !== 'cloud') A.board = localBoard(); renderBoard();
 }
+async function days7() { let n = 0; for (let i = 0; i < 7; i++) if (((await peekDay(addDays(ymd(), -i))).s || 0) > 300) n++; return n; }
 async function pace7() {
   let s = 0; for (let i = 0; i < 7; i++) s += (await peekDay(addDays(ymd(), -i))).s || 0;
   return s / 3600 / 7;
 }
 function renderBoard() {
+  placePins();
   const el = $('#board'); if (!el) return;
   const me = A.board.find(b => b.id === A.uid), st = A.cache.stats, dc = (A.cache['days-' + ymd().slice(0, 7)] || {}).d || {}; if (me && st) Object.assign(me, { ch: A.myCh || me.ch, xp: st.xp || 0, totalMin: Math.floor((st.sec || 0) / 60), date: ymd(), todayMin: Math.floor(((dc[String(+ymd().slice(8))] || {}).s || 0) / 60) });
   const list = A.board.slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
@@ -683,9 +682,9 @@ function renderBoard() {
   el.innerHTML = list.map(b => {
     const today = b.date === ymd() ? b.todayMin : 0;
     const ch = b.ch && typeof b.ch === 'object' ? b.ch : {};
-    return `<div class="mate"><div class="hd"><span class="av">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${+b.streak ? esc(+b.streak) + '-day streak' : ''}</span></div>
+    return `<div class="mate"><div class="hd"><span class="av p${PEOPLE.indexOf(b.name) === 1 ? 2 : 1}">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${+b.streak ? esc(+b.streak) + '-day streak' : ''}</span></div>
       <div class="note">Today ${esc(+today || 0)} min · total ${+b.totalMin < 60 ? esc(+b.totalMin || 0) + ' min' : esc((+b.totalMin / 60).toFixed(1)) + ' h'} · ${esc(+b.xp || 0)} XP</div>
-      <div class="chips">${Object.keys(ch).map(n => `<span class="${+ch[n] >= 100 ? 'on' : ''}">K${esc(n)}: ${esc(+ch[n] || 0)} %</span>`).join('')}</div></div>`;
+      <div class="mch">${Object.keys(KAP).map(n => { const v = Math.max(0, Math.min(100, +ch[n] || 0)); return `<span data-c="${n}" title="Kapitel ${n}: ${v} %"><i style="height:${v}%"></i><b>${n}</b></span>`; }).join('')}</div></div>`;
   }).join('');
 }
 async function updateToday() {
@@ -699,28 +698,25 @@ let CUR = { n: 0, sec: '' };
 async function chapterHome(K) {
   const pr = await chProg(K.n), pc = Math.round(pr.pct * 100), cur = nextStep(pr);
   const left = STEPS.reduce((a, k) => a + stepMin(K, k) * (1 - Math.min(1, stepVal(pr, k))), 0);
-  return `<a class="back" href="#">${ic('back')} Start</a>
-  <div class="cols"><div class="colA"><div class="chero">${artFor(K.n)}</div>
-  <p class="kick">Kapitel ${K.n} · ${K.n <= 6 ? 'A2.1' : 'A2.2'}</p><h1>${esc(K.title)}</h1>
-  <div class="bar"><i style="width:${pc}%"></i></div><p class="note" id="pct">${pc} % · ${pc >= 100 ? 'finished' : 'about ' + fmtH(left) + ' left'}</p>
-  <div class="links"><a class="chip" href="${chapterLink(K.n, 'ueberblick')}">About</a><a class="chip" href="${chapterLink(K.n, 'notizen')}">${ic('note')} Notes</a><a class="chip" href="${chapterLink(K.n, 'buch')}">${ic('head')} Book audio</a></div></div>
-  <div class="colB"><div class="steps">${STEPS.map(k => { const v = stepVal(pr, k), done = v >= 1;
-    return `<a class="srow${done ? ' done' : ''}${k === cur ? ' cur' : ''}" href="${chapterLink(K.n, k)}"><span class="tile2">${ic(done ? 'tick' : STEPIC[k])}</span><span class="t"><b>${LABEL[k]}</b><small>${stepSub(K, k)}${!done && v > 0 ? ' · ' + Math.round(v * 100) + ' %' : ''}</small></span>${ic('right')}</a>`; }).join('')}</div></div></div>`;
+  const tile = (k, l, sub, o = {}) => `<a class="st${o.done ? ' done' : ''}${o.cur ? ' cur' : ''}${o.mini ? ' mini' : ''}" href="${chapterLink(K.n, k)}">${spot(k)}<span class="stt"><b>${l}</b><small>${sub}</small>${o.v > 0 && !o.done ? `<span class="bar"><i style="width:${Math.round(o.v * 100)}%"></i></span>` : ''}</span>${o.done ? `<i class="mk">${ic('tick')}</i>` : o.cur ? `<span class="go">${o.v ? 'Weiter' : 'Start'} ${ic('arrow')}</span>` : ''}</a>`;
+  return `<section class="hero ch"><div class="scene">${artFor(K.n)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
+    <h1>${esc(K.title)}</h1><p class="ps">Kapitel ${K.n} · ${esc(K.en)}</p><div class="bar"><i style="width:${pc}%"></i></div><p class="ps" id="pct">${pc} % · ${pc >= 100 ? 'finished' : 'about ' + fmtH(left) + ' left'}</p></div></div></section>
+  <section class="tiles">${STEPS.map(k => { const v = stepVal(pr, k); return tile(k, LABEL[k], stepSub(K, k), { v, done: v >= 1, cur: k === cur }); }).join('')}</section>
+  <section class="tiles minis">${tile('buch', 'Book tracks', 'All audio numbers for your Netzwerk book', { mini: 1 })}${tile('notizen', 'Notes', 'One sheet to copy or print', { mini: 1 })}${tile('ueberblick', 'About', 'Goals and culture', { mini: 1 })}</section>`;
 }
 async function showChapter(n, sec, sub) {
   const K = KAP[n]; CUR = { n, sec }; setNav('');
-  main().classList.toggle('wide', !sec || sec === 'lesen' || (sec === 'grammatik' && !!sub));
+  world(n); A.sl = null; main().className = sec ? 'lesson' : 'full'; document.body.classList.toggle('inles', !!sec);
   const p = await getDoc('prog-k' + n); if (sec && p.last !== sec) { p.last = sec; save('prog-k' + n, 5000); }
   if (sec) { const st = await getDoc('stats'); if (st.cur !== n) { st.cur = n; save('stats', 5000); } }
   if (!sec) { main().innerHTML = await chapterHome(K); return; }
-  const tabSec = sec === 'aussprache' ? 'sprechen' : sec === 'buch' ? 'hoeren' : sec;
-  const at = STEPS.indexOf(tabSec);
+  const tabSec = sec === 'aussprache' ? 'sprechen' : sec, at = STEPS.indexOf(tabSec);
   let nx = at >= 0 && at < STEPS.length - 1 ? { href: chapterLink(n, STEPS[at + 1]), label: 'Next: ' + LABEL[STEPS[at + 1]] } : { href: '#k' + n, label: 'Back to Kapitel ' + n };
-  main().innerHTML = `<div id="sec" class="s-${tabSec}"></div><div class="nextbar"><a class="btn full" id="nextbtn" href="${nx.href}">${esc(nx.label)} ${ic('arrow')}</a></div>`;
+  main().innerHTML = `<div id="sec" class="s-${tabSec}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button><button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${nx.href}">${nbLabel(nx)}</a></div></div>`;
   const r = await (VIEWS[tabSec] || VIEWS.ueberblick)(K, $('#sec'), sub);
-  if (r && r.href) { const b = $('#nextbtn'); b.href = r.href; b.innerHTML = `<span>${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span> ` + ic('arrow'); }
-  restoreDrafts($('#sec')); fillBests();
-  if (sec === 'buch') { const d = $('#buchd'); if (d) d.open = true; }
+  if (r && r.href) { nx = r; const b = $('#nextbtn'); b.href = r.href; b.innerHTML = nbLabel(r); }
+  restoreDrafts($('#sec')); fillBests(); setBar();
+  if (A.sl) { await startSlides(nx); if (sec === 'aussprache') goSlide(A.sl.list.findIndex(x => x.a)); }
 }
 async function celebrate(n, pr) {
   const p = await getDoc('prog-k' + n); p.stx = p.stx || {}; let changed = 0;
@@ -738,7 +734,7 @@ function finishModal(n) {
   document.body.appendChild(d);
 }
 async function refreshTabs() {
-  if (!CUR.n) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr);
+  if (!CUR.n) return; const pr = await chProg(CUR.n); celebrate(CUR.n, pr); markSteps();
 }
 const VCH = 'Learn German';
 async function watchHTML(K, g, lead = 'Watch this first', chan = VCH) {
@@ -747,7 +743,7 @@ async function watchHTML(K, g, lead = 'Watch this first', chan = VCH) {
     <div class="wmeta"><b>${seen ? 'Watched ✓' : esc(lead)}</b><small>${esc(g.vid.t)} · ${esc(chan)} on YouTube</small></div></div>`;
 }
 const REC = !!(navigator.mediaDevices && window.MediaRecorder);
-const blockStart = (x, list) => x.opt && x === optOf(list)[0] ? optHead() : '';
+const blockStart = x => x.opt ? optHead() : '';
 
 /* typical A2 mistakes the page can find on its own; quiet when unsure */
 const SUBJ = '(ich|du|er|sie|es|wir|ihr|man)', FIN = '(habe|hast|hat|haben|bin|bist|ist|sind|war|waren|hatte|hatten|muss|musst|müssen|kann|kannst|können|möchte|möchten|will|wollte|musste|konnte|gehe|gehen|komme|kommt|arbeite|arbeitet|lerne|wohne|mag|spreche|trinke|esse)';
@@ -781,11 +777,10 @@ window.A2_findHints = findHints;
 const VIEWS = {
   async ueberblick(K, el) {
     const p = await getDoc('prog-k' + K.n), can = p.can || {};
-    el.innerHTML = secHead('ueberblick', K) + `<div class="chart">${artFor(K.n)}</div>
-    <p class="lead">${T(K.intro)}</p>
+    el.innerHTML = secHead('ueberblick', K) + `<div class="page"><p class="lead">${T(K.intro)}</p>
     <h2>After this chapter you can</h2><p class="note">Tick what you can already do confidently.</p>
-    <div class="can">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
-    <h2>${T(K.culture.title)}</h2><div class="culture">${K.culture.html}</div>${(window.EN_CULTURE || {})[K.n] ? `<details class="fold tr"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}`;
+    <div class="can card">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
+    <h2>${T(K.culture.title)}</h2><div class="culture card">${K.culture.html}</div>${(window.EN_CULTURE || {})[K.n] ? `<details class="fold tr"><summary>English translation</summary>${window.EN_CULTURE[K.n]}</details>` : ''}</div>`;
     return { href: '#k' + K.n, label: 'Back to Kapitel ' + K.n };
   },
 
@@ -797,15 +792,16 @@ const VIEWS = {
     const set = await getDoc('settings'), day = await dayRec();
     const arr = seg === 'extra' ? extra : core, fresh = arr.filter(v => !s.c[v.id]).length;
     const batch = Math.min(fresh, Math.max(5, (set.newPer || 15) - (day.n || 0)));
-    el.innerHTML = secHead('woerter', K) + `
-    <div class="bar"><i style="width:${Math.round(learnedC / core.length * 100)}%"></i></div><p class="note">${learnedC} of ${core.length} core words learned${due ? ` · ${due} to review` : ''}</p>
-    ${extra.length ? `<div class="seg" role="tablist"><button data-act="vseg" data-v="core" class="${seg === 'core' ? 'on' : ''}">Core ${core.length}</button><button data-act="vseg" data-v="extra" class="${seg === 'extra' ? 'on' : ''}">Extra ${extra.length}</button></div>` : ''}
-    <button class="btn full" data-act="learn" ${fresh ? '' : 'disabled'}>${fresh ? `Learn ${batch} new words` : seg === 'core' ? 'All core words started' : 'All extra words started'}</button>
-    <div class="chips"><a class="chip" href="#wiederholen">${ic('cards')} Review${due ? ' · ' + due : ''}</a><button class="chip" data-act="artikel">der, die, das</button><button class="chip" data-act="forms">Plural and Perfekt</button></div>
+    const tg = (act, sp, b, sm) => `<button class="gt3" data-act="${act}">${spot(sp)}<b>${b}</b><small>${sm}</small></button>`;
+    el.innerHTML = secHead('woerter', K) + `<div class="page">
+    <div class="card learn"><div class="big3"><b>${learnedC}<i>/${core.length}</i></b><span>core words learned</span></div><div class="bar"><i style="width:${Math.round(learnedC / core.length * 100)}%"></i></div>
+    <button class="btn full big" data-act="learn" ${fresh ? '' : 'disabled'}>${fresh ? `Learn ${batch} new words` : seg === 'core' ? 'All core words started' : 'All extra words started'}</button></div>
+    <div class="games">${`<a class="gt3" href="#wiederholen">${spot('woerter')}<b>Review</b><small>${due ? `${due} waiting` : 'nothing due'}</small></a>`}${tg('artikel', 'grammatik', 'der, die, das', 'guess the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>
+    <div class="h2row"><h2>Word list</h2>${extra.length ? `<div class="seg" role="tablist"><button data-act="vseg" data-v="core" class="${seg === 'core' ? 'on' : ''}">Core ${core.length}</button><button data-act="vseg" data-v="extra" class="${seg === 'extra' ? 'on' : ''}">Extra ${extra.length}</button></div>` : ''}</div>
     ${seg === 'extra' ? '<p class="note">Optional words. Many are A1 words you may already know.</p>' : ''}
     <input class="vsearch" id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words">
-    <div class="vlist" id="vlist">${K.vocab.map(v => vItem(v, s.c[v.id], false, isCore(K, v) ? '' : 'xw')).join('')}</div>
-    <p class="note legend"><span class="art-der">der</span> blue · <span class="art-die">die</span> pink · <span class="art-das">das</span> green · tap a word for an example</p>`;
+    <div class="vlist card" id="vlist">${K.vocab.map(v => vItem(v, s.c[v.id], false, isCore(K, v) ? '' : 'xw')).join('')}</div>
+    <p class="note legend"><span class="art-der">der</span> blue · <span class="art-die">die</span> pink · <span class="art-das">das</span> green · tap a word for an example</p></div>`;
     const filt = () => { const q = fold($('#vsearch').value.trim()); $$('.vi', el).forEach(x => { x.hidden = q ? !fold(x.dataset.k).includes(q) : x.classList.contains('xw') !== (seg === 'extra'); }); };
     $('#vsearch').addEventListener('input', filt); filt();
   },
@@ -813,75 +809,74 @@ const VIEWS = {
   async grammatik(K, el, sub) {
     const i = sub ? +sub - 1 : -1, g = K.grammar[i];
     if (!g) {
-      el.innerHTML = secHead('grammatik', K) + `<div class="list">${K.grammar.map((g, i) => `<a class="lrow" href="#k${K.n}-grammatik/${i + 1}"><span class="num">${i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
-      return { href: `#k${K.n}-grammatik/1`, label: 'Start with topic 1' };
+      const p = await getDoc('prog-k' + K.n), dn = g => exDone(g.id)(p), first = K.grammar.findIndex(g => !dn(g)), go = first < 0 ? 0 : first;
+      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b><small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      return { href: `#k${K.n}-grammatik/${go + 1}`, label: first < 0 ? 'Look at topic 1 again' : `Start topic ${go + 1}`, sub: K.grammar[go].title };
     }
+    const a1 = g.a1 ? `<details class="fold"><summary>Forgot the A1 part? ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : '';
     const tmp = document.createElement('div'); tmp.innerHTML = g.html; const tabs = $$('table', tmp).map(t => t.outerHTML).join('');
-    el.innerHTML = `<a class="back" href="#k${K.n}-grammatik">${ic('back')} Grammatik · ${i + 1} of ${K.grammar.length}</a>
-    <h1>${esc(g.title)}</h1><div class="two"><div>
-    ${g.vid ? await watchHTML(K, g) : ''}
-    ${g.easy ? `<p class="kick" style="margin-top:22px">${g.vid ? 'Then, simply put' : 'Simply put'}</p><p class="simple" style="margin-top:0">${g.easy}</p>` : ''}
-    ${tabs ? `<div class="gram gt">${tabs}</div>` : ''}
-    <div class="chips"><button class="chip" data-act="tog" data-t="rule">Full rule</button>${g.a1 ? '<button class="chip" data-act="tog" data-t="a1">A1 refresher</button>' : ''}${g.vids ? `<button class="chip" data-act="tog" data-t="vid">${ic('play')} ${g.vid ? 'More videos' : 'Video'}</button>` : ''}</div>
-    <div class="tog" data-tog="rule" hidden><div class="gram">${g.html}</div></div>
-    ${g.a1 ? `<div class="tog" data-tog="a1" hidden><p class="kick">A1 Wiederholung: ${esc(g.a1t)}</p><div class="gram">${g.a1}</div></div>` : ''}
-    ${g.vids ? `<div class="tog" data-tog="vid" hidden><div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>More videos on this topic</b><small>YouTube search</small></span></a></div></div>` : ''}
-    </div><div class="stick">${exHTML({ id: g.id, title: 'Übung', instr: g.instr, items: g.items })}
-    ${g.more && g.more.length ? `<details class="more"><summary><span class="optb">Extra</span> Mehr Übung · ${g.more.length} more</summary>${exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more })}</details>` : ''}</div></div>`;
+    const L = [];
+    if (g.vid) L.push({ l: 'Video', d: p => (p.vw || {})[g.id], h: `<div class="card">${await watchHTML(K, g)}</div>` });
+    L.push({ l: 'Rule', d: p => (p.ex || {})[g.id] !== undefined, h: `<div class="card rule">${g.easy ? `<p class="kick">Simply put</p><p class="simple">${g.easy}</p>` : ''}${tabs ? `<div class="gram gt">${tabs}</div>` : ''}<details class="fold"${tabs || g.easy ? '' : ' open'}><summary>The full rule with examples</summary><div class="gram">${g.html}</div></details>${a1}</div>
+      ${g.vids ? `<details class="fold card"><summary>${g.vid ? 'More videos' : 'Videos'} on this topic</summary><div class="vids">${g.vids.map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="yt">▶</span><span><b>${esc(v.t)}</b><small>${esc(v.c)} · YouTube</small></span></a>`).join('')}<a class="vid more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title + ' Deutsch A2')}" target="_blank" rel="noopener"><span class="yt">⌕</span><span><b>Find more</b><small>YouTube search</small></span></a></div></details>` : ''}` });
+    L.push({ l: 'Practise', q: 1, d: exDone(g.id), h: exHTML({ id: g.id, title: '', instr: g.instr, items: g.items }) });
+    if (g.more && g.more.length) L.push({ l: 'More practice', x: 1, d: exDone(g.id + '-x'), h: optHead() + exHTML({ id: g.id + '-x', title: '', instr: g.instr, items: g.more }) });
+    el.innerHTML = LH({ back: `#k${K.n}-grammatik`, backL: `Grammatik ${i + 1} of ${K.grammar.length}`, title: esc(g.title), spot: 'grammatik' }) + slides(g.id, L);
     return i < K.grammar.length - 1 ? { href: `#k${K.n}-grammatik/${i + 2}`, label: 'Next topic', sub: K.grammar[i + 1].title } : { href: chapterLink(K.n, 'hoeren'), label: 'Next: Hören' };
   },
 
   async hoeren(K, el) {
     const BK = { KB: 'Kursbuch', AB: 'Arbeitsbuch' };
-    const src = async h => h.buch ? `<div class="trk"><span class="bico">${ic('head')}</span><span class="t"><b>${BK[h.buch.b] || h.buch.b} · Track ${esc(h.buch.t)}</b><small>${esc(h.buch.note || '')}</small></span></div>
-        <p class="note">Play this track from your book audio (CD or the free Klett MP3s). Round 1: who is talking, about what? Round 2: answer the questions.</p>`
+    const src = async h => h.buch ? `<div class="trk"><span class="tape">${spot('buch')}</span><span class="t"><small>${BK[h.buch.b] || h.buch.b}</small><b>Track ${esc(h.buch.t)}</b><small>${esc(h.buch.note || '')}</small></span></div>
+        <ol class="how2"><li>Play it from your CD or the free Klett MP3s. <a href="#k${K.n}-buch">Where?</a></li><li>First time: who is talking, and about what?</li><li>Second time: answer the questions.</li></ol>`
       : h.yt ? await watchHTML(K, { id: h.id, vid: h.yt }, 'Watch, then answer', h.yt.c || 'DW Deutsch lernen')
       : h.lines ? `<div class="script dlg">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>` : '';
-    const one = async h => `${blockStart(h, K.hoeren)}<div class="block"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>${await src(h)}
-      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}</div>`;
-    const all = async list => (await Promise.all(list.map(one))).join('');
-    el.innerHTML = secHead('hoeren', K) + `<details class="buchd" id="buchd"><summary><span class="bico">${ic('head')}</span><span class="t"><b>Buch-Audio: all tracks</b><small id="buchsum">Tracks from your Netzwerk book audio</small></span></summary><div id="buch"></div></details>` +
-      await all(req(K.hoeren)) +
-      `<div class="block"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}</div>` +
-      (K.dw && K.dw.length ? `<div class="block"><h2>Echte Stimmen: Nicos Weg</h2><p class="sit">Extra, free: short DW episodes with real actors, about 2 minutes each. Watch once without subtitles, then once with German subtitles (CC button). DW also has free exercises and the transcript.</p>` +
-        (await Promise.all(K.dw.map(async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>`))).join('') + '</div>' : '') +
-      await all(optOf(K.hoeren));
-    await VIEWS.buch(K);
+    const one = async h => ({ l: h.buch ? `Track ${h.buch.t.replace(/ (bis|und) /, (m, w) => w === 'bis' ? '–' : ' + ')}` : h.title.length > 24 ? h.title.slice(0, 22) + '…' : h.title, x: !!h.opt, q: 1, d: exDone(h.id), h: `${blockStart(h)}<div class="card"><h2>${T(h.title)}</h2><p class="sit">${T(h.sit)}</p>${await src(h)}</div>
+      ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true })}` });
+    const L = await Promise.all(req(K.hoeren).map(one));
+    L.push({ l: 'Diktat', q: 1, d: exDone(K.diktat.id), h: `<div class="card"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p></div>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}` });
+    L.push(...await Promise.all(optOf(K.hoeren).map(one)));
+    if (K.dw && K.dw.length) L.push({ l: 'Nicos Weg', x: 1, h: optHead() + `<div class="card"><h2>Echte Stimmen: Nicos Weg</h2><p class="sit">Free short DW episodes with real actors, about 2 minutes each. Watch once without subtitles, then once with German subtitles (CC button). DW also has free exercises and the transcript.</p>` +
+        (await Promise.all(K.dw.map(async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>`))).join('') + '</div>' });
+    el.innerHTML = secHead('hoeren', K) + slides('k' + K.n + '-hoeren', L);
   },
 
   async buch(K) {
-    const box = $('#buch'); if (!box) return; const p = await getDoc('prog-k' + K.n); p.ba = p.ba || []; p.bd = p.bd || {};
+    const el = $('#sec'); if (!$('#buch')) el.innerHTML = LH({ back: '#k' + K.n, backL: 'Kapitel ' + K.n, title: 'Book tracks', sub: '<span id="buchsum"></span>', spot: 'buch' }) + `<nav class="stepper" aria-label="Chapters">${Object.keys(KAP).map(n => `<a href="#k${n}-buch" class="${+n === K.n ? 'on' : ''}">Kapitel ${n}</a>`).join('')}</nav><div class="page" id="buch"></div>`;
+    const box = $('#buch'); const p = await getDoc('prog-k' + K.n); p.ba = p.ba || []; p.bd = p.bd || {};
     const list = [...(K.buch || []).map((x, i) => ({ ...x, id: 'k' + K.n + '-b' + i, fixed: 1 })), ...p.ba];
     const done = list.filter(x => p.bd[x.id]).length;
     const sm = $('#buchsum'); if (sm) sm.textContent = list.length ? `${done} of ${list.length} tracks · +15 XP each` : 'Add the tracks from your book';
-    box.innerHTML = `<div class="buch"><p>Real voices from your Kursbuch (KB) and Arbeitsbuch (AB). Tick each track after listening. Not counted in the chapter time (about 25 min).</p>
-      <p class="note">No CD player? Klett gives book owners all tracks as free MP3s: <a href="https://www.klett-sprachen.de/netzwerk/r-1/187#reiter=mediathek&niveau=A2" target="_blank" rel="noopener">Klett downloads</a> → "Audios zum Kursbuch" / "Audios zum Arbeitsbuch", with the code on page 2 of your book.</p>
+    box.innerHTML = `<div class="buch"><p>Every audio track for Kapitel ${K.n} in the old Netzwerk A2, with the exercise it belongs to. Play it, do the exercise in your book, then tick it.</p>
+      <p class="note">Where is the audio? On the CDs in your books. Klett also gives book owners all tracks as free MP3s: <a href="https://www.klett-sprachen.de/netzwerk/r-1/187#reiter=mediathek&niveau=A2" target="_blank" rel="noopener">Klett downloads</a> → "Audios zum Kursbuch" / "Audios zum Arbeitsbuch", with the code on page 2 of your book.</p>
       ${list.length ? ['KB', 'AB'].filter(bk => list.some(x => x.b === bk)).map(bk => `<p class="bgrp">${bk === 'KB' ? 'Kursbuch' : 'Arbeitsbuch'} · ${list.filter(x => x.b === bk && p.bd[x.id]).length} of ${list.filter(x => x.b === bk).length}</p><ul class="blist">${list.filter(x => x.b === bk).map(x => `<li class="${p.bd[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bdone" data-id="${esc(x.id)}" ${p.bd[x.id] ? 'checked' : ''}><span class="bk">${esc(x.b)}</span><span class="bt"><b>Track ${esc(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label>${x.fixed ? '' : `<button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button>`}</li>`).join('')}</ul>`).join('') + (K.buch ? '<p class="note">Track numbers come from Klett\'s official transcript list for Netzwerk A2. If your CD counts differently, add your own below.</p>' : '')
         : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
       <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.5" aria-label="Track" required><input id="bn" placeholder="Page / exercise" aria-label="Page or exercise"><button class="btn sm">Add</button></form>
       <details><summary>How to listen (3 rounds)</summary><ol class="how"><li><b>Book closed:</b> what is it about? Who is talking, where?</li><li><b>Read the task,</b> listen again and answer it in the book.</li><li><b>Read along</b> with the transcript, then pause and repeat sentences out loud.</li></ol></details></div>`;
     $('#badd').addEventListener('submit', e => { e.preventDefault(); const t = $('#bt').value.trim(); if (!t) return; p.ba.push({ id: 'k' + K.n + '-u' + Date.now().toString(36), b: $('#bb').value, t, note: $('#bn').value.trim() }); save('prog-k' + K.n); VIEWS.buch(K); });
+    return { href: chapterLink(K.n, 'hoeren'), label: 'Questions for these tracks', sub: 'Hören' };
   },
 
   async lesen(K, el) {
-    el.innerHTML = secHead('lesen', K) + [...req(K.lesen), ...optOf(K.lesen)].map(x => { const paras = x.text.split('\n\n'), en = window.EN || {};
-      return `${blockStart(x, K.lesen)}<div class="block"><h2>${T(x.title)}</h2><div class="two"><div><div class="text"><div class="meta">${T(x.kind)}</div>${paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+    const en = window.EN || {};
+    el.innerHTML = secHead('lesen', K) + slides('k' + K.n + '-lesen', [...req(K.lesen), ...optOf(K.lesen)].map((x, i) => { const paras = x.text.split('\n\n');
+      return { l: x.opt ? 'Extra text' : 'Text ' + (i + 1), x: !!x.opt, q: 1, d: exDone(x.id), h: `${blockStart(x)}<div class="two" data-v="t"><div class="pswitch"><button data-act="pv" data-v="t">Text</button><button data-act="pv" data-v="q">Questions</button></div><div class="tx"><div class="text"><div class="meta">${T(x.kind)}</div><h2>${T(x.title)}</h2>${paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>
       ${x.gloss ? `<details class="fold"><summary>Word help</summary><p class="gloss">${x.gloss.map(g => `<b>${esc(g[0])}</b> = ${esc(g[1])}`).join(' · ')}</p></details>` : ''}
       ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>English translation (only after reading)</summary>${paras.map(p => `<p>${esc(en[p] || '').replace(/\n/g, '<br>')}</p>`).join('')}</details>` : ''}
-      </div><div class="stick">${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div></div></div>`; }).join('');
+      <button class="btn full toq" data-act="pv" data-v="q">Go to the questions ${ic('arrow')}</button></div><div class="stick">${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div></div>` }; }));
   },
 
   async schreiben(K, el) {
     const w = await getDoc('write-k' + K.n), p = await getDoc('prog-k' + K.n); w.t = w.t || {};
-    el.innerHTML = secHead('schreiben', K) + [...req(K.schreiben), ...optOf(K.schreiben)].map(x => `${blockStart(x, K.schreiben)}<div class="block"><h2>${T(x.title)}</h2>
+    el.innerHTML = secHead('schreiben', K) + slides('k' + K.n + '-schreiben', [...req(K.schreiben), ...optOf(K.schreiben)].flatMap((x, i) => { const d = p => (p.w || {})[x.id], o = !!x.opt, no = o ? 'Extra ' + (i - req(K.schreiben).length + 1) + ': ' : req(K.schreiben).length > 1 ? (i + 1) + ': ' : ''; return [{ l: no + (no ? 'write' : 'Write'), x: o, q: 1, d, h: `${blockStart(x)}<div class="wgrid"><div class="card"><h2>${T(x.title)}</h2>
       <p class="task">${T(x.task)}</p><ul class="points">${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
-      <textarea data-w="${esc(x.id)}" aria-label="Your text" placeholder="Write here (at least ${x.min} words)…">${esc(w.t[x.id] || '')}</textarea>
-      ${x.chk ? `<p class="kick wk">In your text</p><ul class="wchk" data-chk="${esc(x.id)}">${x.chk.map(c => `<li>${esc(c[3])}</li>`).join('')}</ul>` : ''}
+      <details class="fold"><summary>Useful phrases</summary><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details></div>
+      <div class="card paper"><textarea data-w="${esc(x.id)}" aria-label="Your text" placeholder="Write here (at least ${x.min} words)…">${esc(w.t[x.id] || '')}</textarea>
+      ${x.chk ? `<ul class="wchk" data-chk="${esc(x.id)}">${x.chk.map(c => `<li>${esc(c[3])}</li>`).join('')}</ul>` : ''}
       <div class="whint" data-hint="${esc(x.id)}" role="status"></div>
-      <div class="wrow"><span class="note" data-wc="${esc(x.id)}"></span>${(p.w || {})[x.id] ? '<span class="donebadge">done</span>' : ''}<button class="btn ghost sm" data-act="wcopy" data-id="${esc(x.id)}">Copy for correction</button><button class="btn sm" data-act="wdone" data-id="${esc(x.id)}">Done</button></div>
-      <details class="fold"><summary>Useful phrases</summary><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details>
-      <details class="fold"><summary>Model text</summary><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></details>
-      <details class="fold"><summary>How to get it corrected</summary><p class="note">The ticks only show that you covered the task, and the hints find typical mistakes, not all of them. "Copy for correction" copies the task and your text: paste it into Claude or ChatGPT to get every mistake explained.</p></details></div>`).join('');
+      <div class="wrow"><span class="note" data-wc="${esc(x.id)}"></span>${d(p) ? '<span class="donebadge">done</span>' : ''}<button class="btn sm" data-act="wdone" data-id="${esc(x.id)}">I'm finished</button></div></div></div>` },
+      { l: no + (no ? 'compare' : 'Compare'), x: o, h: `<div class="card"><h2>Compare</h2><p class="sit">Read both texts. What is different?</p><div class="mine" data-mine="${esc(x.id)}"></div><p class="kick">A good answer</p><div class="script">${x.model.split('\n').map(l => `<p>${T(l)}</p>`).join('')}</div></div>
+      <div class="card"><h2>Get every mistake explained</h2><p class="sit">The ticks only show that you covered the task, and the hints find typical mistakes, not all of them. Copy your text with the task and paste it into Claude or ChatGPT.</p><button class="btn" data-act="wcopy" data-id="${esc(x.id)}">Copy for correction</button></div>` }]; }));
     $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; const x = K.schreiben.find(x => x.id === ta.dataset.w); $(`[data-wc="${ta.dataset.w}"]`, el).textContent = `${n} / ${x ? x.min : ''} words`;
         const ul = $(`[data-chk="${ta.dataset.w}"]`, el);
         if (x && x.chk && ul) x.chk.forEach((c, i) => { const f = c[1].includes('g') ? c[1] : c[1] + 'g'; const hits = (ta.value.match(new RegExp(c[0], f)) || []).length; ul.children[i].classList.toggle('ok', hits >= c[2]); });
@@ -891,9 +886,9 @@ const VIEWS = {
 
   async sprechen(K, el) {
     const p = await getDoc('prog-k' + K.n); const done = p.s || {};
-    el.innerHTML = secHead('sprechen', K) + [...req(K.sprechen), ...optOf(K.sprechen)].map(x => {
+    const SPL = { shadow: 'Repeat', role: 'Role play', cards: 'Cards', talk: 'Talk' }, L = [...req(K.sprechen), ...optOf(K.sprechen)].map(x => {
       let body = '';
-      if (x.t === 'shadow') body = `<p class="sit">Listen and repeat each sentence straight away.${SR ? ' Tap Mic to check if your browser understands you.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}">Mic</button><span class="note" data-res></span>` : ''}${!SR && REC ? `<button class="btn sm ghost" data-act="rec" data-max="12">Record</button><span class="recout"></span>` : ''}</li>`).join('')}</ol>`;
+      if (x.t === 'shadow') body = `<p class="sit">Listen and repeat each sentence straight away.${SR ? ' Tap the microphone to check if your browser understands you.' : ''}</p><ol class="shadow">${x.lines.map(l => `<li>${sayBtn(l)}<span>${T(l)}</span>${SR ? `<button class="btn sm ghost mic" data-act="mic" data-t="${esc(l)}" aria-label="Say it: check your pronunciation">${ic('mic')}</button><span class="note" data-res></span>` : ''}${!SR && REC ? `<button class="btn sm ghost" data-act="rec" data-max="12">Record</button><span class="recout"></span>` : ''}</li>`).join('')}</ol>`;
       if (x.t === 'role') body = `<p class="sit">${T(x.sit)}</p><div class="roles"><div class="role"><h4>A: ${T(x.a.who)}</h4><ul>${x.a.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div><div class="role"><h4>B: ${T(x.b.who)}</h4><ul>${x.b.tasks.map(t => `<li>${T(t)}</li>`).join('')}</ul></div></div>
         <details class="fold"><summary>Useful phrases</summary><div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details>
         <button class="btn teal" data-act="solo" data-x="${esc(x.id)}">${ic('mic')} Practise alone</button>
@@ -902,27 +897,25 @@ const VIEWS = {
         <details class="fold"><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>`;
       if (x.t === 'talk') body = `<p class="sit">${T(x.sit)}</p><ul class="points">${x.points.map(t => `<li>${T(t)}</li>`).join('')}</ul>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="90">${ic('mic')} Record 90 seconds</button><span class="recout"></span></div>` : '<p class="note">Speak for 1 to 2 minutes.</p>'}
         <details class="fold"><summary>Example</summary><div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Play</button></div><div class="script"><p>${T(x.model)}</p></div></details>`;
-      return `${x.opt && x === optOf(K.sprechen)[0] ? '<div id="auss"></div>' + optHead() : ''}<div class="block"><h2>${T(x.title)}</h2>${body}<div class="row" style="margin-top:14px"><button class="btn${done[x.id] ? ' ghost' : ''}" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>`;
-    }).join('') + (optOf(K.sprechen).length ? '' : '<div id="auss"></div>');
-    await VIEWS.aussprache(K, $('#auss'));
-  },
-
-  async aussprache(K, el) {
-    const X = K.aussprache;
-    el.innerHTML = `<div class="block"><p class="kick">Aussprache</p><h2 style="margin-top:0">${T(X.title)}</h2><div class="gram">${X.html}</div>
-      <div class="agrid">${X.groups.map(g => `<div class="card"><h3>${esc(g.label)}</h3><button class="btn sm ghost" data-act="sayall" data-t="${esc(g.words.join('. '))}" style="margin:4px 0 8px;background:var(--bg)">Play all</button>${g.words.map(w => `<div class="aw">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}</div>`).join('')}</div>
-      ${X.tongue ? `<h3 style="margin-top:20px">Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}
-      ${exHTML({ id: X.id, title: 'Übung', instr: X.instr, items: X.items })}</div>`;
+      return { l: SPL[x.t] || 'Speak', x: !!x.opt, q: 1, d: p => (p.s || {})[x.id], h: `${blockStart(x)}<div class="card"><h2>${T(x.title)}</h2>${body}<div class="row fin1"><button class="btn${done[x.id] ? ' ghost' : ''}" data-act="sdone" data-id="${esc(x.id)}">${done[x.id] ? 'Done again' : 'Mark as done'}</button>${done[x.id] ? '<span class="donebadge">done</span>' : ''}</div></div>` };
+    });
+    L.forEach(s => { const n = L.filter(y => y.l.replace(/ \d$/, '') === s.l).length; if (n > 1 && !/\d$/.test(s.l)) { const b = s.l; let k = 0; L.forEach(y => { if (y.l === b) y.l = b + ' ' + (++k); }); } });
+    const X = K.aussprache, at = L.filter(s => !s.x).length;
+    L.splice(at, 0, { l: 'Aussprache', a: 1, q: 1, d: exDone(X.id), h: `<div class="card"><p class="kick">Aussprache</p><h2>${T(X.title)}</h2><div class="gram">${X.html}</div>
+      <div class="agrid">${X.groups.map(g => `<div class="role"><h3>${esc(g.label)}</h3>${g.words.map(w => `<div class="aw">${sayW(w)}<span>${esc(w)}</span></div>`).join('')}<button class="btn sm ghost" data-act="sayall" data-t="${esc(g.words.join('. '))}">Play all</button></div>`).join('')}</div>
+      ${X.tongue ? `<h3 style="margin-top:20px">Zungenbrecher</h3><div class="row" style="flex-wrap:nowrap">${sayBtn(X.tongue)}<b>${T(X.tongue)}</b></div>` : ''}</div>
+      ${exHTML({ id: X.id, title: 'Übung', instr: X.instr, items: X.items })}` });
+    el.innerHTML = secHead('sprechen', K) + slides('k' + K.n + '-sprechen', L);
   },
 
   async notizen(K, el) {
     const nt = await getDoc('notes-k' + K.n), { s } = await cardPool(K.n);
-    el.innerHTML = `<div class="noprint">${secHead('notizen', K)}</div>` + sheetHTML(K) + `<div class="noprint"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
+    el.innerHTML = `<div class="noprint">${secHead('notizen', K)}</div><div class="page">` + sheetHTML(K) + `<div class="noprint"><h2>Meine Notizen</h2><p class="note">Everything you learn in class or here. Saved automatically.</p>
       <textarea id="notes" style="min-height:300px" aria-label="Notes">${esc(nt.text || '')}</textarea>
       <h2>Meine Wörter</h2><p class="note">Your own words go into your review.</p>
       <form id="addw" class="settings" style="margin-top:0;gap:8px"><input id="nwde" placeholder="German, e.g. der Kochlöffel" required aria-label="German">
       <input id="nwen" placeholder="English, e.g. wooden spoon" required aria-label="English"><button class="btn">Add word</button></form>
-      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">No words of your own yet.</p>'}</div></div>`;
+      <div class="vlist" style="margin-top:12px" id="mywords">${s.custom.map(v => vItem(v, s.c[v.id], true)).join('') || '<p class="note">No words of your own yet.</p>'}</div></div></div>`;
     $('#notes').addEventListener('input', e => { nt.text = e.target.value; nt.at = Date.now(); save('notes-k' + K.n, 1500); });
     $('#addw').addEventListener('submit', e => { e.preventDefault(); const de = $('#nwde').value.trim(), en = $('#nwen').value.trim(); if (!de || !en) return;
       const v = { id: 'k' + K.n + '-u' + Date.now().toString(36), de, en, g: 'Meine Wörter' }; s.custom.push(v); s.c[v.id] = schedule(null, 2); s.c[v.id].d = ymd(); save('srs-k' + K.n);
@@ -931,7 +924,7 @@ const VIEWS = {
   },
 
   async test(K, el) {
-    el.innerHTML = `${secHead('test', K)}${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}`;
+    el.innerHTML = `${secHead('test', K)}<div class="page">${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}</div>`;
   }
 };
 function sheetHTML(K) {
@@ -990,21 +983,24 @@ function startSolo(K, id) {
 
 /* ---- focus mode: practice takes the whole screen, nothing else to look at ---- */
 let FC = null;
+let stale = false; /* the browser's Back button closes a practice session first */
+addEventListener('popstate', () => { if (FC && location.hash === FC.h) closeFocus(false, true); else if (stale) { stale = false; history.back(); } });
 function openFocus(label, onClose) {
+  if (!(history.state && history.state.f)) history.pushState({ f: 1 }, '');
   closeFocus(true); stopSpeak();
   const d = document.createElement('div'); d.className = 'focus'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', label);
   d.innerHTML = `<div class="fhead"><button class="fx" data-act="fclose" aria-label="Close practice">×</button><div class="bar"><i style="width:0"></i></div><span class="fcount"></span></div><div class="fbody"></div><div class="ffoot"></div>`;
   document.body.appendChild(d); document.body.classList.add('focusing'); $('#umlauts').hidden = true;
   const fit = () => { const v = window.visualViewport; if (v) { d.style.height = v.height + 'px'; d.style.top = v.offsetTop + 'px'; } };
   if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); fit(); }
-  FC = { el: d, onClose, off: () => { if (window.visualViewport) { visualViewport.removeEventListener('resize', fit); visualViewport.removeEventListener('scroll', fit); } } };
+  stale = false; FC = { el: d, onClose, h: location.hash, off: () => { if (window.visualViewport) { visualViewport.removeEventListener('resize', fit); visualViewport.removeEventListener('scroll', fit); } } };
   return {
     prog(a, b, t) { $('.bar i', d).style.width = Math.round(a / Math.max(1, b) * 100) + '%'; $('.fcount', d).textContent = t || `${Math.min(a + 1, b)}/${b}`; },
     step(body, foot) { const f = $('.ffoot', d); f.className = 'ffoot'; f.innerHTML = foot || ''; const x = $('.fbody', d); x.innerHTML = `<div class="fc">${body}</div>`; x.scrollTop = 0; },
     say(ok, html, foot) { const f = $('.ffoot', d); f.className = 'ffoot ' + (ok ? 'ok' : 'bad'); f.innerHTML = `<div class="fmsg">${html}</div>${foot}`; }
   };
 }
-function closeFocus(silent) { if (!FC) return; const f = FC; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
+function closeFocus(silent, back) { if (!FC) return; stale = !back; const f = FC; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && FC && $('#helpbox').hidden) closeFocus(); });
 const UML = '<div class="uml">' + ['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" data-ch="${c}" tabindex="-1">${c}</button>`).join('') + '</div>';
 const doneCard = (big, text, xp) => `<div class="face done"><div class="tick">${ic('check')}</div><div class="de">${big}</div><p>${text}</p>${xp ? `<span class="xpb">+${xp} XP</span>` : ''}</div>`;
@@ -1108,14 +1104,16 @@ async function showReview() {
   setNav('wiederholen'); stopSpeak(); CUR = { n: 0, sec: '' };
   const set = await getDoc('settings'), mode = set.rmode || 'tippen', due = await dueCards(), mist = await dueMistakes(), md = await getDoc('mist'), mix = await mixedItems(1);
   const later = (md.l || []).length - mist.length;
-  const card = (href, act, icon, t, sub, n) => `<${href ? `a href="${href}"` : `button data-act="${act}"`} class="rcard${n ? '' : ' zero'}"><span class="tile2">${ic(icon)}</span><span class="t"><b>${t}</b><small>${sub}</small></span>${n ? `<span class="cnt">${n}</span>` : ''}${ic('right')}</${href ? 'a' : 'button'}>`;
-  main().innerHTML = `<div class="sechead"><h1>Review</h1><p class="sub">A few minutes here every day is what makes it stick.</p></div>
+  const last = (await getDoc('stats')).cur || 1;
+  const card = (href, act, sp, t, sub, n) => `<${href ? `a href="${href}"` : `button data-act="${act}"`} class="rcard${n ? ' hot' : ''}">${spot(sp)}<span class="t"><b>${t}</b><small>${sub}</small></span>${n ? `<span class="cnt">${n}</span>` : ic('right')}</${href ? 'a' : 'button'}>`;
+  main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Review', sub: 'A few minutes here every day is what makes it stick.', spot: 'woerter' }) + `<div class="page">
     <div class="rcards">
-    ${card('', 'review', 'cards', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now', due.length)}
-    ${card(mist.length ? '#fehler' : '#wiederholen', '', 'target', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, they come back from tomorrow` : 'Wrong answers land here automatically', mist.length)}
-    ${card(mix.length ? '#mix' : '#wiederholen', '', 'layers', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
+    ${card('', 'review', 'woerter', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now', due.length)}
+    ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, they come back from tomorrow` : 'Wrong answers land here automatically', mist.length)}
+    ${card(mix.length ? '#mix' : '#wiederholen', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
+    ${card(`#k${KAP[last] ? last : 1}-buch`, '', 'buch', 'Book tracks', 'Audio numbers for your Netzwerk book, by chapter', '')}
     </div>
-    <div class="rmode"><span class="note">Words:</span><div class="modes"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type the word</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Just recognise</button></div></div>`;
+    <div class="rmode"><span class="note">How do you want to review words?</span><div class="modes"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type the word</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Just recognise</button></div></div></div>`;
 }
 async function startReview() {
   const mode = (await getDoc('settings')).rmode || 'tippen', q = shuffle(await dueCards()), total = q.length; let done = 0, okc = 0;
@@ -1143,14 +1141,14 @@ async function showPractice(kind, fresh) {
   try { const o = JSON.parse(localStorage.getItem(key) || 'null'), d = JSON.parse(localStorage.getItem(draftKey(kind)) || 'null'); /* go on with a set that is only half done */
     if (o && !fresh && o.d === ymd() && d && !d.c && (d.k || []).length) { items = o.l.map(x => ({ ...findItem(x.s, x.q), _src: x.s })); if (items.some(x => !x.t)) items = null; } } catch (e) { }
   if (!items) { items = mist ? shuffle(await dueMistakes()).slice(0, 15) : await mixedItems(10); try { localStorage.setItem(key, JSON.stringify({ d: ymd(), l: items.map(x => ({ s: x._src, q: itemKey(x) })) })); localStorage.removeItem(draftKey(kind)); } catch (e) { } }
-  main().innerHTML = `<a class="back" href="#wiederholen">${ic('back')} Review</a><div class="sechead"><h1>${mist ? 'My mistakes' : 'Mixed grammar'}</h1><p class="sub">${mist ? 'Get a question right three times over about ten days and it leaves the list.' : 'All topics mixed, like in the exam. First decide which rule you need.'}</p></div>${items.length ? exHTML({ id: kind, free: true, items }) : `<p class="empty">${mist ? 'Nothing due today. Good sign!' : 'Do your first grammar exercise, then this opens.'}</p>`}`;
+  main().innerHTML = LH({ back: '#wiederholen', backL: 'Review', title: mist ? 'My mistakes' : 'Mixed grammar', sub: mist ? 'Get a question right three times over about ten days and it leaves the list.' : 'All topics mixed, like in the exam. First decide which rule you need.', spot: mist ? 'fehler' : 'mix' }) + `<div class="page">${items.length ? exHTML({ id: kind, free: true, items }) : `<p class="empty">${mist ? 'Nothing due today. Good sign!' : 'Do your first grammar exercise, then this opens.'}</p>`}</div>`;
   restoreDrafts();
 }
 
 /* ---- settings ---- */
 async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
-  main().innerHTML = `<div class="sechead"><h1>Settings</h1></div><div class="settings"><div class="card"><h2>Studying</h2>
+  main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'notizen' })}<div class="page settings"><div class="card"><h2>Studying</h2>
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>New words per day<select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${v === (s.newPer || 15) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Hours goal to reach A2 (usually 150 to 200 if you already know A1)<input id="sTarget" type="number" min="20" max="400" value="${s.targetH || 150}"></label>
@@ -1228,6 +1226,10 @@ document.addEventListener('click', async e => {
   else if (act === 'tog') { const t = $(`[data-tog="${b.dataset.t}"]`); if (t) { t.hidden = !t.hidden; b.classList.toggle('on', !t.hidden); } }
   else if (act === 'vseg') { A.vseg = b.dataset.v; VIEWS.woerter(K, $('#sec')); }
   else if (act === 'vopen') { if (!e.target.closest('.say')) b.classList.toggle('open'); }
+  else if (act === 'slide') goSlide(+b.dataset.i);
+  else if (act === 'snext') { e.preventDefault(); goSlide(A.sl.i + 1); }
+  else if (act === 'sback') goSlide(A.sl.i - 1);
+  else if (act === 'pv') { b.closest('.two').dataset.v = b.dataset.v; scrollTo({ top: 0, behavior: 'instant' }); }
   else if (act === 'fixbad') fixBad(b.closest('.ex'));
   else if (act === 'reset') { const sec = b.closest('.ex'); if (sec.dataset.set === 'mix') showPractice('mix', true); else resetSet(sec); }
   else if (act === 'finclose') { const m = $('.finmodal'); if (m) m.remove(); }
@@ -1281,7 +1283,7 @@ document.addEventListener('pointerdown', e => { const b = e.target.closest('[dat
 /* ---------------- routing ---------------- */
 async function route() {
   if (!A.uid) return;
-  stopSpeak(); toast.clear(); closeFocus(true); A.until = 0; $('#umlauts').hidden = true; main().className = '';
+  stopSpeak(); toast.clear(); closeFocus(true); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
   const h = decodeURIComponent(location.hash.slice(1));
   const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
   if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
@@ -1291,9 +1293,8 @@ async function route() {
   else if (h === 'fehler' || h === 'mix') { CUR = { n: 0, sec: '' }; }
   else { CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
-  const jump = m && m[2] === 'aussprache' ? $('#auss') : m && m[2] === 'buch' ? $('#buchd') : null;
   if (m && ['hoeren', 'buch', 'lesen'].includes(m[2])) A.until = Date.now() + (m[2] === 'lesen' ? 5 : 12) * 60000;
-  if (jump) jump.scrollIntoView(); else scrollTo(0, 0);
+  scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
 
@@ -1305,7 +1306,7 @@ async function afterLogin() {
     if (isGuest()) { }
     else if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
     else if (!PEOPLE.includes(A.name)) {
-      main().innerHTML = `<div class="login local"><div class="band"><h1>Who are you?</h1><p>Only needed once.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
+      main().innerHTML = `<div class="login local"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>Who are you?</h1><p>Only needed once.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div></div>`;
       await new Promise(r => $$('[data-p]').forEach(b => b.onclick = () => { A.name = b.dataset.p; r(); }));
       s.name = A.name; save('settings', 0);
     } else { s.name = A.name; save('settings', 0); }
@@ -1320,8 +1321,8 @@ async function afterLogin() {
 }
 function loginLocal() {
   document.body.classList.add('out');
-  main().innerHTML = `<div class="login local"><div class="band"><h1>Who is studying?</h1><p>Progress is saved in this browser.</p></div>
-    <div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
+  main().innerHTML = `<div class="login local"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>Who is studying?</h1><p>Progress is saved in this browser.</p></div>
+    <div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div></div>`;
   $$('[data-p]').forEach(b => b.onclick = () => { A.uid = b.dataset.p.toLowerCase(); A.name = b.dataset.p; try { localStorage.setItem('a2:who', A.name); } catch (e) { } afterLogin(); });
 }
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -1343,10 +1344,10 @@ const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
 const mailOf = u => u + '@deutsch-a2.app';
 function showCloudLogin() {
   document.body.classList.add('out');
-  main().innerHTML = `<div class="login"><div class="band"><span class="logo">A2</span><h1>A2 zu zweit</h1><p>Two learners, twelve chapters. Log in and pick up where you left off.</p></div>
+  main().innerHTML = `<div class="login"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>A2 zu zweit</h1><p>Two learners, one journey through German.</p></div>
     <form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
     <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
-    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div>`;
+    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div></div>`;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); $('#lerr').textContent = '';
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;

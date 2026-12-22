@@ -114,7 +114,7 @@ grammar: [
     {t:'gap', q:'___ du in der Schule viele Hausaufgaben machen? (müssen)', a:['Musstest'], e:'du → musstest. In a yes/no question the verb comes first.', why:{'musst':'musst is present. Past: musstest.'}},
     {t:'gap', q:'Ich ___ Chemie nie, aber Mathe fand ich toll. (mögen)', a:['mochte'], e:'mögen → mochte: no umlaut, and g becomes ch.'},
     {t:'order', w:'Früher musste ich jeden Tag früh aufstehen', e:'Modal verb in position 2 (musste), the infinitive (aufstehen) at the end.'},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich könnte gut schwimmen.'], a:1, e:'könnte (with umlaut) is Konjunktiv II = could/would. Past = konnte.'}
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich konnten gut schwimmen.'], a:1, e:'ich → konnte: no umlaut, no extra ending. konntet is for ihr, konnten for wir and sie.'}
   ], more:[
     {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet'], e:'ihr → durftet.', why:{'durften':'durften is for wir / sie. ihr → durftet.'}},
     {t:'gap', q:'Der Lehrer hat gesagt, wir ___ die Wörter lernen. (sollen)', a:['sollten|sollen'], e:'Reported instruction: sollen (present) and sollten (past) are both correct here.'},
@@ -326,7 +326,7 @@ aussprache: { id:'k2-aus', title:'sp und st: „schp“ und „scht“',
   html:'<p>At the <b>beginning of a word</b> or of a word part, <b>sp</b> sounds like <b>schp</b> and <b>st</b> sounds like <b>scht</b>: <b>Sp</b>ort = „Schport“, <b>St</b>unde = „Schtunde“. This also works in compounds and after prefixes: ver<b>st</b>ehen, Haupt<b>st</b>adt, Lieblings<b>sp</b>eise.</p><p>In the <b>middle or at the end</b> of a word part, they are said like in English: Fen<b>st</b>er, i<b>st</b>, Ka<b>sp</b>ar, Gast, Wespe.</p><div class="tip">Check: Is the sp/st at the start of a syllable that is also the start of a word part? Then schp/scht. In Hamburg some people say „s-tein“, but standard German is „Schtein“.</div>',
   groups:[ {label:'schp / scht (Anfang)', words:['Sport','spielen','sprechen','Stunde','Stuhl','Student','verstehen','bestehen','Stadt','Hauptstadt','Stundenplan']},
            {label:'sp / st (Mitte, Ende)', words:['Fenster','ist','erst','Gast','gestern','Kiste','fast','Osten','Wespe','bist','Lust']} ],
-  tongue:'Am Stundenplan steht: Sport, Spanisch und Physik. Verstehst du das, Student?',
+  tongue:'Auf dem Stundenplan steht: Sport, Spanisch und Physik. Verstehst du das, Student?',
   instr:'Wie spricht man sp oder st in diesem Wort?',
   items:[
    {t:'mc', q:'Stunde', o:['scht','st'], a:0},
@@ -348,7 +348,7 @@ test: { id:'k2-test', items:[
  {t:'gap', q:'Als Kind ___ ich nicht allein in die Stadt fahren. (dürfen)', a:['durfte'], e:'dürfen in the past: ich durfte (no umlaut).', why:{'dürfte':'dürfte = might. Past: durfte.'}},
  {t:'gap', q:'Wir ___ jeden Tag Hausaufgaben machen. (müssen)', a:['mussten'], e:'wir → mussten.', why:{'müssten':'Past has no umlaut: mussten.', 'musste':'wir → mussten.'}},
  {t:'gap', q:'___ du früher gut singen? (können)', a:['Konntest'], e:'du → konntest. The question starts with the verb.', why:{'kannst':'kannst is present. früher = past → Konntest.'}},
- {t:'mc', q:'Er ___ eigentlich Arzt werden, aber jetzt ist er Lehrer.', o:['wollte','wolltet','will'], a:0, e:'er → wollte. eigentlich wollte er … = he wanted to, but it didn’t happen.'},
+ {t:'mc', q:'Er ___ eigentlich Arzt werden, aber jetzt ist er Lehrer.', o:['wollte','wolltet','wollten'], a:0, e:'er → wollte. eigentlich wollte er … = he wanted to, but it didn’t happen.'},
  {t:'mc', q:'Die Schlüssel ___ auf dem Tisch.', o:['legen','liegen'], a:1, e:'Position, no object → liegen: Die Schlüssel liegen.'},
  {t:'mc', q:'Ich ___ die Flasche in den Kühlschrank.', o:['stelle','stehe'], a:0, e:'Action + object + Wohin? → stellen: ich stelle.'},
  {t:'mc', q:'Gestern habe ich das Bild an die Wand ___.', o:['gehangen','gehängt'], a:1, e:'Action with an object → gehängt. Position → gehangen.'},

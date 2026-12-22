@@ -92,7 +92,7 @@ vocab: [
  {id:'k1-067', de:'sich freuen über', f:'hat sich gefreut', en:'to be happy about', ex:'Sie freut sich über das Geschenk.', g:'Gefühle'},
  {id:'k1-068', de:'sich ärgern über', f:'hat sich geärgert', en:'to be annoyed about', ex:'Er ärgert sich über den kalten Kaffee.', g:'Gefühle'},
  {id:'k1-069', de:'sich fühlen', f:'hat sich gefühlt', en:'to feel', ex:'Ich fühle mich heute nicht gut.', g:'Gefühle'},
- {id:'k1-070', de:'sich wundern', f:'hat sich gewundert', en:'to wonder, to be amazed', ex:'Ich wundere mich, dass du kein Fleisch isst.', g:'Gefühle'},
+ {id:'k1-070', de:'sich wundern', f:'hat sich gewundert', en:'to be surprised, to be amazed', ex:'Ich wundere mich, dass du kein Fleisch isst.', g:'Gefühle'},
  {id:'k1-071', de:'sich setzen', f:'hat sich gesetzt', en:'to sit down', ex:'Setzen Sie sich bitte!', g:'Gefühle'},
  {id:'k1-072', de:'sich beeilen', f:'hat sich beeilt', en:'to hurry', ex:'Beeil dich, das Essen wird kalt!', g:'Gefühle'},
  {id:'k1-073', de:'sich entspannen', f:'hat sich entspannt', en:'to relax', ex:'Beim Kochen kann ich mich entspannen.', g:'Gefühle'},

@@ -105,7 +105,7 @@ grammar: [
    '<tr><td>-el / -er: e falls out</td><td>teuer, dunkel</td><td>teu<span class="hl">rer</span>, dunk<span class="hl">ler</span></td></tr>' +
    '<tr><td>irregular</td><td>gut, viel, gern, hoch</td><td><span class="hl">besser</span>, <span class="hl">mehr</span>, <span class="hl">lieber</span>, <span class="hl">höher</span></td></tr></table>' +
    '<table><tr><th>Vergleich</th><th>Beispiel</th></tr><tr><td>different: Komparativ + <b>als</b></td><td>Der Laptop ist teurer <b>als</b> das Tablet.</td></tr><tr><td>the same: <b>so / genauso</b> + Adjektiv + <b>wie</b></td><td>Mein Handy ist <b>genauso</b> alt <b>wie</b> deins.</td></tr><tr><td>not the same: <b>nicht so</b> + Adjektiv + <b>wie</b></td><td>Das Radio ist <b>nicht so</b> wichtig <b>wie</b> das Handy.</td></tr></table>' +
-   '<div class="tip">Trick: <b>-er → als</b>, no -er → <b>wie</b>. Many Germans also say „größer wie“ in everyday speech, but in the exam and in writing only <b>als</b> is correct. <i>gern</i> works the same way: Ich lese <b>gern</b> Bücher. Ich lese <b>lieber</b> E-Books <b>als</b> gedruckte Bücher.</div>',
+   '<div class="tip">Trick: <b>comparative (schneller, mehr) → als</b>, basic form (so schnell, genauso viel) → <b>wie</b>. Many Germans also say „größer wie“ in everyday speech, but in the exam and in writing only <b>als</b> is correct. <i>gern</i> works the same way: Ich lese <b>gern</b> Bücher. Ich lese <b>lieber</b> E-Books <b>als</b> gedruckte Bücher.</div>',
    items:[
     {t:'gap', q:'Ein Tablet ist ___ als ein Laptop. (leicht)', a:['leichter'], e:'Comparative: adjective + -er, then als: leichter als.'},
     {t:'gap', q:'Mein neues Handy ist viel ___ als mein altes. (gut)', a:['besser'], e:'gut is irregular: gut → besser → am besten.'},
@@ -134,7 +134,7 @@ grammar: [
    '<tr><td>gern</td><td>lieber</td><td>am <span class="hl">liebsten</span></td></tr>' +
    '<tr><td>hoch</td><td>höher</td><td>am <span class="hl">höchsten</span></td></tr>' +
    '<tr><td>nah</td><td>näher</td><td>am <span class="hl">nächsten</span></td></tr></table>' +
-   '<div class="tip">After <b>d, t, s, ß, z, sch</b> add an extra <b>e</b>: am ält<b>e</b>sten, am nett<b>e</b>sten, am heiß<b>e</b>sten. Exception: am größten. Before a noun (Nominativ): <b>der</b> schnellste Laptop, <b>die</b> beste App, <b>das</b> billigste Handy. Which form? Ask: is a noun right after it? Then der / die / das …ste. If not, am …sten.</div>',
+   '<div class="tip">After <b>d, t, s, ß, z, sch</b> add an extra <b>e</b>: am ält<b>e</b>sten, am nett<b>e</b>sten, am heiß<b>e</b>sten. Exceptions: am größten, and words in -end: am spannendsten. Before a noun (Nominativ): <b>der</b> schnellste Laptop, <b>die</b> beste App, <b>das</b> billigste Handy. Which form? Ask: is a noun right after it? Then der / die / das …ste. If not, am …sten.</div>',
    items:[
     {t:'gap', q:'Von allen Geräten ist mein Smartphone ___. (wichtig)', a:['am wichtigsten|das wichtigste'], e:'After sein, without a noun: am + -sten → am wichtigsten.'},
     {t:'gap', q:'Welcher Film hat dir ___ gefallen? (gut)', a:['am besten'], e:'gut → besser → am besten.'},
@@ -311,7 +311,7 @@ test: { id:'k3-test', items:[
  {t:'mc', q:'Womit kann man im Internet surfen?', o:['mit dem Radio','mit dem Smartphone','mit der Zeitung'], a:1, e:'You surf the internet with a smartphone: mit dem Smartphone.'},
  {t:'gap', q:'Ich habe ein paar Songs ___. (herunterladen, Partizip)', a:['heruntergeladen|runtergeladen'], e:'herunterladen → heruntergeladen. In everyday speech often runtergeladen.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['Komödie','Krimi','Ladegerät','Liebesfilm'], a:2, e:'Komödie, Krimi and Liebesfilm are kinds of film. das Ladegerät = charger.'},
- {t:'gap', q:'Mein Akku ist leer. Hast du ein ___?', a:['Ladegerät'], e:'The battery is empty → you need a charger: ein Ladegerät.'},
+ {t:'gap', q:'Mein Akku ist leer. Hast du ein ___?', a:['Ladegerät|Ladekabel'], e:'The battery is empty → you need a charger: ein Ladegerät.'},
  {t:'mc', q:'Ein Vorteil vom E-Book ist, dass …', o:['es schwerer ist.','man fast nichts tragen muss.','es teurer ist.'], a:1, e:'One e-book reader holds many books, so you carry almost nothing.'},
  {t:'gap', q:'Ein Laptop ist ___ als ein Tablet. (teuer)', a:['teurer'], e:'teuer → teurer: the e before r drops out.'},
  {t:'gap', q:'Mein Bruder ist ___ als ich. (jung)', a:['jünger'], e:'jung → jünger (umlaut).'},
