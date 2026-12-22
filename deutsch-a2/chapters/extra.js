@@ -13,7 +13,8 @@
     8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
     9: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a',
     10: 'w w w w w w g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 g3 g3 l a',
-    11: 'w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g2 g3 g3 g3 g3 l a'
+    11: 'w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g2 g3 g3 g3 g3 l a',
+    12: 'w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g2 g3 g3 g3 l l a'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -77,7 +78,12 @@
       points: [['Sagen Sie den Termin ab und nennen Sie einen Grund.', 'Cancel the appointment and give a reason.'], ['Bitten Sie um einen neuen Termin.', 'Ask for a new appointment.'], ['Sagen Sie, wann Sie Zeit hätten.', 'Say when you would have time.']],
       phrases: [['Sehr geehrte Frau Dr. Seidel,', 'Dear Dr Seidel,'], ['leider muss ich meinen Termin am … absagen, weil …', 'unfortunately I have to cancel my appointment on … because …'], ['Ich hätte gern einen neuen Termin.', 'I would like to have a new appointment.'], ['Am besten wäre für mich …', 'The best for me would be …'], ['Ich freue mich auf Ihre Antwort.', 'I look forward to your reply.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrte Frau Dr. Seidel,\nleider muss ich meinen Termin am Mittwoch um 10 Uhr absagen, weil ich eine Prüfung habe. Ich hätte gern einen neuen Termin. Am besten wäre für mich Freitag ab 14 Uhr. Ich freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Dr Seidel,\nunfortunately I have to cancel my appointment on Wednesday at 10 am because I have an exam. I would like to have a new appointment. The best for me would be Friday from 2 pm. I look forward to your reply.\nYours sincerely\nAnil Sharma'],
-      chk: [['(absagen|nicht kommen|verschieben)', 'i', 1, 'You cancel the appointment'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['neue[nr]? Termin|anderen Termin', 'i', 1, 'A new appointment'], ['(Montag|Dienstag|Donnerstag|Freitag|Uhr|Woche)', 'i', 1, 'When you would have time']] }
+      chk: [['(absagen|nicht kommen|verschieben)', 'i', 1, 'You cancel the appointment'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['neue[nr]? Termin|anderen Termin', 'i', 1, 'A new appointment'], ['(Montag|Dienstag|Donnerstag|Freitag|Uhr|Woche)', 'i', 1, 'When you would have time']] },
+    12: { task: ['Ihre Kursleiterin, Frau Winter, hat Sie zum Sommerfest von der Sprachschule eingeladen. Schreiben Sie ihr eine E-Mail (30 bis 40 Wörter).', 'Your course teacher, Frau Winter, has invited you to the language school’s summer party. Write her an email (30 to 40 words).'],
+      points: [['Bedanken Sie sich und sagen Sie, dass Sie kommen.', 'Say thank you and that you are coming.'], ['Sagen Sie, was Sie mitbringen.', 'Say what you are bringing.'], ['Fragen Sie, ob Sie jemanden mitbringen dürfen.', 'Ask whether you may bring somebody along.']],
+      phrases: [['Sehr geehrte Frau Winter,', 'Dear Ms Winter,'], ['vielen Dank für die Einladung zum …', 'thank you very much for the invitation to …'], ['Ich komme sehr gern und bringe … mit.', 'I will be glad to come and will bring …'], ['Darf ich … mitbringen, die / den …?', 'May I bring … who …?'], ['Ich freue mich auf das Fest.', 'I am looking forward to the party.'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrte Frau Winter,\nvielen Dank für die Einladung zum Sommerfest. Ich komme sehr gern und bringe einen Reissalat aus meiner Heimat mit. Darf ich auch eine Freundin mitbringen, die gerade Deutsch lernt? Ich freue mich auf das Fest.\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Ms Winter,\nthank you very much for the invitation to the summer party. I will be glad to come and will bring a rice salad from my home country. May I also bring a friend who is learning German at the moment? I am looking forward to the party.\nYours sincerely\nAnil Sharma'],
+      chk: [['(Dank|danke|bedanken)', 'i', 1, 'You say thank you'], ['(komme|dabei)', 'i', 1, 'You are coming'], ['(mitbringen|bringe)', 'i', 1, 'What you bring'], ['\\?', '', 1, 'A question']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
