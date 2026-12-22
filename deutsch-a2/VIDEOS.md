@@ -39,3 +39,6 @@ K4 KB: 1.37-1.39 (1b, 3 Gespräche), 1.40-1.41 (8a Björn Kiel), 1.42 Gut gesagt
 K5 KB: 1.47 (1b), 1.48 (3a/b), 1.49 (3d Schalter), 1.50 (5b), 1.51-1.52 (10 Aussprache), 1.53 Gut gesagt, 1.54-1.55 (12a). K5 AB: 1.38-1.39 (1a), 1.40 (7b), 1.41 (10), 1.42-1.43 (12b), 1.44 (R1).
 K6 KB: 1.56-1.61 (1c), 1.62 (2), 1.63 Gut gesagt, 1.64 (9a), 1.65 (13d/e Interview), 1.66-1.69 Plattform 2. K6 AB: 1.45-1.46 (2), 1.47-1.49 (3), 1.50 (7a), 1.51 (8a), 1.52 (9a), 1.53 (12a), 1.54 (13b), 1.55 (P2 2a), 1.56-1.61 (P2 3).
 Grammar videos K4-K6: K4 wenn TrYNDG5ipvc, Adj. Nom/Akk xxQf741CH-k, Dativ OXuWyGG6-Rg; K5 Adj. ein 60FII1256-s, ohne/mit HLBQveKnADU, werden 9TgTYAeKnP0; K6 indirekte Fragen Rl1f9qLfob4, Weg JsH6DAh0Pqw.
+
+## A2.2 (K7-K12), used in the chapters
+See the `vid`/`vids` fields in chapters/k07.js to k12.js. K12: damit/um zu QymIz42WLx0, 7PFtwz8kqMc; Relativsatz Akk -ArdZ0v55dM, wAytibSksmo; obwohl usRE0VHXQ6U. No Nicos Weg episodes for K7+ (ids not verified).

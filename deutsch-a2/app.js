@@ -59,6 +59,7 @@ function goSlide(i, quiet) {
   const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
   $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
   $$('.stepper button').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); const n = b.parentElement; n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+  const sp = $('.stepper'); if (sp) sp.classList.toggle('fit', i === S.list.length - 1 || sp.scrollWidth <= sp.clientWidth + 2);
   try { sessionStorage.setItem('a2:sl:' + S.key, i); } catch (e) { }
   const nx = S.list[i + 1], b = $('#nextbtn'), more = nx && (!nx.x || S.list[i].x);
   $('#backbtn').hidden = i === 0;
@@ -440,7 +441,7 @@ function showResult(sec, ok, n) {
   $('.score', sec).textContent = `${ok}/${n}`; $('.ring', sec).style.setProperty('--p', pc);
   const free = set && set.free, test = set && /-test$/.test(set.id), first = sec.dataset.fixed;
   $('.rhead', sec).textContent = first && test ? 'Mistakes fixed' : free && ok < n ? 'Weiter so!' : ok === n ? 'Perfekt!' : pc >= 70 ? 'Gut gemacht!' : pc >= 45 ? 'Fast geschafft' : 'Noch einmal!';
-  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
+  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : set && set.nb && ok < n ? 'This is only a preview, so mistakes are fine. Read the rule once more.' : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
   $('[data-act=fixbad]', sec).hidden = ok === n; $('[data-act=fixbad]', sec).textContent = `Fix my ${n - ok} mistake${n - ok === 1 ? '' : 's'}`;
   if (test && !first) {
     const K = KAP[+set.id.match(/^k(\d+)/)[1]], by = {};
@@ -499,7 +500,7 @@ async function checkSet(sec) {
   $$('.items>li', sec).forEach((li, i) => { const r = checkItem(li, set.items[i], set); markItem(sec, li, i, r); if (r) ok++; });
   saveDraft(sec, 1);
   const sc = ok / set.items.length; showResult(sec, ok, set.items.length);
-  if (set.free) { if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); } if (sc === 1) confetti(50); updateDueBadge(); return; }
+  if (set.free) { if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); } if (sc === 1) confetti(50); if (set.done) set.done(sc); updateDueBadge(); return; }
   const n = +set.id.match(/^k(\d+)/)[1]; const p = await getDoc('prog-k' + n); p.ex = p.ex || {};
   if (!sec.dataset.xp) { sec.dataset.xp = 1; addXP(ok * 2); if (ok) $('.rnote', sec).insertAdjacentHTML('beforebegin', `<span class="xpb">+${ok * 2} XP</span>`); }
   if (sec.dataset.fixed && set.id === KAP[n].test.id) { /* only the first try counts in a test */ }
@@ -602,7 +603,7 @@ async function showHome() {
   const cur = await curChapter(prs), pr = prs[cur], K = KAP[cur], ns = nextStep(pr);
   const mins = Math.floor((day.s || 0) / 60), pc = Math.round(pr.pct * 100);
   const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
-  world(cur); A.map = { cur, prs, w: 0 };
+  world(cur); A.map = { cur, prs, w: 0 }; const xv = xVerdict(xPoints(await xDoc()));
   main().innerHTML = `
   <section class="hero"><div class="scene">${artFor(cur)}</div>
     <div class="panel"><div class="pin"><p class="hi">${greet}, ${esc(A.name)}!</p>
@@ -614,7 +615,8 @@ async function showHome() {
     <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : '#mix'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? `${mist} mistake${mist > 1 ? 's' : ''}` : 'Mix it up'}</b><small>${mist ? 'to fix today' : '10 mixed questions'}</small></span></a>
     <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n} day${sk.n === 1 ? '' : 's'}</b><small>${sk.todayOk ? 'in a row, today is done' : sk.n ? 'in a row, 10 min keeps it' : '10 min starts a streak'}</small></span></div>
   </section>
-  <section class="journey"><div class="jhead"><h2>Your journey through A2</h2><p>Twelve stops. Tap one to open it.</p></div><div id="map"></div></section>`;
+  <section class="journey"><div class="jhead"><h2>Your journey through A2</h2><p>Twelve stops, then the exam. Tap one to open it.</p></div><div id="map"></div>
+    <div class="goal" data-c="x"><a class="gcard" href="#pruefung"><span class="gpic">${window.SCENE(13)}</span><span class="gt"><small>The goal</small><b>Goethe A2 practice exam</b><em>${xv ? `${xv.tot} of 100 points` : 'all four parts, with points'}</em></span>${ic('right')}</a><a class="gcard b" href="#b1"><span class="gb1">B1</span><span class="gt"><small>After A2</small><b>The bridge to B1</b><em>are you ready?</em></span>${ic('right')}</a></div></section>`;
   drawMap();
 }
 /* the route: medallions on a winding path, redrawn when the width changes */
@@ -664,7 +666,7 @@ async function showProgress() {
   <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
   ${isGuest() ? '' : '<h2>Wir zwei</h2><div class="pair" id="board"></div>'}
   <h2>Your A2 skills</h2><div class="card skl">${sk6.map(([k, v]) => `<div class="sk"><span class="ssp">${spot(k)}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>
-  <p class="note">The Goethe A2 exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep the four bars close together.</p>
+  <p class="note">The Goethe A2 exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep the four bars close together. Then try the <a href="#pruefung">practice exam</a>.</p>
   <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
   <div class="bgrid">${BADGES.map(([t, d, ok, i]) => `<div class="bdg ${ok ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`;
   if (A.mode !== 'cloud') A.board = localBoard(); renderBoard();
@@ -985,7 +987,7 @@ function startSolo(K, id) {
 /* ---- focus mode: practice takes the whole screen, nothing else to look at ---- */
 let FC = null;
 let stale = false; /* the browser's Back button closes a practice session first */
-addEventListener('popstate', () => { if (FC && location.hash === FC.h) closeFocus(false, true); else if (stale) { stale = false; history.back(); } });
+addEventListener('popstate', () => { if (FC && location.hash === FC.h) closeFocus(false, true); else if (stale !== false) { const same = location.hash === stale; stale = false; if (same) history.back(); } });
 function openFocus(label, onClose) {
   if (!(history.state && history.state.f)) history.pushState({ f: 1 }, '');
   closeFocus(true); stopSpeak();
@@ -1001,7 +1003,7 @@ function openFocus(label, onClose) {
     say(ok, html, foot) { const f = $('.ffoot', d); f.className = 'ffoot ' + (ok ? 'ok' : 'bad'); f.innerHTML = `<div class="fmsg">${html}</div>${foot}`; }
   };
 }
-function closeFocus(silent, back) { if (!FC) return; stale = !back; const f = FC; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
+function closeFocus(silent, back) { if (!FC) return; const f = FC; stale = back ? false : f.h; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && FC && $('#helpbox').hidden) closeFocus(); });
 const UML = '<div class="uml">' + ['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" data-ch="${c}" tabindex="-1">${c}</button>`).join('') + '</div>';
 const doneCard = (big, text, xp) => `<div class="face done"><div class="tick">${ic('check')}</div><div class="de">${big}</div><p>${text}</p>${xp ? `<span class="xpb">+${xp} XP</span>` : ''}</div>`;
@@ -1281,6 +1283,121 @@ document.addEventListener('focusin', e => { const t = e.target; if (t.matches('i
 document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input:not([type=radio]):not([type=checkbox]),textarea')) { $('#umlauts').hidden = true; document.body.classList.remove('typing'); } }, 150));
 document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-ch]'); if (!b || !lastField) return; e.preventDefault(); lastField.setRangeText(b.dataset.ch, lastField.selectionStart, lastField.selectionEnd, 'end'); lastField.dispatchEvent(new Event('input', { bubbles: true })); lastField.focus(); });
 
+/* ---------------- Goethe practice exam and the bridge to B1 (data: chapters/exam.js) ---------------- */
+const EX = window.EXAM, BR = window.BRIDGE;
+const XP = [['lesen', 'Lesen', 30], ['hoeren', 'Hören', 30], ['schreiben', 'Schreiben', 30], ['sprechen', 'Sprechen', 15]];
+const xDoc = async () => { const d = await getDoc('exam'); d.a = d.a || {}; d.r = d.r || {}; d.s = d.s || {}; d.t = d.t || {}; d.b = d.b || {}; d.c = d.c || {}; return d; };
+const rnd = x => Math.round(x * 100) / 100;
+/* points out of 25 for each part, null while a part is still open */
+function xPoints(d) {
+  const all = (ids) => ids.every(i => d.s[i] != null) ? ids.reduce((a, i) => a + d.s[i], 0) : null, w = all(['w1', 'w2']);
+  return { lesen: d.r.lesen == null ? null : rnd(d.r.lesen * 1.25), hoeren: d.r.hoeren == null ? null : rnd(d.r.hoeren * 1.25), schreiben: w == null ? null : rnd(w * 1.25), sprechen: all(['s1', 's2', 's3']) };
+}
+function xVerdict(p) {
+  const v = Object.values(p); if (v.some(x => x == null)) return null; const wr = p.lesen + p.hoeren + p.schreiben, tot = wr + p.sprechen;
+  return { tot: rnd(tot), wr: rnd(wr), ok: tot >= 60 && wr >= 45 && p.sprechen >= 15 };
+}
+const xLeft = k => { try { return +(localStorage.getItem('a2:' + A.uid + ':xt:' + k) || 0); } catch (e) { return 0; } };
+const xSet = (k, v) => { try { if (v) localStorage.setItem('a2:' + A.uid + ':xt:' + k, v); else localStorage.removeItem('a2:' + A.uid + ':xt:' + k); } catch (e) { } };
+setInterval(() => { const e = $('.xclock'); if (!e) return; const end = xLeft(e.dataset.k); if (!end) { e.hidden = true; return; } const s = Math.round((end - Date.now()) / 1000); e.hidden = false; e.classList.toggle('low', s < 300);
+  e.textContent = s > 0 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : 'Time is up'; if (s > 0) A.until = Date.now() + 60000; }, 500);
+const xTips = k => `<details class="fold card"><summary>Tips for this part</summary><ul class="points">${EX.tips[k].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+/* rough self marking: honest steps instead of single points */
+const xRate = (id, max, val) => { const st = [[1, 'Very good', 'everything said, few mistakes'], [.8, 'Good', 'everything said, some mistakes'], [.6, 'Okay', 'one thing missing or many mistakes'], [.3, 'Difficult', 'only a few sentences']];
+  return `<div class="xrate" data-id="${id}">${st.map(([f, b, sm]) => { const v = Math.round(max * f); return `<button data-act="xrate" data-v="${v}" class="${val === v ? 'on' : ''}"><b>${b}</b><small>${sm}</small><i>${v} / ${max}</i></button>`; }).join('')}</div>`; };
+const lessonHTML = (cls, back, k) => `<div id="sec" class="s-${cls}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button>${k ? `<span class="xclock" data-k="${k}" hidden></span>` : ''}<button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${back}"></a></div></div>`;
+const xStart = (k, min, what) => `<div class="card"><h2>${what}</h2><p class="sit">Do it like in the real exam: no dictionary, no phone, no English. The answers come at the end.</p><button class="btn full big" data-act="xgo" data-k="${k}" data-min="${min}">Start the ${min} minutes</button><p class="note" style="text-align:center;margin:12px 0 0">Or tap Next and work without a clock.</p></div>${xTips(k)}`;
+
+async function showExam(k) {
+  const d = await xDoc(), p = xPoints(d), v = xVerdict(p); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null;
+  if (!k) {
+    main().className = 'full'; const open = XP.find(x => p[x[0]] == null), n = XP.filter(x => p[x[0]] != null).length;
+    const got = Object.values(p).reduce((a, x) => a + (x || 0), 0);
+    main().innerHTML = `<section class="hero ch"><div class="scene">${window.SCENE(13)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
+      <h1>Goethe A2 practice exam</h1><p class="ps">${v ? `${v.tot} of 100 points · ${v.ok ? 'passed' : 'not passed yet'}` : n ? `${n} of 4 parts done · ${rnd(got)} points so far` : 'Four parts, about 1 hour 45 minutes. You can stop after each part.'}</p><div class="bar"><i style="width:${n * 25}%"></i></div></div></div></section>
+    <section class="tiles">${XP.map(([id, l, m]) => { const x = p[id], cur = open && open[0] === id; return `<a class="st${x != null ? ' done' : ''}${cur ? ' cur' : ''}" href="#pruefung-${id}">${spot(id)}<span class="stt"><b>${l}</b><small>${x != null ? `${x} of 25 points` : m + ' minutes'}</small></span>${x != null ? `<i class="mk">${ic('tick')}</i>` : cur ? `<span class="go">Start ${ic('arrow')}</span>` : ''}</a>`; }).join('')}</section>
+    <div class="page">${v ? `<div class="card xres ${v.ok ? 'ok' : ''}"><div class="ring" style="--p:${v.tot}"><b class="score">${v.tot}</b></div><div><h2>${v.ok ? 'Bestanden!' : 'Noch nicht ganz'}</h2><p>Lesen, Hören and Schreiben: <b>${v.wr} of 75</b> (you need 45). Sprechen: <b>${p.sprechen} of 25</b> (you need 15).</p><p class="note">${v.ok ? 'Schreiben and Sprechen are your own marks, so stay a little careful.' : `Start with your weakest part: ${XP.reduce((a, x) => p[x[0]] < p[a[0]] ? x : a)[1]}.`}</p></div></div>` : ''}
+      <h2>How the real exam works</h2><div class="card"><ul class="points xfacts"><li><b>4 parts, 25 points each.</b> Lesen 30 min, Hören 30 min, Schreiben 30 min, Sprechen about 15 min with a partner.</li><li><b>You pass with 60 of 100.</b> At least 45 of 75 in the first three parts together, and at least 15 of 25 in Sprechen.</li><li>No dictionary and no phone.</li></ul></div>
+      <h2>Two more complete exams, free</h2><div class="card"><p class="sit">Official papers from the Goethe-Institut with audio. Print them, or read them on the laptop, and sit at a table with a clock.</p><div class="vids">${EX.links.sets.map(s => `<div class="vid xset"><span class="t"><b>${esc(s.t)}</b><small>all four parts</small></span><a class="btn sm" href="${s.pdf}" target="_blank" rel="noopener">Paper</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio</a></div>`).join('')}</div><p class="note">Links not working? Everything is on the <a href="${EX.links.page}" target="_blank" rel="noopener">Goethe practice page</a>.</p></div>
+      <a class="topic" href="#b1" style="margin-top:20px"><span class="tn">B1</span><span class="t"><b>What comes next: the bridge to B1</b><small>Five previews of B1 grammar</small></span>${ic('right')}</a>
+      ${n ? '<p style="text-align:center;margin-top:24px"><button class="btn sm ghost" data-act="xclear">Take the exam again from zero</button></p>' : ''}</div>`;
+    return;
+  }
+  const inf = XP.find(x => x[0] === k); if (!inf) { location.hash = 'pruefung'; return; } const at = XP.indexOf(inf), nx = XP[at + 1];
+  main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML(k, '#pruefung', k);
+  const head = LH({ back: '#pruefung', backL: 'Practice exam', title: inf[1], sub: `Part ${at + 1} of 4 · ${inf[2]} minutes · 25 points`, spot: k }), done = p[k] != null, L = [];
+  if (k === 'lesen') {
+    const fin = d.r.lesen != null; let no = 0;
+    if (!fin) L.push({ l: 'Start', d: () => !!xLeft('lesen') || Object.keys(d.a).length > 0, h: xStart('lesen', 30, 'Four texts, 20 questions') });
+    EX.lesen.forEach((T1, ti) => { const from = no; no += T1.items.length;
+      L.push({ l: T1.l, d: () => T1.items.every((_, i) => d.a[from + i] != null), h: `<div class="two" data-v="t"><div class="pswitch"><button data-act="pv" data-v="t">Text</button><button data-act="pv" data-v="q">Questions</button></div><div class="tx"><div class="text" lang="de"><div class="meta">${esc(T1.kind)}</div>${T1.html}</div><button class="btn full toq" data-act="pv" data-v="q">Go to the questions ${ic('arrow')}</button></div>
+        <div class="stick"><div class="card noen" lang="de"><p class="instr">${esc(T1.instr)}</p><ol class="xq${T1.match ? ' m' : ''}" start="${from + 1}">${T1.items.map((it, i) => { const q = from + i, opts = T1.match ? ['a', 'b', 'c', 'd', 'e', 'f', 'X'] : it.o, me = d.a[q], right = T1.match ? opts.indexOf(it.a) : it.a;
+          return `<li class="${fin ? me === right ? 'ok' : 'bad' : ''}"><div class="q"><i>${q + 1}</i><span>${esc(it.q)}</span></div><div class="opts">${opts.map((o, j) => `<label class="opt${fin && j === right ? ' right' : ''}"><input type="radio" name="x${q}" data-xq="${q}" value="${j}" ${me === j ? 'checked' : ''} ${fin ? 'disabled' : ''}><span>${T1.match ? '' : `<b>${'abc'[j]}</b>`}${esc(o)}</span></label>`).join('')}</div>${fin ? `<p class="xwhy" lang="en">${me === right ? '' : me == null ? '<b>No answer.</b> ' : '<b>Not quite.</b> '}${esc(it.e)}</p>` : ''}</li>`; }).join('')}</ol></div></div></div>` }); });
+    L.push({ l: fin ? 'Result' : 'Hand in', h: fin ? `<div class="card xres"><div class="ring" style="--p:${d.r.lesen * 5}"><b class="score">${d.r.lesen}/20</b></div><div><h2>${p.lesen} of 25 points</h2><p>${d.r.lesen >= 16 ? 'Strong! Reading will carry you in the exam.' : d.r.lesen >= 12 ? 'Enough to pass. Look at the red ones and find the place in the text.' : 'Read the red ones again and find the right place in the text. Then do two Lesen texts from the chapters.'}</p><button class="btn sm ghost" data-act="xagain" data-k="lesen">Do Lesen again</button></div></div>` : `<div class="card"><h2>Finished?</h2><p class="sit" id="xcount"></p><button class="btn full big" data-act="xhand">Hand in and see my points</button></div>` });
+    $('#sec').innerHTML = head + slides('x-lesen', L); if (fin && A.xfin) { try { sessionStorage.setItem('a2:sl:x-lesen', L.length - 1); } catch (e) { } A.xfin = 0; }
+  }
+  if (k === 'hoeren') {
+    L.push({ l: 'Listen', d: () => d.r.hoeren != null, h: `<div class="card"><h2>Real voices from the Goethe-Institut</h2><p class="sit">Goethe has a free online test with the original recordings, so it sounds just like the real exam: 4 parts, 20 questions, 30 minutes.</p><ol class="how2"><li>Put on headphones and open the test. It opens in a new tab.</li><li>Do Teil 1 to 4. Teil 1 and 4 may play twice, Teil 2 and 3 only once.</li><li>Look at your points out of 20, then come back here.</li></ol><a class="btn full big" style="margin-top:18px" href="${EX.links.online}" target="_blank" rel="noopener">Open the listening test ${ic('arrow')}</a></div>${xTips('hoeren')}` });
+    L.push({ l: 'My points', d: () => d.r.hoeren != null, h: `<div class="card"><h2>How many of 20 were right?</h2><div class="xnum"><button data-act="xnum" data-v="-1" aria-label="One less">−</button><b id="xn">${d.r.hoeren ?? 12}</b><button data-act="xnum" data-v="1" aria-label="One more">+</button></div><button class="btn full big" data-act="xhsave">${d.r.hoeren != null ? 'Change my points' : 'Save my points'}</button><p class="note" id="xhn" style="text-align:center;margin:12px 0 0">${d.r.hoeren != null ? `Saved: ${p.hoeren} of 25 points.` : ''}</p></div>
+      <div class="card"><h2>Not happy yet?</h2><p class="sit">Listen again and read along with the transcript at the end of the practice paper. That helps more than a new test.</p><div class="row">${EX.links.sets.map((s, i) => `<a class="btn sm ghost" href="${s.pdf}" target="_blank" rel="noopener">Paper ${i + 1}</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio ${i + 1}</a>`).join('')}</div></div>` });
+    $('#sec').innerHTML = head + slides('x-hoeren', L);
+  }
+  if (k === 'schreiben') {
+    if (!done) L.push({ l: 'Start', d: () => !!xLeft('schreiben') || !!(d.t.w1 || d.t.w2), h: xStart('schreiben', 30, 'Two short texts') });
+    EX.schreiben.forEach(x => L.push({ l: x.l, d: () => (d.t[x.id] || '').trim().split(/\s+/).length >= x.min, h: `<div class="wgrid"><div class="card" lang="de"><p class="task">${esc(x.instr)}</p><ul class="points">${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="note">${esc(x.note)}</p></div>
+      <div class="card paper"><textarea data-xw="${x.id}" aria-label="Your text" spellcheck="false" placeholder="Write here…">${esc(d.t[x.id] || '')}</textarea><div class="wrow"><span class="note" data-xc="${x.id}"></span></div></div></div>` }));
+    EX.schreiben.forEach((x, i) => L.push({ l: 'Check ' + (i + 1), d: () => d.s[x.id] != null, h: `<div class="card"><h2>${esc(x.l)}</h2><div class="xmine" data-id="${x.id}"></div><p class="kick">A good answer</p><div class="script" lang="de">${x.model.split('\n').map(l => `<p>${esc(l)}</p>`).join('')}</div></div>
+      <div class="card"><h2>How good is your text?</h2><p class="sit">Copy it for Claude or ChatGPT: you get every mistake explained and points out of 10. Or compare it yourself and choose.</p><button class="btn sm" data-act="xcopy" data-id="${x.id}">Copy for correction</button>${xRate(x.id, 10, d.s[x.id])}</div>` }));
+    $('#sec').innerHTML = head + slides('x-schreiben', L);
+    $$('[data-xw]').forEach(ta => { const x = EX.schreiben.find(x => x.id === ta.dataset.xw), upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; $(`[data-xc="${x.id}"]`).textContent = `${n} words (${x.min} to ${x.max})`; const hs = findHints(ta.value); $(`.xmine[data-id="${x.id}"]`).innerHTML = ta.value.trim() ? `<div class="mine"><p class="kick">Your text · ${n} words</p><p lang="de">${esc(ta.value.trim()).replace(/\n/g, '<br>')}</p></div>${hs.length ? `<div class="whint">${hs.map(([m, msg]) => `<p>${ic('bulb')}<span><q>${esc(m.length > 60 ? m.slice(0, 58) + '…' : m)}</q>${esc(msg)}</span></p>`).join('')}</div>` : ''}` : '<p class="note">You have not written this text yet. Go back and try it first.</p>'; };
+      upd(); ta.addEventListener('input', () => { d.t[x.id] = ta.value; save('exam', 1500); upd(); markSteps(); }); });
+  }
+  if (k === 'sprechen') {
+    const cal = (n, c) => `<details class="fold xcal"><summary>Kalender ${n}: Samstag</summary><table>${c.map(([h, t]) => `<tr><th>${esc(h)}</th><td>${t ? esc(t) : '<i>frei</i>'}</td></tr>`).join('')}</table></details>`;
+    EX.sprechen.forEach(x => { let b = '';
+      if (x.id === 's1') b = `<div class="xcards" id="xcards">${xDraw(x)}</div><button class="btn teal" data-act="xdraw">Four new cards</button><details class="fold"><summary>Example</summary><div class="script" lang="de">${x.model.map(l => `<p><b>${l[0]}:</b> ${esc(l[1])}</p>`).join('')}</div></details>`;
+      if (x.id === 's2') b = x.talk.map((t, i) => `<div class="xtalk" lang="de"><b>${esc(t.t)}</b><ul>${t.p.map(y => `<li>${esc(y)}</li>`).join('')}</ul></div>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="120">${ic('mic')} Record 2 minutes</button><span class="recout"></span></div>` : ''}<details class="fold"><summary>Example and extra questions</summary><div class="script" lang="de"><p>${esc(t.m)}</p><p><b>Fragen:</b> ${esc(t.f.join(' '))}</p></div></details>`).join('');
+      if (x.id === 's3') b = `<p class="note">Together: one opens calendar A, the other calendar B. Alone: practise with the computer.</p>${cal('A', x.cal.A)}${cal('B', x.cal.B)}<button class="btn teal" data-act="xsolo">${ic('mic')} Practise alone</button><details class="fold"><summary>Solution and example</summary><p lang="de">${esc(x.sol)}</p><div class="script" lang="de">${x.model.map(l => `<p><b>${l.s}:</b> ${esc(l.t)}</p>`).join('')}</div></details>`;
+      L.push({ l: x.l, d: () => d.s[x.id] != null, h: `<div class="card"><h2 lang="de">${esc(x.title)}</h2><p class="sit" lang="de">${esc(x.instr)}</p>${b}</div><div class="card"><h2>How did it go?</h2><p class="sit">Better: let your partner choose for you.</p>${xRate(x.id, x.max, d.s[x.id])}</div>${x.id === 's1' ? xTips('sprechen') : ''}` }); });
+    $('#sec').innerHTML = head + slides('x-sprechen', L);
+  }
+  await startSlides(nx ? { href: '#pruefung-' + nx[0], label: 'Next: ' + nx[1] } : { href: '#pruefung', label: 'See my result' }); xCount(d);
+}
+const xDraw = x => shuffle(x.cards).slice(0, 4).map(c => `<span lang="de"><small>Fragen zur Person</small>${esc(c)}</span>`).join('');
+function xCount(d) { const e = $('#xcount'); if (!e) return; const n = Array.from({ length: 20 }, (_, i) => d.a[i]).filter(x => x != null).length; e.textContent = n === 20 ? 'All 20 questions have an answer.' : `${n} of 20 questions have an answer. A guess is better than an empty box.`; }
+
+async function showBridge() {
+  const d = await xDoc(); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null; main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML('b1', '#');
+  const have = BR.can.filter((_, i) => d.c[i]).length;
+  const L = [{ l: 'Ready?', d: () => BR.can.every((_, i) => d.c[i]), h: `<div class="card"><h2>Are you ready for B1?</h2><p class="sit">Tick what you can do without help. Not sure? Open the chapter and do that exercise again.</p><div class="can">${BR.can.map((c, i) => `<div class="xcan"><label><input type="checkbox" data-xc2="${i}" ${d.c[i] ? 'checked' : ''}><span>${T(c[0])}</span></label><a href="#${c[2]}">${esc(c[3])}</a></div>`).join('')}</div><p class="note" id="xready"></p></div>` },
+    ...BR.topics.map(g => ({ l: g.l, d: () => (d.b[g.id] || 0) >= .7, h: `<div class="card rule"><p class="kick">B1 preview</p><h2 lang="de">${esc(g.title)}</h2><p class="simple">${g.easy}</p><div class="gram">${g.html}</div><p class="note" style="margin-bottom:0"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.title.split(':').pop().trim() + ' B1 Grammatik ' + g.l)}" target="_blank" rel="noopener">Find a video on YouTube</a></p></div>${exHTML({ id: g.id, free: true, nb: 1, title: '', instr: 'Ergänze oder wähle die richtige Antwort.', items: g.items, done: sc => { if (sc > (d.b[g.id] || 0)) { d.b[g.id] = rnd(sc); save('exam'); } markSteps(); } })}` })),
+    { l: 'What now?', h: `<div class="card"><h2>After A2</h2><ol class="xnext">${BR.next.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ol><div class="row"><a class="btn" href="#pruefung">Practice exam</a><a class="btn ghost" href="#wiederholen">Review words</a></div></div>` }];
+  $('#sec').innerHTML = LH({ back: '#', backL: 'All chapters', title: 'The bridge to B1', sub: 'Check your A2, then look at five topics that B1 starts with.', spot: 'grammatik' }) + slides('b1', L);
+  restoreDrafts($('#sec')); await startSlides({ href: '#', label: 'Back to start' }); xReady(d);
+}
+function xReady(d) { const e = $('#xready'); if (!e) return; const n = BR.can.filter((_, i) => d.c[i]).length; e.textContent = n >= 8 ? `${n} of 10: you are ready for B1.` : `${n} of 10. With 8 ticks you can start B1 with a good feeling.`; }
+document.addEventListener('change', async e => { const t = e.target; if (!t.dataset) return;
+  if (t.dataset.xq) { const d = await xDoc(); d.a[t.dataset.xq] = +t.value; save('exam', 1500); xCount(d); markSteps(); }
+  if (t.dataset.xc2) { const d = await xDoc(); d.c[t.dataset.xc2] = t.checked; save('exam'); xReady(d); markSteps(); } });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act^=x]'); if (!b) return; const act = b.dataset.act, d = await xDoc();
+  if (act === 'xgo') { xSet(b.dataset.k, Date.now() + b.dataset.min * 60000); goSlide(1); }
+  else if (act === 'xhand') {
+    const n = EX.lesen.flatMap(x => x.items).reduce((a, it, i) => a + (d.a[i] === (typeof it.a === 'string' ? ['a', 'b', 'c', 'd', 'e', 'f', 'X'].indexOf(it.a) : it.a) ? 1 : 0), 0);
+    if (!Object.keys(d.a).length) return toast('Answer the questions first.');
+    d.r.lesen = n; save('exam'); xSet('lesen'); addXP(20 + n); if (n >= 12) confetti(60); A.xfin = 1; await showExam('lesen'); scrollTo(0, 0);
+  }
+  else if (act === 'xagain') { d.a = {}; delete d.r.lesen; save('exam'); try { sessionStorage.removeItem('a2:sl:x-lesen'); } catch (err) { } showExam('lesen'); }
+  else if (act === 'xnum') { const x = $('#xn'); x.textContent = Math.max(0, Math.min(20, +x.textContent + +b.dataset.v)); }
+  else if (act === 'xhsave') { const first = d.r.hoeren == null; d.r.hoeren = +$('#xn').textContent; save('exam'); if (first) addXP(30); $('#xhn').textContent = `Saved: ${rnd(d.r.hoeren * 1.25)} of 25 points.`; b.textContent = 'Change my points'; markSteps(); }
+  else if (act === 'xrate') { const w = b.closest('.xrate'), first = d.s[w.dataset.id] == null; d.s[w.dataset.id] = +b.dataset.v; save('exam'); if (first) addXP(15); $$('button', w).forEach(x => x.classList.toggle('on', x === b)); if (/^w/.test(w.dataset.id) && d.s.w1 != null && d.s.w2 != null) xSet('schreiben'); markSteps(); }
+  else if (act === 'xdraw') $('#xcards').innerHTML = xDraw(EX.sprechen[0]);
+  else if (act === 'xsolo') startSolo(EX, 's3');
+  else if (act === 'xcopy') { const x = EX.schreiben.find(x => x.id === b.dataset.id), txt = `Du bist Prüferin für das Goethe-Zertifikat A2 (Schreiben, ${x.l}). Korrigiere meinen Text bitte.\n1) Zeig den korrigierten Text.\n2) Liste jeden Fehler: falsch → richtig, mit einer kurzen Erklärung auf Englisch.\n3) Sag, ob ich alle drei Punkte erfüllt habe.\n4) Gib mir ehrlich 0 bis 10 Punkte.\n\nAufgabe: ${x.instr}\nPunkte: ${x.points.join(' ')}\n${x.note}\n\nMein Text:\n${d.t[x.id] || ''}`;
+    try { await navigator.clipboard.writeText(txt); toast('Copied. Now paste it into Claude or ChatGPT.'); } catch (err) { toast('Copy failed.'); } }
+  else if (act === 'xclear') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really delete my answers and points? Tap again'; return; } d.a = {}; d.r = {}; d.s = {}; d.t = {}; save('exam'); XP.forEach(x => { xSet(x[0]); try { sessionStorage.removeItem('a2:sl:x-' + x[0]); } catch (err) { } }); showExam(); scrollTo(0, 0); }
+});
+
 /* ---------------- routing ---------------- */
 async function route() {
   if (!A.uid) return;
@@ -1288,6 +1405,8 @@ async function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
   if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
+  else if (/^pruefung(-|$)/.test(h)) await showExam(h.slice(9));
+  else if (h === 'b1') await showBridge();
   else if (h === 'fortschritt') { CUR = { n: 0, sec: '' }; await showProgress(); }
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
