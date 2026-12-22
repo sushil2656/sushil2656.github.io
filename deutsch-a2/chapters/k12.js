@@ -182,7 +182,7 @@ hoeren: [
    ]},
  { id:'k12-hb4', opt:true, buch:{b:'KB', t:'Aufgabe 2b', note:'Kapitel 12, Drei Interviews über Bräuche'}, title:'Hören 4: Bräuche in meiner Region', sit:'Drei Personen erzählen von Bräuchen: aus Bonn, aus dem Schwarzwald und aus der Stadt.',
    items:[
-    {t:'mc', q:'Bonn: Wo stellt ein junger Mann den kleinen Maibaum auf?', o:['vor die Kirche','vor das Haus von einer Frau, die er mag','in seinen Garten'], a:1},
+    {t:'mc', q:'Bonn: Wo stellt ein junger Mann den kleinen Maibaum auf?', o:['vor der Kirche','vor dem Haus von einer Frau, die er mag','in seinem Garten'], a:1},
     {t:'mc', q:'Bonn: Wie lange bleibt der Baum dort?', o:['bis zum 1. Juni','eine Woche','einen Tag'], a:0},
     {t:'mc', q:'Schwarzwald: Wann feiert man Erntedank?', o:['im Mai','im Dezember','Ende September oder Anfang Oktober'], a:2},
     {t:'tf', q:'Schwarzwald: Die Person macht in einer Musikgruppe mit.', a:true},

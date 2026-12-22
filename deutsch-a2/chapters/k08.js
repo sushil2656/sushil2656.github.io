@@ -96,7 +96,7 @@ grammar: [
     {t:'order', pre:'Lena will fit werden,', w:'deshalb fährt sie jetzt mit dem Rad', alt:['deshalb fährt sie mit dem Rad jetzt'], e:'deshalb in position 1, then the verb: fährt sie.'},
     {t:'mc', q:'Welcher Satz bedeutet das Gleiche wie „Ich bleibe hier, weil ich krank bin“?', o:['Ich bin krank, trotzdem bleibe ich hier.','Ich bleibe hier, deshalb bin ich krank.','Ich bin krank, deshalb bleibe ich hier.'], a:2, e:'The reason (krank) comes first, then deshalb + the result.'}
   ], more:[
-    {t:'mc', q:'Jonas ist erst sechs Jahre im Verein, ___ ist er schon der beste Spieler.', o:['trotzdem','deshalb'], a:0, e:'Best player after a short time is a surprise → trotzdem.'},
+    {t:'mc', q:'Jonas ist erst sechs Wochen im Verein, ___ ist er schon der beste Spieler.', o:['trotzdem','deshalb'], a:0, e:'Best player after a short time is a surprise → trotzdem.'},
     {t:'gap', q:'Anil hat kein Auto, ___ fährt er mit dem Bus zum Training.', a:['deshalb|darum|deswegen'], e:'No car → so he takes the bus.', why:{'trotzdem':'Taking the bus is the logical result → deshalb.'}},
     {t:'gap', q:'Ich habe keine Zeit, ___ komme ich kurz vorbei.', a:['trotzdem'], e:'No time, but I’m coming anyway → trotzdem.', why:{'deshalb':'No time and still coming is a surprise → trotzdem.'}},
     {t:'mc', q:'Er hat trainiert, ___ er gewinnen will.', o:['deshalb','weil','trotzdem'], a:1, e:'will is at the end → weil.'},
@@ -110,7 +110,8 @@ grammar: [
    '<tr><td>Wir</td><td>geben</td><td>d<span class="hl">em</span> Kind</td><td>das Eis.</td></tr>' +
    '<tr><td>Der Trainer</td><td>erklärt</td><td>d<span class="hl">en</span> Spieler<span class="hl">n</span></td><td>die Regeln.</td></tr></table>' +
    '<p>Common verbs with two objects: <b>geben, schenken, zeigen, bringen, kaufen, leihen, schicken, erklären, erzählen, empfehlen, wünschen</b>.</p>' +
-   '<div class="tip">Two questions solve everything: <b>Wem?</b> → Dativ (nearly always a person). <b>Was?</b> → Akkusativ (nearly always a thing). Two nouns: <b>Dativ before Akkusativ</b>.</div>',
+   '<div class="tip">Two questions solve everything: <b>Wem?</b> → Dativ (nearly always a person). <b>Was?</b> → Akkusativ (nearly always a thing). Two nouns: <b>Dativ before Akkusativ</b>.</div>' +
+   '<p>Not every verb has two objects. Learn these small groups:</p><table><tr><th>only Dativ</th><th>only Akkusativ (most verbs)</th></tr><tr><td>helfen, danken, antworten, gratulieren, zuhören, vertrauen, folgen, gehören, gefallen, schmecken, passen, fehlen, wehtun, leidtun</td><td>sehen, kennen, treffen, besuchen, fragen, anrufen, einladen, verstehen, brauchen, haben …</td></tr><tr><td>Ich helfe <span class="hl">dir</span>. Der Helm gehört <span class="hl">mir</span>.</td><td>Ich frage <span class="hl">dich</span>. Ich rufe <span class="hl">ihn</span> an.</td></tr></table><p>Careful with this pair: Ich frage <b>ihn</b> (Akk.), er antwortet <b>mir</b> (Dat.).</p>',
    items:[
     {t:'gap', q:'Ich schenke mein___ Bruder ein Trikot.', a:['em'], e:'Wem? → Dativ masculine: meinem Bruder.', why:{'en':'The person who gets something is Dativ: meinem.', 'er':'der Bruder is masculine → meinem.'}},
     {t:'gap', q:'Lena zeigt ihr___ Freundin das Stadion.', a:['er'], e:'Wem? → Dativ feminine: ihrer Freundin.', why:{'e':'The person is Dativ: ihrer.', 'em':'die Freundin is feminine → ihrer.'}},
@@ -126,7 +127,10 @@ grammar: [
     {t:'mc', q:'Ich wünsche ___ viel Glück!', o:['dich','dir','du'], a:1, e:'jemandem etwas wünschen: Wem? → dir.'},
     {t:'mc', q:'Zeigst du ___ deine Fotos?', o:['uns','unser','wir'], a:0, e:'Wem? → Dativ of wir: uns.'},
     {t:'gap', q:'Mira kauft ihr___ Hund ein___ Ball.', a:['em','en'], e:'dem Hund (Dativ) → ihrem; den Ball (Akkusativ) → einen.'},
-    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', e:'den Kindern (Dativ) before eine Geschichte (Akkusativ).'}
+    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', e:'den Kindern (Dativ) before eine Geschichte (Akkusativ).'},
+    {t:'mc', q:'Der Schläger gehört ___.', o:['meinen Bruder','meinem Bruder','mein Bruder'], a:1, e:'gehören + Dativ: meinem Bruder.'},
+    {t:'mc', q:'Ich rufe ___ heute Abend an.', o:['dir','du','dich'], a:2, e:'anrufen + Akkusativ: dich.'},
+    {t:'mc', q:'Der Trainer hat gefragt, aber niemand hat ___ geantwortet.', o:['ihm','ihn','er'], a:0, e:'antworten + Dativ: ihm.'}
   ]},
  { id:'k8-g3', easy:'When one of the two objects is a <b>pronoun</b> (mir, dir, ihn, es …), the short word comes first. The rule that always works: the thing as a pronoun (<b>ihn, sie, es</b>) goes <b>directly after the verb</b>: Ich gebe <b>es</b> dir. Ich gebe <b>ihn</b> meinem Bruder.', vids:[], a1t:'Personalpronomen', a1:'<table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr><tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr><tr><td>er</td><td>ihn</td><td>ihm</td></tr><tr><td>sie</td><td>sie</td><td>ihr</td></tr><tr><td>es</td><td>es</td><td>ihm</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td><td>ihnen / Ihnen</td></tr></table>', title:'Ich gebe es dir: Pronomen', instr:'Ergänze das Pronomen oder ordne den Satz.',
    html:'<table><tr><th></th><th>Verb</th><th>1st</th><th>2nd</th></tr>' +

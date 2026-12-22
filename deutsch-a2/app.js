@@ -99,8 +99,30 @@ const isGuest = () => GUESTS.includes(A.name);
 
 function dref(n) { return A.fs.doc('users/' + A.uid + '/data/' + n); }
 function lsKey(n) { return 'a2:' + A.uid + ':' + n; }
+const clone = o => JSON.parse(JSON.stringify(o));
+/* All progress arrives in ONE request instead of one request per document. The same listener then keeps it fresh:
+   when another tab or phone saves something, take it over, unless this device has unsaved changes. */
+function loadAll() {
+  A.seed = {}; A.full = false; A.col = false;
+  return new Promise(res => {
+    const done = () => { clearTimeout(tm); res(); }, tm = setTimeout(done, 6000);
+    try {
+      A.fs.collection('users/' + A.uid + '/data').onSnapshot({ includeMetadataChanges: true }, q => {
+        A.col = true;
+        q.docChanges({ includeMetadataChanges: true }).forEach(c => {
+          const d = c.doc, n = d.id; if (c.type === 'removed') { delete A.seed[n]; return; }
+          const v = A.cache[n]; if (!v) { A.seed[n] = clone(d.data()); return; }
+          if (d.metadata.hasPendingWrites || d.metadata.fromCache || A.dirty[n] || A.busy[n]) return;
+          const x = clone(d.data()); for (const k in v) if (!(k in x)) delete v[k]; Object.assign(v, x); delete A.unsure[n];
+        });
+        if (!q.metadata.fromCache) { A.full = true; A.unsure = {}; done(); } else if (navigator.onLine === false) done();
+      }, () => { A.col = false; A.full = false; done(); });
+    } catch (e) { done(); }
+  });
+}
 function getDoc(n) {
   if (A.cache[n]) return Promise.resolve(A.cache[n]);
+  if (A.mode === 'cloud' && A.seed && (A.seed[n] || A.full)) { A.cache[n] = A.seed[n] || {}; delete A.seed[n]; return Promise.resolve(A.cache[n]); }
   if (A.pend[n]) return A.pend[n];
   return A.pend[n] = (async () => {
     let v = {};
@@ -112,7 +134,7 @@ function getDoc(n) {
       }
       if (!ok) A.unsure[n] = true;
     } else { try { v = JSON.parse(localStorage.getItem(lsKey(n)) || '{}') || {}; } catch (e) { v = {}; } }
-    A.cache[n] = v; delete A.pend[n]; if (A.mode === 'cloud') watchDoc(n); return v;
+    A.cache[n] = v; delete A.pend[n]; if (A.mode === 'cloud' && !A.col) watchDoc(n); return v;
   })();
 }
 /* another tab or phone saved something: take it over, unless this device has unsaved changes */
@@ -633,7 +655,7 @@ function drawMap() {
   el.innerHTML = `<svg class="way" width="${w}" height="${H}" aria-hidden="true"><path class="w0" d="${path(12)}"/><path class="w1" d="${path(12)}"/>${reach > 1 ? `<path class="w2" d="${path(reach)}"/>` : ''}</svg>${deco}` + TOC.map(([n, t, en], i) => {
     const K = KAP[n], pr = M.prs[n], pc = K ? Math.round(pr.pct * 100) : 0, st = !K ? 'soon' : pc >= 100 ? 'done' : n === M.cur ? 'cur' : '', [x, y] = pts[i];
     const lab = `<span class="sl"><small>Kapitel ${n}</small><b lang="de">${esc(t)}</b><em>${!K ? 'coming next' : pc >= 100 ? 'finished' : pc ? pc + ' %' : fmtH(MINS(K).total)}</em></span>`;
-    return `<${K ? `a href="#k${n}"` : 'div'} class="stop ${st}${!wide && i % 2 ? ' flip' : ''}" data-n="${n}" data-c="${n}" style="top:${y}px;${wide ? `left:${x}px` : i % 2 ? `right:${w - x}px` : `left:${x}px`}"><span class="med" style="--p:${pc}"><span class="mi">${K ? artFor(n) : `<b>${n}</b>`}</span>${pc >= 100 ? `<i class="mk">${ic('tick')}</i>` : ''}</span>${lab}</${K ? 'a' : 'div'}>`; }).join('');
+    return `<${K ? `a href="#k${n}"` : 'div'} class="stop ${st}${!wide && i % 2 ? ' flip' : ''}" data-n="${n}" data-c="${n}" style="top:${y}px;${wide ? `left:${x}px` : i % 2 ? `right:${w - x}px` : `left:${x}px`}"><span class="med" style="--p:${pc}"><span class="mi">${K ? `<img src="icons/map/${n}.webp" width="256" height="256" alt="" decoding="async">` : `<b>${n}</b>`}</span>${pc >= 100 ? `<i class="mk">${ic('tick')}</i>` : ''}</span>${lab}</${K ? 'a' : 'div'}>`; }).join('');
   placePins();
 }
 function placePins() {
@@ -801,7 +823,7 @@ const VIEWS = {
     <button class="btn full big" data-act="learn" ${fresh ? '' : 'disabled'}>${fresh ? `Learn ${batch} new words` : seg === 'core' ? 'All core words started' : 'All extra words started'}</button></div>
     <div class="games">${`<a class="gt3" href="#wiederholen">${spot('woerter')}<b>Review</b><small>${due ? `${due} waiting` : 'nothing due'}</small></a>`}${tg('artikel', 'grammatik', 'der, die, das', 'guess the article')}${tg('forms', 'schreiben', 'Forms', 'plural and Perfekt')}</div>
     <div class="h2row"><h2>Word list</h2>${extra.length ? `<div class="seg" role="tablist"><button data-act="vseg" data-v="core" class="${seg === 'core' ? 'on' : ''}">Core ${core.length}</button><button data-act="vseg" data-v="extra" class="${seg === 'extra' ? 'on' : ''}">Extra ${extra.length}</button></div>` : ''}</div>
-    ${seg === 'extra' ? '<p class="note">Optional words. Many are A1 words you may already know.</p>' : ''}
+    ${seg === 'extra' ? '<p class="note">Optional words for the exam and for daily life. A few are A1 words you may already know.</p>' : ''}
     <input class="vsearch" id="vsearch" type="search" placeholder="Search German or English" aria-label="Search words">
     <div class="vlist card" id="vlist">${K.vocab.map(v => vItem(v, s.c[v.id], false, isCore(K, v) ? '' : 'xw')).join('')}</div>
     <p class="note legend"><span class="art-der">der</span> blue · <span class="art-die">die</span> pink · <span class="art-das">das</span> green · tap a word for an example</p></div>`;
@@ -1411,7 +1433,7 @@ async function route() {
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
   else if (h === 'fehler' || h === 'mix') { CUR = { n: 0, sec: '' }; }
-  else { CUR = { n: 0, sec: '' }; await showHome(); }
+  else { if (fresh()) return; CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
   if (m && ['hoeren', 'buch', 'lesen'].includes(m[2])) A.until = Date.now() + (m[2] === 'lesen' ? 5 : 12) * 60000;
   scrollTo(0, 0);
@@ -1421,6 +1443,10 @@ addEventListener('hashchange', route);
 /* ---------------- login ---------------- */
 async function afterLogin() {
   document.body.classList.remove('out');
+  if (A.mode === 'cloud') {
+    await loadAll();
+    if (!A.col) for (const n of ['settings', 'stats', 'mist', 'exam', 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
+  }
   const s = await getDoc('settings'); TTS.rate = s.rate || 1;
   if (A.mode === 'cloud') {
     if (isGuest()) { }
@@ -1445,10 +1471,10 @@ function loginLocal() {
     <div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div></div>`;
   $$('[data-p]').forEach(b => b.onclick = () => { A.uid = b.dataset.p.toLowerCase(); A.name = b.dataset.p; try { localStorage.setItem('a2:who', A.name); } catch (e) { } afterLogin(); });
 }
-function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 async function bootCloud() {
   const v = '10.14.1', base = `https://www.gstatic.com/firebasejs/${v}/`;
-  await loadScript(base + 'firebase-app-compat.js'); await loadScript(base + 'firebase-auth-compat.js'); await loadScript(base + 'firebase-firestore-compat.js');
+  await Promise.all(['app', 'auth', 'firestore'].map(x => loadScript(base + 'firebase-' + x + '-compat.js'))); /* side by side, run in this order */
   A.fb = firebase; firebase.initializeApp(CFG); A.fs = firebase.firestore(); A.mode = 'cloud';
   try { A.fs.enablePersistence({ synchronizeTabs: true }).catch(() => { }); } catch (e) { }
   firebase.auth().onAuthStateChanged(async u => {
@@ -1487,7 +1513,12 @@ function showCloudLogin() {
 applyEN();
 const toggleEN = () => { try { localStorage.setItem('a2:en', enOn() ? '0' : '1'); } catch (e) { } applyEN(); toast(enOn() ? 'English help on' : 'German only'); };
 $('#enBtn').addEventListener('click', toggleEN);
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  /* the site opens from the saved copy; when a newer version has arrived, switch to it the next time Home opens */
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { A.newer = true; if (!location.hash.slice(1) && performance.now() < 15000) fresh(); });
+}
+function fresh() { if (!A.newer || Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean)) return false; A.newer = false; location.reload(); return true; }
 window.addEventListener('online', () => { setSync('online'); flushAll(); });
 window.addEventListener('offline', () => setSync('offline: will sync later'));
 (async () => {

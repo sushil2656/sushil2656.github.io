@@ -85,7 +85,7 @@ main,main.wide{max-width:none;padding:0 0 140px}
 @media(min-width:1000px){.helpbox{left:124px;right:auto;top:auto;bottom:20px!important}}
 
 /* ---------- the opening picture ---------- */
-.scene{position:relative;overflow:hidden;background:var(--cs)}.scene svg,.mi svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene{position:relative;overflow:hidden;background:var(--cs)}.scene svg,.mi svg,.mi img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero{display:flex;flex-direction:column}
 .hero .scene{height:min(43vh,380px);min-height:270px}
 .panel{position:relative;margin-top:-34px;border-radius:34px 34px 0 0;background:var(--tealb);color:var(--on);padding:26px 22px 30px}
@@ -307,8 +307,8 @@ textarea{border-radius:20px!important;border:2px solid var(--line)!important;fon
 .who2 button{background:var(--sun);color:var(--sunk);border-radius:26px;box-shadow:0 5px 0 var(--sun2);font-size:26px}.who2 button:nth-child(2){background:#ff8fb8;color:#4a0d28;box-shadow:0 5px 0 #d65f8c}
 
 /* night: the same places after sunset */
-:root[data-theme=dark] .scene svg,:root[data-theme=dark] .mi svg{filter:brightness(.66) saturate(.9)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene svg,:root:not([data-theme=light]) .mi svg{filter:brightness(.66) saturate(.9)}}
+:root[data-theme=dark] .scene svg,:root[data-theme=dark] .mi img{filter:brightness(.66) saturate(.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene svg,:root:not([data-theme=light]) .mi img{filter:brightness(.66) saturate(.9)}}
 @media(prefers-reduced-motion:reduce){.slide{animation:none}}
 @media print{body{background:#fff}.lh,.stepper,.nextbar{display:none!important}main{margin:0!important;padding:0!important}.page{padding:0;max-width:none}}
 .nextbar small,#sec:has(.ex.fin):not(:has(.ex:not(.fin))) + .nextbar small{color:inherit}
