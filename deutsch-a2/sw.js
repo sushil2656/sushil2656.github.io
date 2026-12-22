@@ -1,9 +1,9 @@
 /* Offline support for Deutsch A2 zu zweit.
    Site files: network first (3 s), cached copy when offline.
    Firebase scripts and fonts: cached on first use. Firestore itself keeps progress offline and syncs later. */
-const V = 'a2-v25';
+const V = 'a2-v26';
 const CORE = ['./', 'index.html', 'style.css', 'look.css', 'art.js', 'app.js', 'firebase-config.js', 'manifest.json',
-  'chapters/k01.js', 'chapters/k02.js', 'chapters/k03.js', 'chapters/k04.js', 'chapters/k05.js', 'chapters/k06.js', 'chapters/k07.js', 'chapters/extra.js', 'i18n/k01.js', 'i18n/k02.js', 'i18n/k03.js', 'i18n/k04.js', 'i18n/k05.js', 'i18n/k06.js', 'i18n/k07.js', 'audio.js',
+  'chapters/k01.js', 'chapters/k02.js', 'chapters/k03.js', 'chapters/k04.js', 'chapters/k05.js', 'chapters/k06.js', 'chapters/k07.js', 'chapters/k08.js', 'chapters/extra.js', 'i18n/k01.js', 'i18n/k02.js', 'i18n/k03.js', 'i18n/k04.js', 'i18n/k05.js', 'i18n/k06.js', 'i18n/k07.js', 'i18n/k08.js', 'audio.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const EXTRA = [FB + 'firebase-app-compat.js', FB + 'firebase-auth-compat.js', FB + 'firebase-firestore-compat.js'];

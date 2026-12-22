@@ -9,7 +9,8 @@
     4: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 w l l a',
     5: 'w w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a l g3',
     6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w',
-    7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l'
+    7: 'w w w w w w g1 g1 g1 g2 g2 g2 g3 g3 g3 g4 g4 g4 a l',
+    8: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 g3 l l a'
   };
   for (const n in SKILL) SKILL[n].split(' ').forEach((s, i) => { if (KAP[n].test.items[i]) KAP[n].test.items[i].s = s; });
 
@@ -53,7 +54,12 @@
       points: [['Sagen Sie, warum Sie schreiben und wie gut Sie Deutsch sprechen.', 'Say why you are writing and how good your German is.'], ['Fragen Sie nach Kursen am Abend.', 'Ask about evening courses.'], ['Fragen Sie nach dem Preis.', 'Ask about the price.']],
       phrases: [['Sehr geehrter Herr Keller,', 'Dear Mr Keller,'], ['ich möchte gern einen Deutschkurs machen, weil …', 'I would like to take a German course because …'], ['Ich habe schon … gelernt.', 'I have already learned …'], ['Ab wann gibt es Kurse am Abend?', 'When do evening courses start?'], ['Wie viel kostet …?', 'How much is …?'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
       model: ['Sehr geehrter Herr Keller,\nich möchte gern einen Deutschkurs machen, weil ich im Sommer die Prüfung B1 machen will. A2 habe ich schon gelernt. Ab wann gibt es Kurse am Abend? Und wie viel kostet ein Kurs für Studierende?\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Mr Keller,\nI would like to take a German course because I want to take the B1 exam in the summer. I have already learned A2. When do evening courses start? And how much is a course for students?\nYours sincerely\nAnil Sharma'],
-      chk: [['(Kurs|Deutschkurs)', 'i', 1, 'The course you want'], ['(Abend|abends)', 'i', 1, 'Evening courses'], ['(kostet|kosten|Preis|teuer)', 'i', 1, 'The price']] }
+      chk: [['(Kurs|Deutschkurs)', 'i', 1, 'The course you want'], ['(Abend|abends)', 'i', 1, 'Evening courses'], ['(kostet|kosten|Preis|teuer)', 'i', 1, 'The price']] },
+    8: { task: ['Sie möchten im Sportverein „TSV Donau“ ein Probetraining machen. Schreiben Sie eine E-Mail an die Trainerin, Frau Vogel (30 bis 40 Wörter).', 'You would like to do a trial session at the sports club "TSV Donau". Write an email to the coach, Frau Vogel (30 to 40 words).'],
+      points: [['Sagen Sie, welchen Sport Sie machen möchten und warum.', 'Say which sport you want to do and why.'], ['Fragen Sie nach Tag und Uhrzeit.', 'Ask about the day and time.'], ['Fragen Sie, was Sie mitbringen sollen.', 'Ask what you should bring.']],
+      phrases: [['Sehr geehrte Frau Vogel,', 'Dear Ms Vogel,'], ['ich möchte gern … spielen, weil …', 'I would like to play … because …'], ['Ich sitze viel, deshalb …', 'I sit a lot, so …'], ['Wann ist das Training?', 'When is the training?'], ['Was soll ich mitbringen?', 'What should I bring?'], ['Mit freundlichen Grüßen', 'Yours sincerely']],
+      model: ['Sehr geehrte Frau Vogel,\nich möchte gern in Ihrem Verein Volleyball spielen. Bei der Arbeit sitze ich viel, deshalb brauche ich mehr Bewegung. Kann ich ein Probetraining machen? An welchem Tag und um wie viel Uhr ist das Training? Was soll ich mitbringen?\nMit freundlichen Grüßen\nAnil Sharma', 'Dear Ms Vogel,\nI would like to play volleyball in your club. I sit a lot at work, so I need more exercise. Can I do a trial session? On which day and at what time is the training? What should I bring?\nYours sincerely\nAnil Sharma'],
+      chk: [['(Volleyball|Fußball|Tennis|Yoga|Sport|schwimmen|klettern|Basketball|Badminton|turnen|spielen)', 'i', 1, 'Which sport you want to do'], ['(weil|denn|deshalb)', 'i', 1, 'The reason'], ['(wann|Uhr|Tag)', 'i', 1, 'Day and time'], ['(mitbringen|brauche|brauchen)', 'i', 1, 'What you should bring']] }
   };
   const EN = window.EN = window.EN || {};
   EN['Prüfungstraining: E-Mail (Sie)'] = 'Exam practice: formal email';
