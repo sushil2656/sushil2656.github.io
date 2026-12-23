@@ -3,6 +3,7 @@
    Needs one repository secret, FIREBASE_KEY: the service account key (JSON) of the Firebase project. */
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
+import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const { daily } = createRequire(import.meta.url)('../../deutsch-a2/daily.js');
 
@@ -57,7 +58,7 @@ export function plan(me, mate, conf, sent, ms) {
   const { d, h } = berlin(ms), out = [], at = typeof conf.h === 'number' ? conf.h : 18, first = me.name, o = mate && mate.name;
   const n = mate && mate.nudge;
   if (n && NUDGES[n.i] && n.at > (sent.n || 0) && ms - n.at < 864e5 && n.at <= ms + 6e5 && h >= 7.5 && h < 22) out.push({ kind: 'n', mark: { n: n.at }, msg: { t: `${o}: „${NUDGES[n.i]}“`, b: 'Tap to see the duel.', u: '#duell', g: 'a2-msg' } });
-  if (sent.d !== d && h >= at && h < Math.min(at + 4, 23) && !(me.dq && me.dq.d === d)) {
+  if (sent.d !== d && h >= at && h < Math.min(at + 8, 23) && !(me.dq && me.dq.d === d)) {
     const q = daily(d), mon = add(d, -((new Date(d + 'T12:00Z').getUTCDay() + 6) % 7)), X = b => +((b && b.wk) || {})[mon] || 0, gap = X(mate) - X(me), act = Array.isArray(me.act) ? me.act : [];
     let run = 0; for (let y = add(d, -1); act.includes(y); y = add(y, -1)) run++;
     const lines = []; if (mate && mate.dq && mate.dq.d === d) lines.push(`${o} has already answered.`);
@@ -84,7 +85,25 @@ export async function run(db, send, ms = Date.now()) {
   }
   return c;
 }
+/* GitHub starts scheduled jobs hours late or skips them. So the first run of a day stays until every message of that day is out. */
+export async function waiting(db, ms = Date.now()) {
+  const { d, h } = berlin(ms), sent = (await db.get('server/sent')) || {}; let last = 0;
+  for (const me of (await db.list('board')).filter(b => b.name === 'Sushil' || b.name === 'Jenisha')) {
+    const conf = await db.get(`users/${me.id}/data/push`); if (!conf || !Object.keys(conf.subs || {}).length) continue;
+    const at = typeof conf.h === 'number' ? conf.h : 18; if (h < at && (sent[me.id] || {}).d !== d && !(me.dq && me.dq.d === d)) last = Math.max(last, at);
+  }
+  return last ? (last - h) * 36e5 : 0; // time until the last message of today, 0 = nothing left
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.FIREBASE_KEY) console.log('Not switched on yet: the secret FIREBASE_KEY is missing.');
-  else { let key; try { key = JSON.parse(process.env.FIREBASE_KEY); } catch { throw new Error('FIREBASE_KEY is not the complete JSON file.'); } const c = await run(await store(key), push); console.log(`sent ${c.sent}, expired ${c.gone}, failed ${c.failed}`); }
+  else {
+    let key; try { key = JSON.parse(process.env.FIREBASE_KEY); } catch { throw new Error('FIREBASE_KEY is not the complete JSON file.'); }
+    const end = Date.now() + 5.5 * 36e5;
+    for (;;) {
+      const db = await store(key), c = await run(db, push), w = await waiting(db); console.log(`sent ${c.sent}, expired ${c.gone}, failed ${c.failed}, ${w ? 'next in ' + Math.ceil(w / 6e4) + ' min or less' : 'nothing left today'}`);
+      if (!w) break;
+      if (Date.now() > end) { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'again=1\n'); break; }
+      await new Promise(r => setTimeout(r, Math.min(w + 3e4, 10 * 6e4)));
+    }
+  }
 }

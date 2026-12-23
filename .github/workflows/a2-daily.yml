@@ -1,7 +1,7 @@
 name: Deutsch A2 daily question
 on:
-  schedule: # every 30 minutes by day; the script works out Berlin time and sends once, at the time each learner chose
-    - cron: '11,41 5-21 * * *' # UTC
+  schedule: # many chances, because GitHub starts these late or skips them; the script works out Berlin time, waits and sends once, at the time each learner chose
+    - cron: '13,43 * * * *' # UTC
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,13 +14,19 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: Send
+        id: send
         env:
           FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
         run: node .github/a2-push/send.mjs
+      - name: Hand over to a new run # one job may last 6 hours at most
+        if: steps.send.outputs.again == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/a2-daily.yml/dispatches" -f ref=main
       - name: Keep the schedule on # GitHub pauses schedules after 60 quiet days
         continue-on-error: true
         env:
