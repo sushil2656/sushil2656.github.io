@@ -238,7 +238,7 @@ schreiben: [
    task:'Wie in der Goethe-Prüfung A2, Schreiben Teil 1: Du wolltest heute mit deiner Freundin Lena schwimmen gehen, aber du kannst nicht. Schreib ihr eine Nachricht (20 bis 30 Wörter).',
    points:['Entschuldige dich: Du kannst heute nicht kommen.','Sag, warum.','Schlag einen anderen Tag und einen Treffpunkt vor.'],
    phrases:['Hallo Lena,','leider kann ich heute nicht …','Ich muss …, deshalb …','Wollen wir … ?','Wir können uns … treffen.','Bis dann!'],
-   model:'Hallo Lena,\nleider kann ich heute nicht schwimmen gehen, weil ich länger arbeiten muss. Wollen wir am Samstag gehen? Wir können uns um 14 Uhr vor dem Schwimmbad treffen.\nBis dann! Mira' }
+   model:'Hallo Lena,\nleider kann ich heute nicht schwimmen gehen, weil ich arbeiten muss. Wollen wir am Samstag gehen? Wir können uns um 14 Uhr am Schwimmbad treffen.\nBis dann! Mira' }
 ],
 
 sprechen: [
