@@ -21,6 +21,7 @@ body,[data-c="0"]{--teal:light-dark(#0f7a5a,#5ed3a8);--tealb:light-dark(#12715a,
 [data-c="9"]{--teal:light-dark(#5b6410,#d3de6b);--tealb:light-dark(#606a12,#555e10);--cs:light-dark(#f0f3c4,#3a3f14);--cink:light-dark(#474e08,#e3eb9c);--page:light-dark(#fafbea,#1b1d10);--edge:#3b4107}
 [data-c="10"]{--teal:light-dark(#9322a0,#f0a0f7);--tealb:light-dark(#9423a1,#841e90);--cs:light-dark(#fadcfd,#461c4c);--cink:light-dark(#6e1579,#f6c4fa);--page:light-dark(#fdf2fe,#1f1422);--edge:#5e1067}
 [data-c="11"]{--teal:light-dark(#2c469f,#a9bdff);--tealb:light-dark(#2d479f,#2a4190);--cs:light-dark(#dfe6ff,#222f5c);--cink:light-dark(#1f3479,#c8d5ff);--page:light-dark(#f2f5ff,#131828);--edge:#182a66}
+[data-c="13"]{--teal:light-dark(#3f566e,#a9c4de);--tealb:light-dark(#40586f,#3a5066);--cs:light-dark(#dfe8f1,#25323f);--cink:light-dark(#2b3f54,#cbdcec);--page:light-dark(#f2f6fa,#141a20);--edge:#243444}
 [data-c="12"]{--teal:light-dark(#8a4a26,#f0b48c);--tealb:light-dark(#8c4b27,#7e4323);--cs:light-dark(#f8e3d3,#432a1b);--cink:light-dark(#693515,#f5cfb3);--page:light-dark(#fcf5ef,#1f1813);--edge:#592b10}
 body,[data-c]{--on:#fff;--pop:var(--sun);--popk:var(--sunk);--pop2:var(--sun2);--glass:rgba(255,255,255,.08);--rim:rgba(255,255,255,.38);--c:var(--teal);--spot:light-dark(var(--tealb),var(--teal));--spotd:light-dark(color-mix(in srgb,var(--tealb) 62%,#1b1410),color-mix(in srgb,var(--teal) 45%,#fff));--bg:light-dark(#fff,color-mix(in srgb,var(--page) 90%,#fff));--soft:light-dark(#f3f5f2,color-mix(in srgb,var(--page) 84%,#fff));--soft2:light-dark(#e3e8e3,color-mix(in srgb,var(--page) 74%,#fff));--line:light-dark(#dde4df,color-mix(in srgb,var(--page) 76%,#fff))}
 [data-c="2"]{--on:#382800;--pop:#382800;--popk:#fff;--pop2:#170f00;--glass:rgba(80,50,0,.13);--rim:rgba(80,50,0,.35);--spot:light-dark(#d9730d,#ffcf5c);--spotd:light-dark(#6e3a08,#ffe9b8)}
@@ -280,7 +281,7 @@ textarea{border-radius:20px!important;border:2px solid var(--line)!important;fon
 @media(min-width:760px){.rcards{grid-template-columns:1fr 1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stat{background:var(--bg);border-radius:24px;padding:18px}.stat b{display:block;font:700 40px/1 var(--head);color:var(--teal)}.stat i{font-style:normal;font-size:20px;margin-left:4px}.stat small{display:block;margin-top:6px;color:var(--mute);font-size:15px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.skl{margin:0!important;display:grid;gap:4px}.ssp .spot{width:46px;padding:4px;border-radius:14px;background:var(--cs)}div.sk{grid-template-columns:46px minmax(84px,.8fr) minmax(0,1.6fr) 52px!important;font-size:17px!important;padding:6px 0!important}div.sk b{font:700 17px var(--head)}
+.skl{margin:0!important;display:grid;gap:4px}.ssp .spot{width:46px;padding:4px;border-radius:14px;background:var(--cs)}div.sk{grid-template-columns:46px minmax(max-content,.8fr) minmax(0,1.6fr) 52px!important;font-size:17px!important;padding:6px 0!important}div.sk b{font:700 17px var(--head)}
 .mate{background:var(--bg);border-radius:28px;padding:22px}.mate .av{width:52px;height:52px;font:700 24px var(--head)}.mate h3{font-size:24px}
 .mch{display:flex;gap:8px;margin-top:16px}.mch span{position:relative;flex:1;height:96px;border-radius:14px;background:var(--cs);overflow:hidden;display:grid;align-items:end;justify-items:center}.mch i{position:absolute;left:0;right:0;bottom:0;background:var(--tealb)}.mch b{position:relative;font:700 15px var(--head);margin-bottom:8px;padding:0 8px;border-radius:99px;background:var(--bg)}
 .bdg{background:var(--bg);border-radius:24px;opacity:.6}.bdg.on{background:var(--gold2)}.bdg b{font:700 16px var(--head)}.bdg small{font-size:14px}.bdg .bi{width:56px;height:56px}
@@ -538,6 +539,8 @@ button.wf{min-height:36px}.wfs .wf{overflow-wrap:anywhere}
 
 :root{--ok:light-dark(#156a37,#62d694);--das:light-dark(#1d6b2b,#6fd47f)}
 .yt{background:#cf2a2a!important}
-.wt .wex,.wt .e,.aw span,.shadow li span,.nudges b,.sk span{overflow-wrap:anywhere;min-width:0}
+.wt .wex,.wt .e,.aw span,.shadow li span,.nudges b{overflow-wrap:anywhere;min-width:0}
 @media(max-width:379px){.wlh h2{font-size:21px}.wlh h2 small{font-size:14px}}
 .stepper small,.grp2 small{opacity:1}
+@media(min-width:820px){.goal .gcard.e{grid-column:1/-1}}
+@media(max-width:480px){.mch{gap:5px}.mch b{padding:0 4px;font-size:13px}}
