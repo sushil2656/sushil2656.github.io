@@ -124,8 +124,8 @@ grammar: [
     {t:'gap', q:'Frau Berger, Sie ___ einmal Urlaub machen. (sollte)', a:['sollten'], e:'Sie → sollten.', why:{'solltest':'solltest is for du. The polite Sie → sollten.', 'sollte':'Sie (formal) takes the plural form: sollten.'}},
     {t:'mc', q:'Ich vergesse alle neuen Wörter. Welcher Ratschlag passt?', o:['Du solltest sie jeden Tag kurz wiederholen.','Du solltest keine Wörter lernen.','Du solltest früher aufstehen.'], a:0, e:'The problem is forgetting words, so repeating them helps.'},
     {t:'mc', q:'Welcher Satz ist ein freundlicher Ratschlag?', o:['Du musst jetzt lernen!','Du solltest die Regel noch einmal lesen.','Lern jetzt!'], a:1, e:'solltest + infinitive is polite advice. Lern jetzt! is an order.'},
-    {t:'order', w:'Wir sollten zusammen eine Lerngruppe gründen', alt:['Zusammen sollten wir eine Lerngruppe gründen'], e:'sollten in position 2, the infinitive gründen at the end.'},
-    {t:'order', w:'Du solltest nicht so viel Kaffee trinken', e:'nicht so viel stands before the thing you mean, the infinitive goes to the end.'}
+    {t:'order', w:'Wir sollten zusammen eine Lerngruppe gründen', alt:['Wir sollten eine Lerngruppe zusammen gründen','Zusammen sollten wir eine Lerngruppe gründen'], e:'sollten in position 2, the infinitive gründen at the end.'},
+    {t:'order', w:'Du solltest nicht so viel Kaffee trinken', alt:['So viel Kaffee solltest du nicht trinken'], e:'nicht so viel stands before the thing you mean, the infinitive goes to the end.'}
   ], more:[
     {t:'gap', q:'Ich ___ wirklich früher ins Bett gehen. (sollte)', a:['sollte'], e:'ich → sollte.', why:{'sollten':'sollten is for wir and sie/Sie.'}},
     {t:'gap', q:'Wir ___ den Termin nicht vergessen. (sollte)', a:['sollten'], e:'wir → sollten.', why:{'solltet':'solltet is for ihr. wir → sollten.'}},
@@ -181,7 +181,7 @@ grammar: [
     {t:'gap', q:'Anil lernt schon über ein___ Monat für die Prüfung.', a:['en'], e:'über + Akkusativ; der Monat → über einen Monat.', why:{'em':'über (time) takes the Akkusativ: einen.', 'e':'der Monat is masculine → einen.'}},
     {t:'gap', q:'Bis ___ Prüfung habe ich noch drei Tage. (die)', a:['zur|zu der'], e:'bis + noun with article → bis zu + Dativ: bis zur Prüfung.', why:{'die':'With an article you need zu: bis zur Prüfung.', 'zum':'die Prüfung is feminine → zur.'}},
     {t:'mc', q:'___ einem Jahr wohne ich in Ingolstadt. (Ich wohne immer noch hier.)', o:['Ab','Seit','Bis'], a:1, e:'It started in the past and still goes on → seit + Dativ.'},
-    {t:'order', w:'Ab morgen lerne ich jeden Tag eine Stunde', alt:['Ich lerne ab morgen jeden Tag eine Stunde','Ab morgen lerne ich eine Stunde jeden Tag'], e:'Ab morgen is position 1, so the verb comes next: lerne ich.'}
+    {t:'order', w:'Ab morgen lerne ich jeden Tag eine Stunde', alt:['Jeden Tag lerne ich ab morgen eine Stunde','Ich lerne ab morgen jeden Tag eine Stunde','Ab morgen lerne ich eine Stunde jeden Tag'], e:'Ab morgen is position 1, so the verb comes next: lerne ich.'}
   ], more:[
     {t:'gap', q:'Das Büro ist von 9 ___ 17 Uhr offen.', a:['bis'], e:'von … bis = from … to.', why:{'ab':'von … bis belong together.'}},
     {t:'gap', q:'Ab nächst___ Woche habe ich Ferien.', a:['er|e'], e:'ab + Dativ; die Woche → ab nächster Woche. (People also say: ab nächste Woche.)', why:{'en':'die Woche is feminine, Dativ without article → -er.'}},
@@ -322,12 +322,12 @@ aussprache: { id:'k7-aus', title:'b, d, g am Wortende',
 test: { id:'k7-test', items:[
  {t:'mc', q:'Hurra, ich habe die Prüfung ___!', o:['bestanden','durchgefallen','verstanden'], a:0, e:'eine Prüfung bestehen = to pass an exam.'},
  {t:'mc', q:'Man spricht in dieser Prüfung. Sie ist ___.', o:['schriftlich','mündlich','unregelmäßig'], a:1, e:'mündlich = oral, schriftlich = written.'},
- {t:'gap', q:'Neue Wörter vergesse ich schnell. Ich kann sie mir nicht ___. (to memorise)', a:['merken'], e:'sich etwas merken = to memorise something.'},
+ {t:'gap', q:'Neue Wörter vergesse ich schnell. Ich kann sie mir nicht ___. (m…)', a:['merken'], e:'sich etwas merken = to memorise something.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['Folie','Vortrag','Zuhörer','Zeugnis'], a:3, e:'Folie, Vortrag and Zuhörer belong to a presentation. das Zeugnis = certificate.'},
- {t:'gap', q:'Kannst du mir die Regel bitte noch einmal ___? (to explain)', a:['erklären'], e:'erklären = to explain.'},
+ {t:'gap', q:'Kannst du mir die Regel bitte noch einmal ___? (er…)', a:['erklären'], e:'erklären = to explain.'},
  {t:'mc', q:'„Ich verstehe nur Bahnhof“ heißt:', o:['Ich verstehe gar nichts.','Ich suche den Bahnhof.','Ich fahre gern Zug.'], a:0, e:'An idiom: I don’t understand a thing.'},
  {t:'mc', q:'Ich bleibe zu Hause, ___ ich bin krank.', o:['weil','denn'], a:1, e:'bin is in position 2 → denn.'},
- {t:'gap', q:'Er lernt viel, ___ er die Prüfung bestehen will.', a:['weil'], e:'will is at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here will is at the end → weil.'}},
+ {t:'gap', q:'Er lernt viel, ___ er die Prüfung bestehen will.', a:['weil|da'], e:'will is at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here will is at the end → weil.'}},
  {t:'order', pre:'Ich brauche eine Pause,', w:'weil ich mich nicht mehr konzentrieren kann', e:'After weil the verb (kann) goes to the end.'},
  {t:'gap', q:'Du ___ mehr schlafen. (sollte)', a:['solltest'], e:'du → solltest.', why:{'sollte':'du → solltest.', 'sollst':'sollst is an order. Advice → solltest.'}},
  {t:'gap', q:'Ihr ___ zusammen üben. (sollte)', a:['solltet'], e:'ihr → solltet.', why:{'sollten':'sollten is for wir and sie/Sie. ihr → solltet.'}},

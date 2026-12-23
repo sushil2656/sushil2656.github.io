@@ -562,3 +562,7 @@ button.wf{min-height:36px}.wfs .wf{overflow-wrap:anywhere}
 .xrate.xr1{grid-template-columns:1fr;gap:8px}.xrate.xr1 button{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;min-height:0;padding:12px 16px}.xrate.xr1 b,.xrate.xr1 small{grid-column:1}.xrate.xr1 small:empty{display:none}.xrate.xr1 i{grid-column:2;grid-row:1/span 2;margin:0;white-space:nowrap}
 .wmiss q{quotes:none}
 @media(max-width:350px){.tabbar{gap:0}.tabbar a{min-width:42px;padding:0 8px;gap:6px}}
+/* a tap is a tap: no waiting for a second one */
+a,button,label,summary,input,select,textarea,[data-act]{touch-action:manipulation}
+/* a very long word or link in the learner's own text must not make the page wider */
+.mine p,.whint span,.vi .w,.vi .e,.blist .bt,.focus .face,.focus .fmsg{overflow-wrap:anywhere;min-width:0}

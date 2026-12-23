@@ -33,7 +33,7 @@ vocab: [
  {id:'k9-011', de:'der Balkon', pl:'die Balkone', en:'balcony', ex:'Auf dem Balkon wachsen Tomaten.', g:'Haus und Wohnung'},
  {id:'k9-012', de:'der Müll', en:'rubbish, waste', ex:'Kannst du bitte den Müll runterbringen?', g:'Haus und Wohnung'},
  {id:'k9-013', de:'trennen', f:'hat getrennt', en:'to separate', ex:'In Deutschland trennt man den Müll.', g:'Haus und Wohnung'},
- {id:'k9-014', de:'das Möbelstück', pl:'die Möbel', en:'piece of furniture; (pl.) furniture', ex:'Unsere Möbel sind schon alt.', g:'Haus und Wohnung'},
+ {id:'k9-014', de:'das Möbelstück', pl:'die Möbelstücke', en:'piece of furniture (die Möbel = furniture)', ex:'Unsere Möbel sind schon alt.', g:'Haus und Wohnung'},
  // Umzug
  {id:'k9-015', de:'der Umzug', pl:'die Umzüge', en:'move (to a new home)', ex:'Hilfst du mir beim Umzug?', g:'Umzug'},
  {id:'k9-016', de:'umziehen', f:'ist umgezogen', en:'to move (house)', ex:'Wir sind letzten Monat umgezogen.', g:'Umzug'},
@@ -142,7 +142,7 @@ grammar: [
     {t:'gap', q:'Früher ___ es hier ein kleines Kino. (geben)', a:['gab'], e:'es gibt → es gab.', why:{'gebte':'geben is irregular: gab.', 'gibt':'Früher = the past → gab.'}},
     {t:'mc', q:'Mira ___ zwei Stunden im Park, dann ___ sie nach Hause.', o:['blieb … ging','bleibte … gehte','blieb … gang'], a:0, e:'bleiben → blieb, gehen → ging.'},
     {t:'mc', q:'Wo findet man das Präteritum besonders oft?', o:['in Geschichten und Zeitungen','in einer kurzen Nachricht an Freunde','in einem Dialog beim Bäcker'], a:0, e:'Präteritum is typical for written stories and news.'},
-    {t:'order', w:'Wir sahen die Katze auf dem Dach', alt:['Auf dem Dach sahen wir die Katze'], e:'sehen → sah, wir sahen. The verb is in position 2.'}
+    {t:'order', w:'Wir sahen die Katze auf dem Dach', alt:['Die Katze sahen wir auf dem Dach','Auf dem Dach sahen wir die Katze'], e:'sehen → sah, wir sahen. The verb is in position 2.'}
   ], more:[
     {t:'mc', q:'„Wir sprachen lange.“ Infinitiv?', o:['springen','sprechen','suchen'], a:1, e:'sprechen → sprach.'},
     {t:'gap', q:'Die Kinder ___ im Hof. (spielen, Präteritum)', a:['spielten'], e:'Regular: spiel + ten (plural).', why:{'spielte':'die Kinder is plural → spielten.'}},
@@ -276,10 +276,10 @@ aussprache: { id:'k9-aus', title:'Satzakzent',
 
 test: { id:'k9-test', items:[
  {t:'mc', q:'Er bezahlt jeden Monat Geld für die Wohnung. Das ist die ___.', o:['Miete','Mieterin','Bitte'], a:0, e:'die Miete = rent.'},
- {t:'gap', q:'Wir wohnen im dritten Stock. Zum Glück gibt es einen ___. (lift)', a:['Aufzug|Lift|Fahrstuhl'], e:'der Aufzug = lift.'},
+ {t:'gap', q:'Wir wohnen im fünften Stock, aber wir müssen keine Treppen steigen. Es gibt einen ___.', a:['Aufzug|Lift|Fahrstuhl'], e:'der Aufzug = lift.'},
  {t:'mc', q:'Die Nachbarin hat sich ___ den Lärm beschwert.', o:['für','über','auf'], a:1, e:'sich beschweren über + Akkusativ.'},
  {t:'mc', q:'Nächste Woche ziehen wir um. Wir müssen noch die Kartons ___.', o:['gießen','füttern','packen'], a:2, e:'Kartons packen = to pack boxes.'},
- {t:'gap', q:'In diesem Haus sind Hunde nicht erlaubt. Sie sind ___. (forbidden)', a:['verboten'], e:'nicht erlaubt = verboten.'},
+ {t:'gap', q:'In diesem Haus sind Hunde nicht erlaubt. Sie sind ___. (ver…)', a:['verboten'], e:'nicht erlaubt = verboten.'},
  {t:'mc', q:'Was sagt man, wenn man sich entschuldigt?', o:['Das geht Sie nichts an.','Das tut mir leid, das wollte ich nicht.','Das ist mir egal.'], a:1, e:'Das tut mir leid = I’m sorry.'},
  {t:'gap', q:'___ Sie bitte die Haustür abschließen? (könnte)', a:['Könnten'], e:'Sie → Könnten.', why:{'Können':'Polite form: Könnten.', 'Konnten':'Without the dots it is the past: Könnten.'}},
  {t:'gap', q:'___ du mir bitte helfen? (könnte)', a:['Könntest'], e:'du → Könntest.', why:{'Kannst':'Polite form: Könntest.', 'Konntest':'Without the dots it is the past: Könntest.'}},

@@ -294,7 +294,7 @@ sprechen: [
 ],
 
 aussprache: { id:'k5-aus', title:'m oder n?',
-  html:'<p><b>m</b> and <b>n</b> are both humming sounds, but your mouth does different things. For <b>m</b> your <b>lips are closed</b>: <b>M</b>ann, ko<b>mm</b>en. For <b>n</b> your lips are open and the <b>tip of your tongue</b> touches the top behind your teeth: <b>N</b>ame, ke<b>nn</b>en.</p><p>Be careful at the end of words, especially in the Dativ: mit de<b>m</b> Zug (lips close!) ↔ mit de<b>n</b> Kindern. eine<b>m</b> / eine<b>n</b> makes a real difference: Ich spreche mit eine<b>m</b> Kollegen.</p><div class="tip">Practise in pairs: dem / den, einem / einen, im / in, Mann / man. Put a finger on your lips: for m they must close.</div>',
+  html:'<p><b>m</b> and <b>n</b> are both humming sounds, but your mouth does different things. For <b>m</b> your <b>lips are closed</b>: <b>M</b>ann, ko<b>mm</b>en. For <b>n</b> your lips are open and the <b>tip of your tongue</b> touches the top behind your teeth: <b>N</b>ame, ke<b>nn</b>en.</p><p>Be careful at the end of words, especially in the Dativ: mit de<b>m</b> Zug (lips close!) ↔ mit de<b>n</b> Kindern. eine<b>m</b> / eine<b>n</b> makes a real difference: Ich spreche mit eine<b>m</b> Kollegen.</p><div class="tip">Practise in pairs: dem / den, einem / einen, im / in, ihm / ihn. Put a finger on your lips: for m they must close.</div>',
   groups:[ {label:'m', words:['mit','Mann','Montag','Termin','umsteigen','Mechaniker','kommen','Name']},
            {label:'n', words:['nein','neun','Bahn','Kunde','Ankunft','Kino','können','nehmen']} ],
   tongue:'Mein Nachbar Norbert nimmt montags um neun meistens nur noch Nudeln mit.',
@@ -312,7 +312,7 @@ aussprache: { id:'k5-aus', title:'m oder n?',
 
 test: { id:'k5-test', items:[
  {t:'mc', q:'Wer repariert Autos?', o:['der Mechaniker','der Friseur','der Koch'], a:0, e:'der Mechaniker repairs cars. A Friseur cuts hair, a Koch cooks.'},
- {t:'gap', q:'Ich arbeite nur 20 Stunden pro Woche, also ___. (part-time)', a:['Teilzeit|in Teilzeit'], e:'20 hours a week = part-time = Teilzeit. Full-time = Vollzeit.'},
+ {t:'gap', q:'Ich arbeite nur 20 Stunden pro Woche, also ___. (T…)', a:['Teilzeit|in Teilzeit'], e:'20 hours a week = part-time = Teilzeit. Full-time = Vollzeit.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['Bewerbung','Vorstellungsgespräch','Gleis','Stelle'], a:2, e:'Bewerbung, Vorstellungsgespräch and Stelle are about jobs. das Gleis = platform.'},
  {t:'gap', q:'Einfach oder hin und ___?', a:['zurück'], e:'hin und zurück = there and back (a return ticket).'},
  {t:'mc', q:'Der Zug fährt nicht direkt. Sie müssen in Mannheim ___.', o:['umsteigen','aussteigen','einsteigen'], a:0, e:'The train is not direct → you change trains: umsteigen.'},

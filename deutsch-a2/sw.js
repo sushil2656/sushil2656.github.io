@@ -1,11 +1,8 @@
 /* Offline support for Deutsch A2 zu zweit.
    Site files: opened from the saved copy at once. A new version (V below) is fetched as a whole in the background.
-   Firebase scripts and fonts: cached on first use. Firestore itself keeps progress offline and syncs later. */
-const V = 'a2-v38';
-const CORE = ['./', 'index.html', 'style.css', 'look.css', 'art.js', 'app.js', 'firebase-config.js', 'manifest.json',
-  'chapters/k01.js', 'chapters/k02.js', 'chapters/k03.js', 'chapters/k04.js', 'chapters/k05.js', 'chapters/k06.js', 'chapters/k07.js', 'chapters/k08.js', 'chapters/k09.js', 'chapters/k10.js', 'chapters/k11.js', 'chapters/k12.js', 'chapters/k13.js', 'chapters/extra.js', 'chapters/hoerhilfe.js', 'chapters/notiz.js', 'chapters/satz.js', 'chapters/exam.js', 'chapters/need.js', 'chapters/plus.js', 'i18n/k01.js', 'i18n/k02.js', 'i18n/k03.js', 'i18n/k04.js', 'i18n/k05.js', 'i18n/k06.js', 'i18n/k07.js', 'i18n/k08.js', 'i18n/k09.js', 'i18n/k10.js', 'i18n/k11.js', 'i18n/k12.js', 'i18n/k13.js', 'i18n/mehr.js', 'daily.js', 'audio.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  ...Array.from({ length: 12 }, (x, i) => `icons/map/${i + 1}.webp`)];
+   Firebase scripts: cached on first use. Firestore itself keeps progress offline and syncs later. */
+const V = 'a2-v39';
+const CORE = ["./","index.html","all.css","all.js","firebase-config.js","manifest.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/map/1.webp","icons/map/10.webp","icons/map/11.webp","icons/map/12.webp","icons/map/2.webp","icons/map/3.webp","icons/map/4.webp","icons/map/5.webp","icons/map/6.webp","icons/map/7.webp","icons/map/8.webp","icons/map/9.webp","fonts/figtree-ext.woff2","fonts/figtree-i.woff2","fonts/figtree.woff2","fonts/gabarito-ext.woff2","fonts/gabarito.woff2"];
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const EXTRA = [FB + 'firebase-app-compat.js', FB + 'firebase-auth-compat.js', FB + 'firebase-firestore-compat.js'];
 
@@ -31,7 +28,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   const own = u.origin === location.origin;
-  const lib = u.href.startsWith(FB) || u.host === 'fonts.googleapis.com' || u.host === 'fonts.gstatic.com';
+  const lib = u.href.startsWith(FB);
   if (!own && !lib) return; // Firestore and login traffic go straight to the network
   e.respondWith((async () => {
     const c = await caches.open(V);

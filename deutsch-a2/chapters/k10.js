@@ -97,13 +97,13 @@ grammar: [
     {t:'mc', q:'___ Karte nehmen Sie, die für 20 oder die für 30 Euro?', o:['Was für eine','Welcher','Welche'], a:2, e:'You choose between two known tickets → welche (die Karte).'},
     {t:'mc', q:'Was für ___ spielst du? – Gitarre und Klavier.', o:['Instrumente','ein Instrumente','einen Instrument'], a:0, e:'Plural → no article.'},
     {t:'order', w:'Was für einen Schauspieler suchen Sie', alt:['Was suchen Sie für einen Schauspieler'], e:'der Schauspieler, Akkusativ → einen; the verb comes right after the question phrase.'},
-    {t:'order', w:'Was für ein Bild hängt in deinem Zimmer', e:'das Bild, Nominativ → ein.'}
+    {t:'order', w:'Was für ein Bild hängt in deinem Zimmer', alt:['Was hängt für ein Bild in deinem Zimmer','Was hängt in deinem Zimmer für ein Bild'], e:'das Bild, Nominativ → ein.'}
   ], more:[
     {t:'gap', q:'Was für ein___ Stimme hat der Sänger? – Eine tiefe.', a:['e'], e:'die Stimme, Akkusativ → eine.', why:{'en':'die Stimme is feminine → eine.'}},
     {t:'gap', q:'Was für ein___ Platz haben Sie? – Einen Stehplatz.', a:['en'], e:'der Platz, Akkusativ → einen.', why:{'er':'haben + Akkusativ → einen.'}},
     {t:'mc', q:'___ Lied findest du besser, das erste oder das zweite?', o:['Was für ein','Welches','Welche'], a:1, e:'A choice from two known songs → welches (das Lied).'},
     {t:'mc', q:'Was für Leute waren dort? – ___', o:['Die Leute.','Viele Studenten und Familien.','Ja, Leute.'], a:1, e:'The question asks about the type of people.'},
-    {t:'order', w:'Was für Filme siehst du am liebsten', alt:['Was siehst du am liebsten für Filme'], e:'Plural → no ein.'}
+    {t:'order', w:'Was für Filme siehst du am liebsten', alt:['Was siehst du für Filme am liebsten','Was siehst du am liebsten für Filme'], e:'Plural → no ein.'}
   ]},
  { id:'k10-g2', vid:{id:'4kPheLr2Ux0',t:'A2 Lesson 23: Indefinitpronomen',min:11}, easy:'Words for people and things you don’t name. People: <b>man</b> (one, people in general), <b>jemand</b> (somebody), <b>niemand</b> (nobody). Things: <b>alles</b> (everything), <b>etwas</b> (something), <b>nichts</b> (nothing). The verb is always singular: <b>Man sagt</b>, <b>niemand weiß</b>. niemand and nichts are already negative: don’t add nicht or kein.', vids:[], a1t:'nicht oder kein?', a1:'<table><tr><th>Word</th><th>negates</th><th>Example</th></tr><tr><td><b>kein</b></td><td>a noun with ein or without article</td><td>Ich habe <b>keine</b> Karte. Ich habe <b>keine</b> Zeit.</td></tr><tr><td><b>nicht</b></td><td>verbs, adjectives, nouns with der / mein</td><td>Ich komme <b>nicht</b>. Das ist <b>nicht</b> teuer. Das ist <b>nicht</b> mein Platz.</td></tr></table><p>kein has the same endings as ein (keinen, keine, keinem …).</p>', title:'man, jemand, niemand, alles, etwas, nichts', instr:'Welches Wort passt?',
    html:'<table><tr><th></th><th>+</th><th>?</th><th>–</th></tr><tr><td>Personen</td><td><b>alle</b> (everybody, plural!)</td><td><b>jemand</b></td><td><b>niemand</b></td></tr><tr><td>Dinge</td><td><b>alles</b></td><td><b>etwas</b></td><td><b>nichts</b></td></tr></table>' +
@@ -277,7 +277,7 @@ aussprache: { id:'k10-aus', title:'Rückfragen',
 
 test: { id:'k10-test', items:[
  {t:'mc', q:'Es gibt keine Karten mehr. Das Konzert ist ___.', o:['ausverkauft','berühmt','kostenlos'], a:0, e:'ausverkauft = sold out.'},
- {t:'gap', q:'Gibt es eine ___ für Studierende? (reduction)', a:['Ermäßigung'], e:'die Ermäßigung = a reduced price.'},
+ {t:'gap', q:'Gibt es eine ___ für Studierende? (Er…)', a:['Ermäßigung'], e:'die Ermäßigung = a reduced price.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['Klavier','Gitarre','Schlagzeug','Bühne'], a:3, e:'Klavier, Gitarre and Schlagzeug are instruments. die Bühne = stage.'},
  {t:'mc', q:'Vorne im Bild sitzt ein Hund. Er ist im ___.', o:['Hintergrund','Vordergrund','Publikum'], a:1, e:'vorne = im Vordergrund.'},
  {t:'gap', q:'Das Festival ___ im August statt. (stattfinden)', a:['findet'], e:'stattfinden is separable: es findet … statt.', why:{'stattfindet':'The verb is separable: findet … statt.'}},
@@ -285,9 +285,9 @@ test: { id:'k10-test', items:[
  {t:'mc', q:'Was für ___ Film ist das? – Eine Komödie.', o:['ein','einen','eine'], a:0, e:'der Film, Nominativ (ist) → ein.'},
  {t:'mc', q:'Was für ___ Pullover suchen Sie?', o:['ein','einen','einem'], a:1, e:'der Pullover, Akkusativ → einen.'},
  {t:'mc', q:'___ Musik mögt ihr?', o:['Was für','Was für einen','Welcher'], a:0, e:'Musik is uncountable → no article.'},
- {t:'gap', q:'Psst! Das darf ___ wissen. (nobody)', a:['niemand|keiner'], e:'niemand = nobody.', why:{'nichts':'nichts is for things. A person → niemand.', 'jemand':'jemand = somebody. Nobody → niemand.'}},
+ {t:'gap', q:'Psst! Das darf ___ wissen. (nie…)', a:['niemand|keiner'], e:'niemand = nobody.', why:{'nichts':'nichts is for things. A person → niemand.', 'jemand':'jemand = somebody. Nobody → niemand.'}},
  {t:'mc', q:'Wie sagt ___ das auf Deutsch?', o:['Mann','man','jemand man'], a:1, e:'People in general → man.'},
- {t:'gap', q:'Ich habe ___ für dich! (something)', a:['etwas|was'], e:'etwas = something.', why:{'jemand':'jemand is for people → etwas.'}},
+ {t:'gap', q:'Ich habe ___ für dich! (et…)', a:['etwas|was'], e:'etwas = something.', why:{'jemand':'jemand is for people → etwas.'}},
  {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich habe nichts nicht gesehen.','Ich habe nichts gesehen.','Ich habe kein nichts gesehen.'], a:1, e:'nichts is already negative.'},
  {t:'gap', q:'Das ist der Mann, ___ mir geholfen hat.', a:['der'], e:'der Mann → der.', why:{'wer':'wer is only for questions → der.', 'den':'The man does something: Nominativ → der.'}},
  {t:'gap', q:'Ich suche eine Wohnung, ___ nicht so teuer ist.', a:['die'], e:'die Wohnung → die.', why:{'der':'die Wohnung is feminine → die.', 'das':'die Wohnung is feminine → die.'}},

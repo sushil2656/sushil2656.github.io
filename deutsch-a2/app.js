@@ -70,7 +70,7 @@ const SHY = 'Vorstellungs-gespräch Klassen-treffen Geschäfts-leitung Hals-schm
 const shy = h => SHY.reduce((t, [re, i]) => t.replace(re, m => m.slice(0, i) + '\u00AD' + m.slice(i)), h);
 const LH = (o) => `<header class="lh"><div class="lhin"><a class="lback" href="${o.back}" aria-label="${esc(o.backL)}">${ic('back')}<span>${esc(o.backL)}</span></a><div class="lt"><h1>${shy(o.title)}</h1>${o.sub ? `<p>${o.sub}</p>` : ''}</div><span class="lspot">${spot(o.spot)}</span></div></header>`;
 const secHead = (k, K) => { if (!SECINFO[k]) return ''; const sub = K && K.extra && k === 'hoeren' ? 'Short films with real people. Words first, then watch, then answer.' : SECINFO[k][1]; const m = K && MINS(K), t = m ? (k === 'sprechen' ? m.sprechen + m.aussprache : m[k]) : 0;
-  return LH({ back: '#k' + K.n, backL: KN(K.n), title: `${esc(SECINFO[k][0])}<small class="hen">${SECEN[k]}</small>`, sub: `${esc(sub)}${t ? ` About ${t} min.` : ''}`, spot: k }); };
+  return LH({ back: '#k' + K.n, backL: KN(K.n), title: `${esc(SECINFO[k][0])}<small class="hen">${SECEN[k]}</small>`, sub: `${esc(sub)}${t ? ` About ${t} min.` : ''}`, spot: k }); };
 /* one small step at a time: a lesson is a row of slides with one Next button */
 const slides = (key, list) => { A.sl = { key, list, i: 0 }; return `<nav class="stepper" aria-label="Steps">${list.map((s, i) => `<button data-act="slide" data-i="${i}" class="${s.x ? 'xt' : ''}">${s.en ? `<span lang="de">${esc(s.l)}<small lang="en">${esc(s.en)}</small></span>` : esc(s.l)}</button>`).join('')}</nav><div class="stage">${list.map((s, i) => `<section class="slide" data-s="${i}" hidden>${s.h}</section>`).join('')}</div>`; };
 async function markSteps() { setBar(); const S = A.sl; if (!S || !$('.stepper')) return; const p = await getDoc('prog-k' + CUR.n); $$('.stepper button').forEach((b, i) => { const d = S.list[i] && S.list[i].d; b.classList.toggle('done', !!(d && d(p))); }); }
@@ -88,16 +88,17 @@ document.addEventListener('scroll', e => { const t = e.target; if (t.classList &
 function goSlide(i, quiet) {
   const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
   $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
-  $$('.stepper button').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); const n = b.parentElement; n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+  const pills = $$('.stepper button'); pills.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   const gr = S.list[i].g2; if (gr) { $$('.stepper button').forEach((b, k) => { b.hidden = S.list[k].g2 !== gr; }); $$('.grp2 button').forEach(b => { b.classList.toggle('on', +b.dataset.g === gr); b.setAttribute('aria-pressed', +b.dataset.g === gr); }); }
-  fitTables();
-  const sp = $('.stepper'); if (sp) sp.classList.toggle('fit', i === S.list.length - 1 || sp.scrollWidth <= sp.clientWidth + 2);
   try { sessionStorage.setItem('a2:sl:' + S.key, i); } catch (e) { }
   const nx = S.list[i + 1], b = $('#nextbtn'), more = nx && (!nx.x || S.list[i].x);
   $('#backbtn').hidden = i === 0;
   if (more) { b.removeAttribute('href'); b.dataset.act = 'snext'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.innerHTML = `<span>Next<small>${esc(nx.l)}</small></span>${ic('arrow')}`; }
   else { b.href = S.end.href; delete b.dataset.act; b.removeAttribute('role'); b.innerHTML = nbLabel(S.end); }
-  const xb = $('#xbtn'); if (xb) xb.hidden = more || !nx; setBar(); if (!quiet) scrollTo({ top: 0, behavior: 'instant' });
+  const xb = $('#xbtn'); if (xb) xb.hidden = more || !nx; setBar();
+  /* everything is in place: now measure, once */
+  const sp = $('.stepper'), on = pills[i]; if (sp && on) { const l = on.offsetLeft - (sp.clientWidth - on.offsetWidth) / 2, fit = i === S.list.length - 1 || sp.scrollWidth <= sp.clientWidth + 2; sp.scrollLeft = l; sp.classList.toggle('fit', fit); }
+  fitTables(); if (!quiet) scrollTo({ top: 0, behavior: 'instant' });
 }
 /* the bar at the bottom stays quiet until the task on this page is done */
 async function setBar() {
@@ -121,10 +122,11 @@ const pad = n => String(n).padStart(2, '0');
 const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
-const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const MONTHS = 'January February March April May June July August September October November December'.split(' '); /* the browser's own date words need 200 ms on a phone the first time */
+const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 /* ---------------- storage: Firebase (synced) or this browser (local) ---------------- */
-const A = { mode: 'local', fb: null, fs: null, uid: null, name: '', cache: {}, pend: {}, unsure: {}, tm: {}, at: {}, busy: {}, again: {}, dirty: {}, board: [], sets: {} };
+const A = { mode: 'local', fb: null, fs: null, uid: null, name: '', cache: {}, seed: {}, base: {}, sent: {}, got: {}, pend: {}, unsure: {}, tm: {}, at: {}, busy: {}, again: {}, late: {}, dirty: {}, board: [], sets: {} };
 const CFG = window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey ? window.FIREBASE_CONFIG : null;
 const PEOPLE = (window.A2_PEOPLE || ['Sushil', 'Jenisha']);
 const GUESTS = (window.A2_GUESTS || ['Teacher']);
@@ -133,64 +135,121 @@ const isGuest = () => GUESTS.includes(A.name);
 function dref(n) { return A.fs.doc('users/' + A.uid + '/data/' + n); }
 function lsKey(n) { return 'a2:' + A.uid + ':' + n; }
 const clone = o => JSON.parse(JSON.stringify(o));
-/* All progress arrives in ONE request instead of one request per document. The same listener then keeps it fresh:
-   when another tab or phone saves something, take it over, unless this device has unsaved changes. */
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+/* same content? (_t only names the last saves) */
+function same(a, b) {
+  if (a === b) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const k = Object.keys(a).filter(x => x !== '_t'), l = Object.keys(b).filter(x => x !== '_t'); return k.length === l.length && k.every(x => x in b && same(a[x], b[x]));
+}
+/* two devices changed the same document: b = what both started from, l = this device, s = server. Nobody's work gets lost */
+const ADDS = ['xp', 'sec', 's', 'wq', 'n', 'wk', 'b'];
+function merge3(b, l, s, key, up) {
+  if (same(l, s) || same(l, b)) return s; if (same(s, b)) return l;
+  if (isObj(l) && isObj(s) && !('e' in l && 'i' in l)) { const o = {}, x = isObj(b) ? b : {}; for (const k of new Set([...Object.keys(s), ...Object.keys(l)])) { const v = merge3(x[k], l[k], s[k], k, key); if (v !== undefined) o[k] = v; } return o; }
+  if (Array.isArray(l) && Array.isArray(s)) { const id = x => isObj(x) ? x.id || (x.s || '') + (x.q || '') + (x.at || '') || JSON.stringify(x) : JSON.stringify(x), was = new Set((Array.isArray(b) ? b : []).map(id)), mine = new Set(l.map(id)), out = s.filter(x => mine.has(id(x)) || !was.has(id(x))).map(x => { const i = id(x), y = l.find(z => id(z) === i), z = (Array.isArray(b) ? b : []).find(z => id(z) === i); return y && !same(y, z) ? y : x; }), got = new Set(s.map(id)); return [...out, ...l.filter(x => !got.has(id(x)) && !was.has(id(x)))]; }
+  if (typeof l === 'number' && typeof s === 'number') { if (up === 'ex') return Math.max(l, s); if (ADDS.includes(key) || up === 'wk') return Math.round((s + l - (+b || 0)) * 100) / 100; }
+  return l === undefined ? s : l;
+}
+/* The device keeps its own copy of everything, so the site opens at once and never waits for the server.
+   a2:me = whose copy it is. a2:m:<uid>:<doc> = { v: the data, b: last version of the server, s: version on its way }; b and s are only there while the server has not confirmed. */
+const MIR = {
+  on: true, pre: () => 'a2:m:' + A.uid + ':',
+  put(n) {
+    if (!MIR.on || A.mode !== 'cloud' || !A.uid) return; const v = A.cache[n] || A.seed[n]; if (!v) return; const x = { v };
+    if (A.dirty[n] || A.busy[n] || A.sent[n]) { x.b = A.base[n] || {}; if (A.sent[n]) x.s = A.sent[n]; }
+    try { localStorage.setItem(MIR.pre() + n, JSON.stringify(x)); } catch (e) { MIR.on = false; MIR.clear(); }
+  },
+  board() { if (MIR.on && A.uid) try { localStorage.setItem('a2:mb:' + A.uid, JSON.stringify(A.board)); } catch (e) { } },
+  own() { if (MIR.on && A.full && A.name) try { localStorage.setItem('a2:me', JSON.stringify({ v: 1, uid: A.uid, name: A.name })); } catch (e) { } },
+  /* what is saved here; changes that never reached the server are still marked as open */
+  read() {
+    try {
+      const me = JSON.parse(localStorage.getItem('a2:me') || 'null'); if (!me || me.v !== 1 || !me.uid || !me.name) return false;
+      const pre = 'a2:m:' + me.uid + ':', seed = {}, base = {}, dirty = {}, sent = {}; let k = 0;
+      for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (!key.startsWith(pre)) continue; const n = key.slice(pre.length), x = JSON.parse(localStorage.getItem(key)); seed[n] = x.v; k++; if (x.b) { base[n] = x.b; dirty[n] = 1; if (x.s) sent[n] = x.s; } else base[n] = clone(x.v); }
+      if (!k) return false; Object.assign(A, { uid: me.uid, name: me.name, seed, base, dirty, sent, full: true }); try { A.board = JSON.parse(localStorage.getItem('a2:mb:' + me.uid) || '[]') || []; } catch (e) { } return true;
+    } catch (e) { return false; }
+  },
+  /* a login on a device where something was still open */
+  left() { const pre = MIR.pre(), out = {}; try { for (const k of Object.keys(localStorage)) if (k.startsWith(pre)) { const x = JSON.parse(localStorage.getItem(k)); if (x && x.b) out[k.slice(pre.length)] = x; } } catch (e) { } A.open = out; },
+  /* open changes stay on the device until this person logs in here again */
+  leave() { try { for (const k of Object.keys(localStorage)) if (/^a2:(me$|mb:)/.test(k) || /^a2:m:/.test(k) && !(JSON.parse(localStorage.getItem(k)) || {}).b) localStorage.removeItem(k); } catch (e) { } },
+  clear() { try { for (const k of Object.keys(localStorage)) if (/^a2:(me$|m:|mb:)/.test(k)) localStorage.removeItem(k); } catch (e) { } }
+};
+/* a version from the server: take it over, or put it together with what is still open on this device. true = something changed here */
+/* the version that the server's copy s and this device have in common: the last save of ours that s knows */
+const known = (s, sent, base) => { const t = String(s._t || '').split(','), x = (sent || []).find(x => t.includes(x.t)); return x ? x.v : base; };
+function take(n, s) {
+  if (A.busy[n]) { A.late[n] = s; return false; } /* a save is on its way: it reads the server's version itself, this one is looked at right after it */
+  const l = A.cache[n] || A.seed[n], b = known(s, A.sent[n], A.base[n]); A.base[n] = s; A.sent[n] = null; delete A.unsure[n];
+  const set = v => { if (!l) A.seed[n] = v; else { for (const k in l) if (!(k in v)) delete l[k]; Object.assign(l, v); } };
+  if (!l) { set(clone(s)); MIR.put(n); return true; }
+  if (same(l, s)) { A.dirty[n] = 0; MIR.put(n); return false; }
+  if (!A.dirty[n]) { set(clone(s)); MIR.put(n); return true; }
+  if (b && same(b, s)) { MIR.put(n); return false; }
+  set(clone(merge3(b || {}, clone(l), s))); if (same(l, s)) A.dirty[n] = 0; else { A.dirty[n] = 1; save(n); } MIR.put(n); return true;
+}
+/* All progress arrives in ONE request instead of one request per document. The same listener then keeps it fresh */
 function loadAll() {
-  A.seed = {}; A.full = false; A.col = false;
+  if (!A.early) { A.seed = {}; A.base = {}; A.full = false; for (const n in A.open || {}) { const x = A.open[n]; A.seed[n] = x.v; A.base[n] = x.b; A.dirty[n] = 1; if (x.s) A.sent[n] = x.s; } A.open = null; } A.col = false; let gone = true, here; A.all = new Promise(r => { here = r; }); /* the whole list has arrived */
   return new Promise(res => {
     const done = () => { clearTimeout(tm); res(); }, tm = setTimeout(done, 6000);
     try {
       A.fs.collection('users/' + A.uid + '/data').onSnapshot({ includeMetadataChanges: true }, q => {
-        A.col = true;
-        q.docChanges({ includeMetadataChanges: true }).forEach(c => {
-          const d = c.doc, n = d.id; if (c.type === 'removed') { delete A.seed[n]; return; }
-          const v = A.cache[n]; if (!v) { A.seed[n] = clone(d.data()); return; }
-          if (d.metadata.hasPendingWrites || d.metadata.fromCache || A.dirty[n] || A.busy[n]) return;
-          const x = clone(d.data()); for (const k in v) if (!(k in x)) delete v[k]; Object.assign(v, x); delete A.unsure[n];
-        });
-        if (!q.metadata.fromCache) { A.full = true; A.unsure = {}; done(); } else if (navigator.onLine === false) done();
-      }, () => { A.col = false; A.full = false; done(); });
+        A.col = true; const off = q.metadata.fromCache; if (off) A.live = false; /* no contact: changes wait on the device, so an old version never overwrites a newer one */
+        /* back in contact with the server: look at everything once, afterwards only at what changes */
+        const list = !off && gone ? q.docs : q.docChanges({ includeMetadataChanges: true }).filter(c => c.type !== 'removed').map(c => c.doc); let ch = false;
+        for (const d of list) { const n = d.id; if (d.metadata.hasPendingWrites || off) { if (!A.cache[n] && !A.seed[n]) { A.seed[n] = clone(d.data()); A.base[n] = clone(d.data()); } continue; } if (take(n, clone(d.data()))) ch = true; }
+        const all = !off && gone; gone = off; if (!off) { A.full = true; if (all) A.unsure = {}; MIR.own(); if (!A.live) { A.live = true; flushAll(); pushBoard(true); } if (ch) stale2(); done(); here(); } else if (navigator.onLine === false) done();
+      }, async () => { A.col = false; A.all = null; if (A.early) { for (const n of new Set([...Object.keys(A.seed), ...Object.keys(A.cache)])) { const x = await fetchDoc(n, true); if (x) take(n, x); watchDoc(n); } } else A.full = false; A.live = true; done(); flushAll(); pushBoard(true); });
     } catch (e) { done(); }
   });
 }
+async function fetchDoc(n, force) {
+  for (let i = 0; i < 3 && (force || !A.full); i++) { try { const s = await dref(n).get(); A.got[n] = 1; return s.exists ? clone(s.data()) : {}; } catch (e) { await sleep(700 * (i + 1)); } }
+  return null;
+}
 function getDoc(n) {
   if (A.cache[n]) return Promise.resolve(A.cache[n]);
-  if (A.mode === 'cloud' && A.seed && (A.seed[n] || A.full)) { A.cache[n] = A.seed[n] || {}; delete A.seed[n]; return Promise.resolve(A.cache[n]); }
+  if (A.mode === 'cloud' && (A.seed[n] || A.full)) { A.cache[n] = A.seed[n] || {}; delete A.seed[n]; return Promise.resolve(A.cache[n]); }
   if (A.pend[n]) return A.pend[n];
   return A.pend[n] = (async () => {
-    let v = {};
-    if (A.mode === 'cloud') {
-      let ok = false;
-      for (let i = 0; i < 3 && !ok; i++) {
-        try { const s = await dref(n).get(); if (s.exists) v = JSON.parse(JSON.stringify(s.data())); ok = true; }
-        catch (e) { await sleep(700 * (i + 1)); }
-      }
-      if (!ok) A.unsure[n] = true;
-    } else { try { v = JSON.parse(localStorage.getItem(lsKey(n)) || '{}') || {}; } catch (e) { v = {}; } }
+    let v = {}; const u = A.uid;
+    if (A.mode === 'cloud') { const s = await Promise.race([fetchDoc(n), A.all || new Promise(() => { })]); if (u !== A.uid) return {}; if (A.cache[n] || A.seed[n] || A.full) { delete A.pend[n]; return getDoc(n); } /* the big listener was faster */ if (s) { v = s; A.base[n] = clone(s); } else A.unsure[n] = true; }
+    else { try { v = JSON.parse(localStorage.getItem(lsKey(n)) || '{}') || {}; } catch (e) { v = {}; } }
     A.cache[n] = v; delete A.pend[n]; if (A.mode === 'cloud' && !A.col) watchDoc(n); return v;
   })();
 }
-/* another tab or phone saved something: take it over, unless this device has unsaved changes */
+/* only when the one big listener is not possible: one listener per document */
 function watchDoc(n) {
-  try { dref(n).onSnapshot(s => { if (!s.exists || s.metadata.hasPendingWrites || s.metadata.fromCache || A.dirty[n] || A.busy[n]) return;
-    const v = A.cache[n], d = JSON.parse(JSON.stringify(s.data())); for (const k in v) if (!(k in d)) delete v[k]; Object.assign(v, d); delete A.unsure[n]; }, () => { }); } catch (e) { }
+  try { dref(n).onSnapshot(s => { if (!s.exists || s.metadata.hasPendingWrites || s.metadata.fromCache) return; A.got[n] = 1; take(n, clone(s.data())); }, () => { }); } catch (e) { }
 }
 function save(n, delay = 800) {
-  const v = A.cache[n]; if (!v) return;
+  const v = A.cache[n] || A.seed[n]; if (!v) return;
   if (A.mode !== 'cloud') { try { localStorage.setItem(lsKey(n), JSON.stringify(v)); } catch (e) { } return; }
-  if (A.unsure[n]) { setSync('Not saved (no connection when loading)', true); return; }
-  A.dirty[n] = 1; const at = Date.now() + delay; if (A.tm[n] && A.at[n] <= at) return; /* a save is already coming sooner */
+  A.dirty[n] = 1; MIR.put(n); if (A.unsure[n]) { setSync('offline: will sync later', true); return; } /* the server's version is not known: put together with it as soon as it comes */
+  const at = Date.now() + delay; if (A.tm[n] && A.at[n] <= at) return; /* a save is already coming sooner */
   clearTimeout(A.tm[n]); A.at[n] = at; A.tm[n] = setTimeout(() => flush(n), delay);
 }
 async function flush(n) {
   clearTimeout(A.tm[n]); A.tm[n] = 0; if (!A.dirty[n]) return;
+  if (!A.fs || A.unsure[n] || !(A.col ? A.live : A.got[n])) return; /* the server's version is not known yet: it stays on the device and goes out right after that */
   if (A.busy[n]) { A.again[n] = 1; return; }
-  A.busy[n] = 1; A.dirty[n] = 0; setSync('saving…');
-  try { await dref(n).set(JSON.parse(JSON.stringify(A.cache[n]))); setSync('synced'); }
-  catch (e) { A.dirty[n] = 1; setSync('offline, retrying…', true); setTimeout(() => flush(n), 4000 + Math.random() * 3000); }
-  A.busy[n] = 0; if (A.again[n]) { A.again[n] = 0; flush(n); }
+  const v = A.cache[n] || A.seed[n], u = A.uid, ref = dref(n), base = A.base[n]; A.busy[n] = 1; A.dirty[n] = 0; setSync('saving…');
+  const id = Math.random().toString(36).slice(2, 9), ids = t => [id, ...String(t || '').split(',').filter(Boolean)].slice(0, 40).join(','), out = clone(v); out._t = ids(v._t);
+  const sent = A.sent[n] = [{ t: id, v: out }, ...(A.sent[n] || [])].slice(0, 4); MIR.put(n); let w, ok = 0;
+  /* read, put together, write, in one step. A plain set() would wait in Firebase's own queue without a connection and later overwrite what another device saved in between */
+  try {
+    await A.fs.runTransaction(async t => { const d = await t.get(ref), s = d.exists ? clone(d.data()) : null; w = out; if (!s) { t.set(ref, out); return; }
+      const b = known(s, sent, base); if (b === out) { w = s; return; } if (!b || !same(b, s)) { w = clone(merge3(b || {}, out, s)); w._t = ids(s._t); } t.set(ref, w); }); ok = 1;
+  } catch (e) { if (u === A.uid) { A.dirty[n] = 1; setSync('offline, retrying…', true); setTimeout(() => flush(n), 4000 + Math.random() * 3000); } }
+  if (u !== A.uid) return; A.busy[n] = 0; const late = A.late[n]; delete A.late[n]; let ch = false;
+  if (ok) { ch = take(n, w); setSync('synced'); } if (late) ch = take(n, late) || ch; if (ch) stale2(); MIR.put(n); if (A.again[n]) { A.again[n] = 0; flush(n); }
 }
 function flushAll() { if (A.mode === 'cloud') for (const n in A.dirty) if (A.dirty[n]) flush(n); }
+/* the server knew something newer (you studied on another device): show it, but never pull a page away from somebody who is working on it */
+let staleT;
+function stale2() { clearTimeout(staleT); if (Date.now() - lastAct < 700) { staleT = setTimeout(stale2, 400); return; } staleT = setTimeout(() => { const h = location.hash.replace(/^#/, ''); if (!A.shown || FC || $('.finmodal') || $('#helpbox:not([hidden])') || !/^(|start|fortschritt|k\d+)$/.test(h)) return; const y = scrollY; route(true).then(() => scrollTo(0, y)); }, 60); }
 function setSync(t, bad) { const s = $('#sync'); s.textContent = t; s.classList.toggle('err', !!bad); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushAll(); pushBoard(true); } });
 addEventListener('pagehide', flushAll);
@@ -205,12 +264,12 @@ async function boardData() {
   return { wd, sk: skillPct(prs), name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch, ...await duelData() };
 }
 function pushBoard(now) {
-  if (isGuest()) return;
+  if (!A.uid || isGuest()) return; /* nobody is logged in yet */
   clearTimeout(boardTm);
   boardTm = setTimeout(async () => {
-    const b = await boardData(); const s = JSON.stringify(b);
+    const u = A.uid; if (!u || isGuest()) return; const b = await boardData(); if (u !== A.uid) return; const s = JSON.stringify(b);
     if (s === boardLast) return; boardLast = s;
-    if (A.mode === 'cloud') { try { await A.fs.doc('board/' + A.uid).set(b); } catch (e) { boardLast = ''; } }
+    if (A.mode === 'cloud') { if (!A.fs || !A.live) { boardLast = ''; return; } try { await A.fs.doc('board/' + A.uid).set(b); } catch (e) { boardLast = ''; } }
     else { try { localStorage.setItem('a2:board:' + A.uid, s); } catch (e) { } A.board = localBoard(); }
   }, now ? 0 : 4000);
 }
@@ -393,10 +452,10 @@ function artClass(de) { const m = /^(der|die|das)\s/.exec(de); return m ? 'art-'
 const deHTML = de => String(de).split(' / ').map(x => { const m = /^(der|die|das)(\s.*)?$/.exec(x); return m ? `<span class="art-${m[1]}">${m[1]}</span>${esc(m[2] || '')}` : esc(x); }).join(' / ');
 const toast = (t) => {
   const q = toast.q = toast.q || []; if (q.includes(t)) return; q.push(t); if (q.length > 3) q.splice(1, 1); if (toast.busy) return;
-  const next = () => { const m = q.shift(); const el = $('#toast'); if (!m) { toast.busy = 0; el.classList.remove('on'); return; } toast.busy = 1; el.textContent = m; el.classList.add('on'); setTimeout(next, q.length ? 1700 : 2200); };
+  const next = () => { const m = q.shift(); const el = $('#toast'); if (!m) { toast.busy = 0; el.classList.remove('on'); return; } toast.busy = 1; el.textContent = m; el.classList.add('on'); toast.tm = setTimeout(next, q.length ? 1700 : 2200); };
   next();
 };
-toast.clear = () => { toast.q = []; $('#toast').classList.remove('on'); };
+toast.clear = () => { clearTimeout(toast.tm); toast.busy = 0; toast.q = []; $('#toast').classList.remove('on'); };
 const sayBtn = (t, label = 'Anhören') => `<button class="say" data-act="say" data-t="${esc(t)}" aria-label="${esc(label)}"></button>`;
 
 /* ---------------- SRS (simplified SM-2) ---------------- */
@@ -434,11 +493,11 @@ function MINS(K) {
     aussprache: 6,
     test: Math.round(K.test.items.length * 0.5)
   };
-  m.total = PARTS.reduce((a, k) => a + m[k], 0) + 5;
+  m.total = PARTS.reduce((a, k) => a + m[k], 0);
   return m;
 }
 const fmtH = m => { const q = Math.round(m / 15) / 4, h = Math.floor(q), f = q - h; return (h ? h : '') + (f === .25 ? '¼' : f === .5 ? '½' : f === .75 ? '¾' : '') + ' h'; };
-const coreOf = K => K.vocab.filter(v => isCore(K, v));
+const CORE = new Map(), coreOf = K => CORE.get(K) || (CORE.set(K, K.vocab.filter(v => isCore(K, v))), CORE.get(K)); /* asked for all the time, never changes */
 async function chProg(n) {
   const K = KAP[n]; const p = await getDoc('prog-k' + n), s = await getDoc('srs-k' + n);
   const ex = p.ex || {}, c = s.c || {};
@@ -625,7 +684,7 @@ function checkItem(li, it, set) {
   } else if (it.t === 'dik') {
     const v = $('input', li).value; const r = judge(v, it.s); const pl = x => norm(x).replace(/[.,!?;:–-]/g, ' ').replace(/\s+/g, ' ').trim(); ok = r > 0 || words(v).join(' ') === words(it.s).join(' '); almost = ok && r < 2 && pl(v) !== pl(it.s); sol = diffHTML(v, it.s);
   } else if (it.t === 'write') {
-    const v = $('input', li).value; ok = judge(v, it.a) > 0; sol = `<mark>${esc(String(it.a).split('|')[0])}</mark>`;
+    const v = $('input', li).value; ok = judge(v, it.a) > 0 || /^\d{5,}$/.test(String(it.a).split('|')[0]) && v.replace(/[\s\/().-]/g, '') === String(it.a).split('|')[0]; sol = `<mark>${esc(String(it.a).split('|')[0])}</mark>`;
   }
   li.classList.toggle('ok', !!ok); li.classList.toggle('bad', !ok);
   const why = !ok && whyOf(it, given), tp = !ok && topicOf(it, set && set.id), here = set && /-g\d+(-x)?$/.test(set.id);
@@ -652,6 +711,7 @@ async function dueMistakes() {
   const d = await getDoc('mist'), t = ymd(); if (d.l) d.l = d.l.filter(x => findItem(x.s, x.q));
   return (d.l || []).filter(x => x.d <= t).map(x => ({ x, it: findItem(x.s, x.q) })).filter(x => x.it).map(({ x, it }) => ({ ...it, _src: x.s }));
 }
+async function mistBack() { const t = ymd(), d = ((await getDoc('mist')).l || []).map(x => x.d).filter(d => d > t).sort()[0], n = d ? dayDiff(t, d) : 1; return n === 1 ? 'tomorrow' : `in ${n} days`; }
 /* questions from grammar the learner has already practised, all topics mixed */
 async function mixedItems(n = 10) {
   const pools = [];
@@ -670,10 +730,9 @@ function stepSub(K, k) {
   const r = a => req(a).length;
   const d = { woerter: `${coreOf(K).length} important words`, grammatik: `${K.grammar.length} topics`, hoeren: `${r(K.hoeren)} ${K.extra ? 'films' : 'tracks'} + dictation`, lesen: `${r(K.lesen)} texts`,
     schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: 'with your partner + pronunciation', test: `${K.test.items.length} questions` }[k];
-  return `${d} · ${stepMin(K, k)} min`;
+  return `${d} · ${stepMin(K, k)} min`;
 }
 const nextStep = pr => STEPS.find(k => stepVal(pr, k) < 1);
-const dayDE = () => new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 
 async function curChapter(prs) {
   const ns = Object.keys(KAP).map(Number), st = await getDoc('stats'), open = n => prs[n].pct < 1;
@@ -697,12 +756,12 @@ async function showHome() {
   <section class="hero"><div class="scene">${artFor(cur)}</div>
     <div class="panel"><div class="pin"><p class="hi">${greet}, ${esc(A.name)}!</p>
       <h1>${esc(K.title)}</h1><p class="ps">${KN(cur)} · ${esc(K.en)}</p><p class="ps">${pc} % done</p><div class="bar"><i style="width:${pc}%"></i></div>
-      <a class="btn sun big" href="${allDone ? '#pruefung' : chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${allDone ? 'Zur Prüfung<small>All chapters done. Now the practice exam.</small>' : pc ? 'Weiter · go on' : 'Los geht’s · let’s go'}${ns ? `<small>${LABEL[ns]} (${SECEN[ns].toLowerCase()}) · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
+      <a class="btn sun big" href="${allDone ? '#pruefung' : chapterLink(cur, ns || '')}">${ns ? spot(ns) : ''}<span>${allDone ? 'Zur Prüfung<small>All chapters done. Now the practice exam.</small>' : pc ? 'Weiter · go on' : 'Los geht’s · let’s go'}${ns ? `<small>${LABEL[ns]} (${SECEN[ns].toLowerCase()}) · ${stepMin(K, ns)} min</small>` : ''}</span>${ic('arrow')}</a></div></div></section>
   <section class="daily">
-    <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>Today</b><small>goal ${goal} min</small></span></a>
+    <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>Today</b><small>goal ${goal} min</small></span></a>
     <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>Words</b><small>${due ? `${due} to review` : anyw ? 'all reviewed' : 'none learned yet'}</small></span></a>
     <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : mix ? '#mix' : '#k' + cur + '-grammatik'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? 'Mistakes' : 'Mix'}</b><small>${mist ? `${mist} to fix` : mix ? 'quick quiz' : 'opens after grammar'}</small></span></a>
-    <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n ? `${sk.n} day${sk.n === 1 ? '' : 's'}` : 'Streak'}</b><small>${sk.todayOk ? 'done today' : sk.n || mins ? `${Math.max(1, 10 - mins)} min left` : '10 min a day'}</small></span></div>
+    <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n ? `${sk.n} day${sk.n === 1 ? '' : 's'}` : 'Streak'}</b><small>${sk.todayOk ? 'done today' : sk.n || mins ? `${Math.max(1, 10 - mins)} min left` : '10 min a day'}</small></span></div>
   </section>
   <section id="together"></section>
   <section class="journey"><div class="jhead"><h2>Your journey through A2</h2><p>Twelve stops, one extra chapter, then the exam. Tap one to open it.</p></div><div id="map"></div>
@@ -754,7 +813,7 @@ async function showProgress() {
   <div class="stats"><div class="stat"><b>${Math.floor((day.s || 0) / 60)}<i>min</i></b><small>today · ${day.xp || 0} XP</small></div>
     <div class="stat"><b>${totalH < 1 ? Math.round(totalH * 60) + '<i>min</i>' : totalH.toFixed(1) + '<i>h</i>'}</b><small>of ${target} h to A2</small></div>
     <div class="stat"><b>${words}</b><small>words learned</small></div><div class="stat"><b>${sk.n}</b><small>day streak</small></div></div>
-  <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
+  <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach A2 around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
   ${isGuest() ? `<h2>Your A2 skills</h2><div class="card skl">${sk6.map(([k, v]) => `<div class="sk"><span class="ssp">${spot(k)}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>` : '<div id="race"></div>'}
   <p class="note">The Goethe A2 exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep these four close together. <a href="#pruefung">Then try the practice exam.</a></p>
   <h2>Abzeichen</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
@@ -764,7 +823,7 @@ async function showProgress() {
 /* Progress page: both learners side by side. Whoever leads a line gets the crown colour, the most lines wins. */
 async function renderRace() {
   const el = $('#race'); if (!el || !A.mine) return; const s = await duelState(), o = s.ot, me = A.mine, other = o.none ? null : o, nm = [A.name, o.name], P = nm.map(pNo);
-  const avg = c => Math.round(Object.keys(KAP).reduce((a, n) => a + Math.max(0, Math.min(100, +(c || {})[n] || 0)), 0) / Object.keys(KAP).length), done = c => Object.keys(KAP).filter(n => +(c || {})[n] >= 100).length, hrs = m => m < 60 ? `${m} min` : `${(m / 60).toFixed(1)} h`;
+  const avg = c => Math.round(Object.keys(KAP).reduce((a, n) => a + Math.max(0, Math.min(100, +(c || {})[n] || 0)), 0) / Object.keys(KAP).length), done = c => Object.keys(KAP).filter(n => +(c || {})[n] >= 100).length, hrs = m => m < 60 ? `${m} min` : `${(m / 60).toFixed(1)} h`;
   const pc = x => x + ' %', row = (t, a, b, f = x => x, hint = '') => { const no = b == null, x = num(a), y = num(b), top = f === pc ? 100 : Math.max(x, y, 1), w = v => v ? Math.max(4, Math.round(v / top * 100)) : 0;
     return { t, r: y ? x / y : 0, lead: no || x === y ? 0 : x > y ? 1 : 2, h: `<div class="rrow" role="group" aria-label="${esc(`${t}: ${nm[0]} ${f(x)}, ${nm[1]} ${no ? 'not known yet' : f(y)}`)}"><b class="${!no && x > y ? 'win' : ''}">${f(x)}</b><span class="rt">${t}${hint ? `<small>${hint}</small>` : ''}</span><b class="${!no && y > x ? 'win' : ''}">${no ? '–' : f(y)}</b><span class="rb l"><i class="p${P[0]}" style="width:${w(x)}%"></i></span><span class="rb"><i class="p${P[1]}" style="width:${no ? 0 : w(y)}%"></i></span></div>` }; };
   const ob = other || {}, get = (k, d) => other ? ob[k] == null ? d : ob[k] : null;
@@ -794,7 +853,7 @@ function renderBoard(only) {
     const today = b.date === ymd() ? b.todayMin : 0;
     const ch = b.ch && typeof b.ch === 'object' ? b.ch : {};
     return `<div class="mate"><div class="hd"><span class="av p${PEOPLE.indexOf(b.name) === 1 ? 2 : 1}">${esc((b.name || '?')[0])}</span><h3>${esc(b.name || 'Someone')}</h3><span class="sk">${liveStreak(b) ? liveStreak(b) + '-day streak' : ''}</span></div>
-      <div class="note">Today ${esc(+today || 0)} min · total ${+b.totalMin < 60 ? esc(+b.totalMin || 0) + ' min' : esc((+b.totalMin / 60).toFixed(1)) + ' h'} · ${esc(+b.xp || 0)} XP</div>
+      <div class="note">Today ${esc(+today || 0)} min · total ${+b.totalMin < 60 ? esc(+b.totalMin || 0) + ' min' : esc((+b.totalMin / 60).toFixed(1)) + ' h'} · ${esc(+b.xp || 0)} XP</div>
       <div class="mch">${Object.keys(KAP).map(n => { const v = Math.max(0, Math.min(100, +ch[n] || 0)); return `<span data-c="${n}" title="${KN(n)}: ${v} %"><i style="height:${v}%"></i><b>${n > LAST ? '+' : n}</b></span>`; }).join('')}</div></div>`;
   }).join('');
 }
@@ -849,7 +908,7 @@ async function refreshTabs() {
 const VCH = 'Learn German';
 async function watchHTML(K, g, lead = 'Watch this first', chan = VCH) {
   const p = await getDoc('prog-k' + K.n), seen = (p.vw || {})[g.id];
-  return `<div class="watch${seen ? ' seen' : ''}"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
+  return `<div class="watch${seen ? ' seen' : ''}"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
     <div class="wmeta"><b>${seen ? 'Watched ✓' : esc(lead)}</b><small>${esc(g.vid.t)} · ${esc(chan)} on YouTube</small></div></div>`;
 }
 const REC = !!(navigator.mediaDevices && window.MediaRecorder);
@@ -955,7 +1014,7 @@ const VIEWS = {
     const i = sub ? +sub - 1 : -1, g = K.grammar[i];
     if (!g) {
       const p = await getDoc('prog-k' + K.n), dn = g => exDone(g.id)(p), first = K.grammar.findIndex(g => !dn(g)), go = first < 0 ? 0 : first;
-      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b>${EN[g.title] ? `<em class="ten">${esc(EN[g.title])}</em>` : ''}<small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b>${EN[g.title] ? `<em class="ten">${esc(EN[g.title])}</em>` : ''}<small>${g.vid ? `${g.vid.min} min video · ` : ''}${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
       return { href: `#k${K.n}-grammatik/${go + 1}`, label: first < 0 ? 'Look at topic 1 again' : `Start topic ${go + 1}`, sub: K.grammar[go].title };
     }
     const a1 = g.a1 ? `<details class="fold"><summary>Forgot the A1 part? ${esc(g.a1t)}</summary><div class="gram">${g.a1}</div></details>` : '';
@@ -979,14 +1038,14 @@ const VIEWS = {
         ${pl ? `<p class="kick">Play it here, free from Klett</p><div class="chips">${pl.map(([n, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${ic('play')} ${esc(n)}</a>`).join('')}</div>` : ''}
         <ol class="how2"><li>${pl ? 'Tap a track, or play it from your CD.' : (/^\d/.test(h.buch.t) ? 'Play it' : 'The track number is printed next to this exercise in your book. Play it') + ` from your CD or the free Klett MP3s. <a href="#k${K.n}-buch">Where?</a>`}</li><li>First time: only find out who is talking and where.</li><li>Second time: stop after each part and answer one question.</li><li>Still too fast? <a href="${esc(tx)}" target="_blank" rel="noopener">Read along with Klett's text</a>, Kapitel ${K.n}. Then listen once more without it.</li></ol>`; };
     const cut = t => t.replace(/Hören \d: /g, ''); let dn = 0;
-    const one = async h => { const dia = !h.buch && !!h.lines, tt = dia ? cut(T(h.title)) : T(h.title); return { l: h.buch ? trk(h.buch.t.replace(/ (bis|und) /, (m, w) => w === 'bis' ? '–' : ' + ')) : dia ? 'Dialog ' + (++dn) : h.title, x: !!h.opt, q: 1, d: exDone(h.id), h: `${blockStart(h)}<div class="card"><h2>${tt}</h2><p class="sit">${T(h.sit)}</p>${dia ? '<p class="note">No audio here: read it out loud together, each of you takes a role.</p>' : ''}${await src(h)}</div>
+    const one = async h => { const dia = !h.buch && !!h.lines, tt = dia ? cut(T(h.title)) : T(h.title); return { l: h.buch ? trk(h.buch.t.replace(/ (bis|und) /, (m, w) => w === 'bis' ? '–' : ' + ')) : dia ? 'Dialog ' + (++dn) : h.title, x: !!h.opt, q: 1, d: exDone(h.id), h: `${blockStart(h)}<div class="card"><h2>${tt}</h2><p class="sit">${T(h.sit)}</p>${dia ? `<p class="note">No audio here: ${new Set(h.lines.map(x => x.s)).size > 1 ? 'read it out loud together, each of you takes a role.' : 'one of you reads it out loud, the other listens. Then swap.'}</p>` : ''}${await src(h)}</div>
       ${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true, easy: true })}` }; };
     const film = async (d, i) => `${await watchHTML(K, { id: 'k' + K.n + '-dw' + i, vid: { id: d.id, t: d.t, min: 2 } }, 'Watch', 'DW Deutsch lernen')}${d.l ? `<p class="dwl"><a href="${esc(d.l)}" target="_blank" rel="noopener">DW exercises and transcript for this episode ${ic('right')}</a></p>` : ''}`;
     const dw = K.dw || [], L = [goalSlide(K, 'h', await getDoc('prog-k' + K.n))];
     if (dw.length) L.push({ l: 'Warm-up', d: p => (p.vw || {})['k' + K.n + '-dw0'], h: `<div class="card"><h2>Start easy: a short film</h2><p class="sit">Real actors, clear German, about 2 minutes. You see what happens, so you understand much more.</p>${await film(dw[0], 0)}
       <ol class="how2"><li>First time: just watch. Who is there? Where are they?</li><li>Second time: turn on the German subtitles (CC).</li><li>Tell each other in two or three German sentences what happened.</li></ol></div>` });
     L.push(...await Promise.all(req(K.hoeren).map(one)));
-    L.push({ l: 'Diktat', q: 1, d: exDone(K.diktat.id), h: `<div class="card"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice: only used here, for single sentences.)</p></div>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}` });
+    L.push({ l: 'Diktat', q: 1, d: exDone(K.diktat.id), h: `<div class="card"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation doesn't matter, words and umlauts do. (Computer voice.)</p></div>${exHTML({ id: K.diktat.id, title: '', items: K.diktat.s.map(s => ({ t: 'dik', s })) })}` });
     for (const h of optOf(K.hoeren)) L.push(await one(h));
     if (dw.length > 1) L.push({ l: 'More films', x: 1, h: optHead() + `<div class="card"><h2>More of Nicos Weg</h2><p class="sit">The same free DW series, chosen for this chapter.</p>` + (await Promise.all(dw.slice(1).map((d, i) => film(d, i + 1)))).join('') + '</div>' });
     el.innerHTML = secHead('hoeren', K) + slides('k' + K.n + '-hoeren', L); warm(req(K.hoeren).flatMap(h => ((window.HOERW || {})[h.id] || []).map(w => w[0])));
@@ -1006,7 +1065,7 @@ const VIEWS = {
         : `<p class="empty">No tracks yet. Add the tracks of Kapitel ${K.n} from your books: look for the headphone icon next to the exercises.</p>`}
       <form class="badd" id="badd"><select id="bb" aria-label="Book"><option value="KB">Kursbuch</option><option value="AB">Arbeitsbuch</option></select><input id="bt" placeholder="Track, e.g. 1.5" aria-label="Track" required><input id="bn" placeholder="Page / exercise" aria-label="Page or exercise"><button class="btn sm">Add</button></form>
       <details><summary>How to listen (3 rounds)</summary><ol class="how"><li><b>Book closed:</b> what is it about? Who is talking, where?</li><li><b>Read the task,</b> listen again and answer it in the book.</li><li><b>Read along</b> with the transcript, then pause and repeat sentences out loud.</li></ol></details></div>`;
-    $('#badd').addEventListener('submit', e => { e.preventDefault(); const t = $('#bt').value.trim(); if (!t) return; p.ba.push({ id: 'k' + K.n + '-u' + Date.now().toString(36), b: $('#bb').value, t, note: $('#bn').value.trim() }); save('prog-k' + K.n); VIEWS.buch(K); });
+    $('#badd').addEventListener('submit', e => { e.preventDefault(); const t = $('#bt').value.trim(); if (!t) return; (p.ba = p.ba || []).push({ id: 'k' + K.n + '-u' + Date.now().toString(36), b: $('#bb').value, t, note: $('#bn').value.trim() }); save('prog-k' + K.n); VIEWS.buch(K); });
     return { href: chapterLink(K.n, 'hoeren'), label: 'Questions for these tracks', sub: 'Hören' };
   },
 
@@ -1143,7 +1202,7 @@ function startSolo(K, id) {
 
 /* ---- focus mode: practice takes the whole screen, nothing else to look at ---- */
 let FC = null;
-let stale = false; /* the browser's Back button closes a practice session first */
+let stale = history.state && history.state.f ? location.hash : false; /* the browser's Back button closes a practice session first */
 addEventListener('popstate', () => { if (FC && location.hash === FC.h) closeFocus(false, true); else if (stale !== false) { const same = location.hash === stale; stale = false; if (same) history.back(); } });
 function openFocus(label, onClose) {
   if (!(history.state && history.state.f)) history.pushState({ f: 1 }, '');
@@ -1151,6 +1210,8 @@ function openFocus(label, onClose) {
   const d = document.createElement('div'); d.className = 'focus'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', label);
   d.innerHTML = `<div class="fhead"><button class="fx" data-act="fclose" aria-label="Close practice">×</button><div class="bar"><i style="width:0"></i></div><span class="fcount"></span></div><div class="fbody"></div><div class="ffoot"></div>`;
   document.body.appendChild(d); document.body.classList.add('focusing'); $('#umlauts').hidden = true;
+  let drawn = 0; new MutationObserver(() => { drawn = Date.now(); }).observe($('.ffoot', d), { childList: true }); /* the second tap of a double tap must not hit the button that has just appeared */
+  d.addEventListener('click', e => { if (e.isTrusted && e.target.closest('.ffoot,.qo,.arts') && Date.now() - drawn < 350) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   const fit = () => { const v = window.visualViewport; if (v) { d.style.height = v.height + 'px'; d.style.top = v.offsetTop + 'px'; } };
   if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); fit(); }
   stale = false; FC = { el: d, onClose, h: location.hash, off: () => { if (window.visualViewport) { visualViewport.removeEventListener('resize', fit); visualViewport.removeEventListener('scroll', fit); } } };
@@ -1333,14 +1394,14 @@ function startForms(K) {
 async function showReview() {
   setNav('wiederholen'); stopSpeak(); CUR = { n: 0, sec: '' };
   const set = await getDoc('settings'), mode = set.rmode || 'tippen', due = await dueCards(), mist = await dueMistakes(), md = await getDoc('mist'), mix = await mixedItems(1);
-  const later = (md.l || []).length - mist.length;
+  const later = (md.l || []).length - mist.length, back = await mistBack();
   const last = (await getDoc('stats')).cur || 1;
   const card = (href, act, sp, t, sub, n) => `<${href ? `a href="${href}"` : `button data-act="${act}"`} class="rcard${n ? ' hot' : ''}">${spot(sp)}<span class="t"><b>${t}</b><small>${sub}</small></span>${n ? `<span class="cnt">${n}</span>` : ic('right')}</${href ? 'a' : 'button'}>`;
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Review', sub: 'A few minutes here every day is what makes it stick.', spot: 'woerter' }) + `<div class="page">
     <div class="rcards">
-    ${card('', 'review', 'woerter', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now. New words come from the chapters.', due.length)}
+    ${card('', 'review', 'woerter', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now. New words come from the chapters.', due.length)}
     ${card('', 'quizall', 'frage', 'Word quiz', '10 random words from all your chapters, with points', '')}
-    ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, they come back from tomorrow` : 'Wrong answers land here automatically', mist.length)}
+    ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, the next one comes back ${back}` : 'Wrong answers land here automatically', mist.length)}
     ${card(mix.length ? '#mix' : '#wiederholen', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
     ${card(`#k${KAP[last] && last <= LAST ? last : 1}-buch`, '', 'buch', 'Book tracks', 'Audio numbers for your Netzwerk book, by chapter', '')}
     </div>
@@ -1372,7 +1433,7 @@ async function showPractice(kind, fresh) {
   try { const o = JSON.parse(localStorage.getItem(key) || 'null'), d = JSON.parse(localStorage.getItem(draftKey(kind)) || 'null'); /* go on with a set that is only half done */
     if (o && !fresh && o.d === ymd() && d && !d.c && (d.k || []).length) { items = o.l.map(x => ({ ...findItem(x.s, x.q), _src: x.s })); if (items.some(x => !x.t)) items = null; } } catch (e) { }
   if (!items) { items = mist ? shuffle(await dueMistakes()).slice(0, 15) : await mixedItems(10); try { localStorage.setItem(key, JSON.stringify({ d: ymd(), l: items.map(x => ({ s: x._src, q: itemKey(x) })) })); localStorage.removeItem(draftKey(kind)); } catch (e) { } }
-  main().innerHTML = LH({ back: '#wiederholen', backL: 'Review', title: mist ? 'My mistakes' : 'Mixed grammar', sub: mist ? 'Get a question right three times over about ten days and it leaves the list.' : 'All topics mixed. First think: which rule do I need? You see it after your answer.', spot: mist ? 'fehler' : 'mix' }) + `<div class="page">${items.length ? exHTML({ id: kind, free: true, items }) : `<p class="empty">${mist ? (((await getDoc('mist')).l || []).length ? 'Your mistakes are saved. They come back here tomorrow.' : 'No mistakes to repeat. Good sign!') : 'Do your first grammar exercise, then this opens.'}</p>`}</div>`;
+  main().innerHTML = LH({ back: '#wiederholen', backL: 'Review', title: mist ? 'My mistakes' : 'Mixed grammar', sub: mist ? 'Get a question right three times over about ten days and it leaves the list.' : 'All topics mixed. First think: which rule do I need? You see it after your answer.', spot: mist ? 'fehler' : 'mix' }) + `<div class="page">${items.length ? exHTML({ id: kind, free: true, items }) : `<p class="empty">${mist ? (((await getDoc('mist')).l || []).length ? `Your mistakes are saved. The next one comes back ${await mistBack()}.` : 'No mistakes to repeat. Good sign!') : 'Do your first grammar exercise, then this opens.'}</p>`}</div>`;
   restoreDrafts();
 }
 
@@ -1464,6 +1525,10 @@ document.addEventListener('input', e => { if (e.target.id === 'hq') helpSearch(e
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#helpbox').hidden) $('#helpbox').hidden = true; });
 
 /* ---------------- events ---------------- */
+/* Next is a link without an address while it only turns a page: Enter and Space must work too. A double tap is one step */
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.id === 'nextbtn' && e.target.dataset.act) { e.preventDefault(); e.target.click(); } });
+let nextAt = 0;
+document.addEventListener('click', e => { if (!e.isTrusted || !e.target.closest('#nextbtn')) return; if (Date.now() - nextAt < 350) { e.preventDefault(); e.stopImmediatePropagation(); } else nextAt = Date.now(); }, true);
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, K = KAP[CUR.n];
@@ -1550,7 +1615,7 @@ document.addEventListener('click', async e => {
     catch (err) { res.textContent = err === 'not-allowed' ? 'Microphone is not allowed.' : 'That did not work. Try again?'; }
     b.disabled = false;
   }
-  else if (act === 'logout') { if (PUSH.can() && Notification.permission === 'granted') { await PUSH.off(); await flush('push'); } flushAll(); if (A.mode === 'cloud') { try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } try { Object.keys(sessionStorage).filter(k => k.startsWith('a2:sl:')).forEach(k => sessionStorage.removeItem(k)); } catch (err) { } location.hash = ''; location.reload(); }
+  else if (act === 'logout') { if (PUSH.can() && Notification.permission === 'granted') { await PUSH.off(); await flush('push'); } flushAll(); if (A.mode === 'cloud') { b.disabled = true; for (let i = 0; i < 30 && Object.values(A.busy).some(Boolean); i++) await sleep(100); for (let i = 0; i < 80 && !A.fb; i++) await sleep(100); if (!A.fb) { b.disabled = false; toast('No connection. Please try again when you are online.'); return; } MIR.leave(); MIR.on = false; try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } try { Object.keys(sessionStorage).filter(k => k.startsWith('a2:sl:')).forEach(k => sessionStorage.removeItem(k)); } catch (err) { } location.hash = ''; location.reload(); }
   else if (act === 'export') {
     for (const k of ['settings', 'stats', 'exam', 'daily', 'duel', 'mist', 'words', ...Object.keys(KAP).flatMap(n => ['prog-k', 'srs-k', 'write-k', 'notes-k'].map(x => x + n))]) await getDoc(k);
     const out = {}; for (const k of Object.keys(A.cache)) out[k] = A.cache[k];
@@ -1592,7 +1657,7 @@ const XCR = [['e', 'The task', [[5, 'All three points are clear', 'and du or Sie
   ['s', 'The language', [[5, 'Easy to read', 'small mistakes only'], [3.5, 'Several mistakes', 'but everything is clear'], [2, 'Several mistakes', 'and some parts are hard to understand'], [.5, 'Hard to understand', 'in most parts'], [0, 'Not clear at all', '']]]];
 const xRate2 = (x, s) => XCR.map(([c, t, st]) => `<p class="kick xk">${t}</p><div class="xrate xr1" data-id="${x.id + c}" data-sum="${x.id}">${st.map(([v, b, sm]) => `<button data-act="xrate" data-v="${v}" class="${s[x.id + c] === v ? 'on' : ''}"><b>${b}</b><small>${sm}</small><i>${v} / 5</i></button>`).join('')}</div>`).join('');
 const lessonHTML = (cls, back, k) => `<div id="sec" class="s-${cls}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button>${k ? `<span class="xclock" data-k="${k}" hidden></span>` : ''}<button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${back}"></a></div></div>`;
-const xStart = (k, min, what) => `<div class="card"><h2>${what}</h2><p class="sit">Do it like in the real exam: no dictionary, no phone, no English. The answers come at the end.</p><button class="btn full big" data-act="xgo" data-k="${k}" data-min="${min}">Start the ${min} minutes</button><p class="note" style="text-align:center;margin:12px 0 0">Or tap Next and work without a clock.</p></div>${xTips(k)}`;
+const xStart = (k, min, what) => `<div class="card"><h2>${what}</h2><p class="sit">Do it like in the real exam: no dictionary, no phone, no English. The answers come at the end.</p><button class="btn full big" data-act="xgo" data-k="${k}" data-min="${min}">Start the ${min} minutes</button><p class="note" style="text-align:center;margin:12px 0 0">Or tap Next and work without a clock.</p></div>${xTips(k)}`;
 
 async function showExam(k) {
   const d = await xDoc(), p = xPoints(d), v = xVerdict(p); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null;
@@ -1603,7 +1668,7 @@ async function showExam(k) {
       <h1>Goethe A2 practice exam</h1><p class="ps">${v ? `${v.tot} of 100 points · ${v.ok ? 'passed' : 'not passed yet'}` : n ? `${n} of 4 parts done · ${rnd(got)} points so far` : 'Four parts, about 1 hour 45 minutes. You can stop after each part.'}</p><div class="bar"><i style="width:${n * 25}%"></i></div></div></div></section>
     <section class="tiles x4">${XP.map(([id, l, m]) => { const x = p[id], cur = open && open[0] === id; return `<a class="st${x != null ? ' done' : ''}${cur ? ' cur' : ''}" href="#pruefung-${id}">${spot(id)}<span class="stt"><b>${l}</b><small>${x != null ? `${x} of 25 points` : m + ' minutes'}</small></span>${x != null ? `<i class="mk">${ic('tick')}</i>` : cur ? `<span class="go">Start ${ic('arrow')}</span>` : ''}</a>`; }).join('')}</section>
     <div class="page">${v ? `<div class="card xres ${v.ok ? 'ok' : ''}"><div class="ring" style="--p:${v.tot}"><b class="score">${v.tot}</b></div><div><h2>${v.ok ? 'Bestanden!' : 'Noch nicht ganz'}</h2><p>Lesen, Hören and Schreiben: <b>${v.wr} of 75</b> (you need 45). Sprechen: <b>${p.sprechen} of 25</b> (you need 15).</p><p class="note">${v.ok ? 'Schreiben and Sprechen are your own marks, so stay a little careful.' : `Start with your weakest part: ${XP.reduce((a, x) => p[x[0]] < p[a[0]] ? x : a)[1]}.`}</p></div></div>` : ''}
-      <a class="topic" href="#pruefung-wissen"><span class="tn">A2</span><span class="t"><b>What you must know</b><small>Hören, Sprechen and Schreiben: every part, example sentences, checklist</small></span>${ic('right')}</a>
+      <a class="topic" href="#pruefung-wissen"${v ? ' style="margin-top:20px"' : ''}><span class="tn">A2</span><span class="t"><b>What you must know</b><small>Hören, Sprechen and Schreiben: every part, example sentences, checklist</small></span>${ic('right')}</a>
       <h2>How the real exam works</h2><div class="card"><ul class="points xfacts"><li><b>4 parts, 25 points each.</b> Lesen 30 min, Hören 30 min, Schreiben 30 min, Sprechen about 15 min with a partner.</li><li><b>You pass with 60 of 100.</b> At least 45 of 75 in the first three parts together, and at least 15 of 25 in Sprechen.</li><li>No dictionary and no phone.</li></ul></div>
       <h2>Two more complete exams, free</h2><div class="card"><p class="sit">Official papers from the Goethe-Institut with audio. Print them, or read them on the laptop, and sit at a table with a clock.</p><div class="vids">${EX.links.sets.map(s => `<div class="vid xset"><span class="t"><b>${esc(s.t)}</b><small>all four parts</small></span><a class="btn sm" href="${s.pdf}" target="_blank" rel="noopener">Paper</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio</a></div>`).join('')}</div><p class="note">Links not working? Everything is on the <a href="${EX.links.page}" target="_blank" rel="noopener">Goethe practice page</a>.</p></div>
       <a class="topic" href="#b1" style="margin-top:20px"><span class="tn">B1</span><span class="t"><b>What comes next: the bridge to B1</b><small>Five previews of B1 grammar</small></span>${ic('right')}</a>
@@ -1619,7 +1684,7 @@ async function showExam(k) {
   }
   const inf = XP.find(x => x[0] === k); if (!inf) { location.hash = 'pruefung'; return; } const at = XP.indexOf(inf), nx = XP[at + 1];
   main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML(k, '#pruefung', k);
-  const head = LH({ back: '#pruefung', backL: 'Practice exam', title: inf[1], sub: `Part ${at + 1} of 4 · ${inf[2]} minutes · 25 points`, spot: k }), done = p[k] != null, L = [];
+  const head = LH({ back: '#pruefung', backL: 'Practice exam', title: inf[1], sub: `Part ${at + 1} of 4 · ${inf[2]} minutes · 25 points`, spot: k }), done = p[k] != null, L = [];
   if (k === 'lesen') {
     const fin = d.r.lesen != null; let no = 0;
     if (!fin) L.push({ l: 'Start', d: () => !!xLeft('lesen') || Object.keys(d.a).length > 0, h: xStart('lesen', 30, 'Four texts, 20 questions') });
@@ -1840,9 +1905,9 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && A.uid && A.day && A.day !== ymd() && ['', '#', '#frage', '#duell'].includes(location.hash) && !$('.focus')) route(); });
 
 /* ---------------- routing ---------------- */
-async function route() {
+async function route(ev) {
   if (!A.uid) return; A.day = ymd();
-  if (fresh()) return; stopSpeak(); toast.clear(); closeFocus(true); if ($('.finmodal')) $('.finmodal').remove(); stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
+  if (fresh()) return; if (ev !== true) { stopSpeak(); toast.clear(); } closeFocus(true); if ($('.finmodal')) $('.finmodal').remove(); if (A.shown) stale = false; A.until = 0; $('#umlauts').hidden = true; main().className = ''; document.body.classList.remove('inles'); document.body.dataset.c = 0; A.map = null;
   let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ''; }
   const m = /^k(\d+)(?:-([a-z]+))?(?:\/(\d+))?$/.exec(h);
   if (m && KAP[+m[1]]) await showChapter(+m[1], SECS.some(s => s[0] === m[2]) || m[2] === 'buch' || m[2] === 'aussprache' ? m[2] : '', m[3]);
@@ -1856,15 +1921,15 @@ async function route() {
   else { CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
   if (m && ['hoeren', 'buch', 'lesen'].includes(m[2])) A.until = Date.now() + (m[2] === 'lesen' ? 5 : 12) * 60000;
-  scrollTo(0, 0);
+  scrollTo(0, 0); A.shown = true;
 }
 addEventListener('hashchange', route);
 
 /* ---------------- login ---------------- */
 async function afterLogin() {
   document.body.classList.remove('out'); document.body.classList.toggle('guest', isGuest());
-  if (A.mode === 'cloud') {
-    await loadAll();
+  if (A.mode === 'cloud' && !A.early) {
+    MIR.left(); await loadAll();
     if (!A.col) for (const n of ['settings', 'stats', 'mist', 'exam', 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
   }
   const s = await getDoc('settings'); TTS.rate = s.rate || 1;
@@ -1875,15 +1940,17 @@ async function afterLogin() {
       main().innerHTML = `<div class="login local"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>Who are you?</h1><p>Only needed once.</p></div><div class="who2">${PEOPLE.map(p => `<button data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div></div>`;
       await new Promise(r => $$('[data-p]').forEach(b => b.onclick = () => { A.name = b.dataset.p; r(); }));
       s.name = A.name; save('settings', 0);
-    } else { s.name = A.name; save('settings', 0); }
+    } else if (s.name !== A.name) { s.name = A.name; save('settings', 0); }
+    MIR.own();
   }
   updateLevel();
-  if (A.mode === 'cloud') {
-    setSync('synced');
-    if (!isGuest()) A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pushKey = k && k.data().key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
-  } else { setSync('this device only'); A.board = localBoard(); }
+  if (A.mode === 'cloud') { if (!A.early) { setSync('synced'); watchBoard(); } } else { setSync('this device only'); A.board = localBoard(); }
   pushBoard(true);
   await route();
+}
+function watchBoard() {
+  if (isGuest()) return;
+  A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); MIR.board(); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pushKey = k && k.data().key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
 }
 function loginLocal() {
   document.body.classList.add('out');
@@ -1895,17 +1962,20 @@ function loadScript(src) { return new Promise((res, rej) => { const s = document
 async function bootCloud() {
   const v = '10.14.1', base = `https://www.gstatic.com/firebasejs/${v}/`;
   await Promise.all(['app', 'auth', 'firestore'].map(x => loadScript(base + 'firebase-' + x + '-compat.js'))); /* side by side, run in this order */
-  A.fb = firebase; firebase.initializeApp(CFG); A.fs = firebase.firestore(); A.mode = 'cloud';
+  A.fb = firebase; if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(CFG); A.fs = firebase.firestore(); A.mode = 'cloud';
   try { A.fs.enablePersistence({ synchronizeTabs: true }).catch(() => { }); } catch (e) { }
   firebase.auth().onAuthStateChanged(async u => {
     if (u) {
+      if (A.early && u.uid === A.uid) { loadAll().then(() => setSync('synced')); watchBoard(); return; }
+      if (A.uid) { MIR.leave(); wipe(); }
       A.uid = u.uid;
       const email = (u.email || '').toLowerCase(), un = email.split('@')[0];
       A.name = (window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' })[un] || u.displayName || un;
       afterLogin();
-    } else showCloudLogin();
+    } else { if (A.uid) { MIR.leave(); wipe(); } showCloudLogin(); }
   });
 }
+function wipe() { Object.assign(A, { early: false, live: false, full: false, col: false, uid: null, name: '', cache: {}, seed: {}, base: {}, sent: {}, got: {}, dirty: {}, busy: {}, again: {}, late: {}, pend: {}, unsure: {}, all: null, board: [], mine: null }); }
 const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
 const mailOf = u => u + '@deutsch-a2.app';
 function showCloudLogin() {
@@ -1945,7 +2015,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 function newBar() { if ($('#newbar')) return; const d = document.createElement('div'); d.id = 'newbar'; d.setAttribute('role', 'status'); d.innerHTML = '<span>A new version is ready.</span><button class="btn sm sun" data-act="newver">Update</button>'; document.body.appendChild(d); }
-function fresh(force) { if (!A.newer) return false; if (!force && (Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean))) { flushAll(); return false; } A.newer = false; location.reload(); return true; }
+function fresh(force) { if (!A.newer) return false; if (!force && !(A.mode === 'cloud' && MIR.on) && (Object.values(A.dirty).some(Boolean) || Object.values(A.busy).some(Boolean))) { flushAll(); return false; } A.newer = false; location.reload(); return true; }
 /* German must stay German: if a browser translates the page anyway, say how to stop it */
 {
   const warn = () => { if ($('#trbar') || !(/translated-/.test(document.documentElement.className) || document.querySelectorAll('main font').length > 2)) return; const d = document.createElement('div'); d.id = 'trbar'; d.className = 'notranslate'; d.setAttribute('translate', 'no'); d.innerHTML = '<b>Your browser is translating the German words.</b><span>Turn translation off for this page: tap the page menu in the address bar and choose “Show original”.</span><button class="btn sm sun" data-act="trclose">OK</button>'; document.body.appendChild(d); };
@@ -1954,7 +2024,13 @@ function fresh(force) { if (!A.newer) return false; if (!force && (Object.values
 window.addEventListener('online', () => { setSync('online'); flushAll(); });
 window.addEventListener('offline', () => setSync('offline: will sync later'));
 (async () => {
-  if (CFG) { try { await bootCloud(); return; } catch (e) { setSync('sync unavailable, local', true); A.mode = 'local'; } }
+  if (CFG && MIR.read()) { /* been here before: open at once from this device, the server catches up behind it */
+    A.mode = 'cloud'; A.early = true; await afterLogin(); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
+    for (;;) { try { await bootCloud(); return; } catch (e) { setSync('offline: will sync later'); await new Promise(r => { const t = setTimeout(r, 30000); addEventListener('online', () => { clearTimeout(t); r(); }, { once: true }); }); } }
+  }
+  setTimeout(() => { const l = $('#main > .loading'); if (l && l.textContent === 'Loading…') l.textContent = 'Still loading, the connection is slow …'; }, 7000);
+  if (CFG) for (;;) { try { await bootCloud(); return; } catch (e) { /* never start a second, local copy of the progress: it would not be synced */
+    document.body.classList.add('out'); main().innerHTML = '<p class="loading">No connection to the login. I try again in a moment …</p>'; await new Promise(r => { const t = setTimeout(r, 8000); addEventListener('online', () => { clearTimeout(t); r(); }, { once: true }); }); } }
   let who = null; try { who = localStorage.getItem('a2:who'); } catch (e) { }
   if (who && PEOPLE.includes(who)) { A.uid = who.toLowerCase(); A.name = who; afterLogin(); } else loginLocal();
 })();

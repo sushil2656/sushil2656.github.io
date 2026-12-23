@@ -378,9 +378,9 @@ aussprache: { id:'k1-aus', title:'ch wie in „ich“ oder ch wie in „acht“'
   ]},
 
 test: { id:'k1-test', items:[
- {t:'mc', q:'Wie heißt „recipe“?', o:['die Rechnung','das Rezept','das Gericht'], a:1, e:'das Rezept = recipe, die Rechnung = bill, das Gericht = dish.'},
+ {t:'mc', q:'Hier steht, wie man ein Essen kocht. Was ist das?', o:['die Rechnung','das Rezept','das Gericht'], a:1, e:'das Rezept = recipe, die Rechnung = bill, das Gericht = dish.'},
  {t:'mc', q:'Die Suppe ist zu ___. Ich brauche Wasser!', o:['süß','salzig','satt'], a:1, e:'salzig = salty, so you need water. süß = sweet, satt = full.'},
- {t:'gap', q:'Danke, ich möchte nichts mehr. Ich bin ___.', a:['satt'], e:'satt = full after eating: Ich bin satt.'},
+ {t:'gap', q:'Danke, ich möchte nichts mehr. Ich bin ___. (nicht mehr hungrig)', a:['satt'], e:'satt = full after eating: Ich bin satt.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['süß','sauer','selten','salzig'], a:2, e:'süß, sauer and salzig say how food tastes. selten = rarely.'},
  {t:'mc', q:'Am Ende im Restaurant sagt man:', o:['Die Speisekarte, bitte!','Die Rechnung, bitte!','Der Nachtisch, bitte!'], a:1, e:'At the end you pay: Die Rechnung, bitte! (or: Zahlen, bitte!)'},
  {t:'gap', q:'Ich fahre mit ___ Bruder nach München. (mein)', a:['meinem'], e:'mit + Dativ; der Bruder (m) → meinem.', why:{'meinen':'mit takes Dativ: der Bruder → meinem.', 'meiner':'-er is feminine. Bruder is masculine: meinem.', 'mein':'mit + Dativ needs an ending: meinem.'}},

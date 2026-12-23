@@ -313,7 +313,7 @@ test: { id:'k3-test', items:[
  {t:'mc', q:'Womit kann man im Internet surfen?', o:['mit dem Radio','mit dem Smartphone','mit der Zeitung'], a:1, e:'You surf the internet with a smartphone: mit dem Smartphone.'},
  {t:'gap', q:'Ich habe ein paar Songs ___. (herunterladen, Partizip)', a:['heruntergeladen|runtergeladen'], e:'herunterladen → heruntergeladen. In everyday speech often runtergeladen.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['die Komödie','die Serie','der Akku','der Schauspieler'], a:2, e:'Komödie, Serie and Schauspieler belong to film and TV. der Akku = battery.'},
- {t:'gap', q:'Mein Akku ist leer. Hast du ein ___? (charger)', a:['Ladegerät|Ladekabel'], e:'The battery is empty → you need a charger: ein Ladegerät.'},
+ {t:'gap', q:'Mein Akku ist leer. Hast du ein ___? (L…)', a:['Ladegerät|Ladekabel'], e:'The battery is empty → you need a charger: ein Ladegerät.'},
  {t:'mc', q:'Ein Vorteil vom E-Book ist, dass …', o:['es schwerer ist.','man fast nichts tragen muss.','es teurer ist.'], a:1, e:'One e-book reader holds many books, so you carry almost nothing.'},
  {t:'gap', q:'Ein Laptop ist ___ als ein Tablet. (teuer)', a:['teurer'], e:'teuer → teurer: the e before r drops out.'},
  {t:'gap', q:'Mein Bruder ist ___ als ich. (jung)', a:['jünger'], e:'jung → jünger (umlaut).'},

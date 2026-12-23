@@ -93,14 +93,14 @@ grammar: [
     {t:'gap', q:'Mira hat sich verletzt, ___ kann sie heute nicht spielen.', a:['deshalb|darum|deswegen|also|daher'], e:'The injury is the reason → deshalb (or darum, deswegen).', why:{'trotzdem':'Not playing is the logical result of an injury → deshalb.', 'weil':'After weil the verb would go to the end. Here kann comes next → deshalb.'}},
     {t:'mc', q:'Ich bin müde, deshalb ___ früh ins Bett.', o:['ich gehe','gehe ich','ich früh gehe'], a:1, e:'deshalb is position 1, so the verb comes next: gehe ich.'},
     {t:'order', pre:'Das Ticket ist teuer,', w:'trotzdem gehen wir ins Stadion', alt:['wir gehen trotzdem ins Stadion'], e:'trotzdem in position 1, then the verb: gehen wir.'},
-    {t:'order', pre:'Lena will fit werden,', w:'deshalb fährt sie jetzt mit dem Rad', alt:['deshalb fährt sie mit dem Rad jetzt'], e:'deshalb in position 1, then the verb: fährt sie.'},
+    {t:'order', pre:'Lena will fit werden,', w:'deshalb fährt sie jetzt mit dem Rad', alt:['sie fährt deshalb jetzt mit dem Rad','sie fährt jetzt deshalb mit dem Rad'], e:'deshalb in position 1, then the verb: fährt sie.'},
     {t:'mc', q:'Welcher Satz bedeutet das Gleiche wie „Ich bleibe hier, weil ich krank bin“?', o:['Ich bin krank, trotzdem bleibe ich hier.','Ich bleibe hier, deshalb bin ich krank.','Ich bin krank, deshalb bleibe ich hier.'], a:2, e:'The reason (krank) comes first, then deshalb + the result.'}
   ], more:[
     {t:'mc', q:'Jonas ist erst sechs Wochen im Verein, ___ ist er schon der beste Spieler.', o:['trotzdem','deshalb'], a:0, e:'Best player after a short time is a surprise → trotzdem.'},
     {t:'gap', q:'Anil hat kein Auto, ___ fährt er mit dem Bus zum Training.', a:['deshalb|darum|deswegen|also|daher'], e:'No car → so he takes the bus.', why:{'trotzdem':'Taking the bus is the logical result → deshalb.'}},
     {t:'gap', q:'Ich habe keine Zeit, ___ komme ich kurz vorbei.', a:['trotzdem'], e:'No time, but I’m coming anyway → trotzdem.', why:{'deshalb':'No time and still coming is a surprise → trotzdem.'}},
     {t:'mc', q:'Er hat trainiert, ___ er gewinnen will.', o:['deshalb','weil','trotzdem'], a:1, e:'will is at the end → weil.'},
-    {t:'order', w:'Deshalb nehme ich heute einen Regenschirm mit', alt:['Deshalb nehme ich einen Regenschirm heute mit'], e:'Deshalb in position 1, the verb nehme next, the prefix mit at the end.'},
+    {t:'order', w:'Deshalb nehme ich heute einen Regenschirm mit', alt:['Heute nehme ich deshalb einen Regenschirm mit','Ich nehme deshalb heute einen Regenschirm mit','Ich nehme heute deshalb einen Regenschirm mit','Deshalb nehme ich einen Regenschirm heute mit'], e:'Deshalb in position 1, the verb nehme next, the prefix mit at the end.'},
     {t:'mc', q:'Es hat geregnet, trotzdem ___ schön.', o:['der Ausflug war','war der Ausflug'], a:1, e:'trotzdem is position 1 → verb next: war der Ausflug.'}
   ]},
  { id:'k8-g2', easy:'Some verbs have <b>two objects</b>: a person (who gets something) and a thing. The <b>person is Dativ</b>, the <b>thing is Akkusativ</b>: Ich schenke <b>meinem Bruder</b> (person) <b>einen Ball</b> (thing). With two nouns, the person comes first. Typical verbs: geben, schenken, zeigen, kaufen, bringen, leihen, erklären, empfehlen.', vids:[{id:'VhFLQsZYvbk',t:'Verben im Akkusativ und Dativ, A2',c:'Under 8 minutes'}], a1t:'Artikel im Nominativ, Akkusativ und Dativ', a1:'<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><td>Akkusativ</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><td>Dativ</td><td><b>dem / einem</b></td><td><b>der / einer</b></td><td><b>dem / einem</b></td><td><b>den / –</b> (+n)</td></tr></table><p>mein, dein, sein … take the same endings as ein: meine<b>m</b> Bruder, meine<b>r</b> Schwester, meine<b>n</b> Eltern.</p>', title:'Verben mit Dativ und Akkusativ', instr:'Wem? (Dativ) Was? (Akkusativ) Ergänze.',
@@ -119,15 +119,15 @@ grammar: [
     {t:'mc', q:'Wir kaufen ___ Kindern ein Eis.', o:['die','der','den'], a:2, e:'Wem? → Dativ plural: den Kindern.'},
     {t:'mc', q:'Kannst du ___ bitte deinen Schläger leihen?', o:['mir','mich','ich'], a:0, e:'Wem? → Dativ: mir.'},
     {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich bringe meiner Oma Blumen.','Ich bringe meine Oma Blumen.','Ich bringe meiner Oma mit Blumen.'], a:0, e:'Wem? meiner Oma (Dativ). Was? Blumen (Akkusativ).'},
-    {t:'order', w:'Anil erklärt seinem Freund die Regeln', e:'Person (Dativ) before thing (Akkusativ).'},
-    {t:'order', w:'Der Verein schenkt den Fans kostenlose Tickets', e:'den Fans (Dativ) before kostenlose Tickets (Akkusativ).'}
+    {t:'order', w:'Anil erklärt seinem Freund die Regeln', alt:['Seinem Freund erklärt Anil die Regeln'], e:'Person (Dativ) before thing (Akkusativ).'},
+    {t:'order', w:'Der Verein schenkt den Fans kostenlose Tickets', alt:['Den Fans schenkt der Verein kostenlose Tickets'], e:'den Fans (Dativ) before kostenlose Tickets (Akkusativ).'}
   ], more:[
     {t:'gap', q:'Ich empfehle mein___ Eltern den Turm in Luzern.', a:['en'], e:'Dativ plural: meinen Eltern.', why:{'e':'The people are Dativ: meinen Eltern.', 'em':'Eltern is plural → meinen.'}},
     {t:'gap', q:'Jonas schickt sein___ Chefin eine E-Mail.', a:['er'], e:'Dativ feminine: seiner Chefin.', why:{'e':'Wem? → Dativ: seiner.'}},
     {t:'mc', q:'Ich wünsche ___ viel Glück!', o:['dich','dir','du'], a:1, e:'jemandem etwas wünschen: Wem? → dir.'},
     {t:'mc', q:'Zeigst du ___ deine Fotos?', o:['uns','unser','wir'], a:0, e:'Wem? → Dativ of wir: uns.'},
     {t:'gap', q:'Mira kauft ihr___ Hund ein___ Ball.', a:['em','en'], e:'dem Hund (Dativ) → ihrem; den Ball (Akkusativ) → einen.'},
-    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', e:'den Kindern (Dativ) before eine Geschichte (Akkusativ).'},
+    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', alt:['Den Kindern erzählt die Lehrerin eine Geschichte'], e:'den Kindern (Dativ) before eine Geschichte (Akkusativ).'},
     {t:'mc', q:'Der Schläger gehört ___.', o:['meinen Bruder','meinem Bruder','mein Bruder'], a:1, e:'gehören + Dativ: meinem Bruder.'},
     {t:'mc', q:'Ich rufe ___ heute Abend an.', o:['dir','du','dich'], a:2, e:'anrufen + Akkusativ: dich.'},
     {t:'mc', q:'Der Trainer hat gefragt, aber niemand hat ___ geantwortet.', o:['ihm','ihn','er'], a:0, e:'antworten + Dativ: ihm.'}
@@ -152,7 +152,7 @@ grammar: [
     {t:'mc', q:'Der Helm? Ich leihe ___ gern.', o:['ihn dir','dir ihn','es dir'], a:0, e:'der Helm → ihn; Akkusativ before Dativ.'},
     {t:'gap', q:'Die Kinder haben Hunger. Machst du ___ bitte ein Brot? (sie)', a:['ihnen'], e:'Wem? → Dativ plural: ihnen.', why:{'sie':'Dativ of sie (plural) → ihnen.', 'ihr':'ihr is for one woman. Plural → ihnen.'}},
     {t:'gap', q:'Frau Berger, darf ich ___ meinen Kollegen vorstellen? (Sie)', a:['Ihnen'], e:'Dativ of the polite Sie → Ihnen (capital letter).', why:{'Sie':'Dativ → Ihnen.', 'ihnen':'The polite form has a capital letter: Ihnen.'}},
-    {t:'order', w:'Ich schicke dir heute Abend die Adresse', alt:['Heute Abend schicke ich dir die Adresse','Ich schicke dir die Adresse heute Abend'], e:'The pronoun dir comes right after the verb.'},
+    {t:'order', w:'Ich schicke dir heute Abend die Adresse', alt:['Die Adresse schicke ich dir heute Abend','Heute Abend schicke ich dir die Adresse','Ich schicke dir die Adresse heute Abend'], e:'The pronoun dir comes right after the verb.'},
     {t:'order', w:'Der Trainer hat es uns gestern gesagt', alt:['Gestern hat der Trainer es uns gesagt','Gestern hat es uns der Trainer gesagt'], e:'es (Akkusativ) before uns (Dativ).'}
   ]}
 ],
@@ -286,7 +286,7 @@ test: { id:'k8-test', items:[
  {t:'gap', q:'Wir haben leider nicht gewonnen. Wir haben 0 zu 1 ___.', a:['verloren'], e:'verlieren, hat verloren = to lose.', why:{'verliert':'After haben you need the Partizip: verloren.'}},
  {t:'mc', q:'Das Spiel endet 1 zu 1. Es ist ___.', o:['enttäuscht','unentschieden','begeistert'], a:1, e:'unentschieden = a draw.'},
  {t:'mc', q:'Leider bin ich krank. Ich muss unser Treffen ___.', o:['abholen','vorschlagen','absagen'], a:2, e:'absagen = to cancel.'},
- {t:'gap', q:'Ich habe kein Auto. Kannst du mich um acht Uhr ___? (to pick up)', a:['abholen'], e:'jemanden abholen = to pick somebody up.'},
+ {t:'gap', q:'Ich habe kein Auto. Kannst du mich um acht Uhr ___? (ab…)', a:['abholen'], e:'jemanden abholen = to pick somebody up.'},
  {t:'mc', q:'Welches Wort passt nicht?', o:['Brücke','Turm','Schläger','Sehenswürdigkeit'], a:2, e:'der Schläger = racket. The others belong to sightseeing.'},
  {t:'mc', q:'Es regnet stark, ___ nehme ich einen Schirm mit.', o:['trotzdem','deshalb','weil'], a:1, e:'The logical result → deshalb.'},
  {t:'gap', q:'Er ist verletzt, ___ spielt er heute mit.', a:['trotzdem'], e:'That is a surprise → trotzdem.', why:{'deshalb':'Playing with an injury is a surprise → trotzdem.'}},
@@ -298,7 +298,7 @@ test: { id:'k8-test', items:[
  {t:'mc', q:'Kannst du ___ bitte helfen?', o:['mich','ich','mir'], a:2, e:'helfen + Dativ: mir.'},
  {t:'gap', q:'Wo ist der Helm? – Ich habe ___ Jonas geliehen.', a:['ihn'], e:'der Helm, Akkusativ → ihn.', why:{'es':'der Helm is masculine → ihn.', 'ihm':'The thing is Akkusativ → ihn.'}},
  {t:'mc', q:'Gibst du mir das Buch? – Ja, ich gebe ___.', o:['dir es','es dir','es dich'], a:1, e:'Two pronouns: Akkusativ (es) first.'},
- {t:'order', w:'Lena schenkt ihm eine Karte', e:'The pronoun ihm comes before the noun.'},
+ {t:'order', w:'Lena schenkt ihm eine Karte', alt:['Eine Karte schenkt ihm Lena','Ihm schenkt Lena eine Karte','Eine Karte schenkt Lena ihm'], e:'The pronoun ihm comes before the noun.'},
  {t:'mc', q:'Was macht man beim Geocaching?', o:['Man sucht mit dem GPS ein Versteck.','Man klettert auf einen Turm.','Man rudert auf einem See.'], a:0, e:'You look for a hidden box with a phone or GPS device.'},
  {t:'mc', q:'Welche Sehenswürdigkeit ist in Luzern?', o:['die Kapellbrücke','der Kölner Dom','das Brandenburger Tor'], a:0, e:'The Kapellbrücke is a wooden bridge in Luzern.'},
  {t:'mc', q:'Wie klingt „-er“ in „Trainer“ am Ende?', o:['wie ein starkes r','wie ein l','wie ein kurzes a'], a:2, e:'Final -er sounds like a short “a”.'}

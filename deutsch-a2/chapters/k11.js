@@ -97,8 +97,8 @@ grammar: [
     {t:'gap', q:'Wir ___ gern mehr Zeit für die Familie. (haben)', a:['hätten'], e:'wir → hätten gern.', why:{'hatten':'Without the dots it is the past. A wish → hätten.', 'hätte':'wir → hätten.'}},
     {t:'gap', q:'Er ___ gern Pilot. (sein)', a:['wäre'], e:'er → wäre gern.', why:{'war':'Without the dots it is the past. A wish → wäre.', 'wär':'In writing: wäre.'}},
     {t:'gap', q:'Was ___ du an meiner Stelle machen? (würde)', a:['würdest'], e:'du → würdest.', why:{'wirst':'wirst = future or “become”. Here: würdest.', 'würde':'du → würdest.'}},
-    {t:'order', w:'An deiner Stelle würde ich mit dem Chef sprechen', e:'An deiner Stelle is position 1, then würde ich, the infinitive at the end.'},
-    {t:'order', w:'Ich würde gern eine Weltreise machen', e:'würde in position 2, the infinitive machen at the end.'}
+    {t:'order', w:'An deiner Stelle würde ich mit dem Chef sprechen', alt:['Ich würde an deiner Stelle mit dem Chef sprechen'], e:'An deiner Stelle is position 1, then würde ich, the infinitive at the end.'},
+    {t:'order', w:'Ich würde gern eine Weltreise machen', alt:['Gern würde ich eine Weltreise machen','Eine Weltreise würde ich gern machen'], e:'würde in position 2, the infinitive machen at the end.'}
   ], more:[
     {t:'gap', q:'Die Kinder ___ gern eine Katze. (haben)', a:['hätten'], e:'Plural → hätten gern.', why:{'hatten':'Without the dots it is the past. A wish → hätten.'}},
     {t:'gap', q:'Ich ___ am liebsten den ganzen Tag schlafen. (würde)', a:['würde'], e:'ich → würde + infinitive.', why:{'werde':'werde = future. A wish → würde.', 'wurde':'Without the dots it is the past → würde.'}},
@@ -128,7 +128,7 @@ grammar: [
     {t:'mc', q:'Vielen Dank! Ich habe mich sehr ___ gefreut.', o:['auf dein Geschenk','über dein Geschenk','für dein Geschenk'], a:1, e:'Something you already have: sich freuen über.'},
     {t:'mc', q:'Erinnerst du dich ___ unseren Lehrer?', o:['an','von','auf'], a:0, e:'sich erinnern an + Akkusativ.'},
     {t:'gap', q:'Sie nimmt ___ einem Deutschkurs teil.', a:['an'], e:'teilnehmen an + Dativ.', why:{'in':'English “in”, but German: teilnehmen an.'}},
-    {t:'order', w:'Lena bereitet sich auf die Prüfung vor', e:'sich vorbereiten auf; the prefix vor goes to the end.'},
+    {t:'order', w:'Lena bereitet sich auf die Prüfung vor', alt:['Auf die Prüfung bereitet sich Lena vor'], e:'sich vorbereiten auf; the prefix vor goes to the end.'},
     {t:'gap', q:'Darf ich Sie ___ einen Rat bitten?', a:['um'], e:'bitten um + Akkusativ.', why:{'für':'English “for”, but German: bitten um.'}},
     {t:'mc', q:'Anil hilft Lena ___ dem Umzug.', o:['bei','für','an'], a:0, e:'helfen bei + Dativ: bei dem Umzug.'},
     {t:'mc', q:'Machen wir das Picknick? – Das hängt ___ Wetter ab.', o:['über das','vom','auf das'], a:1, e:'abhängen von + Dativ: vom Wetter.'}
@@ -284,14 +284,14 @@ aussprache: { id:'k11-aus', title:'Wichtige Informationen betonen',
 
 test: { id:'k11-test', items:[
  {t:'mc', q:'Schnell, der Zug fährt gleich! Wir müssen uns ___.', o:['beeilen','ausruhen','erinnern'], a:0, e:'sich beeilen = to hurry.'},
- {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (to postpone)', a:['verschieben'], e:'einen Termin verschieben = to move an appointment.'},
+ {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (ver…)', a:['verschieben|verlegen'], e:'einen Termin verschieben = to move an appointment.'},
  {t:'mc', q:'Mit 66 hört Herr Lang auf zu arbeiten. Er geht in ___.', o:['Zukunft','Rente','Ausbildung'], a:1, e:'in Rente gehen = to retire.'},
  {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___ da.', o:['faul','eilig','rechtzeitig'], a:2, e:'rechtzeitig = in good time.'},
  {t:'mc', q:'„Besser spät als nie“ sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'Better late than never.'},
  {t:'gap', q:'Ich ___ gern mehr Freizeit. (haben)', a:['hätte'], e:'A wish: haben → hätte gern.', why:{'hatte':'Without the dots it is the past → hätte.', 'würde':'mehr Freizeit haben → hätte gern.'}},
  {t:'gap', q:'Wir ___ jetzt gern am Strand. (sein)', a:['wären'], e:'A wish: sein → wir wären gern.', why:{'waren':'Without the dots it is the past → wären.', 'wäre':'wir → wären.'}},
  {t:'mc', q:'Lena ___ gern tanzen lernen.', o:['hätte','würde','wäre'], a:1, e:'With an infinitive → würde gern.'},
- {t:'order', w:'An deiner Stelle würde ich mehr schlafen', e:'An deiner Stelle + würde ich + infinitive at the end.'},
+ {t:'order', w:'An deiner Stelle würde ich mehr schlafen', alt:['Ich würde an deiner Stelle mehr schlafen'], e:'An deiner Stelle + würde ich + infinitive at the end.'},
  {t:'gap', q:'Wir warten schon 20 Minuten ___ den Bus.', a:['auf'], e:'warten auf + Akkusativ.', why:{'für':'warten auf, not für.'}},
  {t:'gap', q:'Anil interessiert sich ___ Computer.', a:['für'], e:'sich interessieren für.', why:{'in':'sich interessieren für.'}},
  {t:'mc', q:'Sie träumt ___ einem großen Haus.', o:['über','an','von'], a:2, e:'träumen von + Dativ.'},

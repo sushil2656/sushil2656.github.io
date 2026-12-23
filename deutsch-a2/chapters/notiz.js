@@ -18,7 +18,7 @@ window.NOTIZ = {
     e: 'Ich musste eine Uniform tragen. = I had to wear a uniform.\nAls Kind durfte ich nicht fernsehen. = As a child I was not allowed to watch TV.', m: 'ich and er are the same: ich konnte, er konnte. mögen: ich mochte.' },
   'k2-g2': { r: 'Where is it? Position + Dativ. Where do you put it? Action + Akkusativ.',
     t: 'Wo? + Dativ | Wohin? + Akkusativ\n*steht* auf dem Tisch | auf den Tisch *stellen*\n*liegt* auf dem Bett | auf das Bett *legen*\n*sitzt* auf dem Stuhl | auf den Stuhl *setzen*\n*hängt* an der Wand | an die Wand *hängen*\n\nPerfekt Wo? | Perfekt Wohin?\ngestanden, gelegen, gesessen, gehangen | gestellt, gelegt, gesetzt, gehängt',
-    e: 'Die Flasche steht auf dem Tisch. = The bottle is on the table.\nIch stelle die Flasche auf den Tisch. = I put the bottle on the table.', m: 'Bottles and cups stehen, books and phones liegen.' },
+    e: 'Die Flasche steht auf dem Tisch. = The bottle is on the table.\nIch stelle die Flasche auf den Tisch. = I put the bottle on the table.', m: 'Bottles, cups and books on a shelf stehen. Phones and a book on the table liegen.' },
   'k2-g3': { r: 'an, auf, hinter, in, neben, über, unter, vor, zwischen: Wo? = Dativ. Wohin? = Akkusativ.',
     t: ' | der | die | das | Plural\nWo? Dativ | *dem* | *der* | *dem* | *den* + n\nWohin? Akkusativ | *den* | *die* | *das* | *die*',
     e: 'Ich bin im Kino. = I am at the cinema.\nIch gehe ins Kino. = I am going to the cinema.\nDas Bild hängt an der Wand. = The picture is on the wall.', m: 'in dem = im · an dem = am · in das = ins · an das = ans' },

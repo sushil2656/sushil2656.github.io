@@ -1,7 +1,7 @@
 /* Kapitel 12: Typisch, oder? Original material written for this site. */
 (window.KAP = window.KAP || {})[12] = {
 n: 12, title: 'Typisch, oder?', en: 'Typical, right?', hours: 10,
-intro: 'In diesem Kapitel geht es um andere Kulturen: Feste, Benehmen, du oder Sie und Klischees. Was ist typisch deutsch, und was ist nur ein Klischee? In der Grammatik lernst du, ein Ziel zu nennen (um … zu, damit), Personen und Dinge genauer zu beschreiben (der Mann, den ich kenne) und Sätze sicher zu verbinden. Das ist das letzte Kapitel. Danach bist du bereit für die Prüfung!',
+intro: 'In diesem Kapitel geht es um andere Kulturen: Feste, Benehmen, du oder Sie und Klischees. Was ist typisch deutsch, und was ist nur ein Klischee? In der Grammatik lernst du, ein Ziel zu nennen (um … zu, damit), Personen und Dinge genauer zu beschreiben (der Mann, den ich kenne) und Sätze sicher zu verbinden. Das ist das letzte Kapitel im Buch. Danach kommt noch das Extra-Kapitel, dann bist du bereit für die Prüfung!',
 goals: [
  ['über Feste und Bräuche sprechen', 'talk about celebrations and customs'],
  ['sagen, wie man sich richtig benimmt', 'say how to behave properly'],
@@ -278,7 +278,7 @@ aussprache: { id:'k12-aus', title:'Aussagesätze als Fragen: Du kommst?',
 
 test: { id:'k12-test', items:[
  {t:'mc', q:'Der 25. Dezember ist in Deutschland ein ___. Die Geschäfte sind geschlossen.', o:['Feiertag','Umzug','Gast'], a:0, e:'der Feiertag = public holiday.'},
- {t:'gap', q:'Ich habe mich an das Wetter ___. (to get used to)', a:['gewöhnt'], e:'sich gewöhnen an → hat sich gewöhnt.'},
+ {t:'gap', q:'Ich habe mich an das Wetter ___. (ge…)', a:['gewöhnt'], e:'sich gewöhnen an → hat sich gewöhnt.'},
  {t:'mc', q:'„Alle Deutschen trinken Bier.“ Das ist ein ___.', o:['Brauch','Klischee','Ziel'], a:1, e:'das Klischee = stereotype.'},
  {t:'mc', q:'Darf ich Ihnen einen Kaffee ___?', o:['ablehnen','absagen','anbieten'], a:2, e:'anbieten = to offer.'},
  {t:'mc', q:'Sie sind krank und können nicht zur Party kommen. Sie müssen ___.', o:['absagen','begrüßen','schmücken'], a:0, e:'absagen = to cancel.'},
@@ -291,7 +291,7 @@ test: { id:'k12-test', items:[
  {t:'mc', q:'Der Mann, ___ neben mir wohnt, kommt aus Wien.', o:['den','der','dem'], a:1, e:'He lives there, he is the subject → der.'},
  {t:'mc', q:'Die Leute, ___ wir getroffen haben, waren sehr nett.', o:['den','das','die'], a:2, e:'Plural, Akkusativ → die.'},
  {t:'order', w:'Das ist der Film, den ich sehen möchte', e:'den + subject, both verbs at the end.'},
- {t:'gap', q:'Wir gehen schwimmen, ___ das Wasser kalt ist. (although)', a:['obwohl'], e:'although = obwohl, the verb at the end.', why:{'trotzdem':'The verb (ist) is at the end → obwohl.', 'weil':'weil = because. Here you need obwohl.'}},
+ {t:'gap', q:'Wir gehen schwimmen, ___ das Wasser kalt ist. (ob…)', a:['obwohl'], e:'although = obwohl, the verb at the end.', why:{'trotzdem':'The verb (ist) is at the end → obwohl.', 'weil':'weil = because. Here you need obwohl.'}},
  {t:'mc', q:'Es regnet. ___ machen wir ein Picknick.', o:['Obwohl','Trotzdem','Weil'], a:1, e:'The verb comes directly after → Trotzdem.'},
  {t:'order', w:'Obwohl ich müde bin, lerne ich noch', alt:['Obwohl ich noch müde bin, lerne ich'], e:'The obwohl part is position 1, then the verb.'},
  {t:'mc', q:'Wer bietet normalerweise das Du an?', o:['die jüngere Person','die ältere Person oder die Chefin','immer der Gast'], a:1, e:'The older person or the boss offers it. If you are not sure, say Sie.'},
