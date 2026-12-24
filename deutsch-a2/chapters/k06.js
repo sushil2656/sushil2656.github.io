@@ -253,7 +253,7 @@ sprechen: [
    b:{ who:'Einwohner/in', tasks:['Erkläre den Weg (geradeaus, links, rechts).','Benutze mindestens zwei Präpositionen (durch, über, an … vorbei).','Sag, wie lange man braucht.','Wenn du etwas nicht sicher weißt: Ich bin nicht sicher, ob …'] },
    phrases:['Entschuldigung, können Sie mir helfen?','Können Sie mir sagen, wo die Post ist?','Wissen Sie, ob hier ein Bus fährt?','Gehen Sie geradeaus bis zur Ampel.','Dann über die Brücke und am Rathaus vorbei.','Das sind ungefähr zehn Minuten zu Fuß.','Ich bin nicht sicher, ob …','Also: geradeaus, dann … Vielen Dank!'],
    model:[{s:'A', t:'Entschuldigung, können Sie mir sagen, wo die Post ist?'},{s:'B', t:'Ja, gern. Gehen Sie hier geradeaus bis zur Ampel. Dann links und über die Brücke.'},{s:'A', t:'Ist das weit? Wissen Sie, ob ein Bus fährt?'},{s:'B', t:'Ich bin nicht sicher, ob der Bus heute fährt. Aber zu Fuß sind es nur zehn Minuten.'},{s:'A', t:'Gut, dann gehe ich zu Fuß. Und nach der Brücke?'},{s:'B', t:'Gehen Sie durch den Park und am Rathaus vorbei. Die Post ist gegenüber vom Rathaus.'},{s:'A', t:'Also: geradeaus, links, über die Brücke, durch den Park. Vielen Dank!'}] },
- { id:'k6-s4', opt:true, t:'talk', title:'Monolog: Mein Weg zur Uni oder zur Arbeit', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner, wie du jeden Tag zur Uni oder zur Arbeit kommst (1 bis 2 Minuten).',
+ { id:'k6-s4', t:'talk', title:'Monolog: Mein Weg zur Uni oder zur Arbeit', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner, wie du jeden Tag zur Uni oder zur Arbeit kommst (1 bis 2 Minuten).',
    points:['Wie kommst du zur Uni oder zur Arbeit? Wie lange dauert es?','Wie ist der Weg? Was siehst du unterwegs?','Was ist gut, was ist schlecht?','Was hast du schon erlebt? (Stau, Verspätung …)','Wie war es in deiner Heimat?'],
    model:'Ich fahre jeden Morgen mit dem Bus zur Uni. Die Haltestelle ist direkt vor meinem Haus, und die Fahrt dauert ungefähr fünfzehn Minuten. Der Bus fährt über die Donau und am Theater vorbei. Gut ist, dass ich im Bus Vokabeln lernen kann. Schlecht ist, dass der Bus morgens sehr voll ist. Letzte Woche hatte er wegen einer Baustelle zwanzig Minuten Verspätung, und ich bin zu spät in die Vorlesung gekommen. In Kathmandu war es noch schlimmer: Dort gibt es jeden Tag Stau, und man fährt meistens mit dem Motorrad.' }
 ],
@@ -298,20 +298,6 @@ test: { id:'k6-test', items:[
  {t:'order', w:'Ich fahre jeden Tag mit dem Fahrrad zur Arbeit', alt:['Ich fahre mit dem Fahrrad jeden Tag zur Arbeit'], e:'Usual order: time (jeden Tag), manner (mit dem Fahrrad), place (zur Arbeit).'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[6].buch = [
-  { b: 'KB', t: '1.56', note: 'Aufgabe 1c, Situation 1' }, { b: 'KB', t: '1.57', note: 'Aufgabe 1c, Situation 2' }, { b: 'KB', t: '1.58', note: 'Aufgabe 1c, Situation 3' },
-  { b: 'KB', t: '1.59', note: 'Aufgabe 1c, Situation 4' }, { b: 'KB', t: '1.60', note: 'Aufgabe 1c, Situation 5' }, { b: 'KB', t: '1.61', note: 'Aufgabe 1c, Situation 6' },
-  { b: 'KB', t: '1.62', note: 'Aufgabe 2' }, { b: 'KB', t: '1.63', note: 'Gut gesagt: Sie sind ungeduldig.' },
-  { b: 'KB', t: '1.64', note: 'Aufgabe 9a (Aussprache: lange Wörter)' }, { b: 'KB', t: '1.65', note: 'Aufgabe 13d und e (Interview)' },
-  { b: 'KB', t: '1.66 bis 1.69', note: 'Plattform 2: Feste in D-A-CH (4 Szenen)' },
-  { b: 'AB', t: '1.45', note: 'Übung 2, Telefonat 1' }, { b: 'AB', t: '1.46', note: 'Übung 2, Telefonat 2' },
-  { b: 'AB', t: '1.47', note: 'Übung 3, Person 1' }, { b: 'AB', t: '1.48', note: 'Übung 3, Person 2' }, { b: 'AB', t: '1.49', note: 'Übung 3, Person 3' },
-  { b: 'AB', t: '1.50', note: 'Übung 7a' }, { b: 'AB', t: '1.51', note: 'Übung 8a' }, { b: 'AB', t: '1.52', note: 'Übung 9a (Aussprache)' }, { b: 'AB', t: '1.53', note: 'Übung 12a' },
-  { b: 'AB', t: '1.54', note: 'Übung 13b (Interview)' },
-  { b: 'AB', t: '1.55', note: 'Plattform 2, Hören, Aufgabe 2a' }, { b: 'AB', t: '1.56 bis 1.61', note: 'Plattform 2, Hören, Aufgabe 3' }
-];
 
 /* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
 window.KAP[6].dw = [

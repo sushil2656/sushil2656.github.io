@@ -254,7 +254,7 @@ sprechen: [
    b:{ who:'Person B', tasks:['Du wohnst schon lange in Deutschland.','Gib Tipps zu Zeit, Geschenk und Begrüßung.','Erklär auch, warum man das so macht.','Frag, wie es im Land von A ist.'] },
    phrases:['Ich bin bei … eingeladen.','Was soll ich mitbringen?','An deiner Stelle würde ich …','Am besten kommst du …','Bei uns ist das anders:','Das macht man, um … zu …','Frag einfach, ob …','Und wie ist das bei euch?'],
    model:[{s:'A', t:'Meine Kollegin hat mich am Samstag um 19 Uhr zum Essen eingeladen. Das ist meine erste Einladung hier!'},{s:'B', t:'Wie schön! Am besten kommst du pünktlich, höchstens zehn Minuten später.'},{s:'A', t:'Wirklich? Bei uns kommt man eine Stunde später. Was soll ich mitbringen?'},{s:'B', t:'Eine Kleinigkeit reicht: Blumen oder Schokolade. Das macht man, um Danke zu sagen.'},{s:'A', t:'Gut. Und muss ich die Schuhe ausziehen?'},{s:'B', t:'In vielen Wohnungen ja. Frag einfach an der Tür. Und wie ist das bei euch?'},{s:'A', t:'In Nepal zieht man die Schuhe immer aus, das ist genauso. Ihr Mann kommt auch. Soll ich du oder Sie sagen?'},{s:'B', t:'An deiner Stelle würde ich mit Sie anfangen. Wahrscheinlich bietet er dir schnell das Du an.'}] },
- { id:'k12-s4', opt:true, t:'talk', title:'Monolog: Zwei Länder, ein Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Heimat und von Deutschland (1 bis 2 Minuten).',
+ { id:'k12-s4', t:'talk', title:'Monolog: Zwei Länder, ein Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Heimat und von Deutschland (1 bis 2 Minuten).',
    points:['Woher kommst du, und seit wann bist du in Deutschland?','Was ist anders?','Was ist ähnlich?','Woran hast du dich schon gewöhnt?','Was vermisst du?'],
    model:'Ich komme aus Nepal und wohne seit einem Jahr in Deutschland. Vieles ist anders. In Nepal besucht man seine Freunde einfach, hier macht man einen Termin. Am Anfang war mir das fremd, aber jetzt finde ich es praktisch. Ähnlich ist, dass die Familie sehr wichtig ist und dass man gern zusammen isst. Ich habe mich an das Brot und an die ruhigen Sonntage gewöhnt. Aber ich vermisse die Berge, meine Eltern und das Essen, das meine Mutter kocht.' }
 ],
@@ -299,13 +299,6 @@ test: { id:'k12-test', items:[
  {t:'mc', q:'„Du ziehst nach Berlin?“ Wie ist die Melodie am Ende?', o:['nach unten','nach oben'], a:1, e:'A statement as a question → the voice goes up.'}
 ]}
 };
-
-window.KAP[12].buch = [
-  { b: 'KB', t: 'Aufgabe 2b', note: 'Drei Interviews über Bräuche' }, { b: 'KB', t: 'Aufgabe 4c', note: 'Interview mit einer Reiseleiterin' },
-  { b: 'KB', t: 'Aufgabe 10b', note: 'Du oder Sie? Sechs kurze Dialoge' }, { b: 'KB', t: 'Aufgabe 11b und c', note: 'Jenny und Nathan über Klischees' },
-  { b: 'AB', t: 'Übung 3', note: 'Radio: Tipps für Einladungen' }, { b: 'AB', t: 'Übung 9a', note: 'Firmenausflug: Wer ist wer?' },
-  { b: 'AB', t: 'Übung 10a und b', note: 'Aussprache: Aussagen als Fragen' }
-];
 
 window.KAP[12].core = ['k12-001','k12-002','k12-003','k12-004','k12-006','k12-007','k12-009','k12-012','k12-013','k12-014','k12-015','k12-016','k12-018','k12-019','k12-020','k12-021',
   'k12-022','k12-023','k12-024','k12-025','k12-026','k12-028','k12-029','k12-030','k12-031','k12-032','k12-033','k12-035','k12-036','k12-037','k12-039','k12-040','k12-041',

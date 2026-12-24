@@ -16,7 +16,7 @@ goals: [
 culture: { title: 'Landeskunde: Pünktlich, bitte! Und ein paar Sprichwörter', html:
  '<p>In Deutschland ist <b>Pünktlichkeit</b> wichtig. Zu einem Termin beim Arzt, beim Amt oder im Büro kommt man am besten fünf Minuten früher. Wenn Freunde zum Essen einladen, sind fünf bis zehn Minuten später noch in Ordnung. Wer länger braucht, schreibt kurz eine Nachricht. An Universitäten gibt es das <b>akademische Viertel</b>: Steht im Plan „10 Uhr c. t.“, dann beginnt die Vorlesung erst um Viertel nach zehn.</p>' +
  '<p>Viele Deutsche planen ihre Freizeit früh. Ein Treffen mit Freunden in zwei oder drei Wochen ist ganz normal. Das ist nicht unfreundlich! Man möchte sich wirklich Zeit nehmen.</p>' +
- '<p>Über die Zeit gibt es viele <b>Sprichwörter</b>. „<b>Morgenstund hat Gold im Mund</b>“ heißt: Wer früh aufsteht, schafft viel. „<b>Besser spät als nie</b>“ sagt man, wenn etwas lange gedauert hat, aber doch noch geklappt hat. „<b>Gut Ding will Weile haben</b>“ bedeutet: Gute Dinge brauchen Zeit. Und „<b>Kommt Zeit, kommt Rat</b>“ sagt man zu jemandem, der noch keine Lösung hat: Warte ein bisschen, dann findest du eine Idee.</p>' },
+ '<p>Über die Zeit gibt es viele <b>Sprichwörter</b>. „<b>Morgenstund hat Gold im Mund</b>“ heißt: Wer früh aufsteht, schafft viel. „<b>Besser spät als nie</b>“, sagt man, wenn etwas lange gedauert hat, aber doch noch geklappt hat. „<b>Gut Ding will Weile haben</b>“ bedeutet: Gute Dinge brauchen Zeit. Und „<b>Kommt Zeit, kommt Rat</b>“, sagt man zu jemandem, der noch keine Lösung hat: Warte ein bisschen, dann findest du eine Idee.</p>' },
 
 vocab: [
  // Zeit
@@ -217,7 +217,7 @@ lesen: [
     {t:'tf', q:'Markus geht nur bei gutem Wetter spazieren.', a:false, e:'Er geht bei jedem Wetter.'}
    ]},
  { id:'k11-l2', title:'Lesen 2: Wir planen Lenas Überraschung', kind:'Gruppenchat · „Pssst! Lena wird 31“', instr:'Lies den Chat. Wer macht was?',
-   text:'Mira: Hallo zusammen! Lenas Geburtstag ist am 12. Juli, das ist ein Samstag. Ich würde gern eine Überraschung für sie organisieren. Habt ihr Ideen?\n\nJonas: Wie wäre es mit einem Picknick am See? Sie träumt doch schon lange von einem Tag ohne Computer. Wir könnten auch zwei Boote mieten. Darum kann ich mich kümmern, mein Onkel arbeitet dort.\n\nAnil: Super Idee! Ich hätte aber Angst vor Regen. Letztes Jahr im Juli war das Wetter furchtbar. An eurer Stelle würde ich auch einen Plan B haben. Wir könnten bei Regen in meine Wohnung gehen. Ich koche dann Dal Bhat für alle!\n\nMira: Perfekt, dann sind wir uns einig. Ich backe den Kuchen und denke an die Kerzen. Frau Berger, könnten Sie Lena um elf Uhr abholen? Sie darf nichts merken!\n\nFrau Berger: Sehr gern! Ich sage ihr, dass ich Hilfe beim Einkaufen brauche. Wofür soll ich noch Geld einsammeln? Hat Lena einen Wunsch?\n\nJonas: Sie hätte gern eine gute Kamera, aber die ist teuer. Wenn jeder 20 Euro gibt, reicht es. Wir sind zwölf Personen.\n\nFrau Berger: Einverstanden. Bitte gebt mir das Geld bis zum 5. Juli. Ich freue mich schon auf ihr Gesicht!',
+   text:'Mira: Hallo zusammen! Lenas Geburtstag ist am 13. Juli, das ist ein Samstag. Ich würde gern eine Überraschung für sie organisieren. Habt ihr Ideen?\n\nJonas: Wie wäre es mit einem Picknick am See? Sie träumt doch schon lange von einem Tag ohne Computer. Wir könnten auch zwei Boote mieten. Darum kann ich mich kümmern, mein Onkel arbeitet dort.\n\nAnil: Super Idee! Ich hätte aber Angst vor Regen. Letztes Jahr im Juli war das Wetter furchtbar. An eurer Stelle würde ich auch einen Plan B haben. Wir könnten bei Regen in meine Wohnung gehen. Ich koche dann Dal Bhat für alle!\n\nMira: Perfekt, dann sind wir uns einig. Ich backe den Kuchen und denke an die Kerzen. Frau Berger, könnten Sie Lena um elf Uhr abholen? Sie darf nichts merken!\n\nFrau Berger: Sehr gern! Ich sage ihr, dass ich Hilfe beim Einkaufen brauche. Wofür soll ich noch Geld einsammeln? Hat Lena einen Wunsch?\n\nJonas: Sie hätte gern eine gute Kamera, aber die ist teuer. Wenn jeder 20 Euro gibt, reicht es. Wir sind zwölf Personen.\n\nFrau Berger: Einverstanden. Bitte gebt mir das Geld bis zum 5. Juli. Ich freue mich schon auf ihr Gesicht!',
    gloss:[['die Überraschung','surprise'],['sich einig sein','to agree'],['die Kerze','candle'],['einsammeln','to collect'],['es reicht','it is enough']],
    items:[
     {t:'mc', q:'Was machen die Freunde bei Regen?', o:['Sie feiern bei Anil.','Sie feiern an einem anderen Tag.','Sie gehen ins Restaurant.'], a:0},
@@ -225,7 +225,7 @@ lesen: [
     {t:'mc', q:'Was sagt Frau Berger zu Lena?', o:['Sie sagt ihr die Wahrheit.','Sie braucht einen Arzt.','Sie braucht Hilfe beim Einkaufen.'], a:2},
     {t:'mc', q:'Wie viel Geld kommt für die Kamera zusammen?', o:['120 Euro','200 Euro','240 Euro'], a:2, e:'Zwölf Personen, jeder gibt 20 Euro.'},
     {t:'tf', q:'Lena weiß schon alles.', a:false, e:'Sie darf nichts merken, es ist eine Überraschung.'},
-    {t:'mc', q:'Bis wann sollen alle bezahlen?', o:['bis zum 5. Juli','bis zum 12. Juli','am Geburtstag'], a:0}
+    {t:'mc', q:'Bis wann sollen alle bezahlen?', o:['bis zum 5. Juli','bis zum 13. Juli','am Geburtstag'], a:0}
    ]}
 ],
 
@@ -260,7 +260,7 @@ sprechen: [
    b:{ who:'Person B', tasks:['Du musst am Samstag bis 14 Uhr arbeiten, am Sonntag schläfst du gern lange.','Reagiere auf den Ort und schlag etwas anderes vor.','Sag, worum du dich kümmerst.','Hast du einen Plan für schlechtes Wetter?'] },
    phrases:['Wann hättest du Zeit?','Wie wäre es mit … ?','Wir könnten …','Wer kümmert sich um … ?','Ich könnte … mitbringen.','Und was machen wir, wenn es regnet?','Damit bin ich einverstanden.','Also, wir treffen uns …'],
    model:[{s:'A', t:'Ich würde gern ein Picknick mit unseren Freunden machen. Wann hättest du Zeit?'},{s:'B', t:'Schöne Idee! Am Samstag muss ich bis 14 Uhr arbeiten. Danach geht es.'},{s:'A', t:'Samstag passt gut. Wie wäre es um 15 Uhr im Park an der Donau?'},{s:'B', t:'Dort ist es am Samstag immer so voll. Wir könnten auch an den See fahren.'},{s:'A', t:'Gut, der See ist noch schöner. Wer kümmert sich um das Essen?'},{s:'B', t:'Ich könnte einen Salat machen. Bringst du Getränke und Brot mit?'},{s:'A', t:'Ja, gern. Und was machen wir, wenn es regnet?'},{s:'B', t:'Dann essen wir einfach bei mir. Also, Samstag, 15 Uhr, am See!'}] },
- { id:'k11-s4', opt:true, t:'talk', title:'Monolog: Zeit in meinem Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner etwas über dich und deine Zeit (1 bis 2 Minuten).',
+ { id:'k11-s4', t:'talk', title:'Monolog: Zeit in meinem Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner etwas über dich und deine Zeit (1 bis 2 Minuten).',
    points:['Wofür brauchst du am meisten Zeit?','Wofür hättest du gern mehr Zeit?','Wie war das, als du ein Kind warst?','Ist Pünktlichkeit für dich wichtig?','Wo wärst du gern in zehn Jahren?'],
    model:'Am meisten Zeit brauche ich im Moment für mein Studium und für das Deutschlernen. Ich hätte gern mehr Zeit für Sport und für meine Freunde. Als ich ein Kind war, war jeder Tag sehr lang. Wir haben draußen gespielt und nie auf die Uhr gesehen. In Deutschland habe ich gelernt, dass Pünktlichkeit wichtig ist. Am Anfang bin ich oft zu spät gekommen, aber jetzt bin ich meistens fünf Minuten früher da. In zehn Jahren wäre ich gern in einer eigenen Wohnung, mit einer guten Arbeit und vielleicht mit einem Hund.' }
 ],
@@ -287,7 +287,7 @@ test: { id:'k11-test', items:[
  {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (ver…)', a:['verschieben|verlegen'], e:'einen Termin verschieben = to move an appointment.'},
  {t:'mc', q:'Mit 66 hört Herr Lang auf zu arbeiten. Er geht in ___.', o:['Zukunft','Rente','Ausbildung'], a:1, e:'in Rente gehen = to retire.'},
  {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___ da.', o:['faul','eilig','rechtzeitig'], a:2, e:'rechtzeitig = in good time.'},
- {t:'mc', q:'„Besser spät als nie“ sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'Better late than never.'},
+ {t:'mc', q:'„Besser spät als nie“, sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'Better late than never.'},
  {t:'gap', q:'Ich ___ gern mehr Freizeit. (haben)', a:['hätte'], e:'A wish: haben → hätte gern.', why:{'hatte':'Without the dots it is the past → hätte.', 'würde':'mehr Freizeit haben → hätte gern.'}},
  {t:'gap', q:'Wir ___ jetzt gern am Strand. (sein)', a:['wären'], e:'A wish: sein → wir wären gern.', why:{'waren':'Without the dots it is the past → wären.', 'wäre':'wir → wären.'}},
  {t:'mc', q:'Lena ___ gern tanzen lernen.', o:['hätte','würde','wäre'], a:1, e:'With an infinitive → würde gern.'},
@@ -305,14 +305,6 @@ test: { id:'k11-test', items:[
  {t:'mc', q:'Welcher Teil ist in „aufhören“ betont?', o:['hö','auf','ren'], a:1, e:'Separable verbs are stressed on the prefix: AUFhören.'}
 ]}
 };
-
-window.KAP[11].buch = [
-  { b: 'KB', t: 'Aufgabe 1b', note: 'Opa erzählt aus seinem Leben' }, { b: 'KB', t: 'Aufgabe 3a und b', note: 'Radio-Umfrage: Keine Zeit' },
-  { b: 'KB', t: 'Aufgabe 7a und b', note: 'Kajaktour planen' },
-  { b: 'AB', t: 'Übung 1c', note: 'Opa erzählt weiter' }, { b: 'AB', t: 'Übung 5c', note: 'Bitten, Wünsche, Ratschläge' },
-  { b: 'AB', t: 'Übung 8b', note: 'Verabredung zum Schwimmen' }, { b: 'AB', t: 'Übung 10a', note: 'Aussprache: Satzakzent' },
-  { b: 'AB', t: 'Übung 13b', note: 'Ausdrücke mit Zeit' }, { b: 'AB', t: 'R3', note: 'Das kann ich nach Kapitel 11: Keine Zeit' }
-];
 
 window.KAP[11].core = ['k11-001','k11-002','k11-003','k11-004','k11-005','k11-007','k11-008','k11-009','k11-013','k11-014','k11-015','k11-017','k11-018','k11-019','k11-020','k11-022',
   'k11-023','k11-024','k11-025','k11-026','k11-027','k11-029','k11-030','k11-031','k11-032','k11-033','k11-034','k11-035','k11-037','k11-038','k11-039','k11-040','k11-041',

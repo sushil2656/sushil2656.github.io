@@ -51,11 +51,11 @@ vocab: [
  {id:'k2-029', de:'sitzen bleiben', f:'ist sitzen geblieben', en:'to repeat a year', ex:'Mein Cousin ist in der achten Klasse sitzen geblieben.', g:'Schule'},
  {id:'k2-030', de:'die Erfahrung', pl:'die Erfahrungen', en:'experience', ex:'Die Klassenfahrt war eine tolle Erfahrung.', g:'Schule'},
  // Fächer
- {id:'k2-031', de:'das Fach', pl:'die Fächer', en:'subject', ex:'Was war dein Lieblingsfach?', g:'Fächer'},
+ {id:'k2-031', de:'das Fach', pl:'die Fächer', en:'subject', ex:'Welches Fach war schwer für dich?', g:'Fächer'},
  {id:'k2-032', de:'das Lieblingsfach', pl:'die Lieblingsfächer', en:'favourite subject', ex:'Mein Lieblingsfach war Informatik.', g:'Fächer'},
  {id:'k2-033', de:'die Mathematik (Mathe)', en:'maths', ex:'In Mathe war ich gut.', g:'Fächer'},
  {id:'k2-034', de:'die Geschichte', en:'history (also: story)', ex:'Geschichte fand ich langweilig.', g:'Fächer'},
- {id:'k2-035', de:'die Erdkunde', en:'geography', ex:'In Erdkunde haben wir über Berge gelernt.', g:'Fächer'},
+ {id:'k2-035', de:'die Erdkunde', en:'geography', ex:'In Erdkunde haben wir viel über Berge gelernt.', g:'Fächer'},
  {id:'k2-036', de:'die Biologie', en:'biology', ex:'Biologie war interessant.', g:'Fächer'},
  {id:'k2-037', de:'die Chemie', en:'chemistry', ex:'Chemie war mein schlechtestes Fach.', g:'Fächer'},
  {id:'k2-038', de:'die Physik', en:'physics', ex:'Physik war für mich schwierig.', g:'Fächer'},
@@ -95,7 +95,7 @@ vocab: [
 ],
 
 grammar: [
- { id:'k2-g1', vid:{id:'3w_daBRBZHU',t:'A2 Lesson 24: Präteritum of modal verbs',min:11}, easy:'To say what you could, had to, were allowed to or wanted in the past, use <b>konnte, musste, durfte, wollte, sollte</b>: the dots (ü, ö) disappear and you add -te. ich and er/sie/es have the same form (ich konnte, er konnte). The second verb stays at the end: Ich <b>musste</b> früh <b>aufstehen</b>.', vids:[{"id": "Lw5JZxWmQ3U", "t": "Präteritum in 4 Minuten: sein, haben, Modalverben (Deutsch)", "c": "Deutsch mit Foka"}, {"id": "IAIUAimteMw", "t": "Präteritum Modalverben (Deutsch)", "c": "Deutsch mit Christiane"}], a1t:'Modalverben in the present', a1:'<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>möchten</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td><td>möchtest</td></tr><tr><td>er/sie/es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>wir</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr><tr><td>ihr</td><td>könnt</td><td>müsst</td><td>dürft</td><td>wollt</td><td>sollt</td><td>möchtet</td></tr><tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr></table><p>Meaning: können = can, müssen = must / have to, dürfen = may / be allowed, wollen = want, sollen = should / be supposed to, möchten = would like. The second verb goes to the end: Ich <b>kann</b> gut <b>schwimmen</b>.</p><p>Also from A1, Präteritum of sein and haben: ich <b>war</b>, du warst, er war, wir waren · ich <b>hatte</b>, du hattest, er hatte, wir hatten.</p>', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
+ { id:'k2-g1', vid:{id:'3w_daBRBZHU',t:'A2 Lesson 24: Präteritum of modal verbs',min:11}, easy:'To say what you could, had to, were allowed to or wanted in the past, use <b>konnte, musste, durfte, wollte, sollte</b>: the dots (ü, ö) disappear and you add -te. ich and er/sie/es have the same form (ich konnte, er konnte). The second verb stays at the end: Ich <b>musste</b> früh <b>aufstehen</b>.', vids:[{"id": "Lw5JZxWmQ3U", "t": "Präteritum in 4 Minuten: sein, haben, Modalverben (Deutsch)", "c": "Deutsch mit Foka"}, {"id": "IAIUAimteMw", "t": "Präteritum Modalverben (Deutsch)", "c": "Deutsch mit Christiane"}], a1t:'Modalverben in the present', a1:'<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>möchten</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td><td>möchtest</td></tr><tr><td>er, sie, es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>wir</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr><tr><td>ihr</td><td>könnt</td><td>müsst</td><td>dürft</td><td>wollt</td><td>sollt</td><td>möchtet</td></tr><tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr></table><p>Meaning: können = can, müssen = must / have to, dürfen = may / be allowed, wollen = want, sollen = should / be supposed to, möchten = would like. The second verb goes to the end: Ich <b>kann</b> gut <b>schwimmen</b>.</p><p>Also from A1, Präteritum of sein and haben: ich <b>war</b>, du warst, er war, wir waren · ich <b>hatte</b>, du hattest, er hatte, wir hatten.</p>', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
    html:'<p>When you talk about the past, Germans usually use the <b>Präteritum</b> for modal verbs (not the Perfekt). It is simple: take the stem <b>without umlaut</b>, add <b>-te</b>, then the ending.</p>' +
    '<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th></tr>' +
    '<tr><td>ich</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
@@ -319,7 +319,7 @@ sprechen: [
    b:{ who:'Helfer/in', tasks:['Frag: Wohin stellen wir …?','Mach einen anderen Vorschlag (Ich finde, … passt besser neben …).','Sag, wo die Sachen jetzt stehen / liegen / hängen.','Schlag eine Pause vor.'] },
    phrases:['Wohin stellen wir den Schreibtisch?','Stell ihn bitte ans Fenster.','Stell die Bücher ins Regal.','Ich hänge das Bild über das Sofa.','Wo liegt mein Handy?','Es liegt auf dem Bett, unter der Jacke.','Ich finde, die Lampe passt besser neben den Sessel.'],
    model:[{s:'B', t:'Wohin stellen wir den Schreibtisch?'},{s:'A', t:'Ich finde, er passt gut ans Fenster. Da ist es hell.'},{s:'B', t:'Gute Idee. Und die Lampe?'},{s:'A', t:'Die stelle ich neben das Bett.'},{s:'B', t:'Super. Und die Bücher stellen wir ins Regal.'},{s:'A', t:'Okay. Wo ist eigentlich mein Handy?'},{s:'B', t:'Ich glaube, es liegt auf dem Sofa.'},{s:'A', t:'Nein, da liegt es nicht. Ah, es liegt unter dem Kissen!'}] },
- { id:'k2-s4', opt:true, t:'talk', title:'Monolog: Das Schulsystem in meinem Land', sit:'Erkläre deinem Partner das Schulsystem in deinem Land und vergleiche es mit Deutschland (1 bis 2 Minuten).',
+ { id:'k2-s4', t:'talk', title:'Monolog: Das Schulsystem in meinem Land', sit:'Erkläre deinem Partner das Schulsystem in deinem Land und vergleiche es mit Deutschland (1 bis 2 Minuten).',
    points:['Mit wie vielen Jahren beginnt die Schule?','Welche Schulen gibt es? Wie lange dauern sie?','Welche Abschlüsse gibt es?','Was ist anders als in Deutschland?','Was findest du besser? Warum?'],
    model:'In Nepal beginnt die Schule mit etwa fünf Jahren. Es gibt öffentliche und private Schulen. Viele Familien schicken ihre Kinder auf private Schulen, weil der Unterricht dort auf Englisch ist. Nach der zehnten Klasse macht man eine große Prüfung. Danach geht man noch zwei Jahre zur Schule, das ist ungefähr wie das Abitur. Anders als in Deutschland trennt man die Kinder nicht nach der vierten Klasse. Das finde ich besser, weil Kinder mit zehn Jahren noch sehr jung sind. Aber in Deutschland finde ich die Ausbildung sehr gut, weil man Theorie und Praxis lernt.' }
 ],
@@ -364,15 +364,6 @@ test: { id:'k2-test', items:[
  {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen', alt:['Früher konnte ich Englisch nicht gut sprechen'], e:'Modal verb in position 2 (konnte), the infinitive sprechen at the end.'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[2].buch = [
-  { b: 'KB', t: '1.12', note: 'Aufgabe 1b und c, Person 1' }, { b: 'KB', t: '1.13', note: 'Aufgabe 1b und c, Person 2' }, { b: 'KB', t: '1.14', note: 'Aufgabe 1b und c, Person 3' },
-  { b: 'KB', t: '1.15', note: 'Aufgabe 1b und c, Person 4' }, { b: 'KB', t: '1.16', note: 'Aufgabe 1b und c, Person 5' },
-  { b: 'KB', t: '1.17', note: 'Gut gesagt: Sie sind überrascht' }, { b: 'KB', t: '1.18', note: 'Aufgabe 6a (Aussprache)' }, { b: 'KB', t: '1.19', note: 'Aufgabe 6b (Aussprache)' },
-  { b: 'KB', t: '1.20', note: 'Aufgabe 7a' }, { b: 'KB', t: '1.21', note: 'Aufgabe 7c' },
-  { b: 'AB', t: '1.10', note: 'Übung 3b' }, { b: 'AB', t: '1.11', note: 'Übung 3c' }, { b: 'AB', t: '1.12', note: 'Übung 6a' }, { b: 'AB', t: '1.13', note: 'Übung 6b' }, { b: 'AB', t: '1.14', note: 'Übung 12b' }
-];
 
 /* Core words: the must-know A2 words of this chapter. The rest is optional. */
 window.KAP[2].core = ['k2-001','k2-002','k2-005','k2-006','k2-007','k2-008','k2-009','k2-016','k2-017','k2-018','k2-024','k2-025','k2-026','k2-027','k2-030',

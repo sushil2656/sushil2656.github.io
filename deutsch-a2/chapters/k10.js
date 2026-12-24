@@ -15,7 +15,7 @@ goals: [
 culture: { title: 'Landeskunde: Musik, Museen und Rekorde', html:
  '<p>Im Sommer gibt es in Deutschland, Österreich und der Schweiz Hunderte Musikfestivals. Das größte Heavy-Metal-Festival findet in <b>Wacken</b> statt, einem Dorf mit nur etwa 2.000 Einwohnern. Zum Festival kommen ungefähr 85.000 Fans. Klassische Musik hört man zum Beispiel bei den <b>Salzburger Festspielen</b> in Österreich.</p>' +
  '<p>Berühmt ist auch die <b>Elbphilharmonie</b> in Hamburg: unten ein altes Lagerhaus aus Stein, oben ein modernes Konzerthaus aus Glas. Von der Plaza in 37 Metern Höhe hat man eine tolle Aussicht auf den Hafen. Der Besuch der Plaza ist günstig, die Konzerte sind oft schnell ausverkauft.</p>' +
- '<p>Karten für Theater, Oper und Museum sind für <b>Studierende</b> oft viel billiger. Man fragt an der Kasse: „Gibt es eine Ermäßigung?“ und zeigt den Studentenausweis. In vielen Museen ist der Eintritt an einem Tag im Monat frei. Und einmal im Jahr gibt es in vielen Städten die <b>Lange Nacht der Museen</b>: Dann sind die Museen bis nach Mitternacht offen.</p>' },
+ '<p>Karten für Theater, Oper und Museum sind für <b>Studierende</b> oft viel billiger. Man fragt an der Kasse: „Gibt es eine Ermäßigung?“, und zeigt den Studentenausweis. In vielen Museen ist der Eintritt an einem Tag im Monat frei. Und einmal im Jahr gibt es in vielen Städten die <b>Lange Nacht der Museen</b>: Dann sind die Museen bis nach Mitternacht offen.</p>' },
 
 vocab: [
  // Musik
@@ -253,7 +253,7 @@ sprechen: [
    b:{ who:'Mitarbeiter/in an der Kasse', tasks:['Sag, dass die Sitzplätze ausverkauft sind.','Biete Stehplätze oder einen anderen Tag an.','Nenn den Preis und die Ermäßigung.','Gib die Karten und wünsch viel Spaß.'] },
    phrases:['Ich hätte gern zwei Karten für …','Was für Plätze gibt es noch?','Die Sitzplätze sind leider ausverkauft.','Es gibt aber noch …','Gibt es eine Ermäßigung?','Haben Sie einen Studentenausweis?','Kann ich mit Karte bezahlen?','Viel Spaß beim Konzert!'],
    model:[{s:'A', t:'Guten Tag, ich hätte gern zwei Karten für das Konzert am Freitag.'},{s:'B', t:'Was für Plätze möchten Sie? Die Sitzplätze sind leider ausverkauft.'},{s:'A', t:'Schade. Was gibt es denn noch?'},{s:'B', t:'Es gibt noch Stehplätze für 32 Euro. Oder Sie kommen am Samstag, da haben wir noch Sitzplätze.'},{s:'A', t:'Am Samstag muss ich leider arbeiten. Dann nehme ich zwei Stehplätze. Gibt es eine Ermäßigung für Studierende?'},{s:'B', t:'Ja, mit Studentenausweis kostet eine Karte nur 25 Euro.'},{s:'A', t:'Super, hier sind unsere Ausweise. Kann ich mit Karte bezahlen?'},{s:'B', t:'Natürlich. Das macht 50 Euro. Hier sind Ihre Karten, viel Spaß beim Konzert!'}] },
- { id:'k10-s4', opt:true, t:'talk', title:'Monolog: Musik in meinem Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von dir und der Musik (1 bis 2 Minuten).',
+ { id:'k10-s4', t:'talk', title:'Monolog: Musik in meinem Leben', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von dir und der Musik (1 bis 2 Minuten).',
    points:['Was für Musik hörst du? Wann und wo?','Spielst du ein Instrument oder singst du?','Welches Konzert hast du besucht?','Welches Lied macht dir gute Laune?','Was für Musik hört man in deiner Heimat?'],
    model:'Musik ist für mich sehr wichtig. Ich höre jeden Tag Musik, meistens im Bus oder beim Kochen. Am liebsten höre ich Pop und Lieder aus Bollywood-Filmen. Ein Instrument spiele ich leider nicht, aber ich singe gern, wenn niemand zu Hause ist! Letztes Jahr war ich mit Freunden auf einem Festival in München. Es hat geregnet, trotzdem haben alle getanzt. In meiner Heimat gibt es viele Lieder, die man bei Hochzeiten singt. Dann singen alle mit, auch die Großeltern. Wenn ich diese Lieder höre, habe ich ein bisschen Heimweh, aber auch gute Laune.' }
 ],
@@ -298,15 +298,6 @@ test: { id:'k10-test', items:[
  {t:'mc', q:'„Er kommt um neun.“ – „WANN kommt er?“ Die Stimme geht am Ende …', o:['nach unten','nach oben','gar nicht'], a:1, e:'Asking back → the voice goes up.'}
 ]}
 };
-
-window.KAP[10].buch = [
-  { b: 'KB', t: 'Aufgabe 1d', note: 'Gespräche über Kultur' }, { b: 'KB', t: 'Aufgabe 3a', note: 'Musik im Auto' },
-  { b: 'KB', t: 'Aufgabe 4a', note: 'Kartenbestellung am Telefon' }, { b: 'KB', t: 'Aufgabe 11a', note: 'Der berühmte Nachbar' },
-  { b: 'KB', t: 'Aufgabe 12b', note: 'Tiere in der Kunst' },
-  { b: 'AB', t: 'Übung 2b', note: 'Drei Gespräche über Städte' }, { b: 'AB', t: 'Übung 4c', note: 'Konzertkarten kaufen' },
-  { b: 'AB', t: 'Übung 11b', note: 'Aussprache: Rückfragen' }, { b: 'AB', t: 'Übung 12a und b', note: 'In der Galerie' },
-  { b: 'AB', t: 'Übung 13b', note: 'Ein Bild zeichnen' }
-];
 
 window.KAP[10].core = ['k10-001','k10-002','k10-003','k10-004','k10-005','k10-006','k10-007','k10-008','k10-012','k10-013',
   'k10-015','k10-016','k10-017','k10-018','k10-021','k10-022','k10-023','k10-025','k10-026','k10-027','k10-028','k10-030',

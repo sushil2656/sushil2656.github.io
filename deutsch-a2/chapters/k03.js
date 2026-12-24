@@ -287,7 +287,7 @@ sprechen: [
    b:{ who:'Freund/in', tasks:['Empfiehl ein Gerät (Kauf doch …).','Vergleiche: Das Tablet ist leichter als …','Frag, was am wichtigsten ist.','Reagiere auf die Entscheidung.'] },
    phrases:['Ich brauche ein Gerät für die Uni.','Kauf doch ein Tablet. Das ist leichter als ein Laptop.','Aber auf dem Laptop kann man besser schreiben.','Der Laptop ist teurer, aber der Bildschirm ist größer.','Was ist für dich am wichtigsten?','Ich finde, dass … praktischer ist.','Gut, dann nehme ich …'],
    model:[{s:'A', t:'Ich brauche ein neues Gerät für die Uni. Was meinst du?'},{s:'B', t:'Kauf doch ein Tablet. Das ist viel leichter als ein Laptop.'},{s:'A', t:'Ja, aber ich schreibe viele Texte. Auf dem Laptop kann man besser schreiben.'},{s:'B', t:'Das stimmt. Was ist für dich am wichtigsten?'},{s:'A', t:'Am wichtigsten ist der Preis. Ich habe nicht so viel Geld.'},{s:'B', t:'Dieser Laptop hier ist nicht teurer als das Tablet. Und der Bildschirm ist größer.'},{s:'A', t:'Super, dann nehme ich den Laptop.'}] },
- { id:'k3-s4', opt:true, t:'talk', title:'Monolog: Mein Lieblingsfilm', sit:'Erzähl deinem Partner von deinem Lieblingsfilm oder deiner Lieblingsserie (1 bis 2 Minuten).',
+ { id:'k3-s4', t:'talk', title:'Monolog: Mein Lieblingsfilm', sit:'Erzähl deinem Partner von deinem Lieblingsfilm oder deiner Lieblingsserie (1 bis 2 Minuten).',
    points:['Wie heißt der Film oder die Serie? Was für ein Film ist das?','Worum geht es? (kurz)','Wer spielt mit? Wer ist dein Lieblingsschauspieler?','Wie oft hast du ihn gesehen? Wo?','Warum gefällt er dir besser als andere Filme?'],
    model:'Mein Lieblingsfilm ist „3 Idiots“, eine Komödie aus Indien. Es geht um drei Freunde an einer Universität. Einer von ihnen findet, dass man nicht nur für Noten lernen soll. Der Film ist lustig, aber manchmal auch traurig. Ich habe ihn schon viermal gesehen, zuerst im Kino in Kathmandu und dann zu Hause. Er gefällt mir besser als viele andere Filme, weil er eine wichtige Botschaft hat: Man soll das machen, was man liebt.' }
 ],
@@ -332,19 +332,6 @@ test: { id:'k3-test', items:[
  {t:'order', w:'Ich hoffe, dass du heute Abend Zeit hast', e:'dass → hast at the very end.'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[3].buch = [
-  { b: 'KB', t: '1.22', note: 'Aufgabe 2a, Person 1' }, { b: 'KB', t: '1.23', note: 'Aufgabe 2a, Person 2' },
-  { b: 'KB', t: '1.24', note: 'Aufgabe 4b, Gespräch 1' }, { b: 'KB', t: '1.25', note: 'Aufgabe 4b, Gespräch 2' }, { b: 'KB', t: '1.26', note: 'Aufgabe 4b, Gespräch 3' }, { b: 'KB', t: '1.27', note: 'Aufgabe 4b, Gespräch 4' },
-  { b: 'KB', t: '1.28', note: 'Aufgabe 4c' },
-  { b: 'KB', t: '1.29', note: 'Aufgabe 5a und b, Person 1' }, { b: 'KB', t: '1.30', note: 'Aufgabe 5a und b, Person 2' }, { b: 'KB', t: '1.31', note: 'Aufgabe 5a und b, Person 3' }, { b: 'KB', t: '1.32', note: 'Aufgabe 5a und b, Person 4' },
-  { b: 'KB', t: '1.33', note: 'Aufgabe 6a (Aussprache)' }, { b: 'KB', t: '1.34', note: 'Aufgabe 6b (Aussprache)' },
-  { b: 'KB', t: '1.35', note: 'Aufgabe 9b (Interview)' }, { b: 'KB', t: '1.36', note: 'Gut gesagt: Zeit gewinnen oder Wörter suchen' },
-  { b: 'AB', t: '1.16', note: 'Übung 2b' }, { b: 'AB', t: '1.17', note: 'Übung 2c' }, { b: 'AB', t: '1.18', note: 'Übung 6a' }, { b: 'AB', t: '1.19', note: 'Übung 7a' },
-  { b: 'AB', t: '1.20', note: 'Übung 12, Film 1' }, { b: 'AB', t: '1.21', note: 'Übung 12, Film 2' }, { b: 'AB', t: '1.22', note: 'Übung 12, Film 3' }, { b: 'AB', t: '1.23', note: 'Übung 12, Film 4' },
-  { b: 'AB', t: '1.24 bis 1.29', note: 'Plattform 1, Hören Teil 1' }
-];
 
 /* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
 window.KAP[3].dw = [

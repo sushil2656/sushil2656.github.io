@@ -14,7 +14,7 @@ goals: [
  ['m und n deutlich aussprechen', 'pronounce m and n clearly']
 ],
 culture: { title: 'Landeskunde: Mit der Bahn und im Job', html:
- '<p>Fahrkarten für die Bahn kauft man heute meistens online oder in der App, aber an großen Bahnhöfen gibt es auch ein <b>Reisezentrum</b> mit Schaltern. Für Fernzüge (ICE, IC) lohnt sich oft ein <b>Sparpreis</b>: Wer früh bucht, zahlt weniger, muss dann aber genau diesen Zug nehmen. Mit der <b>BahnCard 25</b> oder <b>BahnCard 50</b> bekommt man ein Jahr lang Rabatt. Für Busse, Straßenbahnen und Regionalzüge in ganz Deutschland gibt es das <b>Deutschlandticket</b>, ein Abo pro Monat. Viele Studierende haben ein Semesterticket oder ein günstiges Deutschlandticket über die Hochschule.</p>' +
+ '<p>Fahrkarten für die Bahn kauft man heute meistens online oder in der App, aber an großen Bahnhöfen gibt es auch ein <b>Reisezentrum</b> mit Schaltern. Für Fernzüge (ICE, IC) lohnt sich oft ein <b>Sparpreis</b>: Wer früh bucht, zahlt weniger, muss dann aber genau diesen Zug nehmen. Mit der <b>BahnCard 25</b> oder <b>BahnCard 50</b> bekommt man ein Jahr lang Rabatt. Für Busse, Straßenbahnen und Regionalzüge in ganz Deutschland gibt es das <b>Deutschlandticket</b>. Das ist ein Abo, man bezahlt es jeden Monat. Viele Studierende haben ein Semesterticket oder ein günstiges Deutschlandticket über die Hochschule.</p>' +
  '<p>Im Job ist in Deutschland vieles genau geregelt. Viele Firmen haben <b>Gleitzeit</b>: Man kann zum Beispiel zwischen 7 und 9 Uhr anfangen. Seit Corona arbeiten viele Menschen ein paar Tage pro Woche im <b>Homeoffice</b>. Studierende arbeiten oft als <b>Werkstudent</b> oder Werkstudentin: Im Semester sind normalerweise bis zu 20 Stunden pro Woche erlaubt, in den Ferien mehr.</p>' +
  '<p>Und was ist die „Arbeitswelt von morgen“? In vielen Berufen fehlen Fachkräfte, zum Beispiel in der Pflege, im Handwerk und in der IT. Computer und KI machen viele einfache Aufgaben. Darum sagen Experten: Wichtig sind Sprachen, Teamarbeit und die Lust, immer weiter zu lernen.</p>' },
 
@@ -288,7 +288,7 @@ sprechen: [
    b:{ who:'Mitarbeiter/in der Bahn', tasks:['Frag: Einfach oder hin und zurück?','Nenn Abfahrt, Gleis, Umstieg und Ankunft.','Frag nach Klasse, Platz und BahnCard.','Nenn den Preis und wünsch eine gute Reise.'] },
    phrases:['Eine Fahrkarte nach …, bitte.','Einfach oder hin und zurück?','Der Zug fährt um … Uhr von Gleis … ab.','Sie müssen in … umsteigen.','Ich möchte einen Platz am Fenster reservieren.','Haben Sie eine BahnCard?','Das macht … Euro.','Gute Reise!'],
    model:[{s:'B', t:'Guten Tag, was kann ich für Sie tun?'},{s:'A', t:'Guten Tag. Ich möchte am Samstag nach Hamburg fahren, hin und zurück.'},{s:'B', t:'Um 8.12 Uhr fährt ein ICE von Gleis 3 ab. Sie müssen in Nürnberg umsteigen und sind um 13.05 Uhr in Hamburg.'},{s:'A', t:'Gut. Kann ich einen Platz reservieren, am liebsten am Fenster?'},{s:'B', t:'Gern. Erste oder zweite Klasse? Haben Sie eine BahnCard?'},{s:'A', t:'Zweite Klasse, und leider habe ich keine BahnCard. Was kostet das?'},{s:'B', t:'Mit Sparpreis 79 Euro, hin und zurück. Gute Reise!'}] },
- { id:'k5-s4', opt:true, t:'talk', title:'Monolog: Mein Beruf, mein Traumberuf', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Arbeit oder deinem Studium und deinem Traumberuf (1 bis 2 Minuten).',
+ { id:'k5-s4', t:'talk', title:'Monolog: Mein Beruf, mein Traumberuf', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Arbeit oder deinem Studium und deinem Traumberuf (1 bis 2 Minuten).',
    points:['Was machst du jetzt? Wo? Wie viele Stunden?','Was gefällt dir, was gefällt dir nicht?','Was ist dein Traumberuf? Was möchtest du werden?','Was musst du dafür noch lernen?','Wie sieht dein Arbeitstag in 10 Jahren aus?'],
    model:'Zurzeit studiere ich in Ingolstadt, und am Wochenende arbeite ich in einem Hotel. Die Arbeit ist anstrengend, aber ich habe sehr nette Kollegen, und ich lerne viel Deutsch. Nicht so gut gefällt mir, dass ich oft früh aufstehen muss. Mein Traumberuf ist Datenanalystin. Ich möchte in einer großen Firma mit einem internationalen Team arbeiten. Dafür muss ich noch besser Deutsch lernen und mehr Erfahrung mit SQL sammeln. In zehn Jahren arbeite ich vielleicht drei Tage im Büro und zwei Tage im Homeoffice.' }
 ],
@@ -333,20 +333,6 @@ test: { id:'k5-test', items:[
  {t:'order', w:'Ich möchte nach dem Studium Ingenieurin werden', e:'möchte in position 2, the infinitive werden at the end.'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[5].buch = [
-  { b: 'KB', t: '1.47', note: 'Aufgabe 1b (beim Friseur)' },
-  { b: 'KB', t: '1.48', note: 'Aufgabe 3a und b' }, { b: 'KB', t: '1.49', note: 'Aufgabe 3d (am Fahrkartenschalter)' },
-  { b: 'KB', t: '1.50', note: 'Aufgabe 5b' },
-  { b: 'KB', t: '1.51', note: 'Aufgabe 10a (Aussprache)' }, { b: 'KB', t: '1.52', note: 'Aufgabe 10b (Aussprache)' },
-  { b: 'KB', t: '1.53', note: 'Gut gesagt: Am Telefon' },
-  { b: 'KB', t: '1.54', note: 'Aufgabe 12a, Gespräch 1' }, { b: 'KB', t: '1.55', note: 'Aufgabe 12a, Gespräch 2' },
-  { b: 'AB', t: '1.38', note: 'Übung 1a, Gespräch 1' }, { b: 'AB', t: '1.39', note: 'Übung 1a, Gespräch 2' },
-  { b: 'AB', t: '1.40', note: 'Übung 7b (Interviews: Berufe)' }, { b: 'AB', t: '1.41', note: 'Übung 10 (Aussprache)' },
-  { b: 'AB', t: '1.42', note: 'Übung 12b, Gespräch 1' }, { b: 'AB', t: '1.43', note: 'Übung 12b, Gespräch 2' },
-  { b: 'AB', t: '1.44', note: 'Das kann ich nach Kapitel 5, R1' }
-];
 
 /* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
 window.KAP[5].dw = [

@@ -259,7 +259,7 @@ sprechen: [
    b:{ who:'Person B: nicht so sportlich', tasks:['Lehn den ersten Vorschlag freundlich ab und sag, warum.','Schlag etwas anderes vor.','Du musst am Samstag bis 16 Uhr arbeiten. Sag das.','Sag am Ende noch einmal, wann und wo ihr euch trefft.'] },
    phrases:['Wollen wir … ?','Hast du Lust, … zu gehen?','Das ist eine gute Idee, aber …','Da kann ich leider nicht, weil …','Mir passt es besser am …','Was hältst du von … ?','Einverstanden!','Dann treffen wir uns um … vor …'],
    model:[{s:'A', t:'Hallo! Wollen wir am Wochenende zusammen klettern gehen?'},{s:'B', t:'Klettern? Das ist mir zu anstrengend, und ich habe Angst vor der Höhe. Was hältst du von einem Spaziergang an der Donau?'},{s:'A', t:'Hm, das finde ich ein bisschen langweilig. Wir können auch mit dem Rad fahren.'},{s:'B', t:'Gut, eine kleine Radtour ist okay. Hast du am Samstag Zeit?'},{s:'A', t:'Ja, am Nachmittag. Passt es dir um 14 Uhr?'},{s:'B', t:'Da kann ich leider nicht, weil ich bis 16 Uhr arbeiten muss. Geht es auch am Sonntag?'},{s:'A', t:'Sonntag ist super. Dann treffen wir uns um elf Uhr vor dem Theater.'},{s:'B', t:'Einverstanden! Also, Sonntag, elf Uhr, vor dem Theater. Und danach gehen wir ein Eis essen!'}] },
- { id:'k8-s4', opt:true, t:'talk', title:'Monolog: Eine Sehenswürdigkeit', sit:'Stell deinem Partner eine Sehenswürdigkeit aus deinem Land oder deiner Stadt vor (1 bis 2 Minuten).',
+ { id:'k8-s4', t:'talk', title:'Monolog: Eine Sehenswürdigkeit', sit:'Stell deinem Partner eine Sehenswürdigkeit aus deinem Land oder deiner Stadt vor (1 bis 2 Minuten).',
    points:['Wie heißt sie, und wo ist sie?','Wie sieht sie aus? Wie alt ist sie?','Was kann man dort machen?','Was ist deine Meinung? Empfiehlst du sie?'],
    model:'Ich möchte euch den Phewa-See in Pokhara vorstellen. Er liegt in der Mitte von Nepal, ungefähr 200 Kilometer von Kathmandu entfernt. Der See ist groß und ruhig, und im Wasser sieht man die weißen Berge. In der Mitte gibt es eine kleine Insel mit einem Tempel. Man kann ein Boot mieten und zum Tempel fahren. Viele Leute wandern auch auf den Berg am See, weil die Aussicht dort fantastisch ist. Im Herbst ist es ziemlich voll, trotzdem empfehle ich euch diese Zeit, denn das Wetter ist dann am besten.' }
 ],
@@ -304,14 +304,6 @@ test: { id:'k8-test', items:[
  {t:'mc', q:'Wie klingt „-er“ in „Trainer“ am Ende?', o:['wie ein starkes r','wie ein l','wie ein kurzes a'], a:2, e:'Final -er sounds like a short “a”.'}
 ]}
 };
-
-window.KAP[8].buch = [
-  { b: 'KB', t: 'Aufgabe 1c', note: 'Sechs Sportarten' }, { b: 'KB', t: 'Aufgabe 3c und d', note: 'Fans beim Spiel, 3 Szenen' },
-  { b: 'KB', t: 'Aufgabe 7a und b', note: 'Aussprache: r und l' }, { b: 'KB', t: 'Aufgabe 8a und b', note: 'Conny und Sandra' },
-  { b: 'KB', t: 'Aufgabe 8c', note: 'Conny und Sandra: der Plan' }, { b: 'KB', t: 'Aufgabe 13a', note: 'Geocaching' },
-  { b: 'AB', t: 'Übung 2a', note: 'Umfrage: Welchen Sport machen Sie?' }, { b: 'AB', t: 'Übung 7a', note: 'Aussprache' },
-  { b: 'AB', t: 'Übung 8b', note: 'Telefonat: Verabredung' }
-];
 
 window.KAP[8].core = ['k8-001','k8-003','k8-004','k8-005','k8-006','k8-007','k8-008','k8-012','k8-016','k8-017','k8-019',
   'k8-020','k8-021','k8-022','k8-023','k8-025','k8-026','k8-030','k8-031','k8-032','k8-033',

@@ -310,7 +310,7 @@ sprechen: [
    b:{ who:'Kollege/Kollegin B', tasks:['Reagiere auf den Tag. Wenn er nicht passt: Mach einen anderen Vorschlag.','Sag, was du mitbringst.','Mach einen anderen Vorschlag für das Geschenk.','Fasst zusammen: Wer macht was?'] },
    phrases:['Was hältst du von Freitag?','Am Freitag kann ich leider nicht. Wie wäre es mit Donnerstag?','Wenn alle Zeit haben, machen wir es um 15 Uhr.','Ich kann einen Kuchen backen.','Wir können ihr … schenken.','Gute Idee! / Das ist zu teuer.','Also: Du machst …, und ich …'],
    model:[{s:'B', t:'Frau Schmid geht bald in Rente. Wollen wir eine kleine Feier machen?'},{s:'A', t:'Ja, gern! Was hältst du von Freitag?'},{s:'B', t:'Freitag ist gut. Wenn alle Zeit haben, machen wir es um drei Uhr.'},{s:'A', t:'Super. Ich kann einen Apfelkuchen backen.'},{s:'B', t:'Und ich bringe Kaffee und Getränke mit. Was schenken wir ihr?'},{s:'A', t:'Sie liebt ihren Garten. Wie wäre es mit einem schönen Gutschein für das Gartencenter?'},{s:'B', t:'Gute Idee! Ich sammle das Geld. Und wir schreiben eine große Karte.'}] },
- { id:'k4-s4', opt:true, t:'talk', title:'Monolog: Mein schönstes Fest', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von einem Fest, das du nie vergisst (1 bis 2 Minuten).',
+ { id:'k4-s4', t:'talk', title:'Monolog: Mein schönstes Fest', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von einem Fest, das du nie vergisst (1 bis 2 Minuten).',
    points:['Was für ein Fest war das? Wann und wo?','Wer war da?','Was habt ihr gemacht, gegessen, getrunken?','Was war das schönste Erlebnis?','Wie hast du dich gefühlt?'],
    model:'Das schönste Fest war die Hochzeit von meiner Cousine in Kathmandu vor drei Jahren. Die Hochzeit hat drei Tage gedauert, und über dreihundert Gäste waren da. Am ersten Tag haben die Frauen getanzt und gesungen. Es gab sehr viel leckeres Essen, zum Beispiel Dal Bhat, Sel Roti und Süßigkeiten. Am schönsten war der Moment, als meine Cousine in ihrem roten Kleid gekommen ist. Ich war sehr glücklich, aber ein bisschen traurig war ich auch, weil sie jetzt in einer anderen Stadt wohnt.' }
 ],
@@ -330,7 +330,7 @@ aussprache: { id:'k4-aus', title:'Mit Gefühl sprechen',
    {t:'mc', q:'Deine Nachbarin ist krank.', o:['Das tut mir leid. Gute Besserung!','Super!','Na und?'], a:0},
    {t:'mc', q:'Jemand sagt: „Du hast einen Fehler gemacht.“ Du findest das nicht schlimm.', o:['Na und?','Wie schön!','Herzlichen Glückwunsch!'], a:0},
    {t:'tf', q:'Wenn man sich freut, geht die Stimme meistens nach oben.', a:true},
-   {t:'tf', q:'„Wie schade!“ sagt man laut und schnell, mit der Stimme nach oben.', a:false, e:'Bedauern: eher leise und langsam, die Stimme geht nach unten.'}
+   {t:'tf', q:'„Wie schade!“, sagt man laut und schnell, mit der Stimme nach oben.', a:false, e:'Bedauern: eher leise und langsam, die Stimme geht nach unten.'}
   ]},
 
 test: { id:'k4-test', items:[
@@ -356,18 +356,6 @@ test: { id:'k4-test', items:[
  {t:'tf', q:'Wenn man traurig ist, spricht man oft leise und langsam.', a:true, e:'Sad or sorry: quiet and slow, and the voice goes down.'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[4].buch = [
-  { b: 'KB', t: '1.37', note: 'Aufgabe 1b, Gespräch 1' }, { b: 'KB', t: '1.38', note: 'Aufgabe 1b, Gespräch 2' }, { b: 'KB', t: '1.39', note: 'Aufgabe 1b, Gespräch 3' },
-  { b: 'KB', t: '1.40', note: 'Aufgabe 8a, Gespräch A' }, { b: 'KB', t: '1.41', note: 'Aufgabe 8a, Gespräch B' },
-  { b: 'KB', t: '1.42', note: 'Gut gesagt: Wie unangenehm!' },
-  { b: 'KB', t: '1.43', note: 'Aufgabe 9a (Aussprache)' }, { b: 'KB', t: '1.44', note: 'Aufgabe 9b (Aussprache)' }, { b: 'KB', t: '1.45', note: 'Aufgabe 9c (Aussprache)' },
-  { b: 'KB', t: '1.46', note: 'Aufgabe 10a und b (Lied)' },
-  { b: 'AB', t: '1.30', note: 'Übung 3b, Nachricht 1' }, { b: 'AB', t: '1.31', note: 'Übung 3b, Nachricht 2' }, { b: 'AB', t: '1.32', note: 'Übung 3b, Nachricht 3' }, { b: 'AB', t: '1.33', note: 'Übung 3b, Nachricht 4' },
-  { b: 'AB', t: '1.34', note: 'Übung 8c' }, { b: 'AB', t: '1.35', note: 'Übung 9 (Aussprache)' },
-  { b: 'AB', t: '1.36', note: 'Das kann ich nach Kapitel 4, R1, Text 1' }, { b: 'AB', t: '1.37', note: 'Das kann ich nach Kapitel 4, R1, Text 2' }
-];
 
 /* Extra real-voice videos: DW "Nicos Weg" A2 (free, YouTube). Exercises + transcript on DW. */
 window.KAP[4].dw = [

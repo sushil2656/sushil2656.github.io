@@ -252,7 +252,7 @@ sprechen: [
    b:{ who:'Person B: ist neu im Haus', tasks:['Entschuldige dich.','Erklär, warum du heute bohrst.','Mach einen Vorschlag: Wann kannst du weitermachen?','Lade deinen Nachbarn oder deine Nachbarin ein.'] },
    phrases:['Guten Tag, ich wohne unter Ihnen.','Entschuldigen Sie bitte die Störung, aber …','Könnten Sie bitte … ?','Oh, das tut mir sehr leid!','Ich habe nicht gewusst, dass …','Ist es in Ordnung, wenn ich … ?','Ja, das ist kein Problem.','Kommen Sie doch mal zum Kaffee vorbei!'],
    model:[{s:'A', t:'Guten Tag, ich bin Frau Weber, ich wohne unter Ihnen. Entschuldigen Sie die Störung, aber es ist sehr laut.'},{s:'B', t:'Oh, das tut mir leid! Ich bin am Freitag eingezogen und hänge gerade meine Regale auf.'},{s:'A', t:'Das verstehe ich, aber heute ist Sonntag, und ich habe die ganze Nacht im Krankenhaus gearbeitet.'},{s:'B', t:'Das habe ich nicht gewusst. Dann höre ich natürlich sofort auf.'},{s:'A', t:'Das ist sehr nett. Könnten Sie vielleicht morgen weitermachen?'},{s:'B', t:'Ja, ist es in Ordnung, wenn ich morgen um 17 Uhr weitermache?'},{s:'A', t:'Kein Problem, da bin ich schon wach.'},{s:'B', t:'Schön! Und kommen Sie doch am Samstag zum Kaffee. Dann lernen wir uns besser kennen.'}] },
- { id:'k9-s4', opt:true, t:'talk', title:'Monolog: Als ich klein war', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Kindheit (1 bis 2 Minuten).',
+ { id:'k9-s4', t:'talk', title:'Monolog: Als ich klein war', sit:'Wie Goethe A2, Sprechen Teil 2: Erzähl deinem Partner von deiner Kindheit (1 bis 2 Minuten).',
    points:['Wo hast du als Kind gewohnt? Mit wem?','Wie war das Haus? Wie waren die Nachbarn?','Was hast du gern gemacht?','Hattet ihr ein Tier?','Was war früher besser, was ist heute besser?'],
    model:'Als ich klein war, habe ich mit meinen Eltern, meinen Großeltern und meiner Schwester in einem Haus in Nepal gelebt. Das Haus war nicht groß, aber es gab einen Hof mit einem Baum. Unsere Nachbarn waren wie eine Familie, und die Türen waren immer offen. Wenn wir aus der Schule kamen, haben wir bis zum Abend draußen gespielt. Wir hatten auch einen Hund. Immer wenn ich traurig war, ist er zu mir gekommen. Früher hatten wir mehr Zeit für die Familie, das war schöner. Heute kann ich aber reisen und studieren, und das ist auch wichtig.' }
 ],
@@ -297,14 +297,6 @@ test: { id:'k9-test', items:[
  {t:'mc', q:'Wer wohnt hier? – ANIL wohnt hier. Welches Wort ist stark?', o:['wohnt','Anil','hier'], a:1, e:'The question asks Wer? The answer Anil is strong.'}
 ]}
 };
-
-window.KAP[9].buch = [
-  { b: 'KB', t: 'Aufgabe 2a', note: 'Fünf Personen: So wohne ich' }, { b: 'KB', t: 'Aufgabe 3b', note: 'Die Nachbarin beschwert sich' },
-  { b: 'KB', t: 'Aufgabe 10a und b', note: 'Melly und Vera: Wohnungstausch' }, { b: 'KB', t: 'Aufgabe 11a und b', note: 'Ein Zuhause für die Kätzchen' },
-  { b: 'AB', t: 'Übung 4a und b', note: 'Gespräche im Treppenhaus' }, { b: 'AB', t: 'Übung 4c', note: 'Die Haustür' },
-  { b: 'AB', t: 'Übung 7b bis d', note: 'Anne erzählt' }, { b: 'AB', t: 'Übung 10a und b', note: 'Aussprache: Satzakzent' },
-  { b: 'AB', t: 'R2', note: 'Das kann ich nach Kapitel 9: Bitten' }
-];
 
 window.KAP[9].core = ['k9-001','k9-002','k9-003','k9-005','k9-006','k9-007','k9-008','k9-009','k9-011','k9-012','k9-013','k9-014',
   'k9-015','k9-016','k9-019','k9-020','k9-021','k9-022','k9-023','k9-024','k9-026','k9-027','k9-028','k9-029','k9-030','k9-031','k9-033','k9-035','k9-036',

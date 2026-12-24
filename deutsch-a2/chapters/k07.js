@@ -296,10 +296,10 @@ sprechen: [
    a:{ who:'Person A: hat Stress', tasks:['Erzähl von deiner Prüfung: Wann? Was?','Sag, was dein Problem ist und warum.','Reagiere auf die Tipps (Das klingt gut. / Das kann ich nicht, weil …).','Bedank dich.'] },
    b:{ who:'Person B: gibt Tipps', tasks:['Frag, was los ist.','Gib zwei Ratschläge mit „Du solltest …“.','Schlag einen Termin zum Lernen vor.','Mach Mut.'] },
    phrases:['Was ist denn los?','Ich habe Angst vor …','Du solltest …','Mein Tipp: erst schlafen, dann lernen!','Das habe ich schon versucht, aber …','Das ist ein guter Tipp.','Ab wann hast du Zeit?','Das schaffst du!'],
-   model:[{s:'B', t:'Hallo Mira, du siehst müde aus. Was ist denn los?'},{s:'A', t:'Ach, am Freitag habe ich eine mündliche Prüfung, und ich kann nicht schlafen.'},{s:'B', t:'Oh je! Wovor hast du Angst?'},{s:'A', t:'Ich habe Angst, weil ich beim Sprechen immer alles vergesse.'},{s:'B', t:'Du solltest die Antworten laut üben, am besten mit einem Partner.'},{s:'A', t:'Das klingt gut. Hast du bis Freitag noch Zeit?'},{s:'B', t:'Klar, ab morgen habe ich jeden Abend frei. Und du solltest heute früh ins Bett gehen!'},{s:'A', t:'Danke, das ist lieb von dir. Jetzt bin ich schon ruhiger.'}] },
+   model:[{s:'B', t:'Hallo Mira, du siehst müde aus. Was ist denn los?'},{s:'A', t:'Ach, am Freitag habe ich eine mündliche Prüfung, und ich kann nicht schlafen.'},{s:'B', t:'Oje! Wovor hast du Angst?'},{s:'A', t:'Ich habe Angst, weil ich beim Sprechen immer alles vergesse.'},{s:'B', t:'Du solltest die Antworten laut üben, am besten mit einem Partner.'},{s:'A', t:'Das klingt gut. Hast du bis Freitag noch Zeit?'},{s:'B', t:'Klar, ab morgen habe ich jeden Abend frei. Und du solltest heute früh ins Bett gehen!'},{s:'A', t:'Danke, das ist lieb von dir. Jetzt bin ich schon ruhiger.'}] },
  { id:'k7-s4', t:'talk', title:'Mini-Präsentation: Mein Thema', sit:'Halte eine kleine Präsentation (1 bis 2 Minuten). Wähle ein Thema, das du gut kennst: deine Heimatstadt, dein Hobby oder deinen Beruf.',
    points:['Stell dein Thema vor.','Sag, warum du das Thema interessant findest.','Gib ein oder zwei Beispiele.','Nenn einen Vorteil und einen Nachteil.','Bedank dich und frag, ob es Fragen gibt.'],
-   model:'Guten Tag! Mein Thema heute ist Pokhara, meine Heimatstadt in Nepal. Ich habe das Thema gewählt, weil viele Leute nur den Mount Everest kennen. Zuerst möchte ich etwas über die Stadt erzählen. Pokhara liegt an einem großen See, und bei gutem Wetter sieht man über fünf hohe Berge. Ein Beispiel für das Leben dort: Am Abend sitzen viele Familien zusammen am See und trinken Tee. Ein Vorteil ist die schöne Natur. Ein Nachteil ist, dass es in der Saison sehr voll ist, denn dann kommen viele Touristen. Sie sollten Pokhara einmal besuchen! Vielen Dank für Ihre Aufmerksamkeit. Haben Sie Fragen?' }
+   model:'Guten Tag! Mein Thema heute ist Pokhara, meine Heimatstadt in Nepal. Ich habe das Thema gewählt, weil viele Leute nur den Mount Everest kennen. Zuerst möchte ich etwas über die Stadt erzählen. Pokhara liegt an einem großen See, und bei gutem Wetter sieht man hohe Berge mit Schnee. Ein Beispiel für das Leben dort: Am Abend sitzen viele Familien zusammen am See und trinken Tee. Ein Vorteil ist die schöne Natur. Ein Nachteil ist, dass es in der Saison sehr voll ist, denn dann kommen viele Touristen. Sie sollten Pokhara einmal besuchen! Vielen Dank für Ihre Aufmerksamkeit. Haben Sie Fragen?' }
 ],
 
 aussprache: { id:'k7-aus', title:'b, d, g am Wortende',
@@ -342,17 +342,6 @@ test: { id:'k7-test', items:[
  {t:'mc', q:'Was ist eine Volkshochschule?', o:['eine Schule für Kinder','ein Ort mit Kursen für Erwachsene','eine Universität für Lehrer'], a:1, e:'A VHS offers affordable courses for adults.'}
 ]}
 };
-
-/* Book audio: exercise names from Klett's official transcripts (Netzwerk A2.2). The track number is printed next to the exercise in the book. */
-window.KAP[7].buch = [
-  { b: 'KB', t: 'Aufgabe 1c', note: 'Drei Personen: Das habe ich gelernt' },
-  { b: 'KB', t: 'Gut gesagt', note: 'Ich verstehe nichts' },
-  { b: 'KB', t: 'Aufgabe 9a', note: 'Aussprache: b, d, g' }, { b: 'KB', t: 'Aufgabe 9c', note: 'Aussprache: Sätze' },
-  { b: 'KB', t: 'Aufgabe 10c und d', note: 'Radiobeitrag' }, { b: 'KB', t: 'Aufgabe 12a', note: 'Präsentation: Vorleser' },
-  { b: 'AB', t: 'Übung 1a', note: 'Anruf bei der VHS' }, { b: 'AB', t: 'Übung 3b', note: 'Radio-Umfrage: Prüfungen' },
-  { b: 'AB', t: 'Übung 6a', note: 'Interview: Sprachen im Beruf' }, { b: 'AB', t: 'Übung 9a', note: 'Aussprache' },
-  { b: 'AB', t: 'Übung 12b', note: 'Projekt „Vorleser“' }
-];
 
 /* Core words: the must-know A2 words of this chapter. The rest is optional. */
 window.KAP[7].core = ['k7-001','k7-002','k7-003','k7-004','k7-005','k7-006','k7-007','k7-009','k7-010','k7-011','k7-013','k7-015',

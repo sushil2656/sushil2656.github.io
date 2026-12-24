@@ -116,7 +116,7 @@ window.NOTIZ = {
 
 /* what you need from A1 for this rule: only where the rule does not work without it. r one line, t table (same writing as above) */
 window.NOTIZ_A1 = {
-  'k1-g1': { r: 'Who has it? Take the word from this table. Then add the ending from the table above.', t: 'Person | my, your … | Dativ\nich | mein | mit mein*em* Vater\ndu | dein | mit dein*em* Vater\ner, es | sein | mit sein*em* Vater\nsie (she) | ihr | mit ihr*em* Vater\nwir | unser | mit unser*em* Vater\nihr | euer | mit eur*em* Vater\nsie (they) | ihr | mit ihr*em* Vater\nSie (formal) | Ihr | mit Ihr*em* Vater' },
+  'k1-g1': { r: 'Who has it? Take the word from this table. Then add the ending from the table above.', t: 'Person | my, your | Dativ\nich | mein | mit mein*em* Vater\ndu | dein | mit dein*em* Vater\ner, es | sein | mit sein*em* Vater\nsie (she) | ihr | mit ihr*em* Vater\nwir | unser | mit unser*em* Vater\nihr | euer | mit eur*em* Vater\nsie (they) | ihr | mit ihr*em* Vater\nSie (formal) | Ihr | mit Ihr*em* Vater' },
   'k1-g2': { r: 'kein goes with a noun: kein Fleisch. nicht goes with everything else: nicht gut, ich koche nicht.' },
   'k1-g4': { r: 'In a normal sentence the verb is in place 2: Das *ist* gesünder.' },
   'k2-g1': { r: 'The present, so you know which verb it is:', t: 'Verb | ich, er / sie / es | English\nkönnen | kann | can\nmüssen | muss | must\ndürfen | darf | be allowed to\nwollen | will | want to\nsollen | soll | be supposed to' },

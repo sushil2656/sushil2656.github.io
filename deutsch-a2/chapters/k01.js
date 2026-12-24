@@ -350,12 +350,12 @@ sprechen: [
    b:{ who:'Kellner / Kellnerin', tasks:['Begrüße den Gast und gib ihm die Speisekarte.','Empfiehl zwei vegetarische Gerichte.','Frag nach dem Getränk.','Entschuldige dich und bring neues Essen.','Bring die Rechnung (z. B. 23,80 €).'] },
    phrases:['Guten Abend, ein Tisch für zwei, bitte.','Haben Sie auch etwas ohne Fleisch?','Ich hätte gern …','Entschuldigung, mein Essen ist leider kalt.','Das tut mir leid. Ich bringe Ihnen sofort ein neues.','Zahlen, bitte!','Das macht 23,80 Euro.','Stimmt so.'],
    model:[{s:'Kellnerin', t:'Guten Abend! Hier ist die Speisekarte.'},{s:'Gast', t:'Danke. Haben Sie auch etwas ohne Fleisch?'},{s:'Kellnerin', t:'Ja, die Gemüselasagne oder die Käsespätzle. Beides ist sehr beliebt.'},{s:'Gast', t:'Dann hätte ich gern die Käsespätzle und ein Wasser, bitte.'},{s:'Kellnerin', t:'Gern.'},{s:'Gast', t:'Entschuldigung, mein Essen ist leider kalt.'},{s:'Kellnerin', t:'Oh, das tut mir leid. Ich bringe Ihnen sofort ein neues.'},{s:'Gast', t:'Zahlen, bitte!'},{s:'Kellnerin', t:'Das macht dreiundzwanzig Euro achtzig.'},{s:'Gast', t:'Machen Sie fünfundzwanzig Euro. Stimmt so.'}] },
- { id:'k1-s5', t:'role', title:'Rollenspiel: Auf der Party bei Anil', sit:'Ihr seid zu dritt oder zu zweit auf Anils Dal-Bhat-Party. A stellt eine Person vor (oder sich selbst). B vermutet etwas über die Person und fragt nach. Tauscht dann die Rollen.',
+ { id:'k1-s5', opt:true, t:'role', title:'Rollenspiel: Auf der Party bei Anil', sit:'Ihr seid zu dritt oder zu zweit auf Anils Dal-Bhat-Party. A stellt eine Person vor (oder sich selbst). B vermutet etwas über die Person und fragt nach. Tauscht dann die Rollen.',
    a:{ who:'Du stellst vor', tasks:['Stell deine Freundin / deinen Freund vor: Name, Herkunft, Beruf.','Sag, was sie / er gern isst.','Antworte auf die Vermutungen: Ja, genau. / Nein, … / Doch, …','Frag B: Und woher kennst du Anil?'] },
    b:{ who:'Du vermutest', tasks:['Begrüße die beiden.','Vermute etwas: Vielleicht … / Ich glaube, … / Ist sie vielleicht …?','Frag nach (eine negative Frage: Isst du kein …?).','Erzähl, woher du Anil kennst.'] },
    phrases:['Darf ich vorstellen? Das ist meine Freundin Jenisha.','Das ist Jonas, ein Freund von mir.','Freut mich! / Sehr angenehm.','Ich glaube, du kommst auch aus Nepal, oder?','Vielleicht bist du Studentin?','Isst du kein Fleisch? – Doch, aber nur Hähnchen.','Woher kennst du Anil?','Wir arbeiten zusammen.'],
    model:[{s:'A', t:'Hallo Lena! Darf ich vorstellen? Das ist meine Freundin Jenisha.'},{s:'B', t:'Hallo Jenisha, freut mich! Ich glaube, du kommst auch aus Nepal, oder?'},{s:'A', t:'Ja, genau. Sie kommt aus Kathmandu.'},{s:'B', t:'Und vielleicht studierst du hier in Ingolstadt?'},{s:'A', t:'Nein, sie macht eine Ausbildung zur Pflegefachfrau.'},{s:'B', t:'Toll! Isst du kein Dal Bhat? Dein Teller ist leer.'},{s:'A', t:'Doch, sie hat schon zwei Teller gegessen!'},{s:'B', t:'Ha! Ich kenne Anil übrigens von der Arbeit. Wir sind Kollegen.'}] },
- { id:'k1-s4', opt:true, t:'talk', title:'Monolog: Ein Restaurant vorstellen', sit:'Stell deinem Partner dein Lieblingsrestaurant oder Lieblingscafé vor (1 bis 2 Minuten). Der Partner stellt danach zwei Fragen.',
+ { id:'k1-s4', t:'talk', title:'Monolog: Ein Restaurant vorstellen', sit:'Stell deinem Partner dein Lieblingsrestaurant oder Lieblingscafé vor (1 bis 2 Minuten). Der Partner stellt danach zwei Fragen.',
    points:['Wie heißt es, wo ist es?','Was für Essen gibt es dort?','Was isst du dort am liebsten?','Warum gehst du gern dorthin? (weil …)','Wie sind die Preise?'],
    model:'Mein Lieblingsrestaurant heißt „Himalaya“ und ist in der Altstadt von Ingolstadt. Dort gibt es nepalesisches und indisches Essen. Am liebsten esse ich dort Momos mit scharfer Soße. Ich gehe gern dorthin, weil das Essen fast wie zu Hause schmeckt und weil die Kellner sehr freundlich sind. Die Preise sind nicht so hoch. Ein Hauptgericht kostet etwa zwölf Euro. Ich freue mich immer, wenn Freunde mitkommen.' }
 ],
@@ -365,7 +365,7 @@ aussprache: { id:'k1-aus', title:'ch wie in „ich“ oder ch wie in „acht“'
   groups:[ {label:'ich-Laut', words:['ich','mich','dich','Milch','Küche','nicht','Gericht','Bücher','Nächte','zwanzig','richtig']},
            {label:'ach-Laut', words:['acht','Nachtisch','Woche','kochen','Buch','Kuchen','Knoblauch','auch','Bauch','doch']} ],
   tongue:'Acht Köche kochen nachts in der Küche, doch ich möchte Kuchen.',
-  instr:'Welcher ch-Laut ist es? Hör dir das Wort mit dem Lautsprecher-Knopf in der Liste oben an, wenn du unsicher bist.',
+  instr:'Welcher ch-Laut ist es? Bist du nicht sicher? Dann tippe oben auf das Wort und hör es dir an.',
   items:[
    {t:'mc', q:'Küche', o:['wie in „ich“','wie in „acht“'], a:0},
    {t:'mc', q:'kochen', o:['wie in „ich“','wie in „acht“'], a:1},
@@ -400,16 +400,6 @@ test: { id:'k1-test', items:[
  {t:'mc', q:'Was sagt der Kellner?', o:['Was darf ich Ihnen bringen?','Was kostet das?','Ich bin satt.'], a:0, e:'Was darf ich Ihnen bringen? is the waiter’s polite question.'}
 ]}
 };
-
-/* Book audio: track numbers from Klett's official transcript downloads (Netzwerk A2.1, CD 1) */
-window.KAP[1].buch = [
-  { b: 'KB', t: '1.2', note: 'Aufgabe 1b, Person 1' }, { b: 'KB', t: '1.3', note: 'Aufgabe 1b, Person 2' }, { b: 'KB', t: '1.4', note: 'Aufgabe 1b, Person 3' },
-  { b: 'KB', t: '1.5', note: 'Aufgabe 2c' }, { b: 'KB', t: '1.6', note: 'Aufgabe 4a' }, { b: 'KB', t: '1.7', note: 'Aufgabe 5a' },
-  { b: 'KB', t: '1.8', note: 'Aufgabe 6a (Aussprache)' }, { b: 'KB', t: '1.9', note: 'Aufgabe 6b (Aussprache)' }, { b: 'KB', t: '1.10', note: 'Aufgabe 10b' },
-  { b: 'KB', t: '1.11', note: 'Gut gesagt: Sie möchten zur Toilette' },
-  { b: 'AB', t: '1.2', note: 'Übung 6' }, { b: 'AB', t: '1.3', note: 'Übung 7a' }, { b: 'AB', t: '1.4', note: 'Übung 9a (1)' }, { b: 'AB', t: '1.5', note: 'Übung 9a (2)' },
-  { b: 'AB', t: '1.6', note: 'Übung 9a (3)' }, { b: 'AB', t: '1.7', note: 'Übung 11a' }, { b: 'AB', t: '1.8', note: 'Übung 11b' }
-];
 
 /* Core words: the must-know A2 words of this chapter. The rest is optional (many are A1). */
 window.KAP[1].core = ['k1-011','k1-012','k1-013','k1-014','k1-015','k1-016','k1-017','k1-020','k1-025','k1-026','k1-027','k1-028','k1-030','k1-031','k1-032',
