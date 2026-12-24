@@ -1,10 +1,11 @@
-# Grammar videos: "Learn German" (YouTube @LearnGermanOriginal)
+# Grammar videos
 
-Main channel for the "Watch this first" video in every grammar topic (chosen 14 Dec 2026).
-It has a free A1, A2 and B1 course with numbered lessons of about 10 to 13 minutes. In the newer lessons the teacher speaks slow German, with English on the board.
-All IDs below were checked: embeddable, and the thumbnail loads.
+Rule since 24 Dec 2026 (v41): only videos that are explained in ENGLISH. No B1 videos of "Learn German": there the teacher speaks German all the time. The video is an extra under the lesson; the lesson must be clear without it.
+Which video belongs to which topic stands in deutsch-a2-tools/pipeline/gram/kNN.txt (line with the video id and the channel) and comes into chapters/gram.js with `node gen.js`.
+All ids were checked: embeddable, and the thumbnail loads.
 
-Used so far: k1-g1 -rU7DBOPGXg (A1 L35, revised), k1-g2 _hO3rtPz1x0, k1-g3 WGMXaRe6UKA (B1 L1), k1-g4 nymodKZcdpU, k2-g1 3w_daBRBZHU, k2-g2 JujOiNl4w1s, k2-g3 r-6OA9VZcdQ.
+## Older list: "Learn German" (YouTube @LearnGermanOriginal)
+Free course A1 to B1 with numbered lessons of 10 to 13 minutes.
 
 ## A2 course (lesson | id | length)
 1 sich vorstellen DnewKMVyflE 10:20 · 2 Charaktereigenschaften eqOIn-rdttQ 10:11 · 3 dass UB0jMgUDrNk 10:11 · 4 weil/denn nymodKZcdpU 12:53

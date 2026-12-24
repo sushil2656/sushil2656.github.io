@@ -26,8 +26,15 @@ const askEn = v => { const w = String(v.de).replace(/^(der|die|das|sich)\s+/, ''
 /* A German text where every sentence opens its English under it. splitS cuts both texts into the same sentences (checked for all texts: tests/satz.js) */
 const splitS = (t, de) => t.split('\n').flatMap((line, i) => { const out = i ? ['\n'] : []; let cur = ''; const W = line.split(/(?<=[.!?…]["“”’)]*)\s+/);
   W.forEach((w, j) => { cur += (cur ? ' ' : '') + w; const nx = W[j + 1]; if (nx && (/^[a-zäöü]/.test(nx) || (de ? /(^|[\s(])(z|Dr|Nr|ca|St|Std|Min|usw|bzw)\.$/.test(w) || /(^|\s)\d{1,2}\.$/.test(w) && !/^„/.test(nx) : /(^|[\s(])(Dr|Mr|Ms|Mrs|No|min|St)\.$/.test(w)) || /^[A-Z]\.$/.test(w) && /^\(/.test(nx))) return; out.push(cur); cur = ''; }); return out; });
-const tapS = ([de, en]) => !en || de === en ? esc(de) : `<span class="ts" role="button" tabindex="0" aria-expanded="false" data-act="ts" lang="de">${esc(de)}</span><span class="te" lang="en" hidden>${esc(en)}</span>`;
-const tapP = (de, en) => { const a = splitS(de, 1), b = splitS(en || ''); return `<p>${a.length === b.length ? a.map((x, i) => x === '\n' ? '<br>' : tapS([x, b[i]])).join(' ') : esc(de).replace(/\n/g, '<br>')}</p>`; };
+/* What stands like a label at the start of a paragraph is bold: who speaks, the day, the floor, the headline. hd = every paragraph is a small notice with its own first words */
+const leadOf = (p, first, hd) => { const l = p.split('\n')[0]; let m;
+  if (p.includes('\n') && l.length < 46 && /\d/.test(l) || first && !p.includes('\n') && p.length < 60 && !/[.!?,…]$/.test(p)) return l;
+  if (hd && (m = l.match(/^[^,:?!.]{2,45}[,:?!.]/))) return m[0];
+  if ((m = l.match(/^(?:\d\. |[a-e]\) )?(?:[„“"][^“”"]{2,40}[“”"]|[^.!?:„“”"]{1,56}):(?=\s)/)) && !/\s(ist|sind|is|are)\s/.test(m[0])) return m[0];
+  m = l.match(/^[a-e]\) [^.!?:]{1,60}[.!?]/) || l.match(/^[^.!?:(]{2,24} \(\d\d\)/) || l.match(/^[^.!?:]{5,45}\.(?= [A-ZÄÖÜ][a-zäöüß]+: )/); return m ? m[0] : ''; };
+const escL = (t, lead) => lead && t.startsWith(lead) ? `<b>${esc(lead)}</b>${esc(t.slice(lead.length))}` : esc(t);
+const tapS = ([de, en], lead) => !en || de === en ? escL(de, lead) : `<span class="ts" role="button" tabindex="0" aria-expanded="false" data-act="ts" lang="de">${escL(de, lead)}</span><span class="te" lang="en" hidden>${esc(en)}</span>`;
+const tapP = (de, en, lead) => { const a = splitS(de, 1), b = splitS(en || ''); return `<p>${a.length === b.length ? a.map((x, i) => x === '\n' ? '<br>' : tapS([x, b[i]], !i && lead)).join(' ') : escL(de, lead).replace(/\n/g, '<br>')}</p>`; };
 const tapHint = '<p class="taph">Tap a sentence to see it in English.</p>';
 const T = de => { const e = window.EN[de]; return esc(de) + (e && e !== de ? `<span class="tr">${esc(e)}</span>` : ''); };
 const enOn = () => localStorage.getItem('a2:en') !== '0';
@@ -1036,9 +1043,9 @@ const VIEWS = {
   async lesen(K, el) {
     const en = window.EN || {};
     const talks = K.hoeren.filter(h => h.lines && !h.buch), L = [...req(K.lesen), ...optOf(K.lesen)].map((x, i) => { const paras = x.text.split('\n\n');
-      return { l: x.opt ? 'Extra text' : 'Text ' + (i + 1), x: !!x.opt, q: 1, d: exDone(x.id), h: `${blockStart(x)}<div class="two" data-v="t"><div class="pswitch"><button data-act="pv" data-v="t">Text</button><button data-act="pv" data-v="q">Questions</button></div><div class="tx"><div class="text"><div class="meta">${T(x.kind)}</div><h2>${T(x.title)}</h2>${tapHint}${paras.map(p => tapP(p, en[p])).join('')}</div>
+      return { l: x.opt ? 'Extra text' : 'Text ' + (i + 1), x: !!x.opt, q: 1, d: exDone(x.id), h: `${blockStart(x)}<div class="two" data-v="t"><div class="pswitch"><button data-act="pv" data-v="t">Text</button><button data-act="pv" data-v="q">Questions</button></div><div class="tx"><div class="text"><div class="meta">${T(x.kind)}</div><h2>${T(x.title)}</h2>${tapHint}${paras.map((p, j) => tapP(p, en[p], leadOf(p, !j, x.hd))).join('')}</div>
       ${x.gloss ? `<details class="fold"><summary>Word help</summary><p class="gloss">${x.gloss.map(g => `<b>${esc(g[0])}</b> = ${esc(g[1])}`).join(' · ')}</p></details>` : ''}
-      ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>The whole text in English</summary>${paras.map(p => `<p>${esc(en[p] || '').replace(/\n/g, '<br>')}</p>`).join('')}</details>` : ''}
+      ${paras.some(p => en[p]) ? `<details class="fold tr"><summary>The whole text in English</summary>${paras.map((p, j) => `<p>${escL(en[p] || '', leadOf(en[p] || '', !j, x.hd)).replace(/\n/g, '<br>')}</p>`).join('')}</details>` : ''}
       <button class="btn full toq" data-act="pv" data-v="q">Go to the questions ${ic('arrow')}</button></div><div class="stick">${exHTML({ id: x.id, title: '', instr: x.instr, items: x.items, quiet: true })}</div></div>` }; });
     if (talks.length) L.push({ l: 'Dialogues', x: 1, h: `${optHead()}<div class="card"><h2>Read them out loud together</h2><p class="sit">Each of you takes a role. Then answer the questions.</p>${talks.map(h => `<details class="fold"><summary><span>${noNr(T(h.title))}</span></summary><p class="sit">${T(h.sit)}</p><div class="script dlg">${h.lines.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>${exHTML({ id: h.id, title: '', instr: h.instr || 'Richtig oder falsch? Oder wähle die richtige Antwort.', items: h.items, quiet: true, easy: true })}</details>`).join('')}</div>` });
     el.innerHTML = secHead('lesen', K) + slides('k' + K.n + '-lesen', L);

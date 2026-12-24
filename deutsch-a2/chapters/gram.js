@@ -529,7 +529,7 @@ Germans almost always use them.
 | in das | *ins* | Ich gehe ins Büro. {I go to the office.}
 | an dem | *am* | Die Pflanze steht am Fenster. {The plant is at the window.}
 | an das | *ans* | Ich stelle sie ans Fenster. {I put it at the window.}
-x Heute gehen wir im Kino. | Heute gehen wir ins Kino. | Tonight we go to the cinema. You go to a new place, so you need ins.
+x Heute gehen wir im Kino. | Heute gehen wir ins Kino. | Today we go to the cinema. You go to a new place, so you need ins.
 ? Wir gehen heute ___ Kino. {We are going to the cinema today.} | im / *ins* | You go to a new place (Wohin?). in das becomes ins.
 ! The verb helps you. stehen, liegen, sitzen, sein (to be) and wohnen (to live) go with *Wo?* gehen (to go), stellen, legen and setzen go with *Wohin?*`, n: `Nine small words: in (in), an (at, on), auf (on top of), über (above), unter (under), vor (in front of), hinter (behind), neben (next to), zwischen (between).
 Wo? (where) = it is there: Dativ. Wohin? (where to) = it goes there: Akkusativ.
@@ -581,8 +581,8 @@ x Das Tablet ist billiger wie der Laptop. | Das Tablet ist billiger als der Lapt
 ? Der Film ist genauso gut ___ das Buch. {The film is just as good as the book.} | als / *wie* | After genauso you say wie.
 + hoch before a noun
 Before a noun, hoch loses its c.
-> Das Haus ist *hoch*. | The house is high.
-> Das ist ein *hohes* Haus. | That is a high house.`, n: `Different: word + er + als (than). The same: genauso … wie (just as … as).
+> Der Preis ist *hoch*. | The price is high.
+> Das ist ein *hoher* Preis. | That is a high price.`, n: `Different: word + er + als (than). The same: genauso … wie (just as … as).
 |! Kind | Word | + er
 | normal | schnell {fast} | schnell*er* {faster}
 | two dots | alt, groß, jung {old, big, young} | *ä*lter, gr*ö*ßer, j*ü*nger
@@ -1052,7 +1052,7 @@ In letters, books and news you will see this form. It means of the. You only hav
 |! | In a text | When you speak
 | der | das Büro *des* Chef*s* {the boss’s office} | das Büro vom Chef
 | die | die Tasche *der* Lehrerin {the teacher’s bag} | die Tasche von der Lehrerin
-| das | der Name *des* Kind*es* {the child’s name} | der Name von dem Kind
+| das | der Name *des* Kind*es* {the child’s name} | der Name vom Kind
 | Plural | die Fragen *der* Studenten {the students’ questions} | die Fragen von den Studenten
 mein, dein, sein get the same endings: das Auto mein*es* Vaters (my father’s car), das Auto mein*er* Mutter (my mother’s car).`, n: `Name + s tells you whose it is. No apostrophe and no article.
 |! Name | Example | Another way
@@ -1063,7 +1063,7 @@ In books and letters you also see des and der (of the):
 |! | In a text | When you speak
 | der | das Büro *des* Chef*s* {the boss’s office} | das Büro vom Chef
 | die | die Tasche *der* Lehrerin {the teacher’s bag} | die Tasche von der Lehrerin
-| das | der Name *des* Kind*es* {the child’s name} | der Name von dem Kind
+| das | der Name *des* Kind*es* {the child’s name} | der Name vom Kind
 | Plural | die Fragen *der* Studenten {the students’ questions} | die Fragen von den Studenten
 > Berlin ist Deutschlands Hauptstadt. | Berlin is Germany’s capital.
 ! When you speak, von is always fine.` },
@@ -1294,7 +1294,8 @@ The two dots change the meaning.
 > Könntest du bitte die Musik leiser machen? | Could you turn the music down, please? (a friend)
 > Könnten Sie mir bitte helfen? | Could you help me, please? (formal)
 > Würden Sie bitte einen Moment warten? | Would you please wait a moment?
-> Ja, natürlich. Tut mir leid, das geht leider nicht. | Yes, of course. I am sorry, that is not possible.
+> Ja, natürlich. | Yes, of course.
+> Tut mir leid, das geht leider nicht. | I am sorry, that is not possible.
 ! konnte (no dots) = was able to, past. könnte (dots) = could, polite.` },
 'k9-g2': { t: 'Two words for when', v: {"id":"yqt3_-BEy1U","min":10,"ch":"Learn German","t":"A2 Lesson 27: Sentences with als"}, l: `# Both mean when
 - *als*: one time in the past, or one period in the past.

@@ -82,9 +82,9 @@ vocab: [
  {id:'k12-040', de:'fremd', en:'foreign, strange, unfamiliar', ex:'Am Anfang war mir alles fremd.', g:'Kulturen und Klischees'},
  {id:'k12-041', de:'sich gewöhnen (an + Akk.)', f:'hat sich gewöhnt', en:'to get used (to)', ex:'Ich habe mich an das Wetter gewöhnt.', g:'Kulturen und Klischees'},
  {id:'k12-042', de:'überraschen', f:'hat überrascht', en:'to surprise', ex:'Die ruhigen Sonntage haben mich überrascht.', g:'Kulturen und Klischees'},
- {id:'k12-043', de:'ähnlich', en:'similar', ex:'Unsere Kulturen sind sehr ähnlich.', g:'Kulturen und Klischees'},
+ {id:'k12-043', de:'ähnlich', en:'similar', ex:'Unsere Kulturen sind sich sehr ähnlich.', g:'Kulturen und Klischees'},
  // Verbinden
- {id:'k12-044', de:'das Ziel', pl:'die Ziele', en:'aim, goal; destination', ex:'Mein Ziel ist die Prüfung B1.', g:'Ziele und Verbinden'},
+ {id:'k12-044', de:'das Ziel', pl:'die Ziele', en:'aim, goal; destination', ex:'Mein Ziel ist die B1-Prüfung.', g:'Ziele und Verbinden'},
  {id:'k12-045', de:'um … zu', en:'in order to', ex:'Ich lerne Deutsch, um hier zu arbeiten.', g:'Ziele und Verbinden'},
  {id:'k12-046', de:'damit', en:'so that', ex:'Sprich langsam, damit ich dich verstehe.', g:'Ziele und Verbinden'},
  {id:'k12-047', de:'obwohl', en:'although', ex:'Er geht spazieren, obwohl es regnet.', g:'Ziele und Verbinden'},

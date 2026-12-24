@@ -83,7 +83,7 @@ vocab: [
  {"id":"k13-061","de":"schneien","f":"es schneit, hat geschneit","en":"to snow","ex":"In München schneit es seit heute Morgen.","g":"Das Wetter"},
  {"id":"k13-062","de":"nass","en":"wet","ex":"Meine Schuhe sind ganz nass.","g":"Das Wetter"},
  {"id":"k13-063","de":"trocken","en":"dry","ex":"Morgen bleibt es trocken.","g":"Das Wetter"},
- {"id":"k13-064","de":"die Umwelt","en":"environment","ex":"Rad fahren ist gut für die Umwelt.","g":"Umwelt"},
+ {"id":"k13-064","de":"die Umwelt","en":"environment","ex":"Radfahren ist gut für die Umwelt.","g":"Umwelt"},
  {"id":"k13-065","de":"schützen","f":"hat geschützt","en":"to protect","ex":"Wir müssen die Natur schützen.","g":"Umwelt"},
  {"id":"k13-066","de":"sparen","f":"hat gespart","en":"to save","ex":"Mit dieser Heizung sparen wir Energie.","g":"Umwelt"},
  {"id":"k13-067","de":"der Strom","en":"electricity","ex":"Der Strom ist wieder teurer geworden.","g":"Umwelt"},

@@ -88,7 +88,7 @@ vocab: [
  {id:'k6-048', de:'die Sehenswürdigkeit', pl:'die Sehenswürdigkeiten', en:'sight, place of interest', ex:'Welche Sehenswürdigkeiten gibt es hier?', g:'Der Weg'},
  {id:'k6-049', de:'die Stadtbesichtigung', pl:'die Stadtbesichtigungen', en:'sightseeing tour', ex:'Am Samstag machen wir eine Stadtbesichtigung.', g:'Der Weg'},
  {id:'k6-050', de:'zu Fuß', en:'on foot', ex:'Zur Uni gehe ich zu Fuß.', g:'Der Weg'},
- {id:'k6-051', de:'die Entfernung', pl:'die Entfernungen', en:'distance', ex:'Die Entfernung ist nur zwei Kilometer.', g:'Der Weg'},
+ {id:'k6-051', de:'die Entfernung', pl:'die Entfernungen', en:'distance', ex:'Die Entfernung ist nicht groß, nur zwei Kilometer.', g:'Der Weg'},
  {id:'k6-052', de:'weit', en:'far', ex:'Ist es weit bis zum Bahnhof?', g:'Der Weg'},
  {id:'k6-053', de:'in der Nähe', en:'nearby', ex:'Gibt es hier in der Nähe eine Bank?', g:'Der Weg'},
  // Mit dem Rad und auf Reisen

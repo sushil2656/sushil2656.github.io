@@ -183,7 +183,7 @@ grammar: [
 ],
 
 hoeren: [
- { id:'k7-hb1', buch:{b:'KB', t:'Aufgabe 1c', note:'Kapitel 7, drei Personen erzählen'}, title:'Hören 1: Was haben sie gelernt?', sit:'Drei Personen erzählen, was sie im Leben gelernt haben: Rad fahren, Chinesisch und Gärtnern. Wie war das?',
+ { id:'k7-hb1', buch:{b:'KB', t:'Aufgabe 1c', note:'Kapitel 7, drei Personen erzählen'}, title:'Hören 1: Was haben sie gelernt?', sit:'Drei Personen erzählen, was sie im Leben gelernt haben: Radfahren, Chinesisch und Gärtnern. Wie war das?',
    items:[
     {t:'mc', q:'Radfahren: Wer hat geholfen?', o:['der Vater','ein Freund','die Lehrerin'], a:0},
     {t:'mc', q:'Radfahren: Wie lange hat es gedauert?', o:['einen Nachmittag','eine Woche','einen Sommer'], a:0},
