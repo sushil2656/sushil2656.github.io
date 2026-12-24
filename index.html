@@ -26,7 +26,7 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* The dark look Sushil loved: near-black, soft white, two greys, one quiet blue. Inter only. Light option uses the same layout. */
 :root{
- color-scheme:dark;--w:255,255,255;--bg:#08090a;--fg:#f7f8f8;--fg2:#d0d6e0;--mute:#969ba5;--dim:#7d838d;--on:#08090a;--hi:#fff;--glass:rgba(14,15,17,.9);--sheet:var(--sheet);--err:var(--err);
+ color-scheme:dark;--w:255,255,255;--bg:#08090a;--fg:#f7f8f8;--fg2:#d0d6e0;--mute:#969ba5;--dim:#7d838d;--on:#08090a;--hi:#fff;--glass:rgba(14,15,17,.9);--sheet:rgba(14,15,17,.98);--err:#ff9a9a;
  --line:rgba(var(--w),.08);--line2:rgba(var(--w),.14);--card:rgba(var(--w),.025);
  --a1:#7fabff;--a2:#c3c9d4;--a1r:127,171,255;--a2r:195,201,212;--grad:linear-gradient(90deg,var(--a1),rgba(var(--a1r),.25));
  --ease:cubic-bezier(.2,.8,.2,1);
@@ -606,7 +606,7 @@ h1{margin-top:0;color:var(--fg);background:none}h1 span{color:var(--mute);font-w
 .mlist b{font-weight:540}
 .small{margin-top:88px;padding-top:32px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 48px}.small h3{font-size:19px;font-weight:580;letter-spacing:-.02em;line-height:1.3;margin-top:6px}.small p{color:var(--mute);font-size:16px;line-height:1.65;max-width:40em}
 #contact{padding-bottom:clamp(84px,8vw,112px)}.contact h2 span{color:inherit}
-.fld input,.fld textarea{border-color:var(--line2)}
+.fld input,.fld textarea{border-color:var(--line2)}.fld .bad{border-color:var(--err)}
 @media(max-width:1040px){.hero{gap:44px}.about{column-gap:44px}.bring>div{display:block}}
 @media(max-width:860px){.tbtn{margin-left:auto}.hbtn.solid{margin-left:0}.hero{grid-template-columns:minmax(0,1fr);gap:40px}.hero .portrait{margin:0;max-width:520px}.small{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .ahead,.about .txt,.about .gw{grid-column:1;grid-row:auto}.about .gw{margin-top:36px}}
@@ -1105,9 +1105,9 @@ form.addEventListener('submit',async e=>{
  e.preventDefault();
  const d=Object.fromEntries(new FormData(form));
  if(d._honey)return;
- const bad=[];if(!d.name.trim())bad.push('f-name');if(!/^\S+@\S+\.\S+$/.test(d.email))bad.push('f-email');if(d.message.trim().length<5)bad.push('f-msg');
+ const bad=[];if(!d.name.trim())bad.push('f-name');if(!/^\S+@\S+\.\S+$/.test(d.email))bad.push('f-email');if(!d.message.trim())bad.push('f-msg');
  ['f-name','f-email','f-msg'].forEach(id=>{const el=document.getElementById(id);el.classList.toggle('bad',bad.includes(id));el.setAttribute('aria-invalid',bad.includes(id))});
- if(bad.length){st.className='status err';st.textContent='Please add your name, a valid email and a short message.';document.getElementById(bad[0]).focus();return}
+ if(bad.length){st.className='status err';st.textContent=bad.length>1?'Please fill in the fields marked in red.':{'f-name':'Please add your name.','f-email':'Please check the email address.','f-msg':'Please write a message.'}[bad[0]];document.getElementById(bad[0]).focus();return}
  send.disabled=true;send.classList.add('sending');sendtxt.textContent='Sending…';st.className='status';st.textContent='';
  try{
   const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
