@@ -418,7 +418,7 @@ h2 em{font-style:normal;color:var(--dim)}
 .fend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fend .btn{min-width:170px;justify-content:center}
 .status{font-size:14px;color:var(--mute)}
-.status.ok{color:var(--a2)}.status.err{color:var(--err)}
+.status.ok{color:var(--a2)}.status.err{color:var(--err)}.status a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(127,127,127,.4);border-top-color:var(--on);animation:rot .8s linear infinite;display:none}
 @keyframes rot{to{transform:rotate(360deg)}}
 .sending .spin{display:inline-block}
@@ -1108,16 +1108,17 @@ form.addEventListener('submit',async e=>{
  const bad=[];if(!d.name.trim())bad.push('f-name');if(!/^\S+@\S+\.\S+$/.test(d.email))bad.push('f-email');if(!d.message.trim())bad.push('f-msg');
  ['f-name','f-email','f-msg'].forEach(id=>{const el=document.getElementById(id);el.classList.toggle('bad',bad.includes(id));el.setAttribute('aria-invalid',bad.includes(id))});
  if(bad.length){st.className='status err';st.textContent=bad.length>1?'Please fill in the fields marked in red.':{'f-name':'Please add your name.','f-email':'Please check the email address.','f-msg':'Please write a message.'}[bad[0]];document.getElementById(bad[0]).focus();return}
- send.disabled=true;send.classList.add('sending');sendtxt.textContent='Sending…';st.className='status';st.textContent='';
+ send.disabled=true;send.classList.add('sending');sendtxt.textContent='Sending…';st.className='status';st.textContent='';let stop;
  try{
-  const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  const ac=new AbortController();stop=setTimeout(()=>ac.abort(),15000);
+  const r=await fetch(FORM_ENDPOINT,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
    body:JSON.stringify({name:d.name,email:d.email,company:d.company||'-',message:d.message,_replyto:d.email,_subject:'Website message from '+d.name,_template:'table',_captcha:'false'})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'failed');
   form.reset();st.className='status ok';st.textContent='Thanks! Your message is on its way. I\'ll reply by email.';sendtxt.textContent='Sent';
  }catch(err){
-  st.className='status err';st.textContent='Sending failed. Please email '+EMAIL+' directly.';sendtxt.textContent='Send message';
- }finally{send.disabled=false;send.classList.remove('sending');setTimeout(()=>{if(sendtxt.textContent==='Sent')sendtxt.textContent='Send message'},4000)}
+  st.className='status err';st.textContent='The form could not send your message. ';const m=document.createElement('a');m.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Website message from '+d.name)+'&body='+encodeURIComponent(d.message);m.textContent='Send it with your email app';st.append(m,' instead, your text is already filled in.');sendtxt.textContent='Send message';
+ }finally{clearTimeout(stop);send.disabled=false;send.classList.remove('sending');setTimeout(()=>{if(sendtxt.textContent==='Sent')sendtxt.textContent='Send message'},4000)}
 });
 $('#yr').textContent=now.getFullYear();
 }</script>
