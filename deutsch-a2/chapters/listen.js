@@ -1,4 +1,4 @@
-/* Hören with the book, videos, podcasts and the short pronunciation rules.
+/* Hören with the book, videos and podcasts.
    BUCH: one line per exercise with audio in Netzwerk A2 (old edition):
    book | exercise | track numbers (empty = printed next to the exercise in the book) | topic | in English | places in the tick list | x = extra
    The places are the ids of the ticks (k1-b0, k1-b1 …): never change them, answers are saved under these ids. */
@@ -153,23 +153,6 @@ AB|Übung 10a und b||Aussprache: Aussagen als Fragen|Pronunciation: statements a
   };
   window.VIDEO = {};
   for (const n in V) window.VIDEO[n] = V[n].split(';').map((z, i) => { const [id, t, min] = z.split('|'); return id && { id, t, min: +min, s: i ? 'Slow German' : 'Das Deutschlandlabor', c: i ? 'Easy German' : 'DW Deutsch lernen' }; }).filter(Boolean);
-
-  /* the pronunciation rule of the chapter in two or three plain sentences */
-  window.KURZ = {
-    1: 'ch has two sounds. After a, o, u and au it comes from the throat (acht). After all other letters it is soft, like a cat hissing (ich).',
-    2: 'At the start of a word, sp sounds like schp and st like scht (Sport, Stunde). In the middle or at the end they sound like in English (Fenster, ist).',
-    3: 'w sounds like the English v (Wasser). b is like the English b, but at the end of a word it sounds like p (gelb).',
-    4: 'Your voice shows your feeling. Happy or surprised: up, loud and fast. Sad or sorry: down, quiet and slow.',
-    5: 'For m your lips are closed, for n they are open. Listen to the endings: mit dem Zug, mit den Kindern.',
-    6: 'Say long words in parts, starting from the back: Platz, Spielplatz, Kinderspielplatz. The first part is the loudest. The article comes from the last part.',
-    7: 'At the end of a word b, d and g sound hard, like p, t and k: gelb, Hund, Tag. With a vowel after them they are soft again: Tage.',
-    8: 'For l your tongue touches the place behind your front teeth. r comes from the throat, like a soft gargle. At the end, -er sounds like a short a: Spieler.',
-    9: 'One word in every sentence is the strongest: the new or important one, mostly near the end. Say it louder and longer.',
-    10: 'When you ask back, say the question word loud and let your voice go up: WANN kommt er? A normal question with wann, wo or wer goes down at the end.',
-    11: 'Say the important word louder, longer and higher. Verbs that split have the stress on the first part: ANfangen, MITbringen.',
-    12: 'You can ask a question without changing the word order. Just let your voice go up at the end: Du kommst morgen?',
-    13: 'z always sounds like ts, as in cats: Zahn. s before a vowel buzzes, like the z in zoo: Sonne. ss and ß are sharp: Fuß.'
-  };
 
   /* the page Podcasts & videos: what helps with listening, easiest first */
   const yt = 'https://www.youtube.com/', pl = id => yt + 'playlist?list=' + id, v = id => yt + 'watch?v=' + id;

@@ -1,22 +1,37 @@
 /* Kapitel 11: Wie die Zeit vergeht! Original material written for this site. */
 (window.KAP = window.KAP || {})[11] = {
 n: 11, title: 'Wie die Zeit vergeht!', en: 'Time and wishes', hours: 10,
-intro: 'In diesem Kapitel geht es um Zeit, Lebensphasen und Wünsche: Wofür hättest du gern mehr Zeit? Du äußerst Wünsche, gibst Ratschläge, planst mit anderen einen Ausflug und verstehst Sprichwörter. In der Grammatik lernst du Wünsche mit hätte, wäre und würde, Verben mit Präpositionen (warten auf) und Fragen wie Worauf wartest du?',
+intro: "Wofür hättest du gern mehr Zeit? In diesem Kapitel sprichst du über Wünsche und gibst Tipps. Du planst mit anderen einen Ausflug und lernst ein paar Sprichwörter.",
 goals: [
  ['über Lebensphasen und früher sprechen', 'talk about stages of life and the past'],
  ['Wünsche äußern: Ich hätte gern mehr Zeit.', 'express wishes: I would like to have more time.'],
  ['Ratschläge geben: An deiner Stelle würde ich …', 'give advice: If I were you, I would …'],
  ['gemeinsam etwas planen', 'plan something together'],
  ['genau nachfragen: Worauf wartest du?', 'ask precisely: What are you waiting for?'],
- ['Verben mit festen Präpositionen benutzen', 'use verbs with fixed prepositions'],
+ ['sagen, worauf ich warte und woran ich denke', 'say what I am waiting for and what I am thinking of'],
  ['einfache Sprichwörter verstehen', 'understand simple proverbs'],
  ['eine Geschichte aus Stichwörtern schreiben', 'write a story from keywords'],
  ['wichtige Informationen im Satz betonen', 'stress the important information in a sentence']
 ],
-culture: { title: 'Landeskunde: Pünktlich, bitte! Und ein paar Sprichwörter', html:
- '<p>In Deutschland ist <b>Pünktlichkeit</b> wichtig. Zu einem Termin beim Arzt, beim Amt oder im Büro kommt man am besten fünf Minuten früher. Wenn Freunde zum Essen einladen, sind fünf bis zehn Minuten später noch in Ordnung. Wer länger braucht, schreibt kurz eine Nachricht. An Universitäten gibt es das <b>akademische Viertel</b>: Steht im Plan „10 Uhr c. t.“, dann beginnt die Vorlesung erst um Viertel nach zehn.</p>' +
- '<p>Viele Deutsche planen ihre Freizeit früh. Ein Treffen mit Freunden in zwei oder drei Wochen ist ganz normal. Das ist nicht unfreundlich! Man möchte sich wirklich Zeit nehmen.</p>' +
- '<p>Über die Zeit gibt es viele <b>Sprichwörter</b>. „<b>Morgenstund hat Gold im Mund</b>“ heißt: Wer früh aufsteht, schafft viel. „<b>Besser spät als nie</b>“, sagt man, wenn etwas lange gedauert hat, aber doch noch geklappt hat. „<b>Gut Ding will Weile haben</b>“ bedeutet: Gute Dinge brauchen Zeit. Und „<b>Kommt Zeit, kommt Rat</b>“, sagt man zu jemandem, der noch keine Lösung hat: Warte ein bisschen, dann findest du eine Idee.</p>' },
+culture: { t: "Bitte pünktlich! Und vier Sprichwörter", e: "On time, please! And four sayings", p: [
+ [
+  ["Hast du einen Termin beim Arzt oder im Büro?","Do you have an appointment at the doctor’s or at an office?"],
+  ["Dann komm fünf Minuten früher.","Then come five minutes early."],
+  ["Wenn Freunde dich zum Essen einladen, sind zehn Minuten später noch okay.","If friends invite you for a meal, ten minutes late is still OK."],
+  ["Dauert es länger?","Is it taking longer?"],
+  ["Dann schreib eine kurze Nachricht.","Then write a short message."],
+  ["Viele Deutsche machen einen Termin mit Freunden zwei oder drei Wochen vorher.","Many Germans arrange to meet friends two or three weeks ahead."],
+  ["Das ist nicht unfreundlich, das ist ganz normal.","That is not unfriendly, it is completely normal."],
+  ["An der Uni steht manchmal „10 Uhr c. t.“.","At university you sometimes read “10 Uhr c. t.”."],
+  ["Dann fängt der Kurs erst um Viertel nach zehn an.","Then the class only starts at a quarter past ten."]
+ ],
+ [
+  ["„Besser spät als nie“: Du kommst spät, aber du kommst.","“Better late than never”: you come late, but you come."],
+  ["„Morgenstund hat Gold im Mund“: Wer früh aufsteht, schafft viel.","“The morning has gold in its mouth”: if you get up early, you get a lot done."],
+  ["„Gut Ding will Weile haben“: Gute Dinge brauchen Zeit.","“A good thing wants its time”: good things take time."],
+  ["„Kommt Zeit, kommt Rat“: Warte ein bisschen, dann hast du eine Idee.","“When time comes, advice comes”: wait a bit, then you will have an idea."]
+ ]
+] },
 
 vocab: [
  // Zeit
@@ -78,85 +93,66 @@ vocab: [
 ],
 
 grammar: [
- { id:'k11-g1', easy:'Three small words for wishes: <b>hätte gern</b> = would like to have: Ich <b>hätte gern</b> mehr Zeit. <b>wäre gern</b> = would like to be: Ich <b>wäre gern</b> am Meer. <b>würde gern</b> + a verb = would like to do: Ich <b>würde gern</b> länger <b>schlafen</b>. For advice: <b>An deiner Stelle würde ich</b> … = If I were you, I would …', vids:[{id:'4GqZbVUdeCI',t:'Konjunktiv 2 für Wunsch und höfliche Bitte (A2)',c:'A2 course'},{id:'nSFYTyIJo9k',t:'Konjunktiv II explained: wäre, hätte, könnte, sollte, möchte',c:'With English explanations'}], a1t:'möchte: die erste höfliche Form', a1:'<p>You have used this kind of form since A1: <b>möchte</b> (would like). The endings of hätte, wäre, würde, könnte and sollte are the same.</p><table><tr><th></th><th>möchte</th><th>könnte</th><th>sollte</th></tr><tr><td>ich</td><td>möchte</td><td>könnte</td><td>sollte</td></tr><tr><td>du</td><td>möchtest</td><td>könntest</td><td>solltest</td></tr><tr><td>er / sie / es</td><td>möchte</td><td>könnte</td><td>sollte</td></tr><tr><td>wir</td><td>möchten</td><td>könnten</td><td>sollten</td></tr><tr><td>ihr</td><td>möchtet</td><td>könntet</td><td>solltet</td></tr><tr><td>sie / Sie</td><td>möchten</td><td>könnten</td><td>sollten</td></tr></table>', title:'Wünsche: hätte, wäre, würde', instr:'hätte, wäre oder würde? Ergänze die richtige Form.',
-   html:'<table><tr><th></th><th>haben → hätte</th><th>sein → wäre</th><th>würde + Infinitiv</th></tr>' +
-   '<tr><td>ich</td><td>hätt<span class="hl">e</span></td><td>wär<span class="hl">e</span></td><td>würd<span class="hl">e</span></td></tr>' +
-   '<tr><td>du</td><td>hätt<span class="hl">est</span></td><td>wär<span class="hl">st</span></td><td>würd<span class="hl">est</span></td></tr>' +
-   '<tr><td>er / sie / es</td><td>hätt<span class="hl">e</span></td><td>wär<span class="hl">e</span></td><td>würd<span class="hl">e</span></td></tr>' +
-   '<tr><td>wir</td><td>hätt<span class="hl">en</span></td><td>wär<span class="hl">en</span></td><td>würd<span class="hl">en</span></td></tr>' +
-   '<tr><td>ihr</td><td>hätt<span class="hl">et</span></td><td>wär<span class="hl">t</span></td><td>würd<span class="hl">et</span></td></tr>' +
-   '<tr><td>sie / Sie</td><td>hätt<span class="hl">en</span></td><td>wär<span class="hl">en</span></td><td>würd<span class="hl">en</span></td></tr></table>' +
-   '<table><tr><th>What?</th><th>Form</th><th>Example</th></tr><tr><td>have a thing</td><td>hätte gern</td><td>Ich hätte gern einen Hund.</td></tr><tr><td>be somewhere / something</td><td>wäre gern</td><td>Sie wäre gern Ärztin.</td></tr><tr><td>do something</td><td>würde gern + Infinitiv</td><td>Wir würden gern verreisen.</td></tr><tr><td>advice</td><td>an deiner Stelle würde ich</td><td>An deiner Stelle würde ich mich ausruhen.</td></tr></table>' +
-   '<div class="tip">The dots change the time: h<b>a</b>tte, w<b>a</b>r, w<b>u</b>rde = the past. h<b>ä</b>tte, w<b>ä</b>re, w<b>ü</b>rde = a wish, not real (yet).</div>' +
-   '<p><b>Modal verbs</b> have their own polite or “not real” form:</p><table><tr><th>Modal verb</th><th>polite / not real</th><th>Example</th></tr><tr><td>können</td><td><b>könnte</b></td><td>Könntest du mir helfen?</td></tr><tr><td>müssen</td><td><b>müsste</b></td><td>Ich müsste mehr schlafen.</td></tr><tr><td>dürfen</td><td><b>dürfte</b></td><td>Dürfte ich kurz stören?</td></tr><tr><td>sollen</td><td><b>sollte</b></td><td>Du solltest anrufen.</td></tr><tr><td>mögen</td><td><b>möchte</b></td><td>Ich möchte zahlen.</td></tr></table>' +
-   '<p><b>With wenn:</b> Wenn ich mehr Zeit <b>hätte</b>, <b>würde</b> ich ein Instrument <b>lernen</b>. (If I had more time, I would …) There is more practice in the bridge to B1.</p>',
-   items:[
-    {t:'mc', q:'Ich ___ gern einen Garten.', o:['wäre','hätte','würde'], a:1, e:'einen Garten haben → hätte gern.'},
-    {t:'mc', q:'Es ist so kalt! Ich ___ jetzt gern in Spanien.', o:['wäre','hätte','würde'], a:0, e:'in Spanien sein → wäre gern.'},
-    {t:'mc', q:'Mira ___ gern Klavier spielen lernen.', o:['hätte','wäre','würde'], a:2, e:'There is a second verb in the infinitive (lernen) → würde gern.'},
-    {t:'gap', q:'Wir ___ gern mehr Zeit für die Familie. (haben)', a:['hätten'], e:'wir → hätten gern.', why:{'hatten':'Without the dots it is the past. A wish → hätten.', 'hätte':'wir → hätten.'}},
-    {t:'gap', q:'Er ___ gern Pilot. (sein)', a:['wäre'], e:'er → wäre gern.', why:{'war':'Without the dots it is the past. A wish → wäre.', 'wär':'In writing: wäre.'}},
-    {t:'gap', q:'Was ___ du an meiner Stelle machen? (würde)', a:['würdest'], e:'du → würdest.', why:{'wirst':'wirst = future or “become”. Here: würdest.', 'würde':'du → würdest.'}},
-    {t:'order', w:'An deiner Stelle würde ich mit dem Chef sprechen', alt:['Ich würde an deiner Stelle mit dem Chef sprechen'], e:'An deiner Stelle is position 1, then würde ich, the infinitive at the end.'},
-    {t:'order', w:'Ich würde gern eine Weltreise machen', alt:['Gern würde ich eine Weltreise machen','Eine Weltreise würde ich gern machen'], e:'würde in position 2, the infinitive machen at the end.'}
+ { id:'k11-g1', title:'Wünsche: hätte, wäre, würde', instr:'hätte, wäre oder würde? Ergänze die richtige Form.',
+   
+  items:[
+    {t:'mc', q:'Ich ___ gern einen Garten.', o:['wäre','hätte','würde'], a:1, e:'You would like to have a garden. For having something you say *hätte gern*.'},
+    {t:'mc', q:'Es ist so kalt! Ich ___ jetzt gern in Spanien.', o:['wäre','hätte','würde'], a:0, e:'You would like to be in Spain. For being somewhere you say *wäre gern*.'},
+    {t:'mc', q:'Mira ___ gern Klavier spielen lernen.', o:['hätte','wäre','würde'], a:2, e:'There is a second verb: *lernen*. Mira would like to do something, so you say *würde gern*.'},
+    {t:'gap', q:'Wir ___ gern mehr Zeit für die Familie. (haben)', a:['hätten'], e:'For *wir* you say *hätten gern* (we would like to have).', why:{'hatten':'Without the two dots it is the past: we had. A wish is *hätten*.', 'hätte':'*hätte* goes with *ich* and *er*. For *wir* it is *hätten*.'}},
+    {t:'gap', q:'Er ___ gern Pilot. (sein)', a:['wäre'], e:'He would like to be a pilot. For *er* you say *wäre gern*.', why:{'war':'*war* is the past: he was. A wish is *wäre*.', 'wär':'You often hear *wär*, but you write *wäre*, with an e at the end.'}},
+    {t:'gap', q:'Was ___ du an meiner Stelle machen? (würde)', a:['würdest'], e:'*Was würdest du machen?* means "What would you do?". For *du* it is *würdest*.', why:{'wirst':'*wirst* means "will". You ask what your friend would do: *würdest*.', 'würde':'*würde* goes with *ich* and *er*. For *du* it is *würdest*.'}},
+    {t:'order', w:'An deiner Stelle würde ich mit dem Chef sprechen', alt:['Ich würde an deiner Stelle mit dem Chef sprechen'], e:'*An deiner Stelle* (if I were you) comes first, then the verb *würde*. *sprechen* goes to the end.'},
+    {t:'order', w:'Ich würde gern eine Weltreise machen', alt:['Gern würde ich eine Weltreise machen','Eine Weltreise würde ich gern machen'], e:'*würde* is in place 2. The second verb, *machen*, goes to the end.'}
   ], more:[
-    {t:'gap', q:'Die Kinder ___ gern eine Katze. (haben)', a:['hätten'], e:'Plural → hätten gern.', why:{'hatten':'Without the dots it is the past. A wish → hätten.'}},
-    {t:'gap', q:'Ich ___ am liebsten den ganzen Tag schlafen. (würde)', a:['würde'], e:'ich → würde + infinitive.', why:{'werde':'werde = future. A wish → würde.', 'wurde':'Without the dots it is the past → würde.'}},
-    {t:'mc', q:'___ du gern berühmt?', o:['Hättest','Würdest','Wärst'], a:2, e:'berühmt sein → Wärst du gern …?'},
-    {t:'mc', q:'Gestern ___ ich keine Zeit.', o:['hatte','hätte'], a:0, e:'A fact in the past, not a wish → hatte, without dots.'},
-    {t:'mc', q:'Ich bin so müde. – An deiner Stelle ___ ich früher ins Bett gehen.', o:['wäre','hätte','würde'], a:2, e:'Advice: An deiner Stelle würde ich + infinitive.'},
-    {t:'order', w:'Wärst du jetzt gern am Meer', alt:['Wärst du gern jetzt am Meer'], e:'Yes/no question: Wärst in position 1.'},
-    {t:'mc', q:'Wenn ich reich ___, würde ich ein Haus am See kaufen.', o:['bin','wäre','hätte'], a:1, e:'Not real: reich sein → wäre.'},
-    {t:'mc', q:'Entschuldigung, ___ ich Sie kurz etwas fragen?', o:['durfte','dürfte','darfst'], a:1, e:'Very polite: Dürfte ich …? durfte without dots is the past.'}
+    {t:'gap', q:'Die Kinder ___ gern eine Katze. (haben)', a:['hätten'], e:'*die Kinder* are *sie* (they). You say *sie hätten gern* (they would like to have).', why:{'hatten':'Without the two dots it is the past: they had. A wish is *hätten*.'}},
+    {t:'gap', q:'Ich ___ am liebsten den ganzen Tag schlafen. (würde)', a:['würde'], e:'There is a second verb: *schlafen*. You would like to do something, so you say *würde*.', why:{'werde':'*werde* means "will". A wish is *würde*.', 'wurde':'Without the two dots it is another word. A wish is *würde*.'}},
+    {t:'mc', q:'___ du gern berühmt?', o:['Hättest','Würdest','Wärst'], a:2, e:'*berühmt sein* means to be famous. For being something you say *wärst du gern*.'},
+    {t:'mc', q:'Gestern ___ ich keine Zeit.', o:['hatte','hätte'], a:0, e:'This is no wish. It is what really happened yesterday: *hatte* (had), without the dots.'},
+    {t:'mc', q:'Ich bin so müde. – An deiner Stelle ___ ich früher ins Bett gehen.', o:['wäre','hätte','würde'], a:2, e:'For advice you say *An deiner Stelle würde ich …* (If I were you, I would …)'},
+    {t:'order', w:'Wärst du jetzt gern am Meer', alt:['Wärst du gern jetzt am Meer'], e:'You can answer with yes or no, so the verb comes first: *Wärst du …?*'},
+    {t:'mc', q:'Wenn ich reich ___, würde ich ein Haus am See kaufen.', o:['bin','wäre','hätte'], a:1, e:'You are not rich, you only imagine it. *reich sein* means to be rich, so you say *wäre*.'},
+    {t:'mc', q:'Entschuldigung, ___ ich Sie kurz etwas fragen?', o:['durfte','dürfte','darfst'], a:1, e:'*Dürfte ich …?* (May I …?) is very polite. *durfte* without the dots is the past.'}
   ]},
- { id:'k11-g2', easy:'Many verbs have a <b>fixed small word</b> after them (a preposition: auf, für, von …), and it is often different from English: warten <b>auf</b> = to wait <b>for</b>. You have to learn verb + preposition + case as <b>one package</b>: warten auf + Akkusativ, träumen von + Dativ.', vids:[{id:'xTuSMhHqWqA',t:'Verben mit Präpositionen und Fragewörter',c:'Deutsch mit Katharina'}], a1t:'Reflexive Verben: mich, dich, sich', a1:'<p>Many verbs with a preposition are also <b>reflexive</b>: sich freuen auf, sich kümmern um, sich interessieren für. The little word changes with the person.</p><table><tr><th></th><th>sich freuen</th></tr><tr><td>ich</td><td>freue <b>mich</b></td></tr><tr><td>du</td><td>freust <b>dich</b></td></tr><tr><td>er / sie / es</td><td>freut <b>sich</b></td></tr><tr><td>wir</td><td>freuen <b>uns</b></td></tr><tr><td>ihr</td><td>freut <b>euch</b></td></tr><tr><td>sie / Sie</td><td>freuen <b>sich</b></td></tr></table>', title:'Verben mit Präpositionen', instr:'Welche Präposition passt? Ergänze.',
-   html:'<table><tr><th>+ Akkusativ</th><th>Beispiel</th></tr><tr><td>warten <span class="hl">auf</span><span class="tr">to wait for</span></td><td>Ich warte auf den Bus.</td></tr><tr><td>sich freuen <span class="hl">auf</span> (future)<span class="tr">to look forward to</span></td><td>Ich freue mich auf den Urlaub.</td></tr><tr><td>sich freuen <span class="hl">über</span> (now, past)<span class="tr">to be happy about</span></td><td>Ich freue mich über dein Geschenk.</td></tr><tr><td>denken, glauben, sich erinnern <span class="hl">an</span><span class="tr">to think of, believe in, remember</span></td><td>Denk an deinen Termin!</td></tr><tr><td>sich interessieren <span class="hl">für</span><span class="tr">to be interested in</span></td><td>Er interessiert sich für Musik.</td></tr><tr><td>sich kümmern <span class="hl">um</span><span class="tr">to look after</span></td><td>Sie kümmert sich um die Kinder.</td></tr><tr><td>bitten <span class="hl">um</span><span class="tr">to ask for</span></td><td>Ich bitte dich um Hilfe.</td></tr><tr><td>sprechen, sich ärgern <span class="hl">über</span><span class="tr">to talk about, be annoyed about</span></td><td>Wir sprechen über das Wetter.</td></tr></table>' +
-   '<table><tr><th>+ Dativ</th><th>Beispiel</th></tr><tr><td>träumen <span class="hl">von</span><span class="tr">to dream of</span></td><td>Ich träume von einem Haus.</td></tr><tr><td>abhängen <span class="hl">von</span><span class="tr">to depend on</span></td><td>Das hängt vom Wetter ab.</td></tr><tr><td>sprechen, anfangen, aufhören <span class="hl">mit</span><span class="tr">to talk to, start with, stop</span></td><td>Ich fange mit der Arbeit an.</td></tr><tr><td>teilnehmen <span class="hl">an</span><span class="tr">to take part in</span></td><td>Er nimmt an dem Kurs teil.</td></tr><tr><td>helfen <span class="hl">bei</span><span class="tr">to help with</span></td><td>Hilfst du mir bei der Arbeit?</td></tr><tr><td>Angst haben <span class="hl">vor</span><span class="tr">to be afraid of</span></td><td>Sie hat Angst vor dem Test.</td></tr></table>' +
-   '<div class="tip">With these verbs, <b>auf</b> and <b>über</b> always take the <b>Akkusativ</b>. <b>mit, von, vor</b> take the <b>Dativ</b>. Learn whole sentences: „Ich freue mich auf das Wochenende“ is easier to remember than a list.</div>',
-   items:[
-    {t:'gap', q:'Ich warte ___ meine Freundin.', a:['auf'], e:'warten auf + Akkusativ.', why:{'für':'English “for”, but German: warten auf.', 'an':'warten auf.'}},
-    {t:'gap', q:'Jonas interessiert sich ___ alte Autos.', a:['für'], e:'sich interessieren für + Akkusativ.', why:{'in':'English “in”, but German: sich interessieren für.', 'an':'sich interessieren für.'}},
-    {t:'gap', q:'Mira träumt ___ einer Reise nach Japan.', a:['von'], e:'träumen von + Dativ.', why:{'über':'träumen von.', 'auf':'träumen von.'}},
-    {t:'mc', q:'Morgen beginnt der Urlaub. Ich freue mich schon ___!', o:['über den Urlaub','auf den Urlaub','auf dem Urlaub'], a:1, e:'Something in the future: sich freuen auf + Akkusativ.'},
-    {t:'mc', q:'Wer kümmert sich ___ das Essen?', o:['für','über','um'], a:2, e:'sich kümmern um + Akkusativ.'},
-    {t:'gap', q:'Denkst du bitte an d___ Milch? (die)', a:['ie'], e:'denken an + Akkusativ: an die Milch.', why:{'er':'denken an + Akkusativ → die Milch.'}},
-    {t:'gap', q:'Ich habe Angst vor d___ Hund. (der)', a:['em'], e:'Angst haben vor + Dativ: vor dem Hund.', why:{'en':'vor takes the Dativ here → dem Hund.'}},
-    {t:'order', w:'Wir freuen uns auf das Wochenende', alt:['Auf das Wochenende freuen wir uns'], e:'sich freuen auf: the reflexive word uns comes after the verb.'}
+ { id:'k11-g2', title:'warten auf, denken an, träumen von', instr:'Welches kleine Wort passt? Ergänze.',
+   
+  items:[
+    {t:'gap', q:'Ich warte ___ meine Freundin.', a:['auf'], e:'You learn the small word with the verb: *warten auf* (to wait for).', why:{'für':'English says "for", but German says *warten auf*.', 'an':'It is always *warten auf* (to wait for).'}},
+    {t:'gap', q:'Jonas interessiert sich ___ alte Autos.', a:['für'], e:'You learn the small word with the verb: *sich interessieren für* (to be interested in).', why:{'in':'English says "in", but German says *sich interessieren für*.', 'an':'It is always *sich interessieren für* (to be interested in).'}},
+    {t:'gap', q:'Mira träumt ___ einer Reise nach Japan.', a:['von'], e:'You learn the small word with the verb: *träumen von* (to dream of).', why:{'über':'It is always *träumen von* (to dream of).', 'auf':'It is always *träumen von* (to dream of).'}},
+    {t:'mc', q:'Morgen beginnt der Urlaub. Ich freue mich schon ___!', o:['über den Urlaub','auf den Urlaub','auf dem Urlaub'], a:1, e:'The holiday comes later, so you say *sich freuen auf*. After it *der Urlaub* becomes *den Urlaub*.'},
+    {t:'mc', q:'Wer kümmert sich ___ das Essen?', o:['für','über','um'], a:2, e:'You learn the small word with the verb: *sich kümmern um* (to take care of).'},
+    {t:'gap', q:'Denkst du bitte an d___ Milch? (die)', a:['ie'], e:'*denken an* (to think of) needs the Akkusativ. *die Milch* stays *die Milch*.', why:{'er':'*der Milch* is the Dativ. *denken an* needs the Akkusativ: *die Milch*.'}},
+    {t:'gap', q:'Ich habe Angst vor d___ Hund. (der)', a:['em'], e:'*Angst haben vor* (to be afraid of) needs the Dativ. *der Hund* becomes *dem Hund*.', why:{'en':'*den Hund* is the Akkusativ. *Angst haben vor* needs the Dativ: *dem Hund*.'}},
+    {t:'order', w:'Wir freuen uns auf das Wochenende', alt:['Auf das Wochenende freuen wir uns'], e:'First the verb *freuen*, then the small word *uns*. *sich freuen auf* means to look forward to.'}
   ], more:[
-    {t:'gap', q:'Wir müssen ___ unsere Pläne sprechen. (about)', a:['über'], e:'sprechen über + Akkusativ (a topic).', why:{'mit':'mit is for the person. A topic → über.', 'von':'von needs the Dativ (von unseren Plänen). Here you see the Akkusativ unsere Pläne → über.'}},
-    {t:'gap', q:'Er hat ___ dem Rauchen aufgehört.', a:['mit'], e:'aufhören mit + Dativ.', why:{'von':'aufhören mit.'}},
-    {t:'mc', q:'Vielen Dank! Ich habe mich sehr ___ gefreut.', o:['auf dein Geschenk','über dein Geschenk','für dein Geschenk'], a:1, e:'Something you already have: sich freuen über.'},
-    {t:'mc', q:'Erinnerst du dich ___ unseren Lehrer?', o:['an','von','auf'], a:0, e:'sich erinnern an + Akkusativ.'},
-    {t:'gap', q:'Sie nimmt ___ einem Deutschkurs teil.', a:['an'], e:'teilnehmen an + Dativ.', why:{'in':'English “in”, but German: teilnehmen an.'}},
-    {t:'order', w:'Lena bereitet sich auf die Prüfung vor', alt:['Auf die Prüfung bereitet sich Lena vor'], e:'sich vorbereiten auf; the prefix vor goes to the end.'},
-    {t:'gap', q:'Darf ich Sie ___ einen Rat bitten?', a:['um'], e:'bitten um + Akkusativ.', why:{'für':'English “for”, but German: bitten um.'}},
-    {t:'mc', q:'Anil hilft Lena ___ dem Umzug.', o:['bei','für','an'], a:0, e:'helfen bei + Dativ: bei dem Umzug.'},
-    {t:'mc', q:'Machen wir das Picknick? – Das hängt ___ Wetter ab.', o:['über das','vom','auf das'], a:1, e:'abhängen von + Dativ: vom Wetter.'}
+    {t:'gap', q:'Wir müssen ___ unsere Pläne sprechen. (about)', a:['über'], e:'The plans are what you talk about: *sprechen über* (to talk about).', why:{'mit':'*sprechen mit* is for the person you talk to. The plans are the topic, so it is *über*.', 'von':'After *von* it is *unseren Plänen*. Here you see *unsere Pläne*, so it is *über*.'}},
+    {t:'gap', q:'Er hat ___ dem Rauchen aufgehört.', a:['mit'], e:'You learn the small word with the verb: *aufhören mit* (to stop doing something).', why:{'von':'It is always *aufhören mit* (to stop doing something).'}},
+    {t:'mc', q:'Vielen Dank! Ich habe mich sehr ___ gefreut.', o:['auf dein Geschenk','über dein Geschenk','für dein Geschenk'], a:1, e:'You have the present already, so you say *sich freuen über*. For something that comes later you say *auf*.'},
+    {t:'mc', q:'Erinnerst du dich ___ unseren Lehrer?', o:['an','von','auf'], a:0, e:'You learn the small word with the verb: *sich erinnern an* (to remember).'},
+    {t:'gap', q:'Sie nimmt ___ einem Deutschkurs teil.', a:['an'], e:'You learn the small word with the verb: *teilnehmen an* (to take part in).', why:{'in':'English says "in", but German says *teilnehmen an*.'}},
+    {t:'order', w:'Lena bereitet sich auf die Prüfung vor', alt:['Auf die Prüfung bereitet sich Lena vor'], e:'First the verb *bereitet*, then *sich*. The word *vor* goes to the end: *sich vorbereiten auf* (to prepare for).'},
+    {t:'gap', q:'Darf ich Sie ___ einen Rat bitten?', a:['um'], e:'You learn the small word with the verb: *bitten um* (to ask for).', why:{'für':'English says "for", but German says *bitten um*.'}},
+    {t:'mc', q:'Anil hilft Lena ___ dem Umzug.', o:['bei','für','an'], a:0, e:'You learn the small word with the verb: *helfen bei* (to help with).'},
+    {t:'mc', q:'Machen wir das Picknick? – Das hängt ___ Wetter ab.', o:['über das','vom','auf das'], a:1, e:'You learn the small word with the verb: *abhängen von* (to depend on). *von dem* gets short: *vom*.'}
   ]},
- { id:'k11-g3', easy:'To ask about the thing after auf, für, von …, build a new question word: <b>wo + auf / für / von …</b> (with an r in the middle before a vowel: wo<b>r</b>auf). warten auf → <b>Worauf</b> wartest du? (What are you waiting for?) sich interessieren für → <b>Wofür</b> …? For <b>people</b> you don’t use wo-: <b>Auf wen</b> wartest du? (Who are you waiting for?)', vids:[{id:'dYvOsSYF0vs',t:'German question words with prepositions',c:'With English explanations'}], a1t:'wer, wen, wem, was', a1:'<table><tr><th></th><th>Person</th><th>Sache</th></tr><tr><td>Nominativ</td><td><b>Wer</b> kommt?</td><td><b>Was</b> ist das?</td></tr><tr><td>Akkusativ</td><td><b>Wen</b> siehst du?</td><td><b>Was</b> siehst du?</td></tr><tr><td>Dativ</td><td><b>Wem</b> hilfst du?</td><td>–</td></tr></table><p>wer, wen, wem have the same endings as der, den, dem.</p>', title:'Worauf? Wofür? Auf wen?', instr:'Bilde das richtige Fragewort.',
-   html:'<table><tr><th></th><th>Sache (thing)</th><th>Person</th></tr>' +
-   '<tr><td>warten auf</td><td>Wo<b>r</b>auf wartest du? – Auf den Bus.</td><td>Auf <span class="hl">wen</span> wartest du? – Auf Mira.</td></tr>' +
-   '<tr><td>sprechen über</td><td>Wo<b>r</b>über sprecht ihr?</td><td>Über <span class="hl">wen</span> sprecht ihr?</td></tr>' +
-   '<tr><td>träumen von</td><td>Wovon träumst du?</td><td>Von <span class="hl">wem</span> träumst du?</td></tr>' +
-   '<tr><td>sich interessieren für</td><td>Wofür interessierst du dich?</td><td>Für <span class="hl">wen</span> …?</td></tr>' +
-   '<tr><td>anfangen mit</td><td>Womit fangen wir an?</td><td>Mit <span class="hl">wem</span> …?</td></tr></table>' +
-   '<p>You put an <b>r</b> in between when the preposition starts with a vowel: wo<b>r</b>auf, wo<b>r</b>an, wo<b>r</b>über, wo<b>r</b>um. No r: wofür, womit, wovon, wovor, wozu.</p>' +
-   '<div class="tip">In the answer you can use <b>da(r)-</b> for a thing that is already clear: Freust du dich auf den Urlaub? – Ja, ich freue mich <b>darauf</b>. For people: Ja, ich warte <b>auf sie</b>. You will practise this more in B1.</div>',
-   items:[
-    {t:'gap', q:'___ wartest du? – Auf den Zug.', a:['Worauf'], e:'A thing: wo + r + auf → Worauf.', why:{'Auf was':'You hear this in spoken German. Better: Worauf.', 'Woauf':'With a vowel you need an r: Worauf.', 'Auf wen':'der Zug is a thing → Worauf.'}},
-    {t:'gap', q:'___ interessierst du dich? – Für Kunst.', a:['Wofür'], e:'A thing: wo + für → Wofür.', why:{'Worfür':'No r before a consonant: Wofür.', 'Für was':'Better: Wofür.', 'Für wen':'die Kunst is a thing → Wofür.'}},
-    {t:'mc', q:'___ denkst du? – An meine Oma.', o:['Woran','An wen','An wem'], a:1, e:'A person, an + Akkusativ → An wen.'},
-    {t:'mc', q:'___ träumst du? – Von einem großen Garten.', o:['Wovon','Von wem','Worvon'], a:0, e:'A thing → Wovon (no r).'},
-    {t:'mc', q:'___ hast du gesprochen? – Mit dem Vermieter.', o:['Womit','Mit wen','Mit wem'], a:2, e:'A person, mit + Dativ → Mit wem.'},
-    {t:'gap', q:'___ ärgerst du dich? – Über das Wetter.', a:['Worüber'], e:'A thing: wo + r + über → Worüber.', why:{'Woüber':'With a vowel you need an r: Worüber.', 'Über was':'Better: Worüber.'}},
-    {t:'order', w:'Worauf freust du dich am meisten', e:'Question word, verb, subject, reflexive word.'},
-    {t:'order', w:'Um wen kümmert sich Frau Berger', alt:['Um wen kümmert Frau Berger sich'], e:'A person → Um wen.'}
+ { id:'k11-g3', title:'Worauf? Wofür? Auf wen?', instr:'Bilde das richtige Fragewort.',
+   
+  items:[
+    {t:'gap', q:'___ wartest du? – Auf den Zug.', a:['Worauf'], e:'*der Zug* is a thing. Then you ask with *wo* and the small word: *Worauf* (what for). Before a you add an r.', why:{'Auf was':'You hear this a lot, but the right word is *Worauf*.', 'Woauf':'*auf* starts with a, so you need an r in between: *Worauf*.', 'Auf wen':'*Auf wen* asks for a person. *der Zug* is a thing, so it is *Worauf*.'}},
+    {t:'gap', q:'___ interessierst du dich? – Für Kunst.', a:['Wofür'], e:'*Kunst* is a thing. Then you ask with *wo* and the small word: *Wofür* (what in).', why:{'Worfür':'You only add an r before a, u and ü. *für* starts with f, so it is *Wofür*.', 'Für was':'You hear this a lot, but the right word is *Wofür*.', 'Für wen':'*Für wen* asks for a person. *Kunst* is a thing, so it is *Wofür*.'}},
+    {t:'mc', q:'___ denkst du? – An meine Oma.', o:['Woran','An wen','An wem'], a:1, e:'*Oma* is a person. Then you ask with the small word and *wen*: *An wen* (who of).'},
+    {t:'mc', q:'___ träumst du? – Von einem großen Garten.', o:['Wovon','Von wem','Worvon'], a:0, e:'A garden is a thing. Then you ask with *wo* and the small word: *Wovon* (what of).'},
+    {t:'mc', q:'___ hast du gesprochen? – Mit dem Vermieter.', o:['Womit','Mit wen','Mit wem'], a:2, e:'The landlord is a person. *mit* needs the Dativ, so you say *wem*: *Mit wem* (who to).'},
+    {t:'gap', q:'___ ärgerst du dich? – Über das Wetter.', a:['Worüber'], e:'*das Wetter* is a thing. Then you ask with *wo* and the small word: *Worüber* (what about).', why:{'Woüber':'*über* starts with ü, so you need an r in between: *Worüber*.', 'Über was':'You hear this a lot, but the right word is *Worüber*.'}},
+    {t:'order', w:'Worauf freust du dich am meisten', e:'*Worauf* comes first, then the verb *freust*, then *du*, then *dich*.'},
+    {t:'order', w:'Um wen kümmert sich Frau Berger', alt:['Um wen kümmert Frau Berger sich'], e:'It asks for a person: *Um wen* (who of). Then come the verb *kümmert* and *sich*.'}
   ], more:[
-    {t:'gap', q:'___ hast du Angst? – Vor der Prüfung.', a:['Wovor'], e:'A thing: wo + vor → Wovor.', why:{'Vor was':'Better: Wovor.', 'Worvor':'No r before a consonant: Wovor.'}},
-    {t:'gap', q:'___ fangen wir an? – Mit Übung 3.', a:['Womit'], e:'A thing: wo + mit → Womit.', why:{'Mit was':'Better: Womit.', 'Mit wem':'Übung 3 is a thing → Womit.'}},
-    {t:'mc', q:'___ wartet ihr? – Auf unsere Freunde.', o:['Worauf','Auf wem','Auf wen'], a:2, e:'People, warten auf + Akkusativ → Auf wen.'},
-    {t:'mc', q:'Freust du dich auf das Konzert? – Ja, ich freue mich sehr ___!', o:['darauf','auf es','worauf'], a:0, e:'A thing that is already clear: da + r + auf → darauf.'},
-    {t:'order', w:'Worüber habt ihr gestern gesprochen', e:'Worüber, then habt ihr, the Partizip at the end.'}
+    {t:'gap', q:'___ hast du Angst? – Vor der Prüfung.', a:['Wovor'], e:'*die Prüfung* is a thing. Then you ask with *wo* and the small word: *Wovor* (what of).', why:{'Vor was':'You hear this a lot, but the right word is *Wovor*.', 'Worvor':'You only add an r before a, u and ü. *vor* starts with v, so it is *Wovor*.'}},
+    {t:'gap', q:'___ fangen wir an? – Mit Übung 3.', a:['Womit'], e:'*Übung 3* is a thing. Then you ask with *wo* and the small word: *Womit* (what with).', why:{'Mit was':'You hear this a lot, but the right word is *Womit*.', 'Mit wem':'*Mit wem* asks for a person. *Übung 3* is a thing, so it is *Womit*.'}},
+    {t:'mc', q:'___ wartet ihr? – Auf unsere Freunde.', o:['Worauf','Auf wem','Auf wen'], a:2, e:'*Freunde* are people. *warten auf* needs the Akkusativ, so you say *wen*: *Auf wen* (who for).'},
+    {t:'mc', q:'Freust du dich auf das Konzert? – Ja, ich freue mich sehr ___!', o:['darauf','auf es','worauf'], a:0, e:'You don’t want to say *auf das Konzert* again. For a thing you say *darauf* (to it).'},
+    {t:'order', w:'Worüber habt ihr gestern gesprochen', e:'*Worüber* comes first, then the verb *habt*, then *ihr*. The past form goes to the end.'}
   ]}
 ],
 
@@ -165,7 +161,7 @@ hoeren: [
    items:[
     {t:'mc', q:'Wann und wo treffen sich die Freunde?', o:['um 9 Uhr am Bahnhof','um 9.18 Uhr am See','um 8 Uhr bei Linda'], a:0},
     {t:'mc', q:'Wer kümmert sich um die Fahrkarten?', o:['Linda','Mereth','Thilo'], a:2},
-    {t:'tf', q:'Sie müssen die Kajaks noch reservieren.', a:false, e:'Linda hat sie schon letzte Woche reserviert.'},
+    {t:'tf', q:'Sie müssen die Kajaks noch reservieren.', a:false, e:'Linda booked them last week: *Linda hat sie schon letzte Woche reserviert.*'},
     {t:'mc', q:'Was bringt Mereth mit?', o:['ein Brot','einen Apfelkuchen','eine Kamera'], a:1},
     {t:'mc', q:'Warum kommt Markus nicht mit?', o:['Er muss für eine Prüfung lernen.','Er ist krank.','Er hat Angst vor Wasser.'], a:0}
    ]},
@@ -174,7 +170,7 @@ hoeren: [
     {t:'mc', q:'Person 1: Was ist die Frau von Beruf?', o:['Lehrerin','Krankenschwester','Verkäuferin'], a:1},
     {t:'mc', q:'Person 1: Was würde sie gern machen?', o:['mit ihrem Mann ins Kino gehen','ein Geschäft aufmachen','weniger lesen'], a:0},
     {t:'mc', q:'Person 2: Wann kommt die Frau abends nach Hause?', o:['um sechs','um sieben','um neun'], a:2},
-    {t:'tf', q:'Person 2: Sie hat samstags und sonntags frei.', a:false, e:'Sie hat nur sonntags frei.'},
+    {t:'tf', q:'Person 2: Sie hat samstags und sonntags frei.', a:false, e:'She only has Sundays off: *Sie hat nur sonntags frei.*'},
     {t:'mc', q:'Person 3: Was macht die Studentin neben dem Studium?', o:['Sie arbeitet in einem Büro.','Sie arbeitet in einem Café.','Sie passt auf Kinder auf.'], a:0},
     {t:'mc', q:'Person 3: Was für ein Tier hätte sie gern?', o:['ein Pferd','eine Katze','einen Hund'], a:2}
    ]},
@@ -183,7 +179,7 @@ hoeren: [
     {t:'mc', q:'Wem hat Opa als Kind oft geholfen?', o:['seiner Mutter im Kiosk','seinem Vater im Garten','den Nachbarn'], a:0},
     {t:'mc', q:'Wo hat er seine Frau kennengelernt?', o:['bei der Arbeit','auf einer Party','auf einem Schiff'], a:1},
     {t:'mc', q:'Warum sind sie mit dem Schiff nach Amerika gefahren?', o:['Er hatte Angst vor dem Fliegen.','Das Schiff war schneller.','Fliegen war damals teuer.'], a:2},
-    {t:'tf', q:'Opa wollte für immer in Amerika bleiben.', a:false, e:'Er hatte Heimweh.'},
+    {t:'tf', q:'Opa wollte für immer in Amerika bleiben.', a:false, e:'He was homesick: *Er hatte Heimweh.*'},
     {t:'mc', q:'Was macht Opa seit dem Ende von seiner Arbeit?', o:['Er macht jeden Tag Sport.','Er reist um die Welt.','Er arbeitet wieder im Kiosk.'], a:0}
    ]},
  { id:'k11-hb4', opt:true, buch:{b:'AB', t:'Übung 8b und R3', note:'Kapitel 11, Verabredung und zwei Personen ohne Zeit'}, title:'Prüfung üben: Termine und Probleme', sit:'Zuerst verabreden sich zwei Personen zum Schwimmen (Übung 8b). Dann erzählen zwei Personen von ihrem Stress (R3).',
@@ -209,28 +205,28 @@ lesen: [
    text:'Tarek, 34, Koch: Ich würde sie meiner Tochter schenken. Wenn ich abends nach Hause komme, schläft sie meistens schon. Mit dieser Stunde könnte ich ihr jeden Abend eine Geschichte vorlesen. Im Moment geht das nur am Montag, da ist das Restaurant geschlossen. Darauf freuen wir uns beide die ganze Woche.\n\nIngrid, 71, Rentnerin: Eine Stunde mehr? Nein, danke! Ich habe genug Zeit. Früher habe ich als Lehrerin gearbeitet und mich um drei Kinder gekümmert, da wäre das schön gewesen. Heute nehme ich an einem Malkurs teil, treffe Freundinnen und lerne Italienisch. Mein Tipp für junge Leute: Wartet nicht auf die Rente! Macht jeden Tag eine kleine Sache, die euch glücklich macht.\n\nYuki, 23, Studentin: Ehrlich gesagt, ich würde einfach schlafen! Ich studiere, arbeite 20 Stunden pro Woche in einem Supermarkt und bereite mich gerade auf eine Prüfung vor. Meine Freunde sagen: „An deiner Stelle würden wir weniger arbeiten.“ Aber wer bezahlt dann meine Miete?\n\nMarkus, 45, Programmierer: Vor einem Jahr hätte ich gesagt: arbeiten. Dann hatte ich Probleme mit dem Herzen. Seit dieser Zeit schalte ich mein Handy um 18 Uhr aus und gehe eine Stunde spazieren, bei jedem Wetter. Diese Stunde war immer da. Ich habe sie nur nicht gesehen.',
    gloss:[['da wäre das schön gewesen','that would have been nice then'],['ehrlich gesagt','to be honest'],['ausschalten','to switch off'],['das Herz','heart'],['bei jedem Wetter','in all weathers']],
    items:[
-    {t:'mc', q:'Warum kann Tarek seiner Tochter nicht jeden Abend vorlesen?', o:['Er arbeitet abends im Restaurant.','Er liest nicht gern.','Seine Tochter mag keine Geschichten.'], a:0},
-    {t:'tf', q:'Ingrid hätte heute gern eine Stunde mehr.', a:false, e:'Sie sagt: „Nein, danke! Ich habe genug Zeit.“'},
-    {t:'mc', q:'Was meint Ingrid mit „Wartet nicht auf die Rente“?', o:['Geht früher in Rente.','Genießt euer Leben jetzt schon.','Spart mehr Geld.'], a:1},
-    {t:'mc', q:'Warum arbeitet Yuki nicht weniger?', o:['Die Arbeit macht ihr viel Spaß.','Ihr Chef erlaubt es nicht.','Sie braucht das Geld für die Wohnung.'], a:2},
-    {t:'mc', q:'Wer hat sein Leben geändert, weil er krank war?', o:['Tarek','Markus','Yuki'], a:1},
-    {t:'tf', q:'Markus geht nur bei gutem Wetter spazieren.', a:false, e:'Er geht bei jedem Wetter.'}
+    {t:'mc', q:'Warum kann Tarek seiner Tochter nicht jeden Abend vorlesen?', o:['Er arbeitet abends im Restaurant.','Er liest nicht gern.','Seine Tochter mag keine Geschichten.'], a:0, e:'He is a cook and comes home late: *Im Moment geht das nur am Montag, da ist das Restaurant geschlossen.* (… the restaurant is closed then.)'},
+    {t:'tf', q:'Ingrid hätte heute gern eine Stunde mehr.', a:false, e:'Ingrid says: *Nein, danke! Ich habe genug Zeit.* (No, thanks! I have enough time.)'},
+    {t:'mc', q:'Was meint Ingrid mit „Wartet nicht auf die Rente“?', o:['Geht früher in Rente.','Genießt euer Leben jetzt schon.','Spart mehr Geld.'], a:1, e:'*Rente* is the time after your working life. She says: do a small thing that makes you happy every day, now.'},
+    {t:'mc', q:'Warum arbeitet Yuki nicht weniger?', o:['Die Arbeit macht ihr viel Spaß.','Ihr Chef erlaubt es nicht.','Sie braucht das Geld für die Wohnung.'], a:2, e:'Yuki asks: *Aber wer bezahlt dann meine Miete?* (But who pays my rent then?)'},
+    {t:'mc', q:'Wer hat sein Leben geändert, weil er krank war?', o:['Tarek','Markus','Yuki'], a:1, e:'Markus says: *Dann hatte ich Probleme mit dem Herzen.* (Then I had problems with my heart.)'},
+    {t:'tf', q:'Markus geht nur bei gutem Wetter spazieren.', a:false, e:'He goes out every day: *bei jedem Wetter* (in all weathers).'}
    ]},
  { id:'k11-l2', title:'Lesen 2: Wir planen Lenas Überraschung', kind:'Gruppenchat · „Pssst! Lena wird 31“', instr:'Lies den Chat. Wer macht was?',
    text:'Mira: Hallo zusammen! Lenas Geburtstag ist am 13. Juli, das ist ein Samstag. Ich würde gern eine Überraschung für sie organisieren. Habt ihr Ideen?\n\nJonas: Wie wäre es mit einem Picknick am See? Sie träumt doch schon lange von einem Tag ohne Computer. Wir könnten auch zwei Boote mieten. Darum kann ich mich kümmern, mein Onkel arbeitet dort.\n\nAnil: Super Idee! Ich hätte aber Angst vor Regen. Letztes Jahr im Juli war das Wetter furchtbar. An eurer Stelle würde ich auch einen Plan B haben. Wir könnten bei Regen in meine Wohnung gehen. Ich koche dann Dal Bhat für alle!\n\nMira: Perfekt, dann sind wir uns einig. Ich backe den Kuchen und denke an die Kerzen. Frau Berger, könnten Sie Lena um elf Uhr abholen? Sie darf nichts merken!\n\nFrau Berger: Sehr gern! Ich sage ihr, dass ich Hilfe beim Einkaufen brauche. Wofür soll ich noch Geld einsammeln? Hat Lena einen Wunsch?\n\nJonas: Sie hätte gern eine gute Kamera, aber die ist teuer. Wenn jeder 20 Euro gibt, reicht es. Wir sind zwölf Personen.\n\nFrau Berger: Einverstanden. Bitte gebt mir das Geld bis zum 5. Juli. Ich freue mich schon auf ihr Gesicht!',
    gloss:[['die Überraschung','surprise'],['sich einig sein','to agree'],['die Kerze','candle'],['einsammeln','to collect'],['es reicht','it is enough']],
    items:[
-    {t:'mc', q:'Was machen die Freunde bei Regen?', o:['Sie feiern bei Anil.','Sie feiern an einem anderen Tag.','Sie gehen ins Restaurant.'], a:0},
-    {t:'mc', q:'Wer kümmert sich um die Boote?', o:['Mira','Jonas','Anil'], a:1},
-    {t:'mc', q:'Was sagt Frau Berger zu Lena?', o:['Sie sagt ihr die Wahrheit.','Sie braucht einen Arzt.','Sie braucht Hilfe beim Einkaufen.'], a:2},
-    {t:'mc', q:'Wie viel Geld kommt für die Kamera zusammen?', o:['120 Euro','200 Euro','240 Euro'], a:2, e:'Zwölf Personen, jeder gibt 20 Euro.'},
-    {t:'tf', q:'Lena weiß schon alles.', a:false, e:'Sie darf nichts merken, es ist eine Überraschung.'},
-    {t:'mc', q:'Bis wann sollen alle bezahlen?', o:['bis zum 5. Juli','bis zum 13. Juli','am Geburtstag'], a:0}
+    {t:'mc', q:'Was machen die Freunde bei Regen?', o:['Sie feiern bei Anil.','Sie feiern an einem anderen Tag.','Sie gehen ins Restaurant.'], a:0, e:'Anil writes: *Wir könnten bei Regen in meine Wohnung gehen.* (If it rains, we could go to my flat.)'},
+    {t:'mc', q:'Wer kümmert sich um die Boote?', o:['Mira','Jonas','Anil'], a:1, e:'Jonas writes: *Darum kann ich mich kümmern.* (I can take care of that.) His uncle works there.'},
+    {t:'mc', q:'Was sagt Frau Berger zu Lena?', o:['Sie sagt ihr die Wahrheit.','Sie braucht einen Arzt.','Sie braucht Hilfe beim Einkaufen.'], a:2, e:'She writes: *Ich sage ihr, dass ich Hilfe beim Einkaufen brauche.* (I will tell her that I need help with the shopping.)'},
+    {t:'mc', q:'Wie viel Geld kommt für die Kamera zusammen?', o:['120 Euro','200 Euro','240 Euro'], a:2, e:'There are twelve people, and everybody gives 20 euros. That makes 240 euros.'},
+    {t:'tf', q:'Lena weiß schon alles.', a:false, e:'It is a surprise: *Sie darf nichts merken!* (She must not notice anything!)'},
+    {t:'mc', q:'Bis wann sollen alle bezahlen?', o:['bis zum 5. Juli','bis zum 13. Juli','am Geburtstag'], a:0, e:'She writes: *Bitte gebt mir das Geld bis zum 5. Juli.* (Please give me the money by 5 July.)'}
    ]}
 ],
 
 schreiben: [
- { id:'k11-w1', chk:[['\\b(hätt|wär|würd)(e|en|est|et|st|t)\\b','gi',2,'Two wishes with hätte, wäre or würde'],['\\b(auf|für|um|von|über|an|mit) (den|die|das|dem|der|meine|meinen|mein|meiner|eine|einen|einem|einer)\\b','gi',1,'A verb with its preposition (träumen von …)'],['\\b(weil|denn|deshalb)\\b','gi',1,'A reason']], title:'Schreiben 1: Mehr Zeit!', min:40,
+ { id:'k11-w1', chk:[['\\b(hätt|wär|würd)(e|en|est|et|st|t)\\b','gi',2,'Two wishes with hätte, wäre or würde'],['\\b(auf|für|um|von|über|an|mit) (den|die|das|dem|der|meine|meinen|mein|meiner|eine|einen|einem|einer)\\b','gi',1,'A verb with its small word (träumen von, warten auf …)'],['\\b(weil|denn|deshalb)\\b','gi',1,'A reason']], title:'Schreiben 1: Mehr Zeit!', min:40,
    task:'Schreib einen Beitrag für das Magazin: „Was würdest du mit einer Stunde mehr am Tag machen?“ (50 bis 70 Wörter).',
    points:['Wie sieht dein Alltag aus? Hast du genug Zeit?','Was würdest du mit der Stunde machen?','Was hättest du gern? Wo wärst du gern?','Welchen Tipp gibst du anderen?'],
    phrases:['Im Moment habe ich wenig Zeit, weil …','Mit einer Stunde mehr würde ich …','Ich hätte gern …','Ich wäre gern öfter …','Ich träume von …','An eurer Stelle würde ich …'],
@@ -252,7 +248,7 @@ sprechen: [
    'Wer kümmert sich um das Essen?',
    'Ich bin einverstanden, das ist ein guter Plan.',
    'Besser spät als nie!' ]},
- { id:'k11-s2', opt:true, t:'cards', title:'Partner-Spiel: Worauf? Wofür? Wovon?', sit:'Zieh eine Karte und stell deinem Partner eine Frage mit diesem Verb. Er oder sie antwortet mit einem ganzen Satz. Dann tauscht ihr.', theme:'Thema: Verben mit Präpositionen',
+ { id:'k11-s2', opt:true, t:'cards', title:'Partner-Spiel: Worauf? Wofür? Wovon?', sit:'Zieh eine Karte und stell deinem Partner eine Frage mit diesem Verb. Er oder sie antwortet mit einem ganzen Satz. Dann tauscht ihr.', theme:'Thema: warten auf, denken an, träumen von …',
    words:['warten auf','sich freuen auf','träumen von','Angst haben vor','sich interessieren für','denken an','sich ärgern über','sprechen mit','sich kümmern um','sich erinnern an','anfangen mit','sprechen über'],
    model:[['Worauf freust du dich?','Ich freue mich auf den Sommer.'],['Wovon träumst du?','Ich träume von einer Reise nach Neuseeland.'],['Mit wem sprichst du über Probleme?','Ich spreche mit meiner Schwester darüber.'],['Worüber ärgerst du dich?','Ich ärgere mich über laute Leute im Zug.']] },
  { id:'k11-s3', t:'role', title:'Rollenspiel: Wir planen ein Picknick', sit:'Wie Goethe A2, Sprechen Teil 3: Ihr plant zusammen ein Picknick mit Freunden. Findet einen Termin und verteilt die Aufgaben.',
@@ -266,43 +262,42 @@ sprechen: [
 ],
 
 aussprache: { id:'k11-aus', title:'Wichtige Informationen betonen',
-  html:'<p>In Kapitel 9 you learned: the most important word is the strongest. Now play with it. The <b>same sentence</b> can answer different questions, only the stress changes:</p><table><tr><th>Question</th><th>Answer</th></tr><tr><td>Wer hat den Zug verpasst?</td><td><b>JONAS</b> hat den Zug verpasst.</td></tr><tr><td>Was hat Jonas verpasst?</td><td>Jonas hat den <b>ZUG</b> verpasst.</td></tr><tr><td>Hat Jonas den Zug bekommen?</td><td>Jonas hat den Zug ver<b>PASST</b>.</td></tr></table><p>The strong word is a bit <b>louder, longer and higher</b>. The part of the word that is stressed stays the same: ver<b>PAS</b>sen, <b>AN</b>fangen, be<b>DEU</b>ten.</p><div class="tip">Verbs you can split are stressed on the <b>prefix</b>: <b>AN</b>fangen, <b>MIT</b>bringen, <b>AUF</b>hören. Verbs you can’t split are stressed on the second part: ver<b>SCHIE</b>ben, be<b>DEU</b>ten, er<b>IN</b>nern.</div>',
-  groups:[ {label:'vorne betont', words:['anfangen','aufhören','mitbringen','ausruhen','vorbereiten','teilnehmen']},
-           {label:'in der Mitte betont', words:['verpassen','vergehen','bedeuten','verschieben','erinnern','beeilen']} ],
+  groups:[ {label:'vorne laut', words:['anfangen','aufhören','mitbringen','ausruhen','vorbereiten','teilnehmen']},
+           {label:'in der Mitte laut', words:['verpassen','vergehen','bedeuten','verschieben','erinnern','beeilen']} ],
   tongue:'Zwischen zwölf und zwei Uhr zählt Zoe zweiundzwanzig Züge.',
   instr:'Welches Wort oder welcher Teil ist am stärksten?',
   items:[
-   {t:'mc', q:'Wer bringt den Kuchen mit? – Mira bringt den Kuchen mit.', o:['Mira','Kuchen','mit'], a:0, e:'The question asks Wer?'},
-   {t:'mc', q:'Was bringt Mira mit? – Mira bringt den Kuchen mit.', o:['Mira','Kuchen','bringt'], a:1, e:'The question asks Was?'},
-   {t:'mc', q:'Fahren wir am Freitag? – Nein, wir fahren am Samstag.', o:['wir','fahren','Samstag'], a:2, e:'Samstag corrects Freitag.'},
-   {t:'mc', q:'anfangen', o:['AN-fangen','an-FANG-en','an-fang-EN'], a:0, e:'Separable verb → the prefix is stressed.'},
-   {t:'mc', q:'verschieben', o:['VER-schieben','ver-SCHIE-ben','ver-schie-BEN'], a:1, e:'ver- is never stressed.'},
-   {t:'mc', q:'bedeuten', o:['BE-deuten','be-DEU-ten','be-deu-TEN'], a:1, e:'be- is never stressed.'},
-   {t:'mc', q:'mitbringen', o:['MIT-bringen','mit-BRING-en','mit-bring-EN'], a:0, e:'Separable verb → the prefix is stressed.'},
-   {t:'mc', q:'Kommst du mit dem Auto? – Nein, ich komme mit dem Rad.', o:['ich','komme','Rad'], a:2, e:'Rad corrects Auto.'}
+   {t:'mc', q:'Wer bringt den Kuchen mit? – Mira bringt den Kuchen mit.', o:['Mira','Kuchen','mit'], a:0, e:'The question is *Wer?* (who). *Mira* is the answer, so you say it the loudest.'},
+   {t:'mc', q:'Was bringt Mira mit? – Mira bringt den Kuchen mit.', o:['Mira','Kuchen','bringt'], a:1, e:'The question is *Was?* (what). *Kuchen* is the answer, so you say it the loudest.'},
+   {t:'mc', q:'Fahren wir am Freitag? – Nein, wir fahren am Samstag.', o:['wir','fahren','Samstag'], a:2, e:'Not on Friday, but on Saturday. *Samstag* is the new information.'},
+   {t:'mc', q:'anfangen', o:['AN-fangen','an-FANG-en','an-fang-EN'], a:0, e:'You can split this verb (*ich fange an*). Then the first part is the loudest: *AN-fangen*.'},
+   {t:'mc', q:'verschieben', o:['VER-schieben','ver-SCHIE-ben','ver-schie-BEN'], a:1, e:'You can’t split this verb. *ver* is always quiet: *ver-SCHIE-ben*.'},
+   {t:'mc', q:'bedeuten', o:['BE-deuten','be-DEU-ten','be-deu-TEN'], a:1, e:'You can’t split this verb. *be* is always quiet: *be-DEU-ten*.'},
+   {t:'mc', q:'mitbringen', o:['MIT-bringen','mit-BRING-en','mit-bring-EN'], a:0, e:'You can split this verb (*ich bringe mit*). Then the first part is the loudest: *MIT-bringen*.'},
+   {t:'mc', q:'Kommst du mit dem Auto? – Nein, ich komme mit dem Rad.', o:['ich','komme','Rad'], a:2, e:'Not by car, but by bike. *Rad* is the new information.'}
   ]},
 
 test: { id:'k11-test', items:[
- {t:'mc', q:'Schnell, der Zug fährt gleich! Wir müssen uns ___.', o:['beeilen','ausruhen','erinnern'], a:0, e:'sich beeilen = to hurry.'},
- {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (ver…)', a:['verschieben|verlegen'], e:'einen Termin verschieben = to move an appointment.'},
- {t:'mc', q:'Mit 66 hört Herr Lang auf zu arbeiten. Er geht in ___.', o:['Zukunft','Rente','Ausbildung'], a:1, e:'in Rente gehen = to retire.'},
- {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___ da.', o:['faul','eilig','rechtzeitig'], a:2, e:'rechtzeitig = in good time.'},
- {t:'mc', q:'„Besser spät als nie“, sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'Better late than never.'},
- {t:'gap', q:'Ich ___ gern mehr Freizeit. (haben)', a:['hätte'], e:'A wish: haben → hätte gern.', why:{'hatte':'Without the dots it is the past → hätte.', 'würde':'mehr Freizeit haben → hätte gern.'}},
- {t:'gap', q:'Wir ___ jetzt gern am Strand. (sein)', a:['wären'], e:'A wish: sein → wir wären gern.', why:{'waren':'Without the dots it is the past → wären.', 'wäre':'wir → wären.'}},
- {t:'mc', q:'Lena ___ gern tanzen lernen.', o:['hätte','würde','wäre'], a:1, e:'With an infinitive → würde gern.'},
- {t:'order', w:'An deiner Stelle würde ich mehr schlafen', alt:['Ich würde an deiner Stelle mehr schlafen'], e:'An deiner Stelle + würde ich + infinitive at the end.'},
- {t:'gap', q:'Wir warten schon 20 Minuten ___ den Bus.', a:['auf'], e:'warten auf + Akkusativ.', why:{'für':'warten auf, not für.'}},
- {t:'gap', q:'Anil interessiert sich ___ Computer.', a:['für'], e:'sich interessieren für.', why:{'in':'sich interessieren für.'}},
- {t:'mc', q:'Sie träumt ___ einem großen Haus.', o:['über','an','von'], a:2, e:'träumen von + Dativ.'},
- {t:'mc', q:'Ich freue mich ___ Ferien nächste Woche.', o:['auf die','über den','auf den'], a:0, e:'Future: sich freuen auf + Akkusativ: die Ferien (plural).'},
- {t:'gap', q:'Er hat Angst vor d___ Prüfung. (die)', a:['er'], e:'vor + Dativ: vor der Prüfung.', why:{'ie':'Angst haben vor + Dativ → der Prüfung.'}},
- {t:'gap', q:'___ wartest du? – Auf eine E-Mail.', a:['Worauf'], e:'A thing: Worauf.', why:{'Auf was':'Better: Worauf.', 'Auf wen':'eine E-Mail is a thing → Worauf.'}},
- {t:'mc', q:'___ sprichst du? – Mit meinem Bruder.', o:['Womit','Mit wem','Mit wen'], a:1, e:'A person, mit + Dativ → Mit wem.'},
- {t:'mc', q:'___ kümmerst du dich? – Um den Garten.', o:['Worum','Wofür','Um wen'], a:0, e:'A thing: wo + r + um → Worum.'},
- {t:'order', w:'Worüber hast du dich geärgert', e:'Worüber, then hast du dich, the Partizip at the end.'},
- {t:'mc', q:'„10 Uhr c. t.“ an der Universität heißt:', o:['Es beginnt genau um 10.00 Uhr.','Es beginnt um 9.45 Uhr.','Es beginnt um 10.15 Uhr.'], a:2, e:'c. t. = the academic quarter: 15 minutes later.'},
- {t:'mc', q:'Welcher Teil ist in „aufhören“ betont?', o:['hö','auf','ren'], a:1, e:'Separable verbs are stressed on the prefix: AUFhören.'}
+ {t:'mc', q:'Schnell, der Zug fährt gleich! Wir müssen uns ___.', o:['beeilen','ausruhen','erinnern'], a:0, e:'The train is leaving, so you have to hurry: *sich beeilen*. *sich ausruhen* means to rest.', ea:'Quick, the train is about to leave! We have to hurry.'},
+ {t:'gap', q:'Ich kann am Montag nicht. Können wir den Termin auf Dienstag ___? (ver…)', a:['verschieben|verlegen'], e:'You want another day for the appointment: *einen Termin verschieben* (to move it to another time).', ea:'I can’t make it on Monday. Can we move the appointment to Tuesday?'},
+ {t:'mc', q:'Mit 66 hört Herr Lang auf zu arbeiten. Er geht in ___.', o:['Zukunft','Rente','Ausbildung'], a:1, e:'He stops working because of his age: *in Rente gehen* (to retire).', ea:'At 66 Herr Lang stops working. He retires.'},
+ {t:'mc', q:'Der Bus kommt um 9.00 Uhr, und wir sind um 8.50 Uhr da. Wir sind ___ da.', o:['faul','eilig','rechtzeitig'], a:2, e:'You are ten minutes early, so you have enough time: *rechtzeitig* (in good time).', ea:'The bus comes at 9:00 and we are there at 8:50. We are there in good time.'},
+ {t:'mc', q:'„Besser spät als nie“, sagt man, wenn …', o:['etwas endlich doch noch passiert.','jemand zu früh kommt.','etwas unmöglich ist.'], a:0, e:'*Besser spät als nie* means "Better late than never". Something finally happens after a long time.', ea:'You say “better late than never” when something happens at last.'},
+ {t:'gap', q:'Ich ___ gern mehr Freizeit. (haben)', a:['hätte'], e:'You would like to have more free time. For having something you say *hätte gern*.', why:{'hatte':'Without the two dots it is the past: I had. A wish is *hätte*.', 'würde':'*würde* needs a second verb. You want to have something, so it is *hätte*.'}, ea:'I would like to have more free time.'},
+ {t:'gap', q:'Wir ___ jetzt gern am Strand. (sein)', a:['wären'], e:'You would like to be at the beach. For *wir* you say *wären gern*.', why:{'waren':'*waren* is the past: we were. A wish is *wären*.', 'wäre':'*wäre* goes with *ich* and *er*. For *wir* it is *wären*.'}, ea:'We would like to be on the beach now.'},
+ {t:'mc', q:'Lena ___ gern tanzen lernen.', o:['hätte','würde','wäre'], a:1, e:'There is a second verb: *lernen*. Lena would like to do something, so you say *würde gern*.', ea:'Lena would like to learn to dance.'},
+ {t:'order', w:'An deiner Stelle würde ich mehr schlafen', alt:['Ich würde an deiner Stelle mehr schlafen'], e:'*An deiner Stelle* (if I were you) comes first, then the verb *würde*. *schlafen* goes to the end.', ea:'If I were you, I would sleep more.'},
+ {t:'gap', q:'Wir warten schon 20 Minuten ___ den Bus.', a:['auf'], e:'You learn the small word with the verb: *warten auf* (to wait for).', why:{'für':'English says "for", but German says *warten auf*.'}, ea:'We have been waiting for the bus for 20 minutes.'},
+ {t:'gap', q:'Anil interessiert sich ___ Computer.', a:['für'], e:'You learn the small word with the verb: *sich interessieren für* (to be interested in).', why:{'in':'English says "in", but German says *sich interessieren für*.'}, ea:'Anil is interested in computers.'},
+ {t:'mc', q:'Sie träumt ___ einem großen Haus.', o:['über','an','von'], a:2, e:'You learn the small word with the verb: *träumen von* (to dream of).', ea:'She dreams of a big house.'},
+ {t:'mc', q:'Ich freue mich ___ Ferien nächste Woche.', o:['auf die','über den','auf den'], a:0, e:'The holidays come later, so you say *sich freuen auf*. *Ferien* is plural: *auf die Ferien*.', ea:'I am looking forward to the holidays next week.'},
+ {t:'gap', q:'Er hat Angst vor d___ Prüfung. (die)', a:['er'], e:'*Angst haben vor* (to be afraid of) needs the Dativ. *die Prüfung* becomes *der Prüfung*.', why:{'ie':'*die Prüfung* is the Akkusativ. *Angst haben vor* needs the Dativ: *der Prüfung*.'}, ea:'He is afraid of the exam.'},
+ {t:'gap', q:'___ wartest du? – Auf eine E-Mail.', a:['Worauf'], e:'*eine E-Mail* is a thing. Then you ask with *wo* and the small word: *Worauf* (what for).', why:{'Auf was':'You hear this a lot, but the right word is *Worauf*.', 'Auf wen':'*Auf wen* asks for a person. An email is a thing, so it is *Worauf*.'}, ea:'What are you waiting for? For an email.'},
+ {t:'mc', q:'___ sprichst du? – Mit meinem Bruder.', o:['Womit','Mit wem','Mit wen'], a:1, e:'Your brother is a person. *mit* needs the Dativ, so you say *wem*: *Mit wem* (who to).', ea:'Who are you talking to? To my brother.'},
+ {t:'mc', q:'___ kümmerst du dich? – Um den Garten.', o:['Worum','Wofür','Um wen'], a:0, e:'*der Garten* is a thing. Then you ask with *wo* and the small word: *Worum* (what of). Before u you add an r.', ea:'What are you taking care of? The garden.'},
+ {t:'order', w:'Worüber hast du dich geärgert', e:'*Worüber* comes first, then the verb *hast*, then *du dich*. The past form goes to the end.', ea:'What were you annoyed about?'},
+ {t:'mc', q:'„10 Uhr c. t.“ an der Universität heißt:', o:['Es beginnt genau um 10.00 Uhr.','Es beginnt um 9.45 Uhr.','Es beginnt um 10.15 Uhr.'], a:2, e:'At a university c. t. means a quarter of an hour later: 10.15.', ea:'“10 Uhr c. t.” at university means: It starts at 10:15.'},
+ {t:'mc', q:'Welcher Teil ist in „aufhören“ am lautesten?', o:['hö','auf','ren'], a:1, e:'In *aufhören* the first part is the loudest: *AUFhören*. You can split this verb: *ich höre auf*.', ea:'Which part of “aufhören” is the loudest?'}
 ]}
 };
 

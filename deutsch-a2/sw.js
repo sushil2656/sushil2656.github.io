@@ -1,7 +1,7 @@
 /* Offline support for Deutsch A2 zu zweit.
    Site files: opened from the saved copy at once. A new version (V below) is fetched as a whole in the background.
    Firebase scripts: cached on first use. Firestore itself keeps progress offline and syncs later. */
-const V = 'a2-v40';
+const V = 'a2-v41';
 const CORE = ["./","index.html","all.css","all.js","firebase-config.js","manifest.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/map/1.webp","icons/map/10.webp","icons/map/11.webp","icons/map/12.webp","icons/map/2.webp","icons/map/3.webp","icons/map/4.webp","icons/map/5.webp","icons/map/6.webp","icons/map/7.webp","icons/map/8.webp","icons/map/9.webp","fonts/OFL.txt","fonts/figtree-ext.woff2","fonts/figtree-i.woff2","fonts/figtree.woff2","fonts/gabarito-ext.woff2","fonts/gabarito.woff2"];
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const EXTRA = [FB + 'firebase-app-compat.js', FB + 'firebase-auth-compat.js', FB + 'firebase-firestore-compat.js'];

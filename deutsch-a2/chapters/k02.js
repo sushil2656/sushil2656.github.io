@@ -1,22 +1,38 @@
 /* Kapitel 2: Nach der Schulzeit. Original material written for this site. */
 (window.KAP = window.KAP || {})[2] = {
 n: 2, title: 'Nach der Schulzeit', en: 'School years and education', hours: 10,
-intro: 'Hier geht es um die Schulzeit: Fächer, Lehrer, Noten, was man durfte und was man musste. Du lernst die Modalverben im Präteritum (ich konnte, ich musste), die Positionsverben (stehen / stellen, liegen / legen …) und die Wechselpräpositionen mit Dativ und Akkusativ. Und du erfährst, wie das Schulsystem in Deutschland funktioniert.',
+intro: "Wie war deine Schulzeit? In diesem Kapitel erzählst du von früher: von Lehrern, Fächern und Noten. Du sagst auch, wo etwas steht und wohin du etwas stellst. Das brauchst du zum Beispiel beim Umzug.",
 goals: [
  ['über meine Schulzeit sprechen', 'talk about my school years'],
  ['sagen, was ich früher konnte, musste, durfte, wollte', 'say what I could, had to, was allowed to, wanted to do'],
  ['Lieblingsfächer und Noten beschreiben', 'describe favourite subjects and grades'],
- ['beschreiben, wo etwas ist (Wo? + Dativ)', 'describe where something is'],
- ['sagen, wohin ich etwas stelle, lege, hänge (Wohin? + Akkusativ)', 'say where I put something'],
+ ['beschreiben, wo etwas steht oder liegt', 'describe where something is'],
+ ['sagen, wohin ich etwas stelle, lege oder hänge', 'say where I put something'],
  ['über Gewohnheiten sprechen: Früher habe ich immer …', 'talk about habits'],
  ['Tipps für eine neue Stadt verstehen und geben', 'understand and give city tips'],
  ['das deutsche Schulsystem kurz erklären', 'explain the German school system briefly'],
  ['sp und st richtig aussprechen', 'pronounce sp and st correctly']
 ],
-culture: { title: 'Landeskunde: Das Schulsystem in Deutschland', html:
- '<p>In Deutschland gehen Kinder mit sechs Jahren in die <b>Grundschule</b>. Sie dauert meistens vier Jahre (in Berlin und Brandenburg sechs). Danach gibt es verschiedene Schulen. Jedes Bundesland hat ein bisschen andere Regeln, weil Bildung Sache der Länder ist.</p>' +
- '<ul><li><b>Gymnasium</b>: bis zur 12. oder 13. Klasse, Abschluss: das <b>Abitur</b>. Mit dem Abitur kann man an der Universität studieren.</li><li><b>Realschule</b>: bis zur 10. Klasse, Abschluss: die Mittlere Reife.</li><li><b>Mittelschule</b> (so heißt die Hauptschule in Bayern): bis zur 9. oder 10. Klasse.</li><li><b>Gesamtschule</b>: alle Schultypen unter einem Dach (in Bayern selten).</li></ul>' +
- '<p>Nach der Real- oder Mittelschule machen viele eine <b>Ausbildung</b>. Das ist das „duale System“: Man arbeitet in einer Firma und geht ein oder zwei Tage pro Woche in die <b>Berufsschule</b>. Noten gehen von <b>1 (sehr gut)</b> bis <b>6 (ungenügend)</b>. Eine 1 ist also die beste Note, nicht die schlechteste. Das ist auch bei deiner Uni-Note so: 1,6 ist gut!</p>' },
+culture: { t: "Schule in Deutschland", e: "School in Germany", p: [
+ [
+  ["Mit sechs Jahren kommen die Kinder in die Grundschule.","At six, children start the Grundschule (primary school)."],
+  ["Sie dauert meistens vier Jahre.","It usually lasts four years."],
+  ["Danach gibt es verschiedene Schulen.","After that there are different schools."],
+  ["In jedem Bundesland sind die Regeln ein bisschen anders.","The rules are a bit different in every state."]
+ ],
+ [
+  ["Das Gymnasium geht bis zur 12. oder 13. Klasse.","The Gymnasium goes up to year 12 or 13."],
+  ["Am Ende macht man das Abitur.","At the end you take the Abitur (the big final exam)."],
+  ["Damit kann man an der Universität studieren.","With it you can study at university."],
+  ["Die Realschule geht bis zur 10. Klasse, die Mittelschule bis zur 9. oder 10. Klasse.","The Realschule goes up to year 10, the Mittelschule up to year 9 or 10."],
+  ["Danach machen viele eine Ausbildung.","After that many people do an Ausbildung (they learn a job)."],
+  ["Sie arbeiten in einer Firma und gehen ein oder zwei Tage pro Woche in die Berufsschule.","They work in a company and go to a school for their job one or two days a week."]
+ ],
+ [
+  ["Die beste Note ist die 1, die schlechteste ist die 6.","The best grade is 1, the worst is 6."],
+  ["Eine 1,6 an der Uni ist also gut!","So 1.6 at university is a good grade!"]
+ ]
+] },
 
 vocab: [
  // Schule
@@ -27,7 +43,7 @@ vocab: [
  {id:'k2-005', de:'das Abitur', en:'school-leaving exam (A-levels)', ex:'Er hat 2019 sein Abitur gemacht.', g:'Schule'},
  {id:'k2-006', de:'der Abschluss', pl:'die Abschlüsse', en:'degree, qualification', ex:'Welchen Abschluss hast du?', g:'Schule'},
  {id:'k2-007', de:'die Ausbildung', pl:'die Ausbildungen', en:'vocational training', ex:'Sie macht eine Ausbildung zur Köchin.', g:'Schule'},
- {id:'k2-008', de:'das Zeugnis', pl:'die Zeugnisse', en:'report card; certificate', ex:'Am Ende des Schuljahres gibt es Zeugnisse.', g:'Schule'},
+ {id:'k2-008', de:'das Zeugnis', pl:'die Zeugnisse', en:'report card; certificate', ex:'Im Juli bekommen alle Schüler ein Zeugnis.', g:'Schule'},
  {id:'k2-009', de:'die Note', pl:'die Noten', en:'mark, grade (1 = best, 6 = worst)', ex:'In Mathe hatte ich immer gute Noten.', g:'Schule'},
  {id:'k2-010', de:'die Klasse', pl:'die Klassen', en:'class; school year (die 5. Klasse)', ex:'In meiner Klasse waren dreißig Schüler.', g:'Schule'},
  {id:'k2-011', de:'der Schüler', pl:'die Schüler', en:'pupil (male)', ex:'Die Schüler haben jetzt Pause.', g:'Schule'},
@@ -37,7 +53,7 @@ vocab: [
  {id:'k2-015', de:'die Pause', pl:'die Pausen', en:'break', ex:'In der Pause haben wir Fußball gespielt.', g:'Schule'},
  {id:'k2-016', de:'die Hausaufgabe', pl:'die Hausaufgaben', en:'homework', ex:'Ich musste jeden Tag Hausaufgaben machen.', g:'Schule'},
  {id:'k2-017', de:'die Prüfung', pl:'die Prüfungen', en:'exam', ex:'Morgen schreibe ich eine Prüfung.', g:'Schule'},
- {id:'k2-018', de:'der Stundenplan', pl:'die Stundenpläne', en:'timetable (school lessons)', ex:'Laut Stundenplan hatten wir am Montag sieben Stunden.', g:'Schule'},
+ {id:'k2-018', de:'der Stundenplan', pl:'die Stundenpläne', en:'timetable (school lessons)', ex:'Am Montag stehen sieben Stunden auf dem Stundenplan.', g:'Schule'},
  {id:'k2-019', de:'die Schuluniform', pl:'die Schuluniformen', en:'school uniform', ex:'In Nepal tragen viele Schüler eine Schuluniform.', g:'Schule'},
  {id:'k2-020', de:'die Klassenfahrt', pl:'die Klassenfahrten', en:'class trip', ex:'Unsere Klassenfahrt ging nach Pokhara.', g:'Schule'},
  {id:'k2-021', de:'der Schulhof', pl:'die Schulhöfe', en:'schoolyard', ex:'Auf dem Schulhof war es immer laut.', g:'Schule'},
@@ -87,7 +103,7 @@ vocab: [
  {id:'k2-062', de:'die Bibliothek', pl:'die Bibliotheken', en:'library', ex:'Ich lerne oft in der Bibliothek.', g:'Neu in der Stadt'},
  {id:'k2-063', de:'das Studentenwohnheim', pl:'die Studentenwohnheime', en:'student dorm', ex:'Im ersten Jahr habe ich im Studentenwohnheim gewohnt.', g:'Neu in der Stadt'},
  {id:'k2-064', de:'die Gegend', pl:'die Gegenden', en:'area', ex:'In dieser Gegend gibt es viele Cafés.', g:'Neu in der Stadt'},
- {id:'k2-065', de:'sich auskennen', f:'er kennt sich aus, hat sich ausgekannt', en:'to know one’s way around', ex:'Nach einem Monat kannte ich mich gut aus.', g:'Neu in der Stadt'},
+ {id:'k2-065', de:'sich auskennen', f:'er kennt sich aus, hat sich ausgekannt', en:'to know one’s way around', ex:'Ich kenne mich hier noch nicht gut aus.', g:'Neu in der Stadt'},
  {id:'k2-066', de:'empfehlen', f:'er empfiehlt, hat empfohlen', en:'to recommend', ex:'Ich kann dir das Café am Fluss empfehlen.', g:'Neu in der Stadt'},
  {id:'k2-067', de:'früher', en:'in the past, earlier', ex:'Früher bin ich jeden Tag zu Fuß zur Schule gegangen.', g:'Neu in der Stadt'},
  {id:'k2-068', de:'damals', en:'back then', ex:'Damals hatte ich noch kein Handy.', g:'Neu in der Stadt'},
@@ -95,81 +111,60 @@ vocab: [
 ],
 
 grammar: [
- { id:'k2-g1', vid:{id:'3w_daBRBZHU',t:'A2 Lesson 24: Präteritum of modal verbs',min:11}, easy:'To say what you could, had to, were allowed to or wanted in the past, use <b>konnte, musste, durfte, wollte, sollte</b>: the dots (ü, ö) disappear and you add -te. ich and er/sie/es have the same form (ich konnte, er konnte). The second verb stays at the end: Ich <b>musste</b> früh <b>aufstehen</b>.', vids:[{"id": "Lw5JZxWmQ3U", "t": "Präteritum in 4 Minuten: sein, haben, Modalverben (Deutsch)", "c": "Deutsch mit Foka"}, {"id": "IAIUAimteMw", "t": "Präteritum Modalverben (Deutsch)", "c": "Deutsch mit Christiane"}], a1t:'Modalverben in the present', a1:'<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>möchten</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td><td>möchtest</td></tr><tr><td>er, sie, es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>möchte</td></tr><tr><td>wir</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr><tr><td>ihr</td><td>könnt</td><td>müsst</td><td>dürft</td><td>wollt</td><td>sollt</td><td>möchtet</td></tr><tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>möchten</td></tr></table><p>Meaning: können = can, müssen = must / have to, dürfen = may / be allowed, wollen = want, sollen = should / be supposed to, möchten = would like. The second verb goes to the end: Ich <b>kann</b> gut <b>schwimmen</b>.</p><p>Also from A1, Präteritum of sein and haben: ich <b>war</b>, du warst, er war, wir waren · ich <b>hatte</b>, du hattest, er hatte, wir hatten.</p>', title:'Modalverben im Präteritum', instr:'Ergänze das Modalverb im Präteritum.',
-   html:'<p>When you talk about the past, Germans usually use the <b>Präteritum</b> for modal verbs (not the Perfekt). It is simple: take the stem <b>without umlaut</b>, add <b>-te</b>, then the ending.</p>' +
-   '<table><tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th></tr>' +
-   '<tr><td>ich</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
-   '<tr><td>du</td><td>konntest</td><td>musstest</td><td>durftest</td><td>wolltest</td><td>solltest</td></tr>' +
-   '<tr><td>er/sie/es</td><td>konn<span class="hl">te</span></td><td>muss<span class="hl">te</span></td><td>durf<span class="hl">te</span></td><td>woll<span class="hl">te</span></td><td>soll<span class="hl">te</span></td></tr>' +
-   '<tr><td>wir</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td></tr>' +
-   '<tr><td>ihr</td><td>konntet</td><td>musstet</td><td>durftet</td><td>wolltet</td><td>solltet</td></tr>' +
-   '<tr><td>sie/Sie</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td></tr></table>' +
-   '<div class="tip"><b>ich</b> and <b>er/sie/es</b> are the same form (no -t at the end!). <i>mögen</i> → ich <b>mochte</b> (g becomes ch). The second verb stays at the end in the infinitive: Ich <b>musste</b> jeden Tag eine Uniform <b>tragen</b>.</div>' +
-   '<p>Same two-part structure as in the present: Als Kind <b>durfte</b> ich nicht lange fernsehen. <b>Konntest</b> du gut Mathe?</p>',
-   items:[
-    {t:'gap', q:'Als Kind ___ ich nicht lange fernsehen. (dürfen)', a:['durfte'], e:'dürfen → durfte: the past has no umlaut. ich durfte.', why:{'dürfte':'dürfte (with umlaut) means "might". Past: durfte.', 'durften':'durften is for wir / sie. ich → durfte.'}},
-    {t:'gap', q:'Wir ___ früher jeden Tag eine Schuluniform tragen. (müssen)', a:['mussten'], e:'müssen → mussten for wir: no umlaut, ending -ten.', why:{'müssten':'The umlaut makes it Konjunktiv II (would have to). Past: mussten.', 'musste':'wir needs the -en ending: mussten.'}},
-    {t:'gap', q:'Anil ___ schon mit zehn Jahren gut Englisch sprechen. (können)', a:['konnte'], e:'können → konnte (no umlaut). er / sie has the same form as ich.', why:{'könnte':'könnte means "could / would be able". Past: konnte.', 'konntet':'konntet is for ihr. Anil (er) → konnte.'}},
-    {t:'gap', q:'Lena ___ früher Lehrerin werden. (wollen)', a:['wollte'], e:'wollen → wollte. ich and er / sie have the same form.'},
-    {t:'gap', q:'___ du früher in der Schule viele Hausaufgaben machen? (müssen)', a:['Musstest'], e:'du → musstest. In a yes/no question the verb comes first.', why:{'musst':'musst is present. Past: musstest.'}},
-    {t:'gap', q:'Ich ___ Chemie nie, aber Mathe fand ich toll. (mögen)', a:['mochte'], e:'mögen → mochte: no umlaut, and g becomes ch.'},
-    {t:'order', w:'Früher musste ich jeden Tag früh aufstehen', e:'Modal verb in position 2 (musste), the infinitive (aufstehen) at the end.'},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich konnten gut schwimmen.'], a:1, e:'ich → konnte: no umlaut, no extra ending. konntet is for ihr, konnten for wir and sie.'}
+ { id:'k2-g1', title:'Ich konnte, ich musste, ich wollte', instr:'Das war früher. Ergänze das Verb.',
+   
+  items:[
+    {t:'gap', q:'Als Kind ___ ich nicht lange fernsehen. (dürfen)', a:['durfte'], e:'This was in the past (*als Kind* = as a child). *ich darf* becomes *ich durfte*, without the two dots.', why:{'dürfte':'*dürfte* with two dots means "might". The past has no dots: *durfte*.', 'durften':'*durften* goes with *wir* and *sie*. For *ich* it is *durfte*.'}},
+    {t:'gap', q:'Wir ___ früher jeden Tag eine Schuluniform tragen. (müssen)', a:['mussten'], e:'*früher* (in the past) tells you the time. For *wir* it is *mussten*, without the two dots.', why:{'müssten':'*müssten* with two dots means "would have to". The past has no dots: *mussten*.', 'musste':'*musste* goes with *ich* and *er*. For *wir* it is *mussten*.'}},
+    {t:'gap', q:'Anil ___ schon mit zehn Jahren gut Englisch sprechen. (können)', a:['konnte'], e:'Anil is *er* (he). For *ich* and *er* the past is the same: *konnte*, without the two dots.', why:{'könnte':'*könnte* with two dots means "could, would be able to". The past has no dots: *konnte*.', 'konntet':'*konntet* goes with *ihr*. Anil is *er* (he), so it is *konnte*.'}},
+    {t:'gap', q:'Lena ___ früher Lehrerin werden. (wollen)', a:['wollte'], e:'Lena is *sie* (she). For *ich*, *er* and *sie* (she) the past is the same: *wollte*.'},
+    {t:'gap', q:'___ du früher in der Schule viele Hausaufgaben machen? (müssen)', a:['Musstest'], e:'For *du* the past ends in *‑test*: *musstest*. In a yes/no question the verb comes first.', why:{'musst':'*musst* is now. *früher* tells you that it was in the past: *Musstest*.'}},
+    {t:'gap', q:'Ich ___ Chemie nie, aber Mathe fand ich toll. (mögen)', a:['mochte'], e:'*ich mag* becomes *ich mochte*. There are no dots, and the g changes to ch.'},
+    {t:'order', w:'Früher musste ich jeden Tag früh aufstehen', e:'*musste* is in place 2. The second verb, *aufstehen*, goes to the end.'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich konntet gut schwimmen.','Ich konnte gut schwimmen.','Ich konnten gut schwimmen.'], a:1, e:'For *ich* the past is *konnte*. *konntet* goes with *ihr*, *konnten* goes with *wir* and *sie*.'}
   ], more:[
-    {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet'], e:'ihr → durftet.', why:{'durften':'durften is for wir / sie. ihr → durftet.'}},
-    {t:'gap', q:'Der Lehrer hat gesagt, wir ___ die Wörter lernen. (sollen)', a:['sollten|sollen'], e:'Reported instruction: sollen (present) and sollten (past) are both correct here.'},
-    {t:'gap', q:'Leider ___ meine Eltern gestern nicht zur Abschlussfeier kommen. (können)', a:['konnten'], e:'meine Eltern = sie (plural) → konnten.', why:{'konnte':'meine Eltern is plural → konnten.'}},
-    {t:'order', w:'Als Kind wollte ich Pilot werden', e:'wollte in position 2, the infinitive werden at the end.'},
-    {t:'gap', q:'In der Grundschule ___ ich eine sehr nette Lehrerin. (haben, Präteritum)', a:['hatte'], e:'haben in the past: ich hatte (like the modal verbs: no ending for ich and er/sie).', why:{'habe':'habe is present. In der Grundschule = past → hatte.'}},
-    {t:'gap', q:'Meine Lehrer ___ sehr streng. (sein, Präteritum)', a:['waren'], e:'sein in the past: die Lehrer = sie (plural) → waren.', why:{'war':'Lehrer is plural here (meine Lehrer) → waren.'}},
-    {t:'gap', q:'Früher bin ich jeden Tag mit dem Bus zur Schule ___. (fahren, Perfekt)', a:['gefahren'], e:'fahren is a movement → Perfekt with sein: ich bin gefahren.', why:{'gefahrt':'fahren is irregular: gefahren.'}},
-    {t:'order', pre:'Ich war sehr glücklich,', w:'weil ich die Prüfung bestanden habe', e:'weil + Perfekt: the Partizip (bestanden), then habe at the very end.'}
+    {t:'gap', q:'Ihr ___ in der Pause nicht auf dem Handy spielen, oder? (dürfen)', a:['durftet'], e:'For *ihr* the past ends in *‑tet*: *ihr durftet*.', why:{'durften':'*durften* goes with *wir* and *sie*. For *ihr* it is *durftet*.'}},
+    {t:'gap', q:'Der Lehrer hat gesagt, wir ___ die Wörter lernen. (sollen)', a:['sollten|sollen'], e:'The teacher told us to do it. For *wir* you can say *sollten* (past) or *sollen* (now). Both are right here.'},
+    {t:'gap', q:'Leider ___ meine Eltern gestern nicht zur Abschlussfeier kommen. (können)', a:['konnten'], e:'*meine Eltern* are *sie* (they), so the past is *konnten*.', why:{'konnte':'*konnte* is for one person. *meine Eltern* are two people, so it is *konnten*.'}},
+    {t:'order', w:'Als Kind wollte ich Pilot werden', e:'*wollte* is in place 2. The second verb, *werden*, goes to the end.'},
+    {t:'gap', q:'In der Grundschule ___ ich eine sehr nette Lehrerin. (haben: past)', a:['hatte'], e:'This was in the past. *ich habe* becomes *ich hatte* (I had).', why:{'habe':'*habe* is now. At primary school is long ago, so it is *hatte*.'}},
+    {t:'gap', q:'Meine Lehrer ___ sehr streng. (sein: past)', a:['waren'], e:'*meine Lehrer* are *sie* (they). *sie sind* becomes *sie waren* (they were).', why:{'war':'*war* is for one person. *meine Lehrer* means more than one teacher, so it is *waren*.'}},
+    {t:'gap', q:'Früher bin ich jeden Tag mit dem Bus zur Schule ___. (fahren: past)', a:['gefahren'], e:'*fahren* has its own past form. You learn it by heart: *Ich bin gefahren.*', why:{'gefahrt':'*fahren* does not take *‑t*. The past form is *gefahren*.'}},
+    {t:'order', pre:'Ich war sehr glücklich,', w:'weil ich die Prüfung bestanden habe', e:'After *weil* the verb goes to the end. *habe* changes with the person, so it is the very last word.'}
   ]},
- { id:'k2-g2', vid:{id:'JujOiNl4w1s',t:'Setzen, legen, stellen vs sitzen, liegen, stehen',min:7}, easy:'Two kinds of verbs. Where something <b>is</b>: stehen, liegen, sitzen, hängen (Wo? → Dativ). <b>Putting</b> something somewhere: stellen, legen, setzen, hängen (Wohin? → Akkusativ). Upright = stehen / stellen. Flat = liegen / legen. Das Buch <b>liegt</b> auf dem Tisch. Ich <b>lege</b> das Buch auf den Tisch.', vids:[{"id": "_oqvPOMuuMY", "t": "Sitzen vs setzen, stehen vs stellen, liegen vs legen (English)", "c": "Learn German with Anja"}, {"id": "RY45HeBnhu8", "t": "Setzen, stellen, legen oder sitzen, stehen, liegen? (English)", "c": "Angelika Davey"}], a1t:'Perfekt: haben or sein + Partizip', a1:'<p>Perfekt = <b>haben / sein</b> (position 2) + <b>Partizip II</b> (end): Ich <b>habe</b> das Bild an die Wand <b>gehängt</b>.</p><table><tr><th>Typ</th><th>Partizip</th><th>Beispiel</th></tr><tr><td>regular</td><td>ge- … -t</td><td>legen → <b>gelegt</b>, stellen → <b>gestellt</b></td></tr><tr><td>irregular</td><td>ge- … -en</td><td>liegen → <b>gelegen</b>, sitzen → <b>gesessen</b></td></tr><tr><td>separable</td><td>-ge- in the middle</td><td>aufstehen → auf<b>ge</b>standen</td></tr><tr><td>-ieren, be-, ver-</td><td>no ge-</td><td>probieren → probiert, bestellen → bestellt</td></tr></table><p><b>sein</b> for movement from A to B (gehen, fahren, kommen) and change of state (aufstehen, werden), plus sein and bleiben. Everything else uses <b>haben</b>.</p>', title:'Positionsverben: stehen oder stellen?', instr:'Wähle das richtige Verb.',
-   html:'<p>German is very precise about <b>how</b> something is somewhere. There are pairs: one verb for the <b>position</b> (Wo?), one verb for the <b>action</b> of putting it there (Wohin?).</p>' +
-   '<table><tr><th>Position: Wo? + Dativ</th><th>Action: Wohin? + Akkusativ</th></tr>' +
-   '<tr><td>Die Flasche <b>steht</b> auf dem Tisch. (upright)</td><td>Ich <b>stelle</b> die Flasche auf den Tisch.</td></tr>' +
-   '<tr><td>Das Buch <b>liegt</b> auf dem Bett. (flat)</td><td>Ich <b>lege</b> das Buch auf das Bett.</td></tr>' +
-   '<tr><td>Das Kind <b>sitzt</b> auf dem Stuhl.</td><td>Ich <b>setze</b> das Kind auf den Stuhl. / Ich <b>setze mich</b>.</td></tr>' +
-   '<tr><td>Das Bild <b>hängt</b> an der Wand.</td><td>Ich <b>hänge</b> das Bild an die Wand.</td></tr></table>' +
-   '<div class="tip">Memory trick: the <b>action</b> verbs (stellen, legen, setzen, hängen) are regular and need an object (Akkusativ). The <b>position</b> verbs are irregular: gestanden, gelegen, gesessen, gehangen. Action: gestellt, gelegt, gesetzt, gehängt. A phone, a knife and a book on the table <b>liegen</b>; bottles, cups, plates and books on a shelf <b>stehen</b>. In Bavaria you will also hear the Perfekt with sein: Das Buch <b>ist</b> hier gelegen.</div>' +
-    '<p>One more verb: <b>stecken</b> is for things that are <b>inside</b> something narrow. It does both jobs: Der Schlüssel <b>steckt</b> in <b>der</b> Tür. (Wo?) Ich <b>stecke</b> den Schlüssel in <b>die</b> Tür. (Wohin?)</p>',
-   items:[
-    {t:'mc', q:'Das Wörterbuch ___ auf dem Schreibtisch.', o:['liegt','legt'], a:0, e:'Where is it? A position, no object → liegen (irregular).'},
-    {t:'mc', q:'Ich ___ das Wörterbuch auf den Schreibtisch.', o:['liege','lege'], a:1, e:'An action with an object (das Wörterbuch) → legen: ich lege.'},
-    {t:'mc', q:'Die Tassen ___ im Schrank.', o:['stehen','stellen'], a:0, e:'Position (Wo?) → stehen. Cups stand upright.'},
-    {t:'mc', q:'Kannst du die Milch bitte in den Kühlschrank ___?', o:['stehen','stellen'], a:1, e:'Action, Wohin? (in den Kühlschrank) → stellen.'},
-    {t:'mc', q:'Er ___ sich neben seine Freundin.', o:['sitzt','setzt'], a:1, e:'A movement: he sits down → sich setzen (+ Akk.: neben seine Freundin).'},
-    {t:'gap', q:'Gestern hat die Jacke noch an der Tür ___. (hängen, Perfekt)', a:['gehangen'], e:'Position → gehangen. Action (Ich habe sie an die Tür gehängt) → gehängt.'},
-    {t:'gap', q:'Mein Handy ___ auf dem Bett. (liegen)', a:['liegt'], e:'Position, no object → liegen: das Handy liegt.', why:{'legt':'legen is the action (someone puts it there). Position → liegt.'}},
-    {t:'mc', q:'Gestern hat das Buch noch hier ___.', o:['gelegt','gelegen'], a:1, e:'Position → irregular: gelegen.'}
+ { id:'k2-g2', title:'stehen oder stellen?', instr:'Wähle das richtige Verb.',
+   
+  items:[
+    {t:'mc', q:'Das Wörterbuch ___ auf dem Schreibtisch.', o:['liegt','legt'], a:0, e:'The dictionary is just there. Nobody is moving it. So you say *liegt*.'},
+    {t:'mc', q:'Ich ___ das Wörterbuch auf den Schreibtisch.', o:['liege','lege'], a:1, e:'You take the dictionary and put it there. So you say *lege*.'},
+    {t:'mc', q:'Die Tassen ___ im Schrank.', o:['stehen','stellen'], a:0, e:'The cups are just there. Nobody is moving them. Cups stand on a shelf: *stehen*.'},
+    {t:'mc', q:'Kannst du die Milch bitte in den Kühlschrank ___?', o:['stehen','stellen'], a:1, e:'Somebody has to put the milk there. So you say *stellen*.'},
+    {t:'mc', q:'Er ___ sich neben seine Freundin.', o:['sitzt','setzt'], a:1, e:'He is not sitting yet. He sits down now, so you say *setzt sich*.'},
+    {t:'gap', q:'Gestern hat die Jacke noch an der Tür ___. (hängen: past)', a:['gehangen'], e:'The jacket was just there. Nobody moved it. So you say *gehangen*. When you hang it up yourself, it is *gehängt*.'},
+    {t:'gap', q:'Mein Handy ___ auf dem Bett. (liegen)', a:['liegt'], e:'The phone is just there. Nobody is moving it. So you say *liegt*.', why:{'legt':'*legt* means that somebody puts it there. But the phone is just there, so it is *liegt*.'}},
+    {t:'mc', q:'Gestern hat das Buch noch hier ___.', o:['gelegt','gelegen'], a:1, e:'The book was just there. Nobody moved it. So you say *gelegen*. When you put it there, it is *gelegt*.'}
   ], more:[
-    {t:'mc', q:'Die Katze ___ den ganzen Tag auf dem Sofa.', o:['sitzt','setzt'], a:0, e:'A position for a long time → sitzen. setzen is the movement.'},
-    {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst'], e:'Wohin? + object (das Bild) → hängen as an action: du hängst.'},
-    {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen'], e:'Action + Wohin? (in die Ecke) → stellen: wir stellen.', why:{'stehen':'stehen has no object. You move the lamp → stellen.'}},
-    {t:'mc', q:'Ich finde meinen Schlüssel nicht! – Er ___ noch in der Tür.', o:['steckt','sitzt','legt'], a:0, e:'stecken = to be inside something narrow: Der Schlüssel steckt in der Tür.'}
+    {t:'mc', q:'Die Katze ___ den ganzen Tag auf dem Sofa.', o:['sitzt','setzt'], a:0, e:'The cat is there all day. It is not moving. So you say *sitzt*.'},
+    {t:'gap', q:'Wohin ___ du das Bild? An die Wand? (hängen)', a:['hängst'], e:'You take the picture and put it on the wall. For *du* it is *hängst*.'},
+    {t:'gap', q:'Wir ___ die Lampe in die Ecke. (stellen)', a:['stellen'], e:'You take the lamp and put it in the corner. So you say *stellen*.', why:{'stehen':'*stehen* means that the lamp is there already. But you put it there, so it is *stellen*.'}},
+    {t:'mc', q:'Ich finde meinen Schlüssel nicht! – Er ___ noch in der Tür.', o:['steckt','sitzt','legt'], a:0, e:'The key is inside the lock. For a thing that is inside something small you say *steckt*.'}
   ]},
- { id:'k2-g3', vid:{id:'r-6OA9VZcdQ',t:'A2 Lesson 34: Two-way prepositions',min:13}, easy:'in, an, auf, über, unter, vor, hinter, neben, zwischen. <b>Movement to a new place</b> (Wohin?) → Akkusativ: Ich gehe <b>in den</b> Park. <b>Just a location</b> (Wo?) → Dativ: Ich bin <b>im</b> (in dem) Park. Ask yourself: is something moving to a new place? Then Akkusativ.', vids:[{"id": "NMQ48q3S-kU", "t": "Two-way prepositions with 24 city places, A2 (English)", "c": "lingoni GERMAN"}, {"id": "5uIsIl5iuzU", "t": "Wechselpräpositionen: Wo? oder Wohin? (Deutsch)", "c": "Sprakuko"}], a1t:'Articles in all cases', a1:'<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><td>Akkusativ</td><td><span class="hl">den</span> / ein<span class="hl">en</span></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><td>Dativ</td><td><span class="hl">dem</span> / ein<span class="hl">em</span></td><td><span class="hl">der</span> / ein<span class="hl">er</span></td><td><span class="hl">dem</span> / ein<span class="hl">em</span></td><td><span class="hl">den</span> … -n</td></tr></table><p>Always <b>Akkusativ</b>: für, ohne, durch, gegen, um. Always <b>Dativ</b>: mit, nach, aus, zu, von, bei, seit. The nine Wechselpräpositionen can be both (this lesson).</p><p>Questions: <b>Wo?</b> (where, Dativ) · <b>Wohin?</b> (where to, Akkusativ) · <b>Woher?</b> (where from).</p>', title:'Wechselpräpositionen: Wo? oder Wohin?', instr:'Ergänze den Artikel (mit Präposition, wenn nötig).',
-   html:'<p>Nine prepositions can take <b>Dativ</b> or <b>Akkusativ</b>: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.</p>' +
-   '<table><tr><th>Frage</th><th>Bedeutung</th><th>Fall</th><th>Beispiel</th></tr>' +
-   '<tr><td><b>Wo?</b></td><td>place, no movement to a new place</td><td><b>Dativ</b></td><td>Das Buch liegt auf <b>dem</b> Tisch.</td></tr>' +
-   '<tr><td><b>Wohin?</b></td><td>direction, movement to a new place</td><td><b>Akkusativ</b></td><td>Ich lege das Buch auf <b>den</b> Tisch.</td></tr></table>' +
-   '<table><tr><th></th><th>der</th><th>die</th><th>das</th><th>Plural</th></tr><tr><td>Dativ (Wo?)</td><td>dem</td><td>der</td><td>dem</td><td>den …n</td></tr><tr><td>Akkusativ (Wohin?)</td><td>den</td><td>die</td><td>das</td><td>die</td></tr></table>' +
-   '<div class="tip">Short forms: in dem → <b>im</b>, an dem → <b>am</b>, in das → <b>ins</b>, an das → <b>ans</b>. Ich bin <b>im</b> Kino (Wo?). Ich gehe <b>ins</b> Kino (Wohin?). Watch feminine nouns: Wohin? an <b>die</b> Wand, but Wo? an <b>der</b> Wand.</div>',
-   items:[
-    {t:'gap', q:'Das Bild hängt an ___ Wand. (die Wand)', a:['der'], e:'Wo? (hängt = position) → Dativ: an der Wand.', why:{'die':'hängt = position (Wo?) → Dativ: der Wand.', 'den':'den is Akkusativ masculine. Wand is feminine, Dativ: der.', 'dem':'dem is masculine / neuter. die Wand → der.'}},
-    {t:'gap', q:'Ich hänge das Bild an ___ Wand.', a:['die'], e:'Wohin? (hänge = action) → Akkusativ: an die Wand.', why:{'der':'Movement / Wohin? → Akkusativ: die Wand stays die.'}},
-    {t:'gap', q:'Der Laptop liegt auf ___ Schreibtisch. (der Schreibtisch)', a:['dem'], e:'Wo? (liegt) → Dativ: auf dem Schreibtisch.', why:{'den':'liegt = position → Dativ: dem.', 'der':'der Schreibtisch is masculine; Dativ masculine = dem.'}},
-    {t:'gap', q:'Leg den Laptop bitte auf ___ Schreibtisch!', a:['den'], e:'Wohin? (Leg …!) → Akkusativ: der Schreibtisch → den.', why:{'dem':'legen = movement → Akkusativ: den.', 'der':'Masculine Akkusativ: der → den.'}},
-    {t:'gap', q:'Die Lehrerin steht vor ___ Tafel. (die Tafel)', a:['der'], e:'Wo? (steht) → Dativ; die Tafel → vor der Tafel.', why:{'die':'steht = position → Dativ: der.'}},
-    {t:'mc', q:'Heute Abend gehen wir ___ Kino.', o:['im','ins','in dem'], a:1, e:'Wohin? → Akkusativ: in das = ins Kino.'},
-    {t:'mc', q:'Anil sitzt ___ Bibliothek und lernt.', o:['in die','in der','im'], a:1, e:'Wo? (sitzt) → Dativ; die Bibliothek → in der Bibliothek.'},
-    {t:'mc', q:'Stell die Pflanze bitte ___ Fenster.', o:['ans','am','an der'], a:0, e:'Wohin? → Akkusativ: an das = ans.'}
+ { id:'k2-g3', title:'Wo? oder Wohin?', instr:'Wo ist es? Oder wohin kommt es? Ergänze das kleine Wort.',
+   
+  items:[
+    {t:'gap', q:'Das Bild hängt an ___ Wand. (die Wand)', a:['der'], e:'Where is the picture? It is there, so you use the Dativ. *die Wand* becomes *der Wand*.', why:{'die':'*an die Wand* answers "where to?". But the picture is there already, so it is *der*.', 'den':'*den* goes with der-words. *Wand* is a die-word. Where is it? *an der Wand*.', 'dem':'*dem* goes with der-words and das-words. *Wand* is a die-word, so it is *der*.'}},
+    {t:'gap', q:'Ich hänge das Bild an ___ Wand.', a:['die'], e:'Where do you put it? It goes there, so you use the Akkusativ. *die Wand* stays *die Wand*.', why:{'der':'*an der Wand* answers "where is it?". But you are putting it there now, so it is *die*.'}},
+    {t:'gap', q:'Der Laptop liegt auf ___ Schreibtisch. (der Schreibtisch)', a:['dem'], e:'Where is the laptop? It is there, so you use the Dativ. *der Schreibtisch* becomes *dem Schreibtisch*.', why:{'den':'*auf den Schreibtisch* answers "where to?". But the laptop is there already, so it is *dem*.', 'der':'After *auf* the word *der* has to change. Where is it? *auf dem Schreibtisch*.'}},
+    {t:'gap', q:'Leg den Laptop bitte auf ___ Schreibtisch!', a:['den'], e:'Where do you put it? It goes there, so you use the Akkusativ. *der Schreibtisch* becomes *den Schreibtisch*.', why:{'dem':'*auf dem Schreibtisch* answers "where is it?". But you put it there now, so it is *den*.', 'der':'After *auf* the word *der* has to change. Where to? *auf den Schreibtisch*.'}},
+    {t:'gap', q:'Die Lehrerin steht vor ___ Tafel. (die Tafel)', a:['der'], e:'Where is she? She is standing there, so you use the Dativ. *die Tafel* becomes *der Tafel*.', why:{'die':'*vor die Tafel* answers "where to?". But she is standing there already, so it is *der*.'}},
+    {t:'mc', q:'Heute Abend gehen wir ___ Kino.', o:['im','ins','in dem'], a:1, e:'Where do we go to? You use the Akkusativ. *in das Kino* gets short: *ins Kino*.'},
+    {t:'mc', q:'Anil sitzt ___ Bibliothek und lernt.', o:['in die','in der','im'], a:1, e:'Where is he? He is sitting there, so you use the Dativ. *die Bibliothek* becomes *der Bibliothek*.'},
+    {t:'mc', q:'Stell die Pflanze bitte ___ Fenster.', o:['ans','am','an der'], a:0, e:'Where do you put the plant? You use the Akkusativ. *an das Fenster* gets short: *ans Fenster*.'}
   ], more:[
-    {t:'gap', q:'Die Schüler gehen in ___ Klassenzimmer. (das Klassenzimmer)', a:['das'], e:'Wohin? (gehen) → Akkusativ; das Klassenzimmer stays das.', why:{'dem':'gehen = movement → Akkusativ: das.', 'ins':'ins = in das. The in is already there: in das Klassenzimmer.'}},
-    {t:'gap', q:'Der Hund schläft unter ___ Tisch. (der Tisch)', a:['dem'], e:'Wo? (schläft) → Dativ; der Tisch → unter dem Tisch.', why:{'den':'schläft = position → Dativ: dem.'}},
-    {t:'gap', q:'Das Sofa steht zwischen ___ Fenstern. (die Fenster, Plural)', a:['den'], e:'Wo? → Dativ plural: zwischen den Fenstern (noun + -n).', why:{'die':'steht = position → Dativ plural: den.', 'dem':'Fenster is plural here → den.'}},
-    {t:'mc', q:'Die Pflanze steht jetzt ___ Fenster.', o:['ans','am','an das'], a:1, e:'Wo? (steht) → Dativ: an dem = am Fenster.'}
+    {t:'gap', q:'Die Schüler gehen in ___ Klassenzimmer. (das Klassenzimmer)', a:['das'], e:'Where do they go to? You use the Akkusativ. *das Klassenzimmer* stays *das Klassenzimmer*.', why:{'dem':'*in dem Klassenzimmer* answers "where are they?". But they are going there, so it is *das*.', 'ins':'*ins* is short for *in das*. The word *in* is already in the sentence, so you only need *das*.'}},
+    {t:'gap', q:'Der Hund schläft unter ___ Tisch. (der Tisch)', a:['dem'], e:'Where is the dog? It is sleeping there, so you use the Dativ. *der Tisch* becomes *dem Tisch*.', why:{'den':'*unter den Tisch* answers "where to?". But the dog is there already, so it is *dem*.'}},
+    {t:'gap', q:'Das Sofa steht zwischen ___ Fenstern. (die Fenster, Plural)', a:['den'], e:'Where is the sofa? It is there, so you use the Dativ. In the plural it is *den*: *den Fenstern*.', why:{'die':'*zwischen die Fenster* answers "where to?". But the sofa is there already, so it is *den*.', 'dem':'*dem* is for one thing. There are two windows, so it is *den*.'}},
+    {t:'mc', q:'Die Pflanze steht jetzt ___ Fenster.', o:['ans','am','an das'], a:1, e:'Where is the plant? It is there, so you use the Dativ. *an dem Fenster* gets short: *am Fenster*.'}
   ]}
 ],
 
@@ -177,12 +172,12 @@ hoeren: [
  { id:'k2-hb1', buch:{b:'KB', t:'1.12 bis 1.16', note:'Kapitel 2, Aufgabe 1b und c (5 Personen)'}, title:'Hören 1: Beim Klassentreffen', sit:'Alte Schulfreunde treffen sich wieder. Sie erzählen, was sie nach der Schule gemacht haben.',
    items:[
     {t:'mc', q:'Person 1 (Maja): Was war ihr Lieblingsfach?', o:['Mathe','Kunst','Sport'], a:1},
-    {t:'tf', q:'Maja hat ihr Grafik-Studium beendet.', a:false, e:'Nach einem Jahr hat sie aufgehört.'},
+    {t:'tf', q:'Maja hat ihr Grafik-Studium beendet.', a:false, e:'She stopped after one year: *Nach einem Jahr hat sie aufgehört.*'},
     {t:'mc', q:'Person 2: Wo hat die Person nach der Schule zwei Jahre gearbeitet?', o:['in England','in Argentinien','in den USA'], a:1},
     {t:'mc', q:'Person 2: Was macht die Person jetzt?', o:['eine Ausbildung zum Altenpfleger','ein Studium','einen Job im Café'], a:0},
     {t:'tf', q:'Person 3 (Simone) war nach der Schule ein Jahr als Au-pair in England.', a:true},
     {t:'mc', q:'Person 4: Was möchte er nach der Ausbildung machen?', o:['im Sportgeschäft arbeiten','in einem Hotel im Ausland arbeiten','Medizin studieren'], a:1},
-    {t:'tf', q:'Person 5 (Anna) hat gleich nach der Schule einen Studienplatz für Medizin bekommen.', a:false, e:'Erst nach drei Jahren Ausbildung.'}
+    {t:'tf', q:'Person 5 (Anna) hat gleich nach der Schule einen Studienplatz für Medizin bekommen.', a:false, e:'She got it only after three years of training: *Erst nach drei Jahren Ausbildung.*'}
    ]},
  { id:'k2-hb2', buch:{b:'KB', t:'1.20 und 1.21', note:'Kapitel 2, Aufgabe 7a und 7c'}, title:'Hören 2: Alles steht woanders', sit:'Eva kommt nach dem Urlaub in ihre WG zurück. Dort wohnen jetzt zwei neue Mitbewohner.',
    items:[
@@ -212,7 +207,7 @@ hoeren: [
     {t:'tf', q:'Lena musste auch eine Krawatte tragen.', a:false},
     {t:'mc', q:'Wie viele Schüler waren in Anils Klasse?', o:['ungefähr 25','über 40','genau 30'], a:1},
     {t:'mc', q:'Was war Anils Lieblingsfach?', o:['Kunst','Mathe','Englisch'], a:1},
-    {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'Sie hatte oft eine Vier und brauchte Nachhilfe.'},
+    {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'She often had a bad mark and needed extra lessons: *Sie brauchte Nachhilfe.*'},
     {t:'mc', q:'Welche Note ist in Deutschland die beste?', o:['die Eins','die Vier','die Sechs'], a:0}
    ]},
  { id:'k2-h2', opt:true, title:'Hören 2: Wohin mit den Sachen?', sit:'Jenisha zieht in ihr neues WG-Zimmer. Ihre Freundin Mira hilft beim Einräumen.',
@@ -245,7 +240,7 @@ hoeren: [
     {s:'Sophie', t:'Am Anfang kannte ich hier niemanden. Deshalb mein letzter Tipp: Geht zum Stammtisch für internationale Studierende, jeden Donnerstag um acht. Dort habe ich meine besten Freunde gefunden. Viel Erfolg!'}
    ],
    items:[
-    {t:'tf', q:'Sophie studiert im ersten Semester.', a:false, e:'im fünften Semester'},
+    {t:'tf', q:'Sophie studiert im ersten Semester.', a:false, e:'Sophie is in her fifth semester: *im fünften Semester*.'},
     {t:'mc', q:'Wie viel kostet ein gebrauchtes Fahrrad ungefähr?', o:['ab 15 Euro','ab 50 Euro','ab 150 Euro'], a:1},
     {t:'mc', q:'Wie viel kostet ein Mittagessen in der Mensa?', o:['etwa 4 Euro','etwa 8 Euro','etwa 12 Euro'], a:0},
     {t:'tf', q:'Die Bibliothek hat in der Prüfungszeit bis Mitternacht geöffnet.', a:true},
@@ -267,36 +262,36 @@ lesen: [
    text:'Karl_63: In meiner Schulzeit gab es noch keine Handys und keine Computer. Wir mussten alles mit der Hand schreiben. Die Lehrer waren sehr streng. Wenn man zu spät kam, musste man vor der Klasse stehen. Trotzdem denke ich gern an die Zeit zurück, weil wir viel draußen gespielt haben.\n\nSunita_K: Ich bin in Kathmandu zur Schule gegangen. Wir hatten sechs Tage pro Woche Unterricht, nur am Samstag war frei. Englisch war ab der ersten Klasse Pflicht. Ich wollte immer Ärztin werden, deshalb habe ich sehr viel Biologie gelernt. Heute studiere ich Medizin in Leipzig.\n\nFinn2006: Ich habe letztes Jahr Abitur gemacht. Bei uns durften wir im Unterricht Tablets benutzen, das war praktisch. Aber ehrlich: Ich konnte mich oft nicht konzentrieren, weil ich lieber Videos geschaut habe. Mein Lieblingsfach war Sport, mein Horrorfach war Französisch. Jetzt mache ich eine Ausbildung zum Mechatroniker bei einem Autohersteller und gehe zweimal pro Woche in die Berufsschule.',
    gloss:[['der Unterricht','lessons, class'],['die Pflicht','obligation, compulsory'],['trotzdem','nevertheless'],['sich konzentrieren','to concentrate']],
    items:[
-    {t:'mc', q:'Wer hatte in der Schule keine Computer?', o:['Karl','Sunita','Finn'], a:0},
-    {t:'mc', q:'Wer hatte sechs Tage pro Woche Schule?', o:['Karl','Sunita','Finn'], a:1},
-    {t:'tf', q:'Karl erinnert sich nicht gern an seine Schulzeit.', a:false, e:'„Trotzdem denke ich gern an die Zeit zurück.“'},
-    {t:'tf', q:'In Sunitas Schule war Englisch Pflicht.', a:true},
-    {t:'mc', q:'Was macht Sunita heute?', o:['Sie arbeitet als Lehrerin.','Sie studiert Medizin.','Sie macht eine Ausbildung.'], a:1},
-    {t:'tf', q:'Finn konnte sich mit dem Tablet immer gut konzentrieren.', a:false},
-    {t:'mc', q:'Wo lernt Finn zweimal pro Woche?', o:['an der Universität','in der Berufsschule','im Gymnasium'], a:1}
+    {t:'mc', q:'Wer hatte in der Schule keine Computer?', o:['Karl','Sunita','Finn'], a:0, e:'Karl says: *In meiner Schulzeit gab es noch keine Handys und keine Computer.* (There were no phones and no computers yet.)'},
+    {t:'mc', q:'Wer hatte sechs Tage pro Woche Schule?', o:['Karl','Sunita','Finn'], a:1, e:'Sunita says: *Wir hatten sechs Tage pro Woche Unterricht.* (We had lessons six days a week.)'},
+    {t:'tf', q:'Karl erinnert sich nicht gern an seine Schulzeit.', a:false, e:'He does like it: *Trotzdem denke ich gern an die Zeit zurück.* (Still, I like to think back to that time.)'},
+    {t:'tf', q:'In Sunitas Schule war Englisch Pflicht.', a:true, e:'Sunita says: *Englisch war ab der ersten Klasse Pflicht.* (*Pflicht* means that you have to do it.)'},
+    {t:'mc', q:'Was macht Sunita heute?', o:['Sie arbeitet als Lehrerin.','Sie studiert Medizin.','Sie macht eine Ausbildung.'], a:1, e:'Sunita says: *Heute studiere ich Medizin in Leipzig.* (Today I study medicine in Leipzig.)'},
+    {t:'tf', q:'Finn konnte sich mit dem Tablet immer gut konzentrieren.', a:false, e:'Finn says: *Ich konnte mich oft nicht konzentrieren.* (Often I could not concentrate.)'},
+    {t:'mc', q:'Wo lernt Finn zweimal pro Woche?', o:['an der Universität','in der Berufsschule','im Gymnasium'], a:1, e:'Finn says: *… und gehe zweimal pro Woche in die Berufsschule.* (… and go to vocational school twice a week.)'}
    ]},
  { id:'k2-l2', title:'Lesen 2: Eine Nachricht von der WG', kind:'Zettel am Kühlschrank', instr:'Lies die Nachricht. Richtig oder falsch?',
    text:'Hallo Jenisha, herzlich willkommen in unserer WG! Leider bin ich bis Sonntag bei meinen Eltern, deshalb hier ein paar Infos:\n\nDein Schlüssel liegt auf dem Tisch im Flur, unter der Zeitung. Dein Zimmer ist die zweite Tür links. Das Bett und der Schrank stehen schon drin, das Regal steht leider noch im Keller. Kannst du es vielleicht mit Tom ins Zimmer tragen? Er wohnt im Zimmer neben dem Bad.\n\nIn der Küche gehört dir das Fach oben rechts im Kühlschrank. Teller und Gläser stehen im Schrank über der Spüle. Bitte stell das Geschirr nach dem Essen nicht nur in die Spüle, sondern spül es gleich, das ist unsere einzige WG-Regel. ;-)\n\nAm Montag kochen wir zusammen, dann können wir uns richtig kennenlernen. Bis bald! Carla',
    gloss:[['die WG','shared flat'],['der Flur','hallway'],['der Keller','basement'],['die Spüle','sink'],['das Geschirr','dishes'],['spülen','to wash up']],
    items:[
-    {t:'tf', q:'Carla ist am Wochenende nicht in der Wohnung.', a:true},
-    {t:'tf', q:'Der Schlüssel liegt unter der Zeitung.', a:true},
-    {t:'tf', q:'Das Regal steht schon in Jenishas Zimmer.', a:false, e:'Es steht noch im Keller.'},
-    {t:'mc', q:'Wo wohnt Tom?', o:['neben dem Bad','über der Küche','im Keller'], a:0},
-    {t:'mc', q:'Wo stehen die Teller?', o:['im Kühlschrank','im Schrank über der Spüle','auf dem Tisch im Flur'], a:1},
-    {t:'mc', q:'Was ist die WG-Regel?', o:['Nach 22 Uhr leise sein.','Das Geschirr gleich spülen.','Jeden Montag kochen.'], a:1}
+    {t:'tf', q:'Carla ist am Wochenende nicht in der Wohnung.', a:true, e:'Carla writes: *Leider bin ich bis Sonntag bei meinen Eltern.* (Unfortunately I am at my parents’ place until Sunday.)'},
+    {t:'tf', q:'Der Schlüssel liegt unter der Zeitung.', a:true, e:'Carla writes: *Dein Schlüssel liegt auf dem Tisch im Flur, unter der Zeitung.* (… under the newspaper.)'},
+    {t:'tf', q:'Das Regal steht schon in Jenishas Zimmer.', a:false, e:'The shelf is not there yet: *Das Regal steht leider noch im Keller.* (It is still in the basement.)'},
+    {t:'mc', q:'Wo wohnt Tom?', o:['neben dem Bad','über der Küche','im Keller'], a:0, e:'Carla writes: *Er wohnt im Zimmer neben dem Bad.* (He lives in the room next to the bathroom.)'},
+    {t:'mc', q:'Wo stehen die Teller?', o:['im Kühlschrank','im Schrank über der Spüle','auf dem Tisch im Flur'], a:1, e:'Carla writes: *Teller und Gläser stehen im Schrank über der Spüle.* (… in the cupboard above the sink.)'},
+    {t:'mc', q:'Was ist die WG-Regel?', o:['Nach 22 Uhr leise sein.','Das Geschirr gleich spülen.','Jeden Montag kochen.'], a:1, e:'Carla writes: *… sondern spül es gleich, das ist unsere einzige WG-Regel.* (Wash it right away, that is our only rule.)'}
    ]}
 ],
 
 schreiben: [
  { id:'k2-w1', chk:[['\\b(musste|musstest|mussten|durfte|durftest|durften|konnte|konntest|konnten|wollte|wolltest|wollten|sollte|sollten|mochte)\\b','gi',2,'Modal verbs in the past (musste, durfte …) at least twice'],['Lieblingsfach','i',1,'Your favourite subject (Lieblingsfach)'],['\\bweil\\b','i',1,'A reason with „weil“'],['Deutschland','i',1,'A comparison with Germany']], title:'Schreiben 1: Ein Kommentar zur Schulzeit', min:40,
    task:'Im Forum „Meine Schulzeit“ (siehe Lesen 1) möchtest du auch einen Beitrag schreiben (40 bis 60 Wörter).',
-   points:['Wo und wann bist du zur Schule gegangen?','Was musstest / durftest du (nicht)? (Modalverben im Präteritum)','Was war dein Lieblingsfach und warum?','Was war anders als in Deutschland heute?'],
+   points:['Wo und wann bist du zur Schule gegangen?','Was musstest du? Was durftest du nicht?','Was war dein Lieblingsfach und warum?','Was war anders als in Deutschland heute?'],
    phrases:['Ich bin in … zur Schule gegangen.','Wir mussten jeden Tag …','Wir durften nicht …','Mein Lieblingsfach war …, weil …','Ich konnte schon früh …','Anders als in Deutschland …','Ich denke gern an meine Schulzeit zurück.'],
    model:'Ich bin in Pokhara in Nepal zur Schule gegangen. Wir mussten jeden Tag eine Uniform tragen und durften im Unterricht nicht sprechen. Mein Lieblingsfach war Mathe, weil ich gern Probleme löse. Ich konnte schon in der vierten Klasse gut rechnen. Anders als in Deutschland hatten wir auch am Sonntag Unterricht. Trotzdem denke ich gern an meine Schulzeit zurück.' },
- { id:'k2-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(empfehl|empfiehl|Tipp)','i',1,'A tip (Ich kann dir … empfehlen)'],['\\b(steht|liegt|hängt|stehen|liegen|hängen)\\b','i',1,'Where something is (steht / liegt / hängt + Dativ)'],['\\bweil\\b','i',1,'A reason with „weil“'],['(Bis bald|Grüße|Gruß)','i',1,'Closing (Bis bald!)']], title:'Schreiben 2: Tipps für einen Freund', min:45,
+ { id:'k2-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(empfehl|empfiehl|Tipp)','i',1,'A tip (Ich kann dir … empfehlen)'],['\\b(steht|liegt|hängt|stehen|liegen|hängen)\\b','i',1,'Where something is (steht / liegt / hängt)'],['\\bweil\\b','i',1,'A reason with „weil“'],['(Bis bald|Grüße|Gruß)','i',1,'Closing (Bis bald!)']], title:'Schreiben 2: Tipps für einen Freund', min:45,
    task:'Ein Freund aus deiner Heimat kommt im Oktober zum Studium nach Ingolstadt (oder in deine Stadt). Schreib ihm eine Nachricht mit Tipps (45 bis 75 Wörter).',
-   points:['Wo kann man gut und billig essen?','Wo kann man gut lernen?','Was kann man am Wochenende machen?','Was soll er unbedingt mitbringen? Und eine Wohnungs-Info: Was steht oder liegt in deinem Zimmer schon für ihn bereit?'],
+   points:['Wo kann man gut und billig essen?','Wo kann man gut lernen?','Was kann man am Wochenende machen?','Was soll er mitbringen? Warum?', 'Er kann bei dir schlafen. Wo steht sein Bett?'],
    phrases:['Hallo …, schön, dass du kommst!','Ich kann dir … empfehlen.','In der Mensa kann man …','Zum Lernen gehe ich am liebsten in …','Am Wochenende kann man …','Bring unbedingt … mit, weil …','Das Bett für dich steht schon …','Bis bald!'],
    model:'Hallo Ram,\nschön, dass du im Oktober kommst! Ich kann dir die Mensa empfehlen, dort kostet ein Essen nur vier Euro. Zum Lernen gehe ich am liebsten in die Bibliothek, weil es dort ruhig ist. Am Wochenende kann man an der Donau spazieren gehen oder nach München fahren. Bring unbedingt eine warme Jacke mit, weil es im Winter sehr kalt ist. Das Gästebett steht schon in meinem Zimmer, neben dem Fenster.\nBis bald!\nSushil' }
 ],
@@ -325,43 +320,42 @@ sprechen: [
 ],
 
 aussprache: { id:'k2-aus', title:'sp und st: „schp“ und „scht“',
-  html:'<p>At the <b>beginning of a word</b> or of a word part, <b>sp</b> sounds like <b>schp</b> and <b>st</b> sounds like <b>scht</b>: <b>Sp</b>ort = „Schport“, <b>St</b>unde = „Schtunde“. This also works in compounds and after prefixes: ver<b>st</b>ehen, Haupt<b>st</b>adt, Lieblings<b>sp</b>eise.</p><p>In the <b>middle or at the end</b> of a word part, they are said like in English: Fen<b>st</b>er, i<b>st</b>, Ka<b>sp</b>ar, Gast, Wespe.</p><div class="tip">Check: Is the sp/st at the start of a syllable that is also the start of a word part? Then schp/scht. In Hamburg some people say „s-tein“, but standard German is „Schtein“.</div>',
   groups:[ {label:'schp / scht (Anfang)', words:['Sport','spielen','sprechen','Stunde','Stuhl','Student','verstehen','bestehen','Stadt','Hauptstadt','Stundenplan']},
            {label:'sp / st (Mitte, Ende)', words:['Fenster','ist','erst','Gast','gestern','Kiste','fast','Osten','Wespe','bist','Lust']} ],
   tongue:'Auf dem Stundenplan steht: Sport, Spanisch und Physik. Verstehst du das, Student?',
   instr:'Wie spricht man sp oder st in diesem Wort?',
   items:[
-   {t:'mc', q:'Stunde', o:['scht','st'], a:0},
-   {t:'mc', q:'Fenster', o:['scht','st'], a:1},
-   {t:'mc', q:'verstehen', o:['scht','st'], a:0, e:'ver + stehen: stehen is a word part.'},
-   {t:'mc', q:'gestern', o:['scht','st'], a:1},
-   {t:'mc', q:'Sport', o:['schp','sp'], a:0},
-   {t:'mc', q:'Wespe', o:['schp','sp'], a:1},
-   {t:'mc', q:'Hauptstadt', o:['scht','st'], a:0},
-   {t:'mc', q:'Gast', o:['scht','st'], a:1}
+   {t:'mc', q:'Stunde', o:['scht','st'], a:0, e:'The word starts with st, so you say "scht": *Stunde*.'},
+   {t:'mc', q:'Fenster', o:['scht','st'], a:1, e:'The st is in the middle of the word, so you say it like in English: *Fenster*.'},
+   {t:'mc', q:'verstehen', o:['scht','st'], a:0, e:'The word is made of *ver* and *stehen*. *stehen* starts with st, so you say "scht".'},
+   {t:'mc', q:'gestern', o:['scht','st'], a:1, e:'The st is in the middle of the word, so you say it like in English: *gestern*.'},
+   {t:'mc', q:'Sport', o:['schp','sp'], a:0, e:'The word starts with sp, so you say "schp": *Sport*.'},
+   {t:'mc', q:'Wespe', o:['schp','sp'], a:1, e:'The sp is in the middle of the word, so you say it like in English: *Wespe* (wasp).'},
+   {t:'mc', q:'Hauptstadt', o:['scht','st'], a:0, e:'The word is made of *Haupt* and *Stadt*. *Stadt* starts with st, so you say "scht".'},
+   {t:'mc', q:'Gast', o:['scht','st'], a:1, e:'The st is at the end of the word, so you say it like in English: *Gast*.'}
   ]},
 
 test: { id:'k2-test', items:[
- {t:'mc', q:'Wo lernt man in der Ausbildung zwei Tage pro Woche?', o:['in der Grundschule','in der Berufsschule','im Gymnasium'], a:1, e:'In an Ausbildung you go to the Berufsschule about two days a week and work the rest.'},
- {t:'mc', q:'Welche Note ist in Deutschland am besten?', o:['6','1','10'], a:1, e:'German marks go from 1 (sehr gut, best) to 6 (ungenügend, worst).'},
- {t:'gap', q:'Ich habe die Prüfung ___! Ich bin so glücklich. (bestehen, Partizip)', a:['bestanden'], e:'bestehen is irregular: hat bestanden.'},
- {t:'mc', q:'Welches Wort passt nicht?', o:['der Schrank','das Regal','das Zeugnis','der Schreibtisch'], a:2, e:'Schrank, Regal and Schreibtisch are furniture. das Zeugnis = school report.'},
- {t:'gap', q:'Mein Lieblings___ war Biologie.', a:['fach'], e:'das Lieblingsfach = favourite subject. Lieblings- + Fach, one word.'},
- {t:'gap', q:'Als Kind ___ ich nicht allein in die Stadt fahren. (dürfen)', a:['durfte'], e:'dürfen in the past: ich durfte (no umlaut).', why:{'dürfte':'dürfte = might. Past: durfte.'}},
- {t:'gap', q:'Wir ___ früher jeden Tag Hausaufgaben machen. (müssen)', a:['mussten'], e:'wir → mussten.', why:{'müssten':'Past has no umlaut: mussten.', 'musste':'wir → mussten.'}},
- {t:'gap', q:'___ du früher gut singen? (können)', a:['Konntest'], e:'du → konntest. The question starts with the verb.', why:{'kannst':'kannst is present. früher = past → Konntest.'}},
- {t:'mc', q:'Er ___ eigentlich Arzt werden, aber jetzt ist er Lehrer.', o:['wollte','wolltet','wollten'], a:0, e:'er → wollte. eigentlich wollte er … = he wanted to, but it didn’t happen.'},
- {t:'mc', q:'Die Schlüssel ___ auf dem Tisch.', o:['legen','liegen'], a:1, e:'Position, no object → liegen: Die Schlüssel liegen.'},
- {t:'mc', q:'Ich ___ die Flasche in den Kühlschrank.', o:['stelle','stehe'], a:0, e:'Action + object + Wohin? → stellen: ich stelle.'},
- {t:'mc', q:'Gestern habe ich das Bild an die Wand ___.', o:['gehangen','gehängt'], a:1, e:'Action with an object → gehängt. Position → gehangen.'},
- {t:'gap', q:'Ich lege das Buch auf ___ Tisch. (der Tisch)', a:['den'], e:'lege = action (Wohin?) → Akkusativ: der Tisch → den.', why:{'dem':'legen = movement → Akkusativ: den.', 'der':'Masculine Akkusativ: der → den.'}},
- {t:'gap', q:'Das Buch liegt auf ___ Tisch.', a:['dem'], e:'liegt = position (Wo?) → Dativ: auf dem Tisch.', why:{'den':'liegt = position → Dativ: dem.'}},
- {t:'mc', q:'Wir gehen heute Abend ___ Theater.', o:['im','ins','in dem'], a:1, e:'Wohin? → in das = ins Theater.'},
- {t:'mc', q:'Sie wohnt ___ Studentenwohnheim.', o:['ins','im','in das'], a:1, e:'Wo? (wohnt) → Dativ: in dem = im Studentenwohnheim.'},
- {t:'gap', q:'Die Katze sitzt zwischen ___ Kissen. (die Kissen, Plural)', a:['den'], e:'Wo? (sitzt) → Dativ plural: zwischen den Kissen.', why:{'die':'sitzt = position → Dativ plural: den.'}},
- {t:'tf', q:'In „Fenster“ spricht man st wie „scht“.', a:false, e:'st in the middle or at the end of a word is [st]: Fenster. At the start of a word or word part (Stadt, ver-stehen) it is [scht].'},
- {t:'tf', q:'In „Sport“ spricht man sp wie „schp“.', a:true, e:'sp at the start of a word or word part sounds [schp]: Sport, Sprache.'},
- {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen', alt:['Früher konnte ich Englisch nicht gut sprechen'], e:'Modal verb in position 2 (konnte), the infinitive sprechen at the end.'}
+ {t:'mc', q:'Wo lernt man in der Ausbildung zwei Tage pro Woche?', o:['in der Grundschule','in der Berufsschule','im Gymnasium'], a:1, e:'In an *Ausbildung* (training for a job) you work in a company and go to the *Berufsschule* about two days a week.', ea:'Where do you learn two days a week during an Ausbildung? At the vocational school.'},
+ {t:'mc', q:'Welche Note ist in Deutschland am besten?', o:['6','1','10'], a:1, e:'In Germany 1 is the best mark and 6 is the worst.', ea:'Which grade is the best in Germany? 1'},
+ {t:'gap', q:'Ich habe die Prüfung ___! Ich bin so glücklich. (bestehen: past)', a:['bestanden'], e:'*bestehen* (to pass) has its own past form: *Ich habe die Prüfung bestanden.*', ea:'I passed the exam! I am so happy.'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['der Schrank','das Regal','das Zeugnis','der Schreibtisch'], a:2, e:'*Schrank* (wardrobe), *Regal* (shelf) and *Schreibtisch* (desk) are furniture. *das Zeugnis* is a school report.', ea:'Which word does not fit? the wardrobe, the shelf, the school report, the desk'},
+ {t:'gap', q:'Mein Lieblings___ war Biologie.', a:['fach'], e:'*das Lieblingsfach* means favourite subject. It is one word: *Lieblings* and *fach*.', ea:'My favourite subject was biology.'},
+ {t:'gap', q:'Als Kind ___ ich nicht allein in die Stadt fahren. (dürfen)', a:['durfte'], e:'This was in the past. *ich darf* becomes *ich durfte*, without the two dots.', why:{'dürfte':'*dürfte* with two dots means "might". The past has no dots: *durfte*.'}, ea:'As a child I was not allowed to go into town alone.'},
+ {t:'gap', q:'Wir ___ früher jeden Tag Hausaufgaben machen. (müssen)', a:['mussten'], e:'*früher* tells you that it was in the past. For *wir* it is *mussten*.', why:{'müssten':'*müssten* with two dots means "would have to". The past has no dots: *mussten*.', 'musste':'*musste* goes with *ich* and *er*. For *wir* it is *mussten*.'}, ea:'In the past we had to do homework every day.'},
+ {t:'gap', q:'___ du früher gut singen? (können)', a:['Konntest'], e:'*früher* tells you that it was in the past. For *du* it is *konntest*. The question starts with the verb.', why:{'kannst':'*kannst* is now. *früher* tells you that it was in the past: *Konntest*.'}, ea:'Could you sing well in the past?'},
+ {t:'mc', q:'Er ___ eigentlich Arzt werden, aber jetzt ist er Lehrer.', o:['wollte','wolltet','wollten'], a:0, e:'For *er* the past is *wollte*. *wolltet* goes with *ihr*, *wollten* goes with *wir* and *sie*.', ea:'He actually wanted to become a doctor, but now he is a teacher.'},
+ {t:'mc', q:'Die Schlüssel ___ auf dem Tisch.', o:['legen','liegen'], a:1, e:'The keys are just there. Nobody is moving them. So you say *liegen*.', ea:'The keys are on the table.'},
+ {t:'mc', q:'Ich ___ die Flasche in den Kühlschrank.', o:['stelle','stehe'], a:0, e:'You take the bottle and put it there. So you say *stelle*.', ea:'I put the bottle in the fridge.'},
+ {t:'mc', q:'Gestern habe ich das Bild an die Wand ___.', o:['gehangen','gehängt'], a:1, e:'You took the picture and put it on the wall. So you say *gehängt*. When it was just there, you say *gehangen*.', ea:'Yesterday I hung the picture on the wall.'},
+ {t:'gap', q:'Ich lege das Buch auf ___ Tisch. (der Tisch)', a:['den'], e:'Where do you put it? It goes there, so you use the Akkusativ. *der Tisch* becomes *den Tisch*.', why:{'dem':'*auf dem Tisch* answers "where is it?". But you put it there now, so it is *den*.', 'der':'After *auf* the word *der* has to change. Where to? *auf den Tisch*.'}, ea:'I put the book on the table.'},
+ {t:'gap', q:'Das Buch liegt auf ___ Tisch.', a:['dem'], e:'Where is the book? It is there, so you use the Dativ. *der Tisch* becomes *dem Tisch*.', why:{'den':'*auf den Tisch* answers "where to?". But the book is there already, so it is *dem*.'}, ea:'The book is on the table.'},
+ {t:'mc', q:'Wir gehen heute Abend ___ Theater.', o:['im','ins','in dem'], a:1, e:'Where do we go to? You use the Akkusativ. *in das Theater* gets short: *ins Theater*.', ea:'This evening we are going to the theatre.'},
+ {t:'mc', q:'Sie wohnt ___ Studentenwohnheim.', o:['ins','im','in das'], a:1, e:'Where does she live? You use the Dativ. *in dem Studentenwohnheim* gets short: *im Studentenwohnheim*.', ea:'She lives in the student residence.'},
+ {t:'gap', q:'Die Katze sitzt zwischen ___ Kissen. (die Kissen, Plural)', a:['den'], e:'Where is the cat? It is there, so you use the Dativ. In the plural it is *den*.', why:{'die':'*zwischen die Kissen* answers "where to?". But the cat is there already, so it is *den*.'}, ea:'The cat is sitting between the cushions.'},
+ {t:'tf', q:'In „Fenster“ spricht man st wie „scht“.', a:false, e:'In the middle of a word you say st like in English: *Fenster*. You only say "scht" at the start: *Stadt*.', ea:'In “Fenster” you say st like “scht”.'},
+ {t:'tf', q:'In „Sport“ spricht man sp wie „schp“.', a:true, e:'At the start of a word you say "schp": *Sport*, *Sprache*.', ea:'In “Sport” you say sp like “schp”.'},
+ {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen', alt:['Früher konnte ich Englisch nicht gut sprechen'], e:'*konnte* is in place 2. The second verb, *sprechen*, goes to the end.', ea:'In the past I couldn’t speak English well.'}
 ]}
 };
 

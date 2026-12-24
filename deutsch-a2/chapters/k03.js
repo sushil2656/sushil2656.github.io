@@ -1,22 +1,38 @@
 /* Kapitel 3: Medien im Alltag. Original material written for this site. */
 (window.KAP = window.KAP || {})[3] = {
 n: 3, title: 'Medien im Alltag', en: 'Media in everyday life', hours: 10,
-intro: 'Hier geht es um Medien im Alltag: Handy, Laptop, Fernsehen, Internet und Kino. Du lernst, Dinge zu vergleichen (schneller als, genauso gut wie), den Superlativ (am besten, am wichtigsten) und Nebensätze mit „dass“, damit du deine Meinung sagen kannst. Und du erfährst, wie man in Deutschland ins Kino geht.',
+intro: "Handy, Laptop, Fernseher: Was benutzt du jeden Tag? In diesem Kapitel vergleichst du Geräte und Filme und sagst deine Meinung. Du schreibst auch einen Kommentar im Internet.",
 goals: [
  ['sagen, welche Medien ich benutze und wie oft', 'say which media I use and how often'],
  ['Geräte vergleichen: Das Tablet ist leichter als …', 'compare devices: the tablet is lighter than …'],
  ['sagen, was gleich ist: genauso … wie', 'say what is the same: just as … as'],
- ['sagen, was am besten oder am wichtigsten ist (Superlativ)', 'say what is best or most important (superlative)'],
+ ['sagen, was am besten oder am wichtigsten ist', 'say what is best or most important'],
  ['Vorteile und Nachteile nennen', 'name advantages and disadvantages'],
  ['meine Meinung sagen: Ich finde, dass …', 'give my opinion: I think that …'],
  ['über Filme und Serien sprechen', 'talk about films and series'],
  ['einen Kommentar in einem Forum schreiben', 'write a comment in a forum'],
  ['b und w richtig aussprechen', 'pronounce b and w correctly']
 ],
-culture: { title: 'Landeskunde: Ins Kino in Deutschland', html:
- '<p>Die meisten ausländischen Filme laufen in Deutschland <b>synchronisiert</b>: Die Schauspieler sprechen Deutsch, auch die Hollywood-Stars. Viele bekannte Stars haben sogar immer dieselbe deutsche Stimme. Wer das Original hören möchte, sucht im Programm nach <b>OV</b> (Originalversion) oder <b>OmU</b> (Original mit Untertiteln).</p>' +
- '<p>Viele Kinos haben einen <b>Kinotag</b>, oft am Montag, Dienstag oder Mittwoch. Dann sind die Karten billiger. Studierende bekommen mit dem Ausweis oft Rabatt. Vor dem Film gibt es meistens 15 bis 20 Minuten Werbung, das ist ganz normal.</p>' +
- '<p>Der wichtigste Filmpreis in Deutschland ist der <b>Deutsche Filmpreis</b> (die „Lola“). In Berlin gibt es jedes Jahr im Februar die <b>Berlinale</b>, ein großes internationales Filmfestival. Ein bekannter deutscher Film über Migration ist die Komödie <b>„Almanya – Willkommen in Deutschland“</b> (2011): Eine türkische Familie erzählt, wie der Großvater in den 1960er-Jahren als „Gastarbeiter“ nach Deutschland gekommen ist. Tipp zum Deutschlernen: Sieh Filme zuerst mit deutschen Untertiteln!</p>' },
+culture: { t: "Im Kino in Deutschland", e: "At the cinema in Germany", p: [
+ [
+  ["Im Kino sprechen die Stars aus Hollywood Deutsch.","In the cinema the stars from Hollywood speak German."],
+  ["Das sind aber deutsche Schauspieler.","But these are German actors."],
+  ["Sie sprechen den Text für die Stars.","They speak the lines for the stars."],
+  ["Du möchtest den Film auf Englisch sehen?","You want to see the film in English?"],
+  ["Dann such im Programm nach „OV“.","Then look for “OV” (original version) in the programme."],
+  ["„OmU“ heißt: Original mit deutschen Untertiteln.","“OmU” means: original with German subtitles."]
+ ],
+ [
+  ["In vielen Kinos ist ein Tag in der Woche billiger.","In many cinemas one day of the week is cheaper."],
+  ["Das ist der Kinotag.","That is the Kinotag (cinema day)."],
+  ["Zeig auch deinen Studentenausweis, dann bezahlst du oft weniger.","Show your student card too, then you often pay less."],
+  ["Vor dem Film kommt lange Werbung, oft 15 bis 20 Minuten.","Before the film there are long adverts, often 15 to 20 minutes."]
+ ],
+ [
+  ["Ein Tipp für zu Hause: Sieh deutsche Filme mit deutschen Untertiteln.","A tip for home: watch German films with German subtitles."],
+  ["So hörst und liest du die Wörter zusammen.","That way you hear and read the words together."]
+ ]
+] },
 
 vocab: [
  // Medien und Geräte
@@ -92,93 +108,66 @@ vocab: [
  {id:'k3-067', de:'meinen', f:'hat gemeint', en:'to mean; to think (be of the opinion)', ex:'Was meinst du? Laptop oder Tablet?', g:'Meinung und Vergleich'},
  {id:'k3-068', de:'recht haben', f:'er hat recht, hat recht gehabt', en:'to be right', ex:'Da hast du recht.', g:'Meinung und Vergleich'},
  {id:'k3-069', de:'genauso … wie', en:'just as … as', ex:'Der Fernseher ist genauso wichtig wie der Computer.', g:'Meinung und Vergleich'},
- {id:'k3-070', de:'lieber', en:'rather, preferably (gern → lieber → am liebsten)', ex:'Ich lese lieber gedruckte Bücher als E-Books.', g:'Meinung und Vergleich'},
+ {id:'k3-070', de:'lieber', en:'rather, preferably (gern → lieber → am liebsten)', ex:'Ich lese lieber Bücher als E-Books.', g:'Meinung und Vergleich'},
  {id:'k3-071', de:'öfter', en:'more often', ex:'Ich sehe öfter Filme im Internet als im Fernsehen.', g:'Meinung und Vergleich'}
 ],
 
 grammar: [
- { id:'k3-g1', vid:{id:'u_zBt2Ve7gg',t:'A2 Lesson 11: Komparativ and Superlativ, Part 1',min:10}, easy:'To compare two things, add <b>-er</b> to the adjective: schnell → schnell<b>er</b>. If they are different, use <b>als</b>: Das Tablet ist billig<b>er als</b> der Laptop. If they are the same, use <b>so … wie</b> or <b>genauso … wie</b>: Der Fernseher ist <b>genauso</b> wichtig <b>wie</b> der Computer. Many short words also get dots: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer.', vids:[{"id": "dLYFZZqpE6c", "t": "Der Komparativ, A2 (English)", "c": "lingoni GERMAN"}, {"id": "KfTPskottPM", "t": "als vs. wie: comparisons, A2 (English)", "c": "lingoni GERMAN"}], a1t:'Adjektive and their opposites', a1:'<p>After <b>sein</b>, <b>werden</b> and <b>finden</b> the adjective has <b>no ending</b>: Das Handy <b>ist neu</b>. Ich finde den Film <b>gut</b>.</p><table><tr><th>Adjektiv</th><th>Gegenteil</th><th>Beispiel</th></tr><tr><td>groß</td><td>klein</td><td>Der Bildschirm ist groß.</td></tr><tr><td>alt</td><td>neu / jung</td><td>Mein Laptop ist alt.</td></tr><tr><td>teuer</td><td>billig</td><td>Das Tablet ist teuer.</td></tr><tr><td>schnell</td><td>langsam</td><td>Das WLAN ist langsam.</td></tr><tr><td>gut</td><td>schlecht</td><td>Der Film ist gut.</td></tr><tr><td>lang</td><td>kurz</td><td>Die Serie ist lang.</td></tr><tr><td>schwer</td><td>leicht</td><td>Der Laptop ist schwer.</td></tr><tr><td>interessant</td><td>langweilig</td><td>Die Zeitung ist interessant.</td></tr></table><p>Words to make an adjective stronger or weaker: <b>sehr</b> gut, <b>ziemlich</b> gut, <b>zu</b> teuer (= too), <b>nicht so</b> gut.</p>', title:'Komparativ: schneller als, genauso … wie', instr:'Ergänze den Komparativ oder „als“ / „wie“.',
-   html:'<p>The <b>Komparativ</b> = adjective + <b>-er</b>. After the comparative comes <b>als</b> (than).</p>' +
-   '<table><tr><th>Typ</th><th>Adjektiv</th><th>Komparativ</th></tr>' +
-   '<tr><td>normal: + er</td><td>schnell, billig, klein, leicht</td><td>schnell<span class="hl">er</span>, billig<span class="hl">er</span>, klein<span class="hl">er</span>, leicht<span class="hl">er</span></td></tr>' +
-   '<tr><td>short words: + umlaut</td><td>alt, jung, groß, lang, kurz, warm, kalt, oft</td><td><span class="hl">ä</span>lter, j<span class="hl">ü</span>nger, gr<span class="hl">ö</span>ßer, l<span class="hl">ä</span>nger, k<span class="hl">ü</span>rzer, w<span class="hl">ä</span>rmer, k<span class="hl">ä</span>lter, <span class="hl">ö</span>fter</td></tr>' +
-   '<tr><td>-el / -er: e falls out</td><td>teuer, dunkel</td><td>teu<span class="hl">rer</span>, dunk<span class="hl">ler</span></td></tr>' +
-   '<tr><td>irregular</td><td>gut, viel, gern, hoch</td><td><span class="hl">besser</span>, <span class="hl">mehr</span>, <span class="hl">lieber</span>, <span class="hl">höher</span></td></tr></table>' +
-   '<table><tr><th>Vergleich</th><th>Beispiel</th></tr><tr><td>different: Komparativ + <b>als</b></td><td>Der Laptop ist teurer <b>als</b> das Tablet.</td></tr><tr><td>the same: <b>so / genauso</b> + Adjektiv + <b>wie</b></td><td>Mein Handy ist <b>genauso</b> alt <b>wie</b> deins.</td></tr><tr><td>not the same: <b>nicht so</b> + Adjektiv + <b>wie</b></td><td>Das Radio ist <b>nicht so</b> wichtig <b>wie</b> das Handy.</td></tr></table>' +
-   '<div class="tip">Trick: <b>comparative (schneller, mehr) → als</b>, basic form (so schnell, genauso viel) → <b>wie</b>. Many Germans also say „größer wie“ in everyday speech, but in the exam and in writing only <b>als</b> is correct. <i>gern</i> works the same way: Ich lese <b>gern</b> Bücher. Ich lese <b>lieber</b> E-Books <b>als</b> gedruckte Bücher.</div>' +
-    '<p><b>hoch</b> is special: Das Haus ist <b>hoch</b>. But before a noun the c disappears: ein <b>hohes</b> Haus. Comparative: <b>höher</b>.</p>',
-   items:[
-    {t:'gap', q:'Ein Tablet ist ___ als ein Laptop. (leicht)', a:['leichter'], e:'Comparative: adjective + -er, then als: leichter als.'},
-    {t:'gap', q:'Mein neues Handy ist viel ___ als mein altes. (gut)', a:['besser'], e:'gut is irregular: gut → besser → am besten.'},
-    {t:'gap', q:'Ein Smartphone ist ___ als ein normales Handy. (teuer)', a:['teurer'], e:'teuer → teurer: the e before r falls out.'},
-    {t:'gap', q:'Meine Schwester ist zwei Jahre ___ als ich. (alt)', a:['älter'], e:'Many short adjectives get an umlaut: alt → älter.'},
-    {t:'mc', q:'Der Fernseher ist genauso wichtig ___ der Computer.', o:['als','wie','dann'], a:1, e:'Same degree: genauso … wie.'},
-    {t:'mc', q:'Filme aus dem Internet sind praktischer ___ DVDs.', o:['als','wie'], a:0, e:'A comparative (praktischer) is followed by als.'},
-    {t:'gap', q:'Ich lese ___ E-Books als Bücher aus Papier. (gern)', a:['lieber'], e:'gern → lieber → am liebsten.'},
-    {t:'order', w:'Im Internet sehe ich öfter Filme als im Fernsehen', alt:['Im Internet sehe ich Filme öfter als im Fernsehen'], e:'öfter (more often) is the comparative of oft; als starts the comparison.'}
+ { id:'k3-g1', title:'schneller als, genauso schnell wie', instr:'Vergleiche. Ergänze das Wort in Klammern oder „als“ / „wie“.',
+   
+  items:[
+    {t:'gap', q:'Ein Tablet ist ___ als ein Laptop. (leicht)', a:['leichter'], e:'To compare two things you add *‑er* to the word: *leichter* (lighter). Then you say *als*.'},
+    {t:'gap', q:'Mein neues Handy ist viel ___ als mein altes. (gut)', a:['besser'], e:'*gut* is special. good, better: *gut*, *besser*.'},
+    {t:'gap', q:'Ein Smartphone ist ___ als ein normales Handy. (teuer)', a:['teurer'], e:'To compare you add *‑er*. *teuer* loses one e: *teurer* (more expensive).'},
+    {t:'gap', q:'Meine Schwester ist zwei Jahre ___ als ich. (alt)', a:['älter'], e:'To compare you add *‑er*. *alt* also gets two dots: *älter* (older).'},
+    {t:'mc', q:'Der Fernseher ist genauso wichtig ___ der Computer.', o:['als','wie','dann'], a:1, e:'Both are the same. After *genauso* you always say *wie*: *genauso wichtig wie* (just as important as).'},
+    {t:'mc', q:'Filme aus dem Internet sind praktischer ___ DVDs.', o:['als','wie'], a:0, e:'*praktischer* ends in *‑er*. After that you always say *als* (than).'},
+    {t:'gap', q:'Ich lese ___ E-Books als Bücher aus Papier. (gern)', a:['lieber'], e:'*gern* is special. You like one thing more than the other: *lieber* (rather).'},
+    {t:'order', w:'Im Internet sehe ich öfter Filme als im Fernsehen', alt:['Im Internet sehe ich Filme öfter als im Fernsehen'], e:'First the verb (*sehe*), then *ich*. *als im Fernsehen* (than on TV) comes last.'}
   ], more:[
-    {t:'gap', q:'Heute ist es ___ als gestern. (kalt)', a:['kälter'], e:'kalt → kälter (umlaut).'},
-    {t:'gap', q:'Beim Laptop ist der Bildschirm ___ als beim Handy. (groß)', a:['größer'], e:'groß → größer (umlaut).'},
-    {t:'mc', q:'Mein Bruder spielt nicht so viel ___ ich.', o:['als','wie'], a:1, e:'nicht so … wie = not as … as.'},
-    {t:'gap', q:'Im Internet findet man ___ Informationen als in der Zeitung. (viel)', a:['mehr'], e:'viel is irregular: viel → mehr → am meisten.'},
-    {t:'mc', q:'München hat viele ___ Häuser.', o:['hoche','hohe','höhe'], a:1, e:'hoch loses its c before a noun: hohe Häuser.'}
+    {t:'gap', q:'Heute ist es ___ als gestern. (kalt)', a:['kälter'], e:'To compare you add *‑er*. *kalt* also gets two dots: *kälter* (colder).'},
+    {t:'gap', q:'Beim Laptop ist der Bildschirm ___ als beim Handy. (groß)', a:['größer'], e:'To compare you add *‑er*. *groß* also gets two dots: *größer* (bigger).'},
+    {t:'mc', q:'Mein Bruder spielt nicht so viel ___ ich.', o:['als','wie'], a:1, e:'After *so* and *nicht so* you always say *wie*: *nicht so viel wie* (not as much as).'},
+    {t:'gap', q:'Im Internet findet man ___ Informationen als in der Zeitung. (viel)', a:['mehr'], e:'*viel* is special. much, more: *viel*, *mehr*.'},
+    {t:'mc', q:'München hat viele ___ Häuser.', o:['hoche','hohe','höhe'], a:1, e:'*hoch* (high) loses the c before a noun: *hohe Häuser*.'}
   ]},
- { id:'k3-g2', vid:{id:'UN0kVWoQG7Q',t:'A2 Lesson 12: Komparativ and Superlativ, Part 2',min:12}, easy:'The most / the -est: <b>am</b> + adjective + <b>-sten</b>: schnell → <b>am</b> schnell<b>sten</b>. Mein Smartphone ist <b>am wichtigsten</b>. Irregular: gut → <b>am besten</b>, viel → <b>am meisten</b>, gern → <b>am liebsten</b>. Before a noun use der / die / das + <b>-ste</b>: der schnell<b>ste</b> Laptop.', vids:[{"id": "IqO4iHUOqF0", "t": "Der Superlativ, A2 (English)", "c": "lingoni GERMAN"}], a1t:'gern, lieber, am liebsten and mögen', a1:'<p><b>gern</b> goes with a verb: Ich sehe <b>gern</b> Filme. <b>mögen</b> goes with a noun: Ich <b>mag</b> Krimis.</p><table><tr><th></th><th>mögen</th><th>möchten (would like)</th></tr><tr><td>ich</td><td>mag</td><td>möchte</td></tr><tr><td>du</td><td>magst</td><td>möchtest</td></tr><tr><td>er / sie / es</td><td>mag</td><td>möchte</td></tr><tr><td>wir</td><td>mögen</td><td>möchten</td></tr><tr><td>ihr</td><td>mögt</td><td>möchtet</td></tr><tr><td>sie / Sie</td><td>mögen</td><td>möchten</td></tr></table><table><tr><th>gern</th><th>lieber</th><th>am liebsten</th></tr><tr><td>Ich sehe gern Serien.</td><td>Ich sehe lieber Filme.</td><td>Am liebsten gehe ich ins Kino.</td></tr></table>', title:'Superlativ: am schnellsten, der beste …', instr:'Ergänze den Superlativ.',
-   html:'<p>The <b>Superlativ</b> has two forms. After a verb: <b>am</b> + adjective + <b>-sten</b>. Before a noun: <b>der / die / das</b> + adjective + <b>-ste</b>.</p>' +
-   '<table><tr><th>Adjektiv</th><th>Komparativ</th><th>Superlativ</th></tr>' +
-   '<tr><td>schnell</td><td>schneller</td><td>am schnell<span class="hl">sten</span></td></tr>' +
-   '<tr><td>billig</td><td>billiger</td><td>am billig<span class="hl">sten</span></td></tr>' +
-   '<tr><td>alt</td><td>älter</td><td>am ält<span class="hl">esten</span></td></tr>' +
-   '<tr><td>kurz</td><td>kürzer</td><td>am kürz<span class="hl">esten</span></td></tr>' +
-   '<tr><td>groß</td><td>größer</td><td>am größ<span class="hl">ten</span></td></tr>' +
-   '<tr><td>gut</td><td>besser</td><td>am <span class="hl">besten</span></td></tr>' +
-   '<tr><td>viel</td><td>mehr</td><td>am <span class="hl">meisten</span></td></tr>' +
-   '<tr><td>gern</td><td>lieber</td><td>am <span class="hl">liebsten</span></td></tr>' +
-   '<tr><td>hoch</td><td>höher</td><td>am <span class="hl">höchsten</span></td></tr>' +
-   '<tr><td>nah</td><td>näher</td><td>am <span class="hl">nächsten</span></td></tr></table>' +
-   '<div class="tip">After <b>d, t, s, ß, z, sch</b> add an extra <b>e</b>: am ält<b>e</b>sten, am nett<b>e</b>sten, am heiß<b>e</b>sten. Exceptions: am größten, and words in -end and -isch: am spannendsten, am praktischsten. Before a noun (Nominativ): <b>der</b> schnellste Laptop, <b>die</b> beste App, <b>das</b> billigste Handy. Which form? Ask: is a noun right after it? Then der / die / das …ste. If not, am …sten.</div>',
-   items:[
-    {t:'gap', q:'Von allen Geräten ist mein Smartphone ___. (wichtig)', a:['am wichtigsten|das wichtigste'], e:'After sein, without a noun: am + -sten → am wichtigsten.'},
-    {t:'gap', q:'Welcher Film hat dir ___ gefallen? (gut, Superlativ)', a:['am besten'], e:'gut → besser → am besten.'},
-    {t:'gap', q:'Ich sehe ___ Krimis. (gern, Superlativ)', a:['am liebsten'], e:'gern → lieber → am liebsten.'},
-    {t:'gap', q:'Wer von euch telefoniert ___? (viel, Superlativ)', a:['am meisten'], e:'viel → mehr → am meisten.'},
-    {t:'gap', q:'Der Bus ist schnell, der Zug ist schneller, aber das Flugzeug ist ___. (schnell)', a:['am schnellsten|das schnellste'], e:'Superlative after sein: am schnellsten.'},
-    {t:'mc', q:'Das ist der ___ Laptop im Geschäft.', o:['billigste','am billigsten','billiger'], a:0, e:'A noun follows (Laptop) → der billigste.'},
-    {t:'mc', q:'Welcher Star war ___?', o:['am nettesten','am nettsten','der nettest'], a:0, e:'nett ends in t → extra e: am nettesten.'},
-    {t:'order', w:'Am liebsten sehe ich Komödien mit meinen Freunden', alt:['Am liebsten sehe ich mit meinen Freunden Komödien'], e:'Am liebsten in position 1, then the verb, then the subject.'}
+ { id:'k3-g2', title:'am schnellsten, der beste …', instr:'Ergänze: am schnellsten, am besten …',
+   
+  items:[
+    {t:'gap', q:'Von allen Geräten ist mein Smartphone ___. (wichtig)', a:['am wichtigsten|das wichtigste'], e:'It is the most important one. There is no noun after the gap, so you say *am wichtigsten*.'},
+    {t:'gap', q:'Welcher Film hat dir ___ gefallen? (gut: the best)', a:['am besten'], e:'good, better, the best: *gut*, *besser*, *am besten*.'},
+    {t:'gap', q:'Ich sehe ___ Krimis. (gern: most of all)', a:['am liebsten'], e:'gladly, rather, most of all: *gern*, *lieber*, *am liebsten*.'},
+    {t:'gap', q:'Wer von euch telefoniert ___? (viel: the most)', a:['am meisten'], e:'much, more, the most: *viel*, *mehr*, *am meisten*.'},
+    {t:'gap', q:'Der Bus ist schnell, der Zug ist schneller, aber das Flugzeug ist ___. (schnell)', a:['am schnellsten|das schnellste'], e:'fast, faster, the fastest: *schnell*, *schneller*, *am schnellsten*.'},
+    {t:'mc', q:'Das ist der ___ Laptop im Geschäft.', o:['billigste','am billigsten','billiger'], a:0, e:'There is a noun after the gap (*Laptop*). So you don’t say *am*. You say *der billigste Laptop*.'},
+    {t:'mc', q:'Welcher Star war ___?', o:['am nettesten','am nettsten','der nettest'], a:0, e:'*nett* ends in t, so you add one more e: *am nettesten*.'},
+    {t:'order', w:'Am liebsten sehe ich Komödien mit meinen Freunden', alt:['Am liebsten sehe ich mit meinen Freunden Komödien'], e:'*Am liebsten* comes first, then the verb, then *ich*.'}
   ], more:[
-    {t:'gap', q:'Der Mount Everest ist der ___ Berg der Welt. (hoch)', a:['höchste'], e:'hoch → höher → am höchsten. With der + noun: der höchste Berg.', why:{'höchsten':'After der in the Nominativ singular the ending is -e: der höchste Berg.', 'hohe':'A superlative needs -st-: der höchste.'}},
-    {t:'gap', q:'Im Dezember sind die Tage ___. (kurz, Superlativ)', a:['am kürzesten'], e:'kurz → kürzer → am kürzesten (umlaut, and -esten after z).'},
-    {t:'mc', q:'Welches Café ist ___?', o:['am nächsten','am nahsten','am näher'], a:0, e:'nah is irregular: nah → näher → am nächsten.'},
-    {t:'gap', q:'Das ist die ___ App für Deutsch. (gut)', a:['beste'], e:'die + superlative + noun: die beste App (ending -e).', why:{'besten':'After die (Nominativ singular) the ending is -e: die beste App.', 'am besten':'A noun follows (App), so use the article form: die beste.'}}
+    {t:'gap', q:'Der Mount Everest ist der ___ Berg der Welt. (hoch)', a:['höchste'], e:'high, higher, the highest: *hoch*, *höher*, *am höchsten*. Before a noun you say *der höchste Berg*.', why:{'höchsten':'You need *‑en* after *am*: *am höchsten*. After *der* it is *höchste*.', 'hohe':'*der hohe Berg* means the high mountain. The highest one is *der höchste Berg*.'}},
+    {t:'gap', q:'Im Dezember sind die Tage ___. (kurz: the shortest)', a:['am kürzesten'], e:'*kurz* gets two dots, and after z you add one more e: *am kürzesten*.'},
+    {t:'mc', q:'Welches Café ist ___?', o:['am nächsten','am nahsten','am näher'], a:0, e:'*nah* is special. near, nearer, the nearest: *nah*, *näher*, *am nächsten*.'},
+    {t:'gap', q:'Das ist die ___ App für Deutsch. (gut)', a:['beste'], e:'good, better, the best: *gut*, *besser*, *am besten*. Before a noun you say *die beste App*.', why:{'besten':'You need *‑en* after *am*: *am besten*. After *die* it is *beste*.', 'am besten':'There is a noun after the gap (*App*). So you don’t say *am*. You say *die beste App*.'}}
   ]},
- { id:'k3-g3', vid:{id:'UB0jMgUDrNk',t:'A2 Lesson 3: Konjunktion „dass“, Nebensatz',min:10}, easy:'<b>dass</b> = that. It starts a side sentence (Nebensatz), so the verb goes to the very end: Ich finde, <b>dass</b> das Internet praktisch <b>ist</b>. Typical before dass: ich finde, ich glaube, ich denke, ich weiß, ich hoffe, es ist wichtig. Always put a comma before dass. Don\'t mix it up with <b>das</b> (= the / that one).', vids:[{"id": "WV4E71qaQaw", "t": "weil, dass, ob: subordinating conjunctions, A2 (English)", "c": "lingoni GERMAN"}, {"id": "_YI4JF4Ywww", "t": "Phrases with dass-parts, A2 (English)", "c": "lingoni GERMAN"}], a1t:'Word order: main sentence and weil', a1:'<p>Main sentence: the verb that fits the person is in <b>position 2</b>. With <b>weil</b> (Kapitel 1) the verb goes to the <b>end</b>. <b>dass</b> works exactly like weil.</p><table><tr><th>Hauptsatz</th><th>Nebensatz (Verb am Ende)</th></tr><tr><td>Ich bleibe zu Hause,</td><td>weil ich müde <span class="vend">bin</span>.</td></tr><tr><td>Ich bleibe zu Hause,</td><td>weil ich morgen früh <span class="vend">aufstehe</span>.</td></tr><tr><td>Ich bleibe zu Hause,</td><td>weil ich lernen <span class="vend">muss</span>.</td></tr><tr><td>Ich bleibe zu Hause,</td><td>weil ich gestern lange <span class="vend">gearbeitet habe</span>.</td></tr></table><p>Separable verbs stay together at the end (aufstehe). With a modal verb or Perfekt, the verb that fits the person is the very last word.</p>', title:'Nebensatz mit dass', instr:'Ergänze das Verb am Ende oder „das“ / „dass“.',
-   html:'<p>With <b>dass</b> you say what you think, know, hope or what someone says. The <b>dass</b>-part is a Nebensatz: the verb that fits the person goes to the <b>end</b>.</p>' +
-   '<table><tr><th>Hauptsatz</th><th>dass-Satz</th></tr>' +
-   '<tr><td>Ich finde,</td><td>dass das Internet viele Vorteile <span class="vend">hat</span>.</td></tr>' +
-   '<tr><td>Ich glaube,</td><td>dass Filme im Kino schöner <span class="vend">sind</span>.</td></tr>' +
-   '<tr><td>Lena sagt,</td><td>dass sie mich heute <span class="vend">anruft</span>.</td></tr>' +
-   '<tr><td>Es ist wichtig,</td><td>dass man Pausen <span class="vend">machen kann</span>.</td></tr>' +
-   '<tr><td>Ich weiß,</td><td>dass du die Datei <span class="vend">gespeichert hast</span>.</td></tr></table>' +
-   '<div class="tip">Typical verbs and phrases before dass: <b>finden, glauben, denken, meinen, wissen, hoffen, sagen</b>, <b>es ist wichtig / schön / schade, dass …</b>. In speaking you can also leave out dass: Ich glaube, der Film <b>ist</b> gut (then normal word order!). <b>das</b> or <b>dass</b>? If you can say <i>dieses</i> or <i>welches</i> instead, write <b>das</b>.</div>',
-   items:[
-    {t:'gap', q:'Ich glaube, dass das Kino am Dienstag billiger ___. (sein)', a:['ist'], e:'dass sends the verb to the end: …, dass das Kino billiger ist.', why:{'sind':'das Kino is singular → ist.'}},
-    {t:'gap', q:'Lena schreibt, dass sie heute keine Zeit ___. (haben)', a:['hat'], e:'dass → verb at the end; sie (she) → hat.', why:{'habt':'habt is for ihr. sie (she) → hat.', 'haben':'sie (she, singular) → hat.'}},
-    {t:'gap', q:'Ich hoffe, dass du mich morgen ___. (anrufen)', a:['anrufst'], e:'In a dass-part a separable verb joins up at the end: anrufst.', why:{'rufst an':'At the end of a dass-part the separable verb is one word: anrufst.', 'anrufen':'du needs the du-form: anrufst.'}},
-    {t:'gap', q:'Es ist wichtig, dass man Pausen vom Handy ___. (machen)', a:['macht'], e:'man → 3rd person singular: macht, at the end.', why:{'machen':'The subject is man → macht.'}},
-    {t:'mc', q:'Ich weiß, ___ du viel arbeitest.', o:['das','dass'], a:1, e:'The linking word after ich weiß is dass (double s). das is an article or a pronoun.'},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich finde, dass ist das Internet toll.','Ich finde, dass das Internet toll ist.','Ich finde, das Internet ist dass toll.'], a:1, e:'dass → the verb (ist) goes to the end.'},
-    {t:'gap', q:'Anil schreibt, dass er die Fotos schon ___ hat. (hochladen, Perfekt)', a:['hochgeladen'], e:'Perfekt of hochladen: hoch + ge + laden = hochgeladen.'},
-    {t:'order', w:'Ich glaube, dass Kinder zu oft online sind', e:'dass → sind at the very end.'}
+ { id:'k3-g3', title:'Sätze mit dass', instr:'Ergänze das Verb am Ende oder „das“ / „dass“.',
+   
+  items:[
+    {t:'gap', q:'Ich glaube, dass das Kino am Dienstag billiger ___. (sein)', a:['ist'], e:'After *dass* the verb goes to the end. *das Kino* is one thing, so it is *ist*.', why:{'sind':'*sind* is for more than one. *das Kino* is one thing, so it is *ist*.'}},
+    {t:'gap', q:'Lena schreibt, dass sie heute keine Zeit ___. (haben)', a:['hat'], e:'After *dass* the verb goes to the end. For *sie* (she) it is *hat*.', why:{'habt':'*habt* goes with *ihr*. For *sie* (she) it is *hat*.', 'haben':'*haben* goes with *wir* and *sie* (they). Lena is one person, so it is *hat*.'}},
+    {t:'gap', q:'Ich hoffe, dass du mich morgen ___. (anrufen)', a:['anrufst'], e:'*anrufen* has two parts: *du rufst an*. After *dass* they become one word at the end: *anrufst*.', why:{'rufst an':'That is right in a normal sentence. After *dass* it is one word at the end: *anrufst*.', 'anrufen':'*anrufen* is the basic form. For *du* it is *anrufst*.'}},
+    {t:'gap', q:'Es ist wichtig, dass man Pausen vom Handy ___. (machen)', a:['macht'], e:'*man* (people in general) takes the same form as *er*: *man macht*. After *dass* it goes to the end.', why:{'machen':'*machen* goes with *wir*. *man* takes the same form as *er*: *macht*.'}},
+    {t:'mc', q:'Ich weiß, ___ du viel arbeitest.', o:['das','dass'], a:1, e:'*Ich weiß, dass …* means "I know that …". You write *dass* with ss, because you can’t say *dieses* here.'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich finde, dass ist das Internet toll.','Ich finde, dass das Internet toll ist.','Ich finde, das Internet ist dass toll.'], a:1, e:'After *dass* the verb goes to the end: *dass das Internet toll ist*.'},
+    {t:'gap', q:'Anil schreibt, dass er die Fotos schon ___ hat. (hochladen: past)', a:['hochgeladen'], e:'The past form of *hochladen* is *hochgeladen*. *ge* stands between *hoch* and *laden*.'},
+    {t:'order', w:'Ich glaube, dass Kinder zu oft online sind', e:'After *dass* the verb goes to the end. The verb here is *sind*.'}
   ], more:[
-    {t:'gap', q:'Meine Mutter findet, dass ich zu oft online ___. (sein)', a:['bin'], e:'ich → bin, at the end of the dass-part.', why:{'ist':'The subject of the dass-part is ich → bin.'}},
-    {t:'mc', q:'___ ist mein neues Tablet.', o:['Das','Dass'], a:0, e:'Das ist … = This is …. Here das is a pronoun, not the linking word dass.'},
-    {t:'gap', q:'Ich denke, dass man ohne WLAN nicht arbeiten ___. (können)', a:['kann'], e:'Modal verb at the end: arbeiten kann.', why:{'können':'man → kann.'}},
-    {t:'order', w:'Es ist schade, dass du nicht ins Kino kommst', e:'dass → the verb (kommst) goes to the end.'},
-    {t:'gap', q:'Ich glaube, dass Anil gestern lange ___ ___. (arbeiten, Perfekt)', a:['gearbeitet','hat'], e:'Perfekt in a dass-part: the Partizip first, then hat at the very end.', why:{'hat … gearbeitet':'In a dass-part hat goes last: gearbeitet hat.'}},
-    {t:'gap', q:'Lena schreibt, dass sie am Wochenende in Berlin ___ ___. (sein, Perfekt)', a:['gewesen','ist'], e:'sein takes sein in the Perfekt: gewesen ist, at the end of the dass-part.', why:{'gewesen … hat':'sein forms the Perfekt with sein: gewesen ist.', 'ist … gewesen':'In a dass-part ist goes last: gewesen ist.'}},
-    {t:'gap', q:'Gestern ___ das Kino sehr voll, weil es einen neuen Krimi gab. (sein, Präteritum)', a:['war'], e:'sein in the past: das Kino → war.', why:{'ist':'ist is present. Gestern → war.'}},
-    {t:'order', pre:'Ich finde es toll,', w:'dass du mir die Fotos geschickt hast', e:'dass + Perfekt: geschickt hast at the very end.'}
+    {t:'gap', q:'Meine Mutter findet, dass ich zu oft online ___. (sein)', a:['bin'], e:'After *dass* the verb goes to the end. For *ich* it is *bin*.', why:{'ist':'*ist* goes with *er* and *sie*. The sentence says *dass ich …*, so it is *bin*.'}},
+    {t:'mc', q:'___ ist mein neues Tablet.', o:['Das','Dass'], a:0, e:'This is my new tablet. You can also say *Dieses ist …*, so you write *Das* with one s.'},
+    {t:'gap', q:'Ich denke, dass man ohne WLAN nicht arbeiten ___. (können)', a:['kann'], e:'*kann* changes with the person, so it is the very last word: *arbeiten kann*.', why:{'können':'*können* goes with *wir*. *man* takes the same form as *er*: *kann*.'}},
+    {t:'order', w:'Es ist schade, dass du nicht ins Kino kommst', e:'After *dass* the verb goes to the end. The verb here is *kommst*.'},
+    {t:'gap', q:'Ich glaube, dass Anil gestern lange ___ ___. (arbeiten: past)', a:['gearbeitet','hat'], e:'*hat* changes with the person, so it is the very last word: *gearbeitet hat*.', why:{'hat … gearbeitet':'The words are right. But after *dass* the word *hat* comes last: *gearbeitet hat*.'}},
+    {t:'gap', q:'Lena schreibt, dass sie am Wochenende in Berlin ___ ___. (sein: past, two words)', a:['gewesen','ist'], e:'The past of *sein* is *ist gewesen* (has been). After *dass* the word *ist* comes last: *gewesen ist*.', why:{'gewesen … hat':'*sein* does not use *haben* in the past. You say *gewesen ist*.', 'ist … gewesen':'The words are right. But after *dass* the word *ist* comes last: *gewesen ist*.'}},
+    {t:'gap', q:'Gestern ___ das Kino sehr voll, weil es einen neuen Krimi gab. (sein: past)', a:['war'], e:'This was yesterday. *das Kino ist* becomes *das Kino war* (was).', why:{'ist':'*ist* is now. Yesterday it was *war*.'}},
+    {t:'order', pre:'Ich finde es toll,', w:'dass du mir die Fotos geschickt hast', e:'*hast* changes with the person, so it is the very last word: *geschickt hast*.'}
   ]}
 ],
 
@@ -186,11 +175,11 @@ hoeren: [
  { id:'k3-hb1', buch:{b:'KB', t:'1.22 und 1.23', note:'Kapitel 3, Aufgabe 2a (Umfrage, 2 Personen)'}, title:'Hören 1: Was haben Sie gestern online gemacht?', sit:'Eine Umfrage auf der Straße: Zwei Personen erzählen, welche Medien sie gestern benutzt haben.',
    items:[
     {t:'tf', q:'Person 1 liest morgens beim Frühstück die Zeitung.', a:true},
-    {t:'tf', q:'Person 1 checkt die E-Mails nur im Büro.', a:false, e:'Mobil, mit dem Tablet oder dem Smartphone.'},
+    {t:'tf', q:'Person 1 checkt die E-Mails nur im Büro.', a:false, e:'No, also on the way: *mobil, mit dem Tablet oder dem Smartphone* (on the go, with the tablet or the phone).'},
     {t:'mc', q:'Was hat Person 1 im Auto gemacht?', o:['ferngesehen','Radio gehört','E-Mails geschrieben'], a:1},
     {t:'tf', q:'Person 1 sieht fast nie fern.', a:true},
     {t:'mc', q:'Was hat Person 2 gestern im Internet gemacht?', o:['Songs heruntergeladen','eine Zeitung gelesen','eine DVD gekauft'], a:0},
-    {t:'tf', q:'Bei Person 2 ist der Fernseher selten an.', a:false, e:'Eigentlich immer, aber die Person sieht oft nicht richtig hin.'},
+    {t:'tf', q:'Bei Person 2 ist der Fernseher selten an.', a:false, e:'The TV is almost always on, but the person often doesn’t really watch.'},
     {t:'mc', q:'Was hat Person 2 online gekauft?', o:['Kinokarten für Samstag','ein E-Book','einen Laptop'], a:0}
    ]},
  { id:'k3-hb2', buch:{b:'KB', t:'1.29 bis 1.32', note:'Kapitel 3, Aufgabe 5a und b (4 Personen)'}, title:'Hören 2: Welches Gerät ist am wichtigsten?', sit:'Eine Radiosendung: Vier Personen sagen, welches Gerät für sie am wichtigsten ist.',
@@ -200,7 +189,7 @@ hoeren: [
     {t:'tf', q:'Person 2 macht am Computer oft Hausaufgaben.', a:true},
     {t:'mc', q:'Person 3: Wofür ist der Computer wichtig?', o:['für die Arbeit','zum Skypen mit den Enkeln','für Computerspiele'], a:1},
     {t:'tf', q:'Für Person 3 ist der Fernseher genauso wichtig wie der Computer.', a:true},
-    {t:'tf', q:'Person 4 hat ein Smartphone.', a:false, e:'Nur ein ganz normales Handy.'},
+    {t:'tf', q:'Person 4 hat ein Smartphone.', a:false, e:'The person only has a normal mobile phone: *nur ein ganz normales Handy*.'},
     {t:'mc', q:'Person 4: Wo sieht die Person Filme?', o:['nur im Kino','wo sie will, zum Beispiel im Park','nur im Fernsehen'], a:1}
    ]},
  { id:'k3-hb3', opt:true, buch:{b:'KB', t:'1.35', note:'Kapitel 3, Aufgabe 9b'}, title:'Hören 3: Interview mit einem Fotografen', sit:'Ein Interview mit dem Fotografen Herrn Mayr über seinen Beruf.',
@@ -235,34 +224,34 @@ lesen: [
    text:'Mira_IN: Letzten Monat habe ich eine Woche ohne Handy gelebt. Am ersten Tag war ich total nervös, weil ich immer auf mein Handy schauen wollte. Aber nach drei Tagen habe ich gemerkt, dass ich ruhiger war. Ich habe mehr gelesen und besser geschlafen. Trotzdem: Für immer ohne Handy? Nein, danke!\n\nRavi.K: Ich finde, dass so eine Woche ohne Handy nicht realistisch ist. Ich studiere und arbeite nebenbei als Werkstudent. Meine Kollegen und meine Familie in Indien erreichen mich nur über das Handy. Ohne Handy kann ich nicht arbeiten. Aber abends um zehn mache ich alle Apps aus.\n\nOma_Gisela: Ich bin 71 und habe erst seit zwei Jahren ein Smartphone. Am wichtigsten ist für mich der Videochat mit meinen Enkeln in Kanada. Die Zeitung lese ich aber lieber auf Papier, das ist bequemer für meine Augen. Meine Enkel sagen, dass ich öfter online bin als sie!',
    gloss:[['nervös','nervous'],['merken','to notice'],['nebenbei','on the side'],['erreichen','to reach, to contact'],['der Enkel','grandchild']],
    items:[
-    {t:'mc', q:'Wer hat eine Woche ohne Handy gelebt?', o:['Mira','Ravi','Gisela'], a:0},
-    {t:'tf', q:'Mira war am ersten Tag ganz ruhig.', a:false, e:'„Am ersten Tag war ich total nervös.“'},
-    {t:'tf', q:'Mira möchte für immer ohne Handy leben.', a:false},
-    {t:'mc', q:'Wer braucht das Handy für die Arbeit?', o:['Mira','Ravi','Gisela'], a:1},
-    {t:'tf', q:'Ravi macht abends um zehn alle Apps aus.', a:true},
-    {t:'mc', q:'Was ist für Gisela am wichtigsten?', o:['die Zeitung auf Papier','der Videochat mit den Enkeln','das Fernsehen'], a:1},
-    {t:'tf', q:'Gisela liest die Zeitung lieber auf dem Smartphone.', a:false, e:'Lieber auf Papier, das ist bequemer für ihre Augen.'}
+    {t:'mc', q:'Wer hat eine Woche ohne Handy gelebt?', o:['Mira','Ravi','Gisela'], a:0, e:'Mira says: *Letzten Monat habe ich eine Woche ohne Handy gelebt.* (Last month I lived without a phone for a week.)'},
+    {t:'tf', q:'Mira war am ersten Tag ganz ruhig.', a:false, e:'She was not calm at all: *Am ersten Tag war ich total nervös.* (On the first day I was totally nervous.)'},
+    {t:'tf', q:'Mira möchte für immer ohne Handy leben.', a:false, e:'Mira says: *Für immer ohne Handy? Nein, danke!* (Without a phone for ever? No, thanks!)'},
+    {t:'mc', q:'Wer braucht das Handy für die Arbeit?', o:['Mira','Ravi','Gisela'], a:1, e:'Ravi says: *Ohne Handy kann ich nicht arbeiten.* (Without my phone I can’t work.)'},
+    {t:'tf', q:'Ravi macht abends um zehn alle Apps aus.', a:true, e:'Ravi says: *Aber abends um zehn mache ich alle Apps aus.* (But at ten in the evening I turn off all apps.)'},
+    {t:'mc', q:'Was ist für Gisela am wichtigsten?', o:['die Zeitung auf Papier','der Videochat mit den Enkeln','das Fernsehen'], a:1, e:'Gisela says: *Am wichtigsten ist für mich der Videochat mit meinen Enkeln in Kanada.* (… the video chat with my grandchildren.)'},
+    {t:'tf', q:'Gisela liest die Zeitung lieber auf dem Smartphone.', a:false, e:'It is the other way round: *Die Zeitung lese ich aber lieber auf Papier.* (I prefer to read the newspaper on paper.)'}
    ]},
  { id:'k3-l2', title:'Lesen 2: Kinoprogramm für das Wochenende', kind:'Kinoprogramm · Kino am Schloss', instr:'Lies das Programm. Welcher Film passt? Richtig oder falsch?',
    text:'„Der lange Weg nach Hause“: Drama, 2 Std. 20 Min. Eine Familie aus Syrien beginnt ein neues Leben in Hamburg. Der längste Film im Programm, aber auch der schönste, sagen die Zuschauer. Freitag und Samstag um 20 Uhr.\n\n„Chaos im Büro“: Komödie, 95 Min. Ein Chef, zwei Praktikanten und ein Drucker, der nie funktioniert. Lustiger geht es nicht! Für die ganze Familie. Samstag und Sonntag um 17:30 Uhr.\n\n„Nachtzug“: Krimi, 1 Std. 50 Min. Im Nachtzug von München nach Berlin passiert ein Mord. Spannend bis zur letzten Minute. Ab 16 Jahren. Nur Freitag um 22:30 Uhr.\n\nAm Sonntag ist OmU-Tag: Alle Filme laufen im Original mit Untertiteln. Am Dienstag ist Kinotag: Alle Karten kosten nur 6 Euro statt 9,50 Euro. Karten gibt es online oder an der Kasse.',
    gloss:[['der Zuschauer','viewer, audience'],['der Mord','murder'],['OmU','original version with subtitles'],['die Kasse','ticket desk'],['statt','instead of']],
    items:[
-    {t:'mc', q:'Welcher Film ist am längsten?', o:['Der lange Weg nach Hause','Chaos im Büro','Nachtzug'], a:0},
-    {t:'mc', q:'Welcher Film passt für einen Nachmittag mit Kindern?', o:['Der lange Weg nach Hause','Chaos im Büro','Nachtzug'], a:1},
-    {t:'tf', q:'„Nachtzug“ läuft auch am Samstag.', a:false, e:'Nur am Freitag um 22:30 Uhr.'},
-    {t:'mc', q:'Wann sind die Karten am billigsten?', o:['am Freitag','am Sonntag','am Dienstag'], a:2},
-    {t:'tf', q:'Am Sonntag kann man die Filme mit Untertiteln sehen.', a:true},
-    {t:'tf', q:'Man kann die Karten nur online kaufen.', a:false}
+    {t:'mc', q:'Welcher Film ist am längsten?', o:['Der lange Weg nach Hause','Chaos im Büro','Nachtzug'], a:0, e:'The text calls it *der längste Film im Programm* (the longest film in the programme). It is 2 hours and 20 minutes long.'},
+    {t:'mc', q:'Welcher Film passt für einen Nachmittag mit Kindern?', o:['Der lange Weg nach Hause','Chaos im Büro','Nachtzug'], a:1, e:'It starts at 17:30 and it is *für die ganze Familie* (for the whole family). *Nachtzug* is only for people over 16.'},
+    {t:'tf', q:'„Nachtzug“ läuft auch am Samstag.', a:false, e:'The text says: *Nur Freitag um 22:30 Uhr.* (Only on Friday at 22:30.)'},
+    {t:'mc', q:'Wann sind die Karten am billigsten?', o:['am Freitag','am Sonntag','am Dienstag'], a:2, e:'The text says: *Am Dienstag ist Kinotag: Alle Karten kosten nur 6 Euro.* (On Tuesday all tickets cost only 6 euros.)'},
+    {t:'tf', q:'Am Sonntag kann man die Filme mit Untertiteln sehen.', a:true, e:'The text says: *Am Sonntag ist OmU-Tag: Alle Filme laufen im Original mit Untertiteln.* (*Untertitel* are subtitles.)'},
+    {t:'tf', q:'Man kann die Karten nur online kaufen.', a:false, e:'You can also buy them at the cinema: *Karten gibt es online oder an der Kasse.* (… online or at the ticket desk.)'}
    ]}
 ],
 
 schreiben: [
- { id:'k3-w1', chk:[['\\bdass\\b','gi',1,'An opinion with „dass“ (Ich finde, dass …)'],['[a-zäöüß]+er als\\b','gi',1,'A comparison: -er … als'],['\\bam [a-zäöüß]+sten\\b','gi',1,'A superlative (am wichtigsten …)'],['(Vorteil|Nachteil)','i',1,'An advantage or a disadvantage']], title:'Schreiben 1: Ein Kommentar im Forum', min:40,
+ { id:'k3-w1', chk:[['\\bdass\\b','gi',1,'An opinion with „dass“ (Ich finde, dass …)'],['[a-zäöüß]+er als\\b','gi',1,'A comparison: -er … als'],['\\bam [a-zäöüß]+sten\\b','gi',1,'What is best or most important (am besten, am wichtigsten …)'],['(Vorteil|Nachteil)','i',1,'An advantage or a disadvantage']], title:'Schreiben 1: Ein Kommentar im Forum', min:40,
    task:'Im Forum „Eine Woche ohne Handy?“ (siehe Lesen 1) möchtest du auch deine Meinung schreiben (40 bis 70 Wörter).',
    points:['Welches Gerät ist für dich am wichtigsten? Warum?','Was machst du online? Wie lange pro Tag?','Was sind die Vorteile und Nachteile vom Handy? (Vergleich mit als)','Ist eine Woche ohne Handy eine gute Idee? (Ich finde, dass …)'],
    phrases:['Für mich ist … am wichtigsten, weil …','Ich bin jeden Tag ungefähr … Stunden online.','Ein Vorteil ist, dass …','Ein Nachteil ist, dass …','… ist praktischer als …','Ich finde (nicht), dass …','Meiner Meinung nach …'],
    model:'Für mich ist mein Smartphone am wichtigsten, weil ich damit mit meiner Familie in Nepal chatten kann. Ich bin jeden Tag drei Stunden online. Ein Vorteil ist, dass man alles schnell findet. Ein Nachteil ist, dass man weniger schläft. Ein E-Book ist praktischer als ein Buch, aber ich lese lieber auf Papier. Ich finde, dass eine Woche ohne Handy eine gute Idee ist. Aber für mich ist das zu schwer.' },
- { id:'k3-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(gesehen|geschaut|gestreamt)','i',1,'What you watched (Perfekt: … gesehen)'],['([a-zäöüß]+er als\\b|\\bam [a-zäöüß]+sten\\b)','gi',1,'A comparison or a superlative'],['\\bdass\\b','i',1,'An opinion with „dass“'],['(Grüße|Gruß|Bis bald)','i',1,'Closing (Viele Grüße)']], title:'Schreiben 2: Ein Filmtipp für eine Freundin', min:40,
+ { id:'k3-w2', opt:true, chk:[['^\\s*(Hallo|Liebe|Lieber)\\b','m',1,'Greeting (Hallo …,)'],['(gesehen|geschaut|gestreamt)','i',1,'What you watched (habe … gesehen)'],['([a-zäöüß]+er als\\b|\\bam [a-zäöüß]+sten\\b)','gi',1,'Compare something (besser als, am besten …)'],['\\bdass\\b','i',1,'An opinion with „dass“'],['(Grüße|Gruß|Bis bald)','i',1,'Closing (Viele Grüße)']], title:'Schreiben 2: Ein Filmtipp für eine Freundin', min:40,
    task:'Du hast am Wochenende einen Film gesehen. Schreib einer Freundin eine Nachricht (40 bis 70 Wörter).',
    points:['Welchen Film hast du gesehen? Wo? (Kino, Streaming, Fernsehen)','Was für ein Film ist das? Worum geht es? (kurz)','Wie war der Film? Was hat dir am besten gefallen?','Soll deine Freundin den Film auch sehen? Warum (nicht)?'],
    phrases:['Hallo …,','Am Samstag habe ich … gesehen.','Der Film ist eine Komödie / ein Krimi …','Es geht um …','Am besten hat mir … gefallen.','Der Film ist spannender als …','Ich glaube, dass dir der Film gefällt.','Viele Grüße'],
@@ -293,43 +282,42 @@ sprechen: [
 ],
 
 aussprache: { id:'k3-aus', title:'b oder w?',
-  html:'<p>German <b>w</b> sounds like English <b>v</b>: <b>W</b>asser = „Vasser“, <b>w</b>ichtig = „vichtig“. German <b>b</b> is like English b: <b>B</b>uch, <b>b</b>illig. Your lips touch for b, but for w your top teeth touch your bottom lip.</p><p>At the <b>end</b> of a word or word part, <b>b</b> sounds like <b>p</b>: gel<b>b</b> = „gelp“, Urlau<b>b</b> = „Urlaup“. And <b>v</b> is usually said like <b>f</b>: <b>V</b>ater, <b>v</b>iel. Only in foreign words is v like English v: <b>V</b>ideo, Kla<b>v</b>ier.</p><div class="tip">Practise in pairs: billig / willig, Bein / Wein, Bild / wild. Say them slowly and watch your lips in the phone camera.</div>',
-  groups:[ {label:'w = [v]', words:['Wasser','wichtig','Wetter','wohnen','Werbung','schwer','Antwort','Wien','Wohnung','wann']},
-           {label:'b = [b]', words:['Buch','Bild','billig','Beitrag','bequem','Bildschirm','aber','Bahn','leben','Bruder']} ],
+  groups:[ {label:'w wie in „Wasser“', words:['Wasser','wichtig','Wetter','wohnen','Werbung','schwer','Antwort','Wien','Wohnung','wann']},
+           {label:'b wie in „Buch“', words:['Buch','Bild','billig','Beitrag','bequem','Bildschirm','aber','Bahn','leben','Bruder']} ],
   tongue:'Wir wollen wissen, warum Willi bei Wind und Wetter billige Bücher bestellt.',
   instr:'Welcher Buchstabe fehlt: b oder w? Sag das Wort dann laut.',
   items:[
-   {t:'mc', q:'_ichtig (important)', o:['b','w'], a:1},
-   {t:'mc', q:'_illig (cheap)', o:['b','w'], a:0},
-   {t:'mc', q:'_erbung (advertising)', o:['b','w'], a:1},
-   {t:'mc', q:'a_er (but)', o:['b','w'], a:0},
-   {t:'mc', q:'Ant_ort (answer)', o:['b','w'], a:1},
-   {t:'mc', q:'_equem (comfortable)', o:['b','w'], a:0},
-   {t:'mc', q:'sch_er (heavy, difficult)', o:['b','w'], a:1},
-   {t:'mc', q:'le_en (to live)', o:['b','w'], a:0}
+   {t:'mc', q:'_ichtig (important)', o:['b','w'], a:1, e:'It sounds like the English v, so you write w: *wichtig*.'},
+   {t:'mc', q:'_illig (cheap)', o:['b','w'], a:0, e:'Your lips touch, so you write b: *billig*.'},
+   {t:'mc', q:'_erbung (advertising)', o:['b','w'], a:1, e:'It sounds like the English v, so you write w: *Werbung*.'},
+   {t:'mc', q:'a_er (but)', o:['b','w'], a:0, e:'Your lips touch, so you write b: *aber*.'},
+   {t:'mc', q:'Ant_ort (answer)', o:['b','w'], a:1, e:'It sounds like the English v, so you write w: *Antwort*.'},
+   {t:'mc', q:'_equem (comfortable)', o:['b','w'], a:0, e:'Your lips touch, so you write b: *bequem*.'},
+   {t:'mc', q:'sch_er (heavy, difficult)', o:['b','w'], a:1, e:'It sounds like the English v, so you write w: *schwer*.'},
+   {t:'mc', q:'le_en (to live)', o:['b','w'], a:0, e:'Your lips touch, so you write b: *leben*.'}
   ]},
 
 test: { id:'k3-test', items:[
- {t:'mc', q:'Womit kann man im Internet surfen?', o:['mit dem Radio','mit dem Smartphone','mit der Zeitung'], a:1, e:'You surf the internet with a smartphone: mit dem Smartphone.'},
- {t:'gap', q:'Ich habe ein paar Songs ___. (herunterladen, Partizip)', a:['heruntergeladen|runtergeladen'], e:'herunterladen → heruntergeladen. In everyday speech often runtergeladen.'},
- {t:'mc', q:'Welches Wort passt nicht?', o:['die Komödie','die Serie','der Akku','der Schauspieler'], a:2, e:'Komödie, Serie and Schauspieler belong to film and TV. der Akku = battery.'},
- {t:'gap', q:'Mein Akku ist leer. Hast du ein ___? (L…)', a:['Ladegerät|Ladekabel'], e:'The battery is empty → you need a charger: ein Ladegerät.'},
- {t:'mc', q:'Ein Vorteil vom E-Book ist, dass …', o:['es schwerer ist.','man fast nichts tragen muss.','es teurer ist.'], a:1, e:'One e-book reader holds many books, so you carry almost nothing.'},
- {t:'gap', q:'Ein Laptop ist ___ als ein Tablet. (teuer)', a:['teurer'], e:'teuer → teurer: the e before r drops out.'},
- {t:'gap', q:'Mein Bruder ist ___ als ich. (jung)', a:['jünger'], e:'jung → jünger (umlaut).'},
- {t:'gap', q:'Heute ist das Wetter ___ als gestern. (gut)', a:['besser'], e:'gut → besser.'},
- {t:'mc', q:'Mein Handy ist genauso alt ___ dein Handy.', o:['als','wie'], a:1, e:'Same degree: genauso … wie.'},
- {t:'mc', q:'Ich sehe lieber Serien ___ Filme.', o:['als','wie'], a:0, e:'Comparative (lieber) + als.'},
- {t:'gap', q:'Welcher Film war ___? (spannend, Superlativ)', a:['am spannendsten|der spannendste'], e:'Superlative after sein: am spannendsten.'},
- {t:'gap', q:'Ich höre ___ Musik von Johnny Cash. (gern, Superlativ)', a:['am liebsten'], e:'gern → lieber → am liebsten.'},
- {t:'mc', q:'Das ist ___ Handy im Geschäft.', o:['das billigste','am billigsten','billiger als'], a:0, e:'A noun follows (Handy), so use the article form: das billigste Handy.'},
- {t:'gap', q:'Ich glaube, dass der Film um acht ___. (beginnen)', a:['beginnt'], e:'dass → verb at the end; der Film = er → beginnt.', why:{'beginnen':'der Film = er → beginnt.'}},
- {t:'mc', q:'Ich finde, ___ Kinokarten zu teuer sind.', o:['das','dass'], a:1, e:'After ich finde, the linking word is dass (double s).'},
- {t:'gap', q:'Sie sagt, dass sie mich morgen ___. (anrufen)', a:['anruft'], e:'A separable verb at the end of a dass-part is one word: anruft.', why:{'ruft an':'At the end of the dass-part anrufen joins up: anruft.', 'anrufen':'sie (she) → anruft.'}},
- {t:'tf', q:'In „Wasser“ spricht man das w wie das englische v.', a:true, e:'German w sounds like English v: Wasser.'},
- {t:'tf', q:'In „gelb“ spricht man das b am Ende wie p.', a:true, e:'At the end of a word b sounds like p: gelb.'},
- {t:'mc', q:'Was bedeutet „OmU“ im Kinoprogramm?', o:['Der Film ist ohne Musik.','Der Film läuft im Original mit Untertiteln.','Der Film ist für Kinder.'], a:1, e:'OmU = Original mit Untertiteln: the film is in its original language with subtitles.'},
- {t:'order', w:'Ich hoffe, dass du heute Abend Zeit hast', e:'dass → hast at the very end.'}
+ {t:'mc', q:'Womit kann man im Internet surfen?', o:['mit dem Radio','mit dem Smartphone','mit der Zeitung'], a:1, e:'You need a phone or a computer to go online: *mit dem Smartphone* (with the smartphone).', ea:'What can you use to surf the internet? A smartphone.'},
+ {t:'gap', q:'Ich habe ein paar Songs ___. (herunterladen: past)', a:['heruntergeladen|runtergeladen'], e:'The past form of *herunterladen* (to download) is *heruntergeladen*. Many people say *runtergeladen*.', ea:'I have downloaded a few songs.'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['die Komödie','die Serie','der Akku','der Schauspieler'], a:2, e:'*Komödie* (comedy), *Serie* (series) and *Schauspieler* (actor) belong to film and TV. *der Akku* is the battery.', ea:'Which word does not fit? the comedy, the series, the battery, the actor'},
+ {t:'gap', q:'Mein Akku ist leer. Hast du ein ___? (L…)', a:['Ladegerät|Ladekabel'], e:'The battery is empty, so you need a charger: *ein Ladegerät*.', ea:'My battery is empty. Do you have a charger?'},
+ {t:'mc', q:'Ein Vorteil vom E-Book ist, dass …', o:['es schwerer ist.','man fast nichts tragen muss.','es teurer ist.'], a:1, e:'An e-book reader holds many books, but it is very light. So you carry almost nothing.', ea:'One advantage of the e-book is that you have to carry almost nothing.'},
+ {t:'gap', q:'Ein Laptop ist ___ als ein Tablet. (teuer)', a:['teurer'], e:'To compare you add *‑er*. *teuer* loses one e: *teurer* (more expensive).', ea:'A laptop is more expensive than a tablet.'},
+ {t:'gap', q:'Mein Bruder ist ___ als ich. (jung)', a:['jünger'], e:'To compare you add *‑er*. *jung* also gets two dots: *jünger* (younger).', ea:'My brother is younger than me.'},
+ {t:'gap', q:'Heute ist das Wetter ___ als gestern. (gut)', a:['besser'], e:'*gut* is special. good, better: *gut*, *besser*.', ea:'Today the weather is better than yesterday.'},
+ {t:'mc', q:'Mein Handy ist genauso alt ___ dein Handy.', o:['als','wie'], a:1, e:'Both are the same. After *genauso* you always say *wie*: *genauso alt wie* (just as old as).', ea:'My phone is just as old as your phone.'},
+ {t:'mc', q:'Ich sehe lieber Serien ___ Filme.', o:['als','wie'], a:0, e:'*lieber* compares two things. After that you always say *als* (than).', ea:'I prefer watching series to films.'},
+ {t:'gap', q:'Welcher Film war ___? (spannend: the most exciting)', a:['am spannendsten|der spannendste'], e:'exciting, more exciting, the most exciting: *spannend*, *spannender*, *am spannendsten*.', ea:'Which film was the most exciting?'},
+ {t:'gap', q:'Ich höre ___ Musik von Johnny Cash. (gern: most of all)', a:['am liebsten'], e:'gladly, rather, most of all: *gern*, *lieber*, *am liebsten*.', ea:'Most of all I like listening to music by Johnny Cash.'},
+ {t:'mc', q:'Das ist ___ Handy im Geschäft.', o:['das billigste','am billigsten','billiger als'], a:0, e:'There is a noun after the gap (*Handy*). So you don’t say *am*. You say *das billigste Handy*.', ea:'That is the cheapest phone in the shop.'},
+ {t:'gap', q:'Ich glaube, dass der Film um acht ___. (beginnen)', a:['beginnt'], e:'After *dass* the verb goes to the end. *der Film* is one thing, so it is *beginnt*.', why:{'beginnen':'*beginnen* is for more than one. *der Film* is one thing, so it is *beginnt*.'}, ea:'I think the film starts at eight.'},
+ {t:'mc', q:'Ich finde, ___ Kinokarten zu teuer sind.', o:['das','dass'], a:1, e:'*Ich finde, dass …* means "I think that …". You write *dass* with ss, because you can’t say *dieses* here.', ea:'I think that cinema tickets are too expensive.'},
+ {t:'gap', q:'Sie sagt, dass sie mich morgen ___. (anrufen)', a:['anruft'], e:'*anrufen* has two parts: *sie ruft an*. After *dass* they become one word at the end: *anruft*.', why:{'ruft an':'That is right in a normal sentence. After *dass* it is one word at the end: *anruft*.', 'anrufen':'*anrufen* is the basic form. For *sie* (she) it is *anruft*.'}, ea:'She says that she will call me tomorrow.'},
+ {t:'tf', q:'In „Wasser“ spricht man das w wie das englische v.', a:true, e:'The German w sounds like the English v: *Wasser*.', ea:'In “Wasser” you say the w like the English v.'},
+ {t:'tf', q:'In „gelb“ spricht man das b am Ende wie p.', a:true, e:'At the end of a word the b sounds like a p: *gelb*.', ea:'In “gelb” you say the b at the end like p.'},
+ {t:'mc', q:'Was bedeutet „OmU“ im Kinoprogramm?', o:['Der Film ist ohne Musik.','Der Film läuft im Original mit Untertiteln.','Der Film ist für Kinder.'], a:1, e:'*OmU* is short for *Original mit Untertiteln*: the film is in its own language, with subtitles.', ea:'What does “OmU” mean in the cinema programme? The film is shown in the original language with subtitles.'},
+ {t:'order', w:'Ich hoffe, dass du heute Abend Zeit hast', e:'After *dass* the verb goes to the end. The verb here is *hast*.', ea:'I hope that you have time this evening.'}
 ]}
 };
 

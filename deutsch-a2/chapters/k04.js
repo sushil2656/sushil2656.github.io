@@ -1,7 +1,7 @@
 /* Kapitel 4: Große und kleine Gefühle. Original material written for this site. */
 (window.KAP = window.KAP || {})[4] = {
 n: 4, title: 'Große und kleine Gefühle', en: 'Big and small feelings', hours: 10,
-intro: 'In diesem Kapitel geht es um Feste, Einladungen und Gefühle. Du lernst, wie man gratuliert, sich bedankt und auf eine Einladung antwortet. Du sagst mit „wenn“, was in einer Situation passiert (Wenn ich Zeit habe, komme ich.), und du lernst die Adjektivendungen nach der, die, das: der neue Kollege, mit dem kleinen Kind. Und du lernst Feste in Norddeutschland kennen, zum Beispiel die Kieler Woche.',
+intro: "Geburtstag, Hochzeit, Abschied: In diesem Kapitel geht es um Feste und Gefühle. Du gratulierst, bedankst dich und antwortest auf eine Einladung. Und du sagst, was du machst, wenn du dich freust oder ärgerst.",
 goals: [
  ['gratulieren und Glückwünsche schreiben', 'congratulate and write good wishes'],
  ['mich für eine Einladung oder ein Geschenk bedanken', 'thank someone for an invitation or a present'],
@@ -13,10 +13,26 @@ goals: [
  ['Informationen über ein Fest verstehen und einen Blogeintrag schreiben', 'understand information about a festival and write a blog post'],
  ['mit Gefühl sprechen: fröhlich, ärgerlich, traurig', 'speak with feeling: cheerful, annoyed, sad']
 ],
-culture: { title: 'Landeskunde: Feste im Norden', html:
- '<p>Im Norden von Deutschland gibt es viele große Feste am Wasser. Das bekannteste ist die <b>Kieler Woche</b> in Kiel, immer in der letzten ganzen Woche im Juni. Sie ist das größte Segelfest der Welt: Tausende Segler kommen mit ihren Booten. Aber die meisten Besucher kommen wegen der Konzerte, der Stände mit Essen aus vielen Ländern und des großen Feuerwerks. Der Eintritt ist frei.</p>' +
- '<p>In Hamburg feiert man jedes Jahr im Mai den <b>Hafengeburtstag</b>: Viele Schiffe fahren durch den Hafen, es gibt Musik und Essen. Und in Bremen gibt es im Oktober den <b>Freimarkt</b>, ein sehr altes Volksfest mit Karussells, ähnlich wie das Oktoberfest in München. Die Leute rufen dort „Ischa Freimaak!“ (Bremer Dialekt für „Das ist ja Freimarkt!“).</p>' +
- '<p>Bei privaten Festen ist in Deutschland vieles anders als in Nepal oder Indien: Zu einer Geburtstagsparty bringt man ein kleines Geschenk oder Blumen mit. Achtung: Man gratuliert <b>nicht vor</b> dem Geburtstag, das bringt nach altem Glauben Pech! Wer Geburtstag hat, lädt oft selbst ein und bringt im Büro Kuchen für die Kollegen mit. Auf eine Einladung antwortet man, ob man kommt oder nicht, und zwar rechtzeitig. Und wer nicht kommen kann, sagt kurz, warum.</p>' },
+culture: { t: "Feste im Norden und Geburtstage", e: "Festivals in the north, and birthdays", p: [
+ [
+  ["In Kiel ist jedes Jahr im Juni die Kieler Woche.","In Kiel there is the Kieler Woche (Kiel Week) every year in June."],
+  ["Dann kommen Tausende Boote und sehr viele Besucher.","Then thousands of boats and a great many visitors come."],
+  ["Es gibt Musik, Essen aus vielen Ländern und ein großes Feuerwerk.","There is music, food from many countries and a big firework display."],
+  ["Der Eintritt ist frei.","Admission is free."],
+  ["Im Mai feiert der Hafen in Hamburg Geburtstag.","In May the harbour in Hamburg celebrates its birthday."],
+  ["In Bremen gibt es im Oktober den Freimarkt.","In Bremen there is the Freimarkt in October."],
+  ["Er ist ein bisschen wie das Oktoberfest in München.","It is a bit like the Oktoberfest in Munich."]
+ ],
+ [
+  ["Und eine Geburtstagsparty bei Freunden?","And a birthday party at a friend’s place?"],
+  ["Bring ein kleines Geschenk oder Blumen mit.","Bring a small present or flowers."],
+  ["Gratuliere nie vor dem Geburtstag!","Never say happy birthday before the day!"],
+  ["Viele Deutsche sagen: Das bringt Pech.","Many Germans say: that brings bad luck."],
+  ["Im Büro bringt das Geburtstagskind den Kuchen selbst mit.","At the office the birthday person brings the cake."],
+  ["Du kannst nicht kommen?","You can’t come?"],
+  ["Dann antworte schnell und schreib kurz, warum.","Then answer quickly and write briefly why."]
+ ]
+] },
 
 vocab: [
  // Feste und Ereignisse
@@ -25,7 +41,7 @@ vocab: [
  {id:'k4-003', de:'die Feier', pl:'die Feiern', en:'party, celebration (private)', ex:'Die Feier beginnt um 19 Uhr.', g:'Feste und Ereignisse'},
  {id:'k4-004', de:'die Hochzeit', pl:'die Hochzeiten', en:'wedding', ex:'Jonas und Mira laden uns zur Hochzeit ein.', g:'Feste und Ereignisse'},
  {id:'k4-005', de:'heiraten', f:'hat geheiratet', en:'to marry, to get married', ex:'Sie haben im Mai geheiratet.', g:'Feste und Ereignisse'},
- {id:'k4-006', de:'die Geburt', pl:'die Geburten', en:'birth', ex:'Herzlichen Glückwunsch zur Geburt eures Sohnes!', g:'Feste und Ereignisse'},
+ {id:'k4-006', de:'die Geburt', pl:'die Geburten', en:'birth', ex:'Herzlichen Glückwunsch zur Geburt!', g:'Feste und Ereignisse'},
  {id:'k4-007', de:'das Baby', pl:'die Babys', en:'baby', ex:'Das Baby schläft endlich.', g:'Feste und Ereignisse'},
  {id:'k4-008', de:'der Schulanfang', en:'first day of school', ex:'Zum Schulanfang bekommen Kinder in Deutschland eine Schultüte.', g:'Feste und Ereignisse'},
  {id:'k4-009', de:'das Jubiläum', pl:'die Jubiläen', en:'anniversary (e.g. at work)', ex:'Frau Berger feiert ihr Jubiläum: 25 Jahre in der Firma.', g:'Feste und Ereignisse'},
@@ -96,113 +112,89 @@ vocab: [
 ],
 
 grammar: [
- { id:'k4-g1', vid:{id:'TrYNDG5ipvc',t:'A2 Lesson 8: Konjunktion „wenn“, Nebensatz',min:10}, easy:'<b>wenn</b> = if or whenever. Like weil and dass, it sends the verb to the <b>end</b>: Ich komme, <b>wenn</b> ich Zeit <b>habe</b>. You can also start with the wenn-part. Then the main sentence starts with its verb, so two verbs meet at the comma: <b>Wenn</b> ich Zeit <b>habe</b>, <b>komme</b> ich. Pattern: verb , verb.', vids:[{"id": "4812WHY9R7Q", "t": "wenn, bevor, damit, obwohl, A2 (English)", "c": "lingoni GERMAN"}, {"id": "T3gxG9oAT04", "t": "if or when? als, wenn, ob, wann, A2 (English)", "c": "lingoni GERMAN"}], a1t:'Sentence bracket: modal verbs and separable verbs', a1:'<p>In a <b>main sentence</b> the verb that fits the person is in position 2, and the second part of the verb goes to the <b>end</b> (the „Satzklammer“).</p><table><tr><th></th><th>Position 2</th><th>…</th><th>Ende</th></tr><tr><td>Ich</td><td><b>kann</b></td><td>am Samstag nicht</td><td><b>kommen</b>.</td></tr><tr><td>Wir</td><td><b>laden</b></td><td>alle Kollegen</td><td><b>ein</b>.</td></tr><tr><td>Lena</td><td><b>hat</b></td><td>eine Party</td><td><b>gemacht</b>.</td></tr><tr><td>Am Sonntag</td><td><b>kommt</b></td><td>meine Familie</td><td><b>vorbei</b>.</td></tr></table><p>In a <b>side sentence</b> (weil, dass, wenn) both parts go to the end, and the verb that fits the person is last: …, weil ich nicht <b>kommen kann</b>. …, wenn ihr alle <b>einladet</b>.</p>', title:'Nebensatz mit wenn', instr:'Ergänze das Verb am Ende oder bilde den Satz mit „wenn“.',
-   html:'<p><b>wenn</b> = <i>if</i> (a condition) or <i>whenever</i> (every time). The verb that fits the person goes to the <b>end</b> of the wenn-part.</p>' +
-   '<table><tr><th>Hauptsatz</th><th>Nebensatz mit wenn</th></tr>' +
-   '<tr><td>Ich komme gern,</td><td>wenn ich Zeit <span class="vend">habe</span>.</td></tr>' +
-   '<tr><td>Wir feiern,</td><td>wenn du die Prüfung <span class="vend">bestehst</span>.</td></tr>' +
-   '<tr><td>Ich bin traurig,</td><td>wenn ich meine Familie nicht sehen <span class="vend">kann</span>.</td></tr>' +
-   '<tr><td>Ruf mich an,</td><td>wenn du in Kiel <span class="vend">ankommst</span>.</td></tr></table>' +
-   '<table><tr><th>Nebensatz zuerst</th><th>Hauptsatz: Verb zuerst!</th></tr>' +
-   '<tr><td>Wenn ich Zeit <span class="vend">habe</span>,</td><td><span class="hl">komme</span> ich gern.</td></tr>' +
-   '<tr><td>Wenn es regnet,</td><td><span class="hl">bleiben</span> wir zu Hause.</td></tr>' +
-   '<tr><td>Wenn Lena Geburtstag <span class="vend">hat</span>,</td><td><span class="hl">bringt</span> sie Kuchen mit.</td></tr></table>' +
-   '<div class="tip">Trick: <b>verb , verb</b>. When the sentence starts with wenn, the comma stands between two verbs. Separable verbs stay together at the end: wenn du <b>ankommst</b>. For something that happened only <b>once in the past</b> German uses <b>als</b> (Als ich ein Kind war, …). You will learn that in Kapitel 9.</div>' +
-    '<p>You can put a <b>dann</b> after the comma. It changes nothing, the verb still comes next: Wenn es regnet, <b>dann bleiben</b> wir zu Hause.</p>',
-   items:[
-    {t:'gap', q:'Ich komme zu deiner Party, wenn ich nicht arbeiten ___. (müssen)', a:['muss'], e:'wenn sends the verb to the end: …, wenn ich nicht arbeiten muss.', why:{'müssen':'ich → muss.', 'musst':'musst is for du. ich → muss.'}},
-    {t:'gap', q:'Wenn das Wetter schön ___, gehen wir zum Hafen. (sein)', a:['ist'], e:'In the wenn-part the verb is last: Wenn das Wetter schön ist, …', why:{'sind':'das Wetter is singular → ist.'}},
-    {t:'gap', q:'Ruf mich an, wenn du in Kiel ___. (ankommen)', a:['ankommst'], e:'A separable verb joins up at the end of a wenn-part: ankommst.', why:{'kommst an':'In a wenn-part the separable verb is one word at the end: ankommst.', 'ankommen':'du → ankommst.', 'ankommt':'ankommt is for er/sie. du → ankommst.'}},
-    {t:'mc', q:'Wenn ich Zeit habe, ___', o:['ich komme gern.','komme ich gern.','gern ich komme.'], a:1, e:'After the wenn-part the main sentence starts with the verb: verb , verb.'},
-    {t:'mc', q:'Ich bin immer nervös, ___ ich eine Prüfung habe.', o:['wenn','dass','denn'], a:0, e:'A condition / every time → wenn. dass gives content; denn gives a reason with normal word order.'},
-    {t:'gap', q:'Wenn du Hilfe ___, sag es mir. (brauchen)', a:['brauchst'], e:'du → brauchst, at the end of the wenn-part.', why:{'brauchen':'du → brauchst.', 'braucht':'braucht is for er/sie/ihr. du → brauchst.'}},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Wenn es regnet, wir bleiben zu Hause.','Wenn es regnet, bleiben wir zu Hause.','Wenn regnet es, bleiben wir zu Hause.'], a:1, e:'wenn-part first → the main sentence starts with the verb: bleiben wir.'},
-    {t:'order', w:'Wenn ich Geburtstag habe, backe ich einen Kuchen', e:'verb , verb: habe (end of the wenn-part), then backe (start of the main sentence).'}
+ { id:'k4-g1', title:'Sätze mit wenn', instr:'Ergänze das Verb am Ende oder bilde den Satz mit „wenn“.',
+   
+  items:[
+    {t:'gap', q:'Ich komme zu deiner Party, wenn ich nicht arbeiten ___. (müssen)', a:['muss'], e:'After *wenn* the verb goes to the end. For *ich* it is *muss*.', why:{'müssen':'*müssen* is the basic form. For *ich* it is *muss*.', 'musst':'*musst* goes with *du*. For *ich* it is *muss*.'}},
+    {t:'gap', q:'Wenn das Wetter schön ___, gehen wir zum Hafen. (sein)', a:['ist'], e:'After *wenn* the verb goes to the end. *das Wetter* is one thing, so it is *ist*.', why:{'sind':'*sind* is for more than one. *das Wetter* is one thing, so it is *ist*.'}},
+    {t:'gap', q:'Ruf mich an, wenn du in Kiel ___. (ankommen)', a:['ankommst'], e:'*ankommen* has two parts: *du kommst an*. After *wenn* they become one word at the end: *ankommst*.', why:{'kommst an':'That is right in a normal sentence. After *wenn* it is one word at the end: *ankommst*.', 'ankommen':'*ankommen* is the basic form. For *du* it is *ankommst*.', 'ankommt':'*ankommt* goes with *er* and *sie*. For *du* it is *ankommst*.'}},
+    {t:'mc', q:'Wenn ich Zeit habe, ___', o:['ich komme gern.','komme ich gern.','gern ich komme.'], a:1, e:'When you start with *wenn*, the other part starts with its verb: *komme ich gern*.'},
+    {t:'mc', q:'Ich bin immer nervös, ___ ich eine Prüfung habe.', o:['wenn','dass','denn'], a:0, e:'Every time when I have an exam, I am nervous. For "when" and "if" you say *wenn*.'},
+    {t:'gap', q:'Wenn du Hilfe ___, sag es mir. (brauchen)', a:['brauchst'], e:'After *wenn* the verb goes to the end. For *du* it is *brauchst*.', why:{'brauchen':'*brauchen* is the basic form. For *du* it is *brauchst*.', 'braucht':'*braucht* goes with *er* and *sie*. For *du* it is *brauchst*.'}},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Wenn es regnet, wir bleiben zu Hause.','Wenn es regnet, bleiben wir zu Hause.','Wenn regnet es, bleiben wir zu Hause.'], a:1, e:'When you start with *wenn*, the other part starts with its verb: *bleiben wir zu Hause*.'},
+    {t:'order', w:'Wenn ich Geburtstag habe, backe ich einen Kuchen', e:'The two verbs stand side by side, with a comma between them: *habe, backe*.'}
   ], more:[
-    {t:'gap', q:'Wir feiern, wenn du die Prüfung ___. (bestehen)', a:['bestehst'], e:'du → bestehst, at the end of the wenn-part.', why:{'bestehen':'du → bestehst.', 'besteht':'besteht is for er/sie/ihr. du → bestehst.'}},
-    {t:'gap', q:'Wenn ihr Lust ___, kommt doch am Sonntag vorbei. (haben)', a:['habt'], e:'ihr → habt, at the end of the wenn-part.', why:{'haben':'ihr → habt.', 'hat':'hat is for er/sie. ihr → habt.'}},
-    {t:'mc', q:'Wenn Anil Heimweh hat, ___ er seine Mutter an.', o:['ruft','anruft','rufen'], a:0, e:'Main sentence after the wenn-part: verb first, the prefix at the end: ruft … an.'},
-    {t:'order', w:'Ich freue mich, wenn du mich besuchst', e:'wenn → besuchst goes to the end.'},
-    {t:'gap', q:'Letztes Jahr ___ ich zur Kieler Woche gefahren. (Perfekt: haben oder sein?)', a:['bin'], e:'fahren is a movement → Perfekt with sein: ich bin gefahren.', why:{'habe':'Movement from A to B (fahren) → sein: ich bin gefahren.'}},
-    {t:'gap', q:'Auf der Hochzeit ___ wir die ganze Nacht getanzt. (Perfekt: haben oder sein?)', a:['haben'], e:'tanzen is not a change of place → haben: wir haben getanzt.', why:{'sind':'tanzen takes haben: wir haben getanzt.'}},
-    {t:'gap', q:'Lena ___ gestern Geburtstag und war sehr glücklich. (haben, Präteritum)', a:['hatte'], e:'haben in the past: sie hatte.', why:{'hat':'hat is present. gestern → hatte.'}},
-    {t:'order', pre:'Ich war ein bisschen traurig,', w:'weil du nicht gekommen bist', e:'weil + Perfekt with sein: gekommen bist at the very end.'},
-    {t:'mc', q:'Wenn du am Samstag Zeit hast, dann ___.', o:['wir gehen auf das Fest','gehen wir auf das Fest','auf das Fest wir gehen'], a:1, e:'After wenn …, dann the verb comes next: dann gehen wir.'}
+    {t:'gap', q:'Wir feiern, wenn du die Prüfung ___. (bestehen)', a:['bestehst'], e:'After *wenn* the verb goes to the end. For *du* it is *bestehst*.', why:{'bestehen':'*bestehen* is the basic form. For *du* it is *bestehst*.', 'besteht':'*besteht* goes with *er* and *sie*. For *du* it is *bestehst*.'}},
+    {t:'gap', q:'Wenn ihr Lust ___, kommt doch am Sonntag vorbei. (haben)', a:['habt'], e:'After *wenn* the verb goes to the end. For *ihr* it is *habt*.', why:{'haben':'*haben* goes with *wir* and *sie* (they). For *ihr* it is *habt*.', 'hat':'*hat* goes with *er* and *sie* (she). For *ihr* it is *habt*.'}},
+    {t:'mc', q:'Wenn Anil Heimweh hat, ___ er seine Mutter an.', o:['ruft','anruft','rufen'], a:0, e:'The other part starts with its verb: *ruft*. The word *an* stands at the end.'},
+    {t:'order', w:'Ich freue mich, wenn du mich besuchst', e:'After *wenn* the verb goes to the end. The verb here is *besuchst*.'},
+    {t:'gap', q:'Letztes Jahr ___ ich zur Kieler Woche gefahren. (haben oder sein?)', a:['bin'], e:'*fahren* (to go) uses *sein* in the past, because you go from one place to another: *ich bin gefahren*.', why:{'habe':'You go from one place to another. Then you use *sein*: *ich bin gefahren*.'}},
+    {t:'gap', q:'Auf der Hochzeit ___ wir die ganze Nacht getanzt. (haben oder sein?)', a:['haben'], e:'*tanzen* (to dance) uses *haben* in the past: *wir haben getanzt*.', why:{'sind':'*sind* is for going somewhere. Dancing uses *haben*: *wir haben getanzt*.'}},
+    {t:'gap', q:'Lena ___ gestern Geburtstag und war sehr glücklich. (haben: past)', a:['hatte'], e:'This was yesterday. *sie hat* becomes *sie hatte* (she had).', why:{'hat':'*hat* is now. Yesterday it was *hatte*.'}},
+    {t:'order', pre:'Ich war ein bisschen traurig,', w:'weil du nicht gekommen bist', e:'*bist* changes with the person, so it is the very last word: *gekommen bist*.'},
+    {t:'mc', q:'Wenn du am Samstag Zeit hast, dann ___.', o:['wir gehen auf das Fest','gehen wir auf das Fest','auf das Fest wir gehen'], a:1, e:'After *dann* comes the verb: *dann gehen wir*.'}
   ]},
- { id:'k4-g2', vid:{id:'xxQf741CH-k',t:'A2 Lesson 5: Adjektivendungen, Nominativ',min:15}, easy:'Before a noun, an adjective needs an ending. After <b>der, die, das</b> it is easy: the ending is <b>-e</b> or <b>-en</b>. Nominativ: always <b>-e</b> (der neu<b>e</b> Kollege, die neu<b>e</b> Kollegin, das neu<b>e</b> Handy), only plural has <b>-en</b> (die neu<b>en</b> Kollegen). Akkusativ: the same, only masculine changes to <b>-en</b>: den neu<b>en</b> Kollegen.', vids:[{"id": "bKREZ6jxr6E", "t": "Adjective endings, Nominativ, A2 (English)", "c": "lingoni GERMAN"}, {"id": "s2GRqZEOybo", "t": "Adjective endings, Akkusativ, A2 (English)", "c": "lingoni GERMAN"}], a1t:'der, die, das in Nominativ and Akkusativ', a1:'<p>Nominativ = the subject (Who? What?). Akkusativ = the object (Whom? What?), for example after <b>haben, brauchen, kaufen, sehen, es gibt</b> and after <b>für, ohne</b>. Only <b>der</b> changes to <b>den</b>.</p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><td>Akkusativ</td><td><b>den</b> / <b>einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr></table><p>Der Kuchen ist lecker. → Ich esse <b>den</b> Kuchen. Die Party ist toll. → Ich mag die Party.</p>', title:'Adjektive nach der, die, das: Nominativ und Akkusativ', instr:'Ergänze die Endung: -e oder -en?',
-   html:'<p>An adjective <b>after der, die, das</b> (and dieser, jeder, welcher) gets only two possible endings: <b>-e</b> or <b>-en</b>.</p>' +
-   '<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr>' +
-   '<tr><td>Nominativ</td><td>der neu<span class="hl">e</span> Kollege</td><td>die neu<span class="hl">e</span> Kollegin</td><td>das neu<span class="hl">e</span> Handy</td><td>die neu<span class="hl">en</span> Kollegen</td></tr>' +
-   '<tr><td>Akkusativ</td><td>den neu<span class="hl">en</span> Kollegen</td><td>die neu<span class="hl">e</span> Kollegin</td><td>das neu<span class="hl">e</span> Handy</td><td>die neu<span class="hl">en</span> Kollegen</td></tr></table>' +
-   '<p>Beispiele: <b>Der</b> klein<b>e</b> Park ist schön. Ich mag <b>den</b> klein<b>en</b> Park. <b>Die</b> bunt<b>en</b> Lichter sind toll.</p>' +
-   '<div class="tip">Trick: <b>-e</b> appears only in five places: all of Nominativ singular plus Akkusativ feminin and neutral. Everything else is <b>-en</b>. After sein there is no ending: Der Park ist <b>schön</b>. But: der <b>schöne</b> Park.</div>',
-   items:[
-    {t:'gap', q:'Der neu___ Kollege heißt Anil.', a:['e'], e:'der + adjective in the Nominativ singular → -e: der neue Kollege.', why:{'en':'Nominativ singular after der: -e. -en is for Akkusativ masculine and plural.', 'er':'-er comes after ein (ein neuer Kollege). After der: -e.'}},
-    {t:'gap', q:'Ich finde den blau___ Pullover schön.', a:['en'], e:'den = Akkusativ masculine → -en: den blauen Pullover.', why:{'e':'Akkusativ masculine (den) always takes -en: den blauen.', 'er':'After den the ending is -en.'}},
-    {t:'gap', q:'Die klein___ Kinder spielen im Garten.', a:['en'], e:'Plural after die → -en: die kleinen Kinder.', why:{'e':'Kinder is plural. Plural after die: -en.'}},
-    {t:'gap', q:'Das groß___ Feuerwerk beginnt um 23 Uhr.', a:['e'], e:'das, Nominativ singular → -e: das große Feuerwerk.', why:{'es':'-es comes after ein (ein großes). After das: -e.', 'en':'Nominativ singular after das: -e.'}},
-    {t:'gap', q:'Hast du die lecker___ Torte gesehen?', a:['e'], e:'die Torte, Akkusativ feminine = like Nominativ: -e.', why:{'en':'die Torte is feminine singular. Akkusativ feminine stays -e.'}},
-    {t:'mc', q:'Wir besuchen ___ Fest am Hafen.', o:['das alte','das alten','den alten'], a:0, e:'das Fest, Akkusativ neuter = same as Nominativ: das alte Fest.'},
-    {t:'mc', q:'Ich habe ___ Freund von Lena eingeladen.', o:['der nette','den netten','den nette'], a:1, e:'der Freund in the Akkusativ → den + -en: den netten Freund.'},
-    {t:'mc', q:'Wie findest du ___ Schuhe?', o:['die neue','die neuen','den neuen'], a:1, e:'Schuhe is plural → die neuen Schuhe.'}
+ { id:'k4-g2', title:'der neue Kollege, den neuen Kollegen', instr:'Ergänze die Endung: -e oder -en?',
+   
+  items:[
+    {t:'gap', q:'Der neu___ Kollege heißt Anil.', a:['e'], e:'After *der* the ending is *‑e*: *der neue Kollege*.', why:{'en':'You need *‑en* after *den*: *Ich kenne den neuen Kollegen.* After *der* it is *‑e*.', 'er':'You need *‑er* after *ein*: *ein neuer Kollege*. After *der* it is *‑e*.'}},
+    {t:'gap', q:'Ich finde den blau___ Pullover schön.', a:['en'], e:'After *den* the ending is always *‑en*: *den blauen Pullover*.', why:{'e':'You need *‑e* after *der*: *der blaue Pullover*. After *den* it is *‑en*.', 'er':'You need *‑er* after *ein*: *ein blauer Pullover*. After *den* it is *‑en*.'}},
+    {t:'gap', q:'Die klein___ Kinder spielen im Garten.', a:['en'], e:'*Kinder* is plural (more than one child). In the plural the ending is always *‑en*.', why:{'e':'*‑e* is for one: *das kleine Kind*. Here there are several children, so it is *‑en*.'}},
+    {t:'gap', q:'Das groß___ Feuerwerk beginnt um 23 Uhr.', a:['e'], e:'After *das* the ending is *‑e*: *das große Feuerwerk*.', why:{'es':'You need *‑es* after *ein*: *ein großes Feuerwerk*. After *das* it is *‑e*.', 'en':'You need *‑en* after *den* and in the plural. After *das* it is *‑e*.'}},
+    {t:'gap', q:'Hast du die lecker___ Torte gesehen?', a:['e'], e:'It is one cake. After *die* with one thing the ending is *‑e*: *die leckere Torte*.', why:{'en':'You need *‑en* in the plural: *die leckeren Torten*. It is only one cake, so it is *‑e*.'}},
+    {t:'mc', q:'Wir besuchen ___ Fest am Hafen.', o:['das alte','das alten','den alten'], a:0, e:'*Fest* is a das-word, and *das* never changes here. After *das* the ending is *‑e*: *das alte Fest*.'},
+    {t:'mc', q:'Ich habe ___ Freund von Lena eingeladen.', o:['der nette','den netten','den nette'], a:1, e:'*Freund* is a der-word. You invite him, so *der* becomes *den*. After *den* the ending is *‑en*.'},
+    {t:'mc', q:'Wie findest du ___ Schuhe?', o:['die neue','die neuen','den neuen'], a:1, e:'*Schuhe* is plural (two shoes). In the plural the ending is always *‑en*: *die neuen Schuhe*.'}
   ], more:[
-    {t:'gap', q:'Der rot___ Luftballon ist schon kaputt.', a:['e'], e:'der, Nominativ singular → -e.', why:{'en':'The balloon is the subject (Nominativ) → -e.'}},
-    {t:'gap', q:'Wir brauchen den groß___ Tisch für die Party.', a:['en'], e:'den → -en: den großen Tisch.', why:{'e':'den (Akkusativ masculine) → -en.'}},
-    {t:'gap', q:'Welches schön___ Kleid ziehst du an?', a:['e'], e:'welch- works like das: welches schöne Kleid (-e).', why:{'es':'welches already shows -es. The adjective takes -e.', 'en':'das Kleid, Akkusativ neuter → -e.'}},
-    {t:'order', w:'Die neue Kollegin bringt einen Kuchen mit', e:'die neue Kollegin (Nominativ feminine -e); mitbringen splits: bringt … mit.'},
-    {t:'gap', q:'Die neu___ Nachbarin heißt Mira.', a:['e'], e:'die + feminine noun in the Nominativ → -e.', why:{'en':'Nominativ singular after die: -e.'}},
-    {t:'gap', q:'Ich kenne den nett___ Kellner im Café am Hafen.', a:['en'], e:'den (Akkusativ masculine) → -en.', why:{'e':'After den the ending is always -en.'}},
-    {t:'gap', q:'Wir besuchen das groß___ Fest in Kiel.', a:['e'], e:'das in the Akkusativ = like the Nominativ → -e.', why:{'en':'das (neuter) in the Akkusativ stays -e.', 'es':'After das the adjective takes -e.'}},
-    {t:'gap', q:'Die bunt___ Luftballons hängen schon an der Wand.', a:['en'], e:'Plural after die → -en.', why:{'e':'Luftballons is plural → -en.'}},
-    {t:'gap', q:'Hast du den lang___ Brief von Oma gelesen?', a:['en'], e:'den (Akkusativ masculine) → -en.', why:{'e':'After den the ending is -en.'}},
-    {t:'gap', q:'Dieser klein___ Kuchen ist für Lena.', a:['e'], e:'dieser works like der: Nominativ masculine → -e.', why:{'er':'dieser already ends in -er. The adjective takes -e.', 'en':'Nominativ singular → -e.'}},
-    {t:'gap', q:'Jedes neu___ Baby bekommt in der Firma ein kleines Geschenk.', a:['e'], e:'jedes works like das: Nominativ neuter → -e.', why:{'es':'jedes already shows -es; the adjective takes -e.'}},
-    {t:'gap', q:'Welche schön___ Karte schicken wir Jonas und Mira?', a:['e'], e:'welche (feminine singular, Akkusativ) works like die → -e.', why:{'en':'Karte is feminine singular → -e. Only the plural takes -en here.'}},
-    {t:'gap', q:'Ich finde die alt___ Fotos von der Hochzeit toll.', a:['en'], e:'die + plural noun (Fotos) → -en.', why:{'e':'Fotos is plural → -en.'}},
-    {t:'mc', q:'Wir laden ___ Kollegen zur Party ein.', o:['den neuen','der neue','den neue'], a:0, e:'einladen + Akkusativ: der Kollege → den neuen Kollegen (the noun gets -n too).'},
-    {t:'mc', q:'___ Torte schmeckt super!', o:['Die leckere','Die leckeren','Der leckere'], a:0, e:'die Torte is the subject (Nominativ singular) → die leckere Torte.'},
-    {t:'mc', q:'Wie findest du ___ Geschenke?', o:['die teuren','die teure','den teuren'], a:0, e:'Geschenke is plural → die teuren.'},
-    {t:'mc', q:'Ich bringe ___ Salat mit.', o:['den grünen','das grüne','der grüne'], a:0, e:'der Salat in the Akkusativ → den grünen Salat.'},
-    {t:'order', w:'Die Gäste bringen den leckeren Nachtisch mit', e:'den leckeren Nachtisch: Akkusativ masculine -en; mitbringen splits: bringen … mit.'}
+    {t:'gap', q:'Der rot___ Luftballon ist schon kaputt.', a:['e'], e:'After *der* the ending is *‑e*: *der rote Luftballon*.', why:{'en':'You need *‑en* after *den*: *Ich sehe den roten Luftballon.* After *der* it is *‑e*.'}},
+    {t:'gap', q:'Wir brauchen den groß___ Tisch für die Party.', a:['en'], e:'After *den* the ending is always *‑en*: *den großen Tisch*.', why:{'e':'You need *‑e* after *der*: *der große Tisch*. After *den* it is *‑en*.'}},
+    {t:'gap', q:'Welches schön___ Kleid ziehst du an?', a:['e'], e:'*welches* works like *das*. After it the ending is *‑e*: *welches schöne Kleid*.', why:{'es':'*welches* has *‑es* already. The next word only gets *‑e*: *schöne*.', 'en':'You need *‑en* after *den* and in the plural. It is one dress, so it is *‑e*.'}},
+    {t:'order', w:'Die neue Kollegin bringt einen Kuchen mit', e:'*Die neue Kollegin* comes first, then the verb *bringt*. The word *mit* goes to the end.'},
+    {t:'gap', q:'Die neu___ Nachbarin heißt Mira.', a:['e'], e:'It is one neighbour. After *die* with one person the ending is *‑e*: *die neue Nachbarin*.', why:{'en':'You need *‑en* in the plural: *die neuen Nachbarinnen*. It is only one woman, so it is *‑e*.'}},
+    {t:'gap', q:'Ich kenne den nett___ Kellner im Café am Hafen.', a:['en'], e:'After *den* the ending is always *‑en*: *den netten Kellner*.', why:{'e':'You need *‑e* after *der*: *der nette Kellner*. After *den* it is *‑en*.'}},
+    {t:'gap', q:'Wir besuchen das groß___ Fest in Kiel.', a:['e'], e:'After *das* the ending is *‑e*: *das große Fest*.', why:{'en':'You need *‑en* after *den* and in the plural. After *das* it is *‑e*.', 'es':'You need *‑es* after *ein*: *ein großes Fest*. After *das* it is *‑e*.'}},
+    {t:'gap', q:'Die bunt___ Luftballons hängen schon an der Wand.', a:['en'], e:'*Luftballons* is plural (more than one). In the plural the ending is always *‑en*.', why:{'e':'*‑e* is for one: *der bunte Luftballon*. Here there are several balloons, so it is *‑en*.'}},
+    {t:'gap', q:'Hast du den lang___ Brief von Oma gelesen?', a:['en'], e:'After *den* the ending is always *‑en*: *den langen Brief*.', why:{'e':'You need *‑e* after *der*: *der lange Brief*. After *den* it is *‑en*.'}},
+    {t:'gap', q:'Dieser klein___ Kuchen ist für Lena.', a:['e'], e:'*dieser* works like *der*. After it the ending is *‑e*: *dieser kleine Kuchen*.', why:{'er':'*dieser* has *‑er* already. The next word only gets *‑e*: *kleine*.', 'en':'You need *‑en* after *diesen* and in the plural. After *dieser* it is *‑e*.'}},
+    {t:'gap', q:'Jedes neu___ Baby bekommt in der Firma ein kleines Geschenk.', a:['e'], e:'*jedes* works like *das*. After it the ending is *‑e*: *jedes neue Baby*.', why:{'es':'*jedes* has *‑es* already. The next word only gets *‑e*: *neue*.'}},
+    {t:'gap', q:'Welche schön___ Karte schicken wir Jonas und Mira?', a:['e'], e:'*welche* works like *die*. It is one card, so the ending is *‑e*: *welche schöne Karte*.', why:{'en':'You need *‑en* in the plural: *welche schönen Karten*. It is only one card, so it is *‑e*.'}},
+    {t:'gap', q:'Ich finde die alt___ Fotos von der Hochzeit toll.', a:['en'], e:'*Fotos* is plural (more than one). In the plural the ending is always *‑en*.', why:{'e':'*‑e* is for one: *das alte Foto*. Here there are several photos, so it is *‑en*.'}},
+    {t:'mc', q:'Wir laden ___ Kollegen zur Party ein.', o:['den neuen','der neue','den neue'], a:0, e:'*Kollege* is a der-word. You invite him, so *der* becomes *den*. After *den* the ending is *‑en*.'},
+    {t:'mc', q:'___ Torte schmeckt super!', o:['Die leckere','Die leckeren','Der leckere'], a:0, e:'It is one cake, and it tastes good. After *die* with one thing the ending is *‑e*: *die leckere Torte*.'},
+    {t:'mc', q:'Wie findest du ___ Geschenke?', o:['die teuren','die teure','den teuren'], a:0, e:'*Geschenke* is plural (more than one). In the plural the ending is always *‑en*: *die teuren Geschenke*.'},
+    {t:'mc', q:'Ich bringe ___ Salat mit.', o:['den grünen','das grüne','der grüne'], a:0, e:'*Salat* is a der-word. You bring it, so *der* becomes *den*. After *den* the ending is *‑en*.'},
+    {t:'order', w:'Die Gäste bringen den leckeren Nachtisch mit', e:'*Die Gäste* comes first, then the verb *bringen*. The word *mit* goes to the end.'}
   ]},
- { id:'k4-g3', vid:{id:'OXuWyGG6-Rg',t:'A2 Lesson 7: Adjektivendungen, Dativ',min:13}, easy:'Dativ is the easiest case for adjective endings: after <b>dem, der, dem, den</b> the ending is <b>always -en</b>. mit dem nett<b>en</b> Kollegen, mit der nett<b>en</b> Kollegin, mit dem klein<b>en</b> Kind, mit den klein<b>en</b> Kindern. Remember: the Dativ plural noun gets an extra <b>-n</b> too.', vids:[{"id": "G7hoAS2Zzzk", "t": "Adjective endings, Dativ, A2 (English)", "c": "lingoni GERMAN"}], a1t:'Dativ: articles and prepositions', a1:'<p>The Dativ answers <b>Wem?</b> (to whom) and comes after these prepositions: <b>aus, bei, mit, nach, seit, von, zu</b>, and after verbs like <b>helfen, danken, gratulieren, gefallen, gehören, schmecken</b>.</p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Nominativ</td><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><td>Dativ</td><td><b>dem</b></td><td><b>der</b></td><td><b>dem</b></td><td><b>den</b> + -n</td></tr><tr><td>Dativ (ein)</td><td>einem</td><td>einer</td><td>einem</td><td>–</td></tr></table><p>Ich gratuliere <b>dem</b> Kollegen. Ich danke <b>der</b> Chefin. Ich helfe <b>den</b> Kinder<b>n</b>. zu → <b>zum</b> (zu dem), <b>zur</b> (zu der).</p>', title:'Adjektive nach der, die, das: Dativ', instr:'Ergänze die Endung oder wähle die richtige Form.',
-   html:'<p>In the <b>Dativ</b>, an adjective after der, die, das always ends in <b>-en</b>.</p>' +
-   '<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr>' +
-   '<tr><td>Dativ</td><td>mit dem nett<span class="hl">en</span> Kollegen</td><td>mit der nett<span class="hl">en</span> Kollegin</td><td>mit dem klein<span class="hl">en</span> Kind</td><td>mit den klein<span class="hl">en</span> Kinder<span class="hl">n</span></td></tr></table>' +
-   '<p><b>All endings after der, die, das at a glance:</b></p>' +
-   '<table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr>' +
-   '<tr><td>Nominativ</td><td>-e</td><td>-e</td><td>-e</td><td>-en</td></tr>' +
-   '<tr><td>Akkusativ</td><td>-en</td><td>-e</td><td>-e</td><td>-en</td></tr>' +
-   '<tr><td>Dativ</td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr></table>' +
-   '<div class="tip">Typical with Dativ: <b>zum</b> ersten Mal, <b>zum</b> 30. Geburtstag, <b>zur</b> bestandenen Prüfung, auf <b>dem</b> groß<b>en</b> Fest. Herzlichen Glückwunsch <b>zur</b> neu<b>en</b> Wohnung!</div>',
-   items:[
-    {t:'gap', q:'Ich fahre mit dem neu___ Fahrrad zur Arbeit.', a:['en'], e:'mit + Dativ; after dem the adjective ends in -en.', why:{'e':'Dativ after dem → always -en.', 'em':'The article (dem) already shows the Dativ; the adjective takes -en.'}},
-    {t:'gap', q:'Herzlichen Glückwunsch zur bestanden___ Prüfung!', a:['en'], e:'zur = zu der (Dativ) → -en.', why:{'e':'zur = zu der → Dativ → -en.'}},
-    {t:'gap', q:'Wir sprechen mit den nett___ Nachbarn.', a:['en'], e:'Dativ plural after den → -en (and the noun gets -n: Nachbarn).', why:{'e':'Dativ plural → -en.'}},
-    {t:'mc', q:'Ich gratuliere ___ Kollegin.', o:['die neue','der neuen','den neuen'], a:1, e:'gratulieren + Dativ → der Kollegin: feminine Dativ = der, adjective -en.'},
-    {t:'mc', q:'Das Geschenk ist von ___ Leuten aus dem Büro.', o:['den lieben','der lieben','die lieben'], a:0, e:'von + Dativ plural → den lieben Leuten.'},
-    {t:'mc', q:'Wir feiern in ___ Restaurant am Hafen.', o:['das kleine','dem kleinen','dem kleine'], a:1, e:'in + Dativ (Wo?) → dem kleinen Restaurant.'},
-    {t:'gap', q:'Bei dem schön___ Wetter ist die Stimmung super.', a:['en'], e:'bei + Dativ → dem schönen Wetter (-en).', why:{'e':'bei + Dativ → -en.'}},
-    {t:'order', w:'Wir danken den lieben Gästen für die Geschenke', e:'danken + Dativ plural: den lieben Gästen (adjective -en, noun -n).'}
+ { id:'k4-g3', title:'mit dem neuen Kollegen', instr:'Ergänze die Endung oder wähle die richtige Form.',
+   
+  items:[
+    {t:'gap', q:'Ich fahre mit dem neu___ Fahrrad zur Arbeit.', a:['en'], e:'After *mit dem* the ending is always *‑en*: *mit dem neuen Fahrrad*.', why:{'e':'You need *‑e* after *das*: *das neue Fahrrad*. After *mit dem* it is always *‑en*.', 'em':'*dem* has *‑em* already. The next word gets *‑en*: *neuen*.'}},
+    {t:'gap', q:'Herzlichen Glückwunsch zur bestanden___ Prüfung!', a:['en'], e:'*zur* is short for *zu der*. After that the ending is always *‑en*: *zur bestandenen Prüfung*.', why:{'e':'You need *‑e* in *die bestandene Prüfung*. *zur* is short for *zu der*, and then it is *‑en*.'}},
+    {t:'gap', q:'Wir sprechen mit den nett___ Nachbarn.', a:['en'], e:'After *mit den* the ending is always *‑en*: *mit den netten Nachbarn*.', why:{'e':'The ending *‑e* never comes after *den*. It is always *‑en*: *netten*.'}},
+    {t:'mc', q:'Ich gratuliere ___ Kollegin.', o:['die neue','der neuen','den neuen'], a:1, e:'*gratulieren* (to congratulate) needs the Dativ. *die Kollegin* becomes *der Kollegin*, and the ending is *‑en*.'},
+    {t:'mc', q:'Das Geschenk ist von ___ Leuten aus dem Büro.', o:['den lieben','der lieben','die lieben'], a:0, e:'*von* needs the Dativ. *Leute* is plural, so *die* becomes *den*, and the ending is *‑en*.'},
+    {t:'mc', q:'Wir feiern in ___ Restaurant am Hafen.', o:['das kleine','dem kleinen','dem kleine'], a:1, e:'Where do we celebrate? You use the Dativ. *das Restaurant* becomes *dem Restaurant*, and the ending is *‑en*.'},
+    {t:'gap', q:'Bei dem schön___ Wetter ist die Stimmung super.', a:['en'], e:'After *bei dem* the ending is always *‑en*: *bei dem schönen Wetter*.', why:{'e':'You need *‑e* after *das*: *das schöne Wetter*. After *bei dem* it is always *‑en*.'}},
+    {t:'order', w:'Wir danken den lieben Gästen für die Geschenke', e:'*danken* (to thank) needs the Dativ: *den lieben Gästen*. What you thank them for comes last.'}
   ], more:[
-    {t:'gap', q:'Herzlichen Glückwunsch zum neu___ Job!', a:['en'], e:'zum = zu dem (Dativ) → -en.', why:{'e':'zum = zu dem → Dativ → -en.'}},
-    {t:'mc', q:'Er hilft ___ Frau mit dem Koffer.', o:['der alten','die alte','dem alten'], a:0, e:'helfen + Dativ; die Frau → der alten Frau.'},
-    {t:'gap', q:'Ich wohne bei der nett___ Familie Schneider.', a:['en'], e:'bei + Dativ → der netten Familie (-en, also for feminine).', why:{'e':'bei + Dativ → -en, also for feminine nouns.'}},
-    {t:'mc', q:'Welche Form ist Nominativ?', o:['der kleine Hund','dem kleinen Hund','den kleinen Hund'], a:0, e:'Nominativ: der kleine Hund. dem = Dativ, den = Akkusativ.'},
-    {t:'gap', q:'Wir feiern mit den neu___ Kollegen.', a:['en'], e:'mit + Dativ plural → den neuen Kollegen.', why:{'e':'Dativ plural → -en.'}},
-    {t:'gap', q:'Das klein___ Café am Hafen ist sehr gemütlich.', a:['e'], e:'das, Nominativ singular → -e.', why:{'en':'The café is the subject (Nominativ) → -e.', 'es':'After das the adjective takes -e.'}},
-    {t:'gap', q:'Ich danke der lieb___ Nachbarin für die Blumen.', a:['en'], e:'danken + Dativ; der (feminine Dativ) → -en.', why:{'e':'danken takes Dativ: der lieben Nachbarin (-en).'}},
-    {t:'gap', q:'Wir haben den ganz___ Abend gelacht.', a:['en'], e:'den ganzen Abend (a time phrase in the Akkusativ masculine) → -en.', why:{'e':'After den the ending is -en.'}},
-    {t:'gap', q:'Auf dem groß___ Fest gab es Fischbrötchen.', a:['en'], e:'auf + Dativ (Wo?) → dem großen Fest.', why:{'e':'After dem the ending is -en.', 'es':'The article dem shows the case; the adjective takes -en.'}},
-    {t:'gap', q:'Die nett___ Gäste bleiben bis Mitternacht.', a:['en'], e:'Plural (Gäste) after die → -en.', why:{'e':'Gäste is plural → -en.'}},
-    {t:'gap', q:'Wie gefällt dir die neu___ Wohnung?', a:['e'], e:'die Wohnung is the subject here (Nominativ) → -e.', why:{'en':'die Wohnung is the subject (Nominativ): -e. dir is the Dativ.'}},
-    {t:'gap', q:'Anil schreibt dem alt___ Freund aus Pokhara eine Karte.', a:['en'], e:'schreiben + Dativ (to whom?) → dem alten Freund.', why:{'e':'After dem the ending is -en.'}},
-    {t:'gap', q:'Das ist ein Geschenk von der ganz___ Familie.', a:['en'], e:'von + Dativ → der ganzen Familie.', why:{'e':'von + Dativ → -en.'}},
-    {t:'mc', q:'Ich gratuliere ___ Kind zum Geburtstag.', o:['dem kleinen','das kleine','den kleinen'], a:0, e:'gratulieren + Dativ; das Kind → dem kleinen Kind.'},
-    {t:'mc', q:'Wir sitzen unter ___ Baum im Garten.', o:['dem alten','den alten','der alte'], a:0, e:'Wo? → Dativ; der Baum → unter dem alten Baum.'},
-    {t:'mc', q:'Siehst du ___ Feuerwerk über dem Wasser?', o:['das schöne','dem schönen','das schönen'], a:0, e:'sehen + Akkusativ; das Feuerwerk → das schöne (same as the Nominativ).'},
-    {t:'mc', q:'Nach ___ Party räumen wir zusammen auf.', o:['der langen','die lange','dem langen'], a:0, e:'nach + Dativ; die Party → der langen Party.'},
-    {t:'order', w:'Wir gratulieren der netten Kollegin zur bestandenen Prüfung', e:'gratulieren + Dativ: der netten Kollegin; zur (= zu der) bestandenen Prüfung.'}
+    {t:'gap', q:'Herzlichen Glückwunsch zum neu___ Job!', a:['en'], e:'*zum* is short for *zu dem*. After that the ending is always *‑en*: *zum neuen Job*.', why:{'e':'You need *‑e* after *der*: *der neue Job*. *zum* is short for *zu dem*, and then it is *‑en*.'}},
+    {t:'mc', q:'Er hilft ___ Frau mit dem Koffer.', o:['der alten','die alte','dem alten'], a:0, e:'*helfen* (to help) needs the Dativ. *die Frau* becomes *der Frau*, and the ending is *‑en*.'},
+    {t:'gap', q:'Ich wohne bei der nett___ Familie Schneider.', a:['en'], e:'After *bei der* the ending is always *‑en*: *bei der netten Familie*.', why:{'e':'You need *‑e* after *die*: *die nette Familie*. After *bei der* it is *‑en*.'}},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Der kleine Hund schläft.','Dem kleinen Hund schläft.','Den kleinen Hund schläft.'], a:0, e:'The dog is the one who sleeps. So you use the normal form: *der kleine Hund*.'},
+    {t:'gap', q:'Wir feiern mit den neu___ Kollegen.', a:['en'], e:'After *mit den* the ending is always *‑en*: *mit den neuen Kollegen*.', why:{'e':'The ending *‑e* never comes after *den*. It is always *‑en*: *neuen*.'}},
+    {t:'gap', q:'Das klein___ Café am Hafen ist sehr gemütlich.', a:['e'], e:'Here is no *mit* or *in*. After *das* the ending is *‑e*: *das kleine Café*.', why:{'en':'You need *‑en* after *dem*: *in dem kleinen Café*. After *das* it is *‑e*.', 'es':'You need *‑es* after *ein*: *ein kleines Café*. After *das* it is *‑e*.'}},
+    {t:'gap', q:'Ich danke der lieb___ Nachbarin für die Blumen.', a:['en'], e:'*danken* (to thank) needs the Dativ. After *der* in the Dativ the ending is *‑en*: *der lieben Nachbarin*.', why:{'e':'You need *‑e* after *die*: *die liebe Nachbarin*. After *danken* it is *der lieben Nachbarin*.'}},
+    {t:'gap', q:'Wir haben den ganz___ Abend gelacht.', a:['en'], e:'After *den* the ending is always *‑en*: *den ganzen Abend* (all evening).', why:{'e':'The ending *‑e* never comes after *den*. It is always *‑en*: *ganzen*.'}},
+    {t:'gap', q:'Auf dem groß___ Fest gab es Fischbrötchen.', a:['en'], e:'After *auf dem* the ending is always *‑en*: *auf dem großen Fest*.', why:{'e':'You need *‑e* after *das*: *das große Fest*. After *auf dem* it is *‑en*.', 'es':'You need *‑es* after *ein*: *ein großes Fest*. After *auf dem* it is *‑en*.'}},
+    {t:'gap', q:'Die nett___ Gäste bleiben bis Mitternacht.', a:['en'], e:'*Gäste* is plural (more than one). In the plural the ending is always *‑en*.', why:{'e':'*‑e* is for one: *der nette Gast*. Here there are several guests, so it is *‑en*.'}},
+    {t:'gap', q:'Wie gefällt dir die neu___ Wohnung?', a:['e'], e:'It is one flat, and there is no *mit* or *in*. After *die* the ending is *‑e*: *die neue Wohnung*.', why:{'en':'You need *‑en* after *in der*: *in der neuen Wohnung*. After *die* with one thing it is *‑e*.'}},
+    {t:'gap', q:'Anil schreibt dem alt___ Freund aus Pokhara eine Karte.', a:['en'], e:'After *dem* the ending is always *‑en*: *dem alten Freund* (to the old friend).', why:{'e':'You need *‑e* after *der*: *der alte Freund*. After *dem* it is *‑en*.'}},
+    {t:'gap', q:'Das ist ein Geschenk von der ganz___ Familie.', a:['en'], e:'After *von der* the ending is always *‑en*: *von der ganzen Familie*.', why:{'e':'You need *‑e* after *die*: *die ganze Familie*. After *von der* it is *‑en*.'}},
+    {t:'mc', q:'Ich gratuliere ___ Kind zum Geburtstag.', o:['dem kleinen','das kleine','den kleinen'], a:0, e:'*gratulieren* (to congratulate) needs the Dativ. *das Kind* becomes *dem Kind*, and the ending is *‑en*.'},
+    {t:'mc', q:'Wir sitzen unter ___ Baum im Garten.', o:['dem alten','den alten','der alte'], a:0, e:'Where are we sitting? You use the Dativ. *der Baum* becomes *dem Baum*, and the ending is *‑en*.'},
+    {t:'mc', q:'Siehst du ___ Feuerwerk über dem Wasser?', o:['das schöne','dem schönen','das schönen'], a:0, e:'*Feuerwerk* is a das-word, and *das* stays the same after *sehen*. After *das* the ending is *‑e*.'},
+    {t:'mc', q:'Nach ___ Party räumen wir zusammen auf.', o:['der langen','die lange','dem langen'], a:0, e:'*nach* needs the Dativ. *die Party* becomes *der Party*, and the ending is *‑en*.'},
+    {t:'order', w:'Wir gratulieren der netten Kollegin zur bestandenen Prüfung', e:'*gratulieren* needs the Dativ: *der netten Kollegin*. The reason comes last: *zur bestandenen Prüfung*.'}
   ]}
 ],
 
@@ -211,9 +203,9 @@ hoeren: [
    items:[
     {t:'mc', q:'Gespräch 1: Was bereiten die Freunde vor?', o:['eine Hochzeit','ein Fest für ein Baby','einen Geburtstag'], a:1},
     {t:'tf', q:'Gespräch 1: Das Baby kommt in einer halben Stunde nach Hause.', a:true},
-    {t:'tf', q:'Gespräch 1: Die Störche aus Papier haben sie im Geschäft gekauft.', a:false, e:'Sie haben die Störche selbst gemacht.'},
+    {t:'tf', q:'Gespräch 1: Die Störche aus Papier haben sie im Geschäft gekauft.', a:false, e:'They made the storks themselves: *Sie haben die Störche selbst gemacht.*'},
     {t:'mc', q:'Gespräch 2: Was ist heute für Raffael?', o:['sein erster Schultag','sein Geburtstag','sein letzter Schultag'], a:0},
-    {t:'tf', q:'Gespräch 2: Raffael darf die Schultüte sofort aufmachen.', a:false, e:'Erst nach der Schule.'},
+    {t:'tf', q:'Gespräch 2: Raffael darf die Schultüte sofort aufmachen.', a:false, e:'He has to wait until school is over: *erst nach der Schule*.'},
     {t:'mc', q:'Gespräch 3: Wie lange arbeitet Frau Berger schon in der Firma?', o:['15 Jahre','20 Jahre','25 Jahre'], a:2},
     {t:'tf', q:'Gespräch 3: Frau Berger bekommt ein Geschenk von der Geschäftsleitung.', a:true}
    ]},
@@ -221,7 +213,7 @@ hoeren: [
    items:[
     {t:'tf', q:'Gespräch A: In Kiel hat es die ganze Zeit geregnet.', a:true},
     {t:'mc', q:'Wie geht es Björn?', o:['Er ist erkältet und hat Halsschmerzen.','Er hat Bauchschmerzen.','Es geht ihm super.'], a:0},
-    {t:'tf', q:'Clara sagt: „Bleib lieber im Hotel.“', a:false, e:'Er soll rausgehen, dann wird seine Laune besser.'},
+    {t:'tf', q:'Clara sagt: „Bleib lieber im Hotel.“', a:false, e:'It is the other way round. He should go out, because that will make him feel better.'},
     {t:'mc', q:'Wie ist das Wetter jetzt?', o:['Es regnet immer noch.','Die Sonne scheint.','Es schneit.'], a:1},
     {t:'mc', q:'Gespräch B: Wie lange haben sich Björn und Matthias nicht gesehen?', o:['ein Jahr','fünf Jahre','zehn Jahre'], a:1},
     {t:'tf', q:'Der Vater von Matthias segelt.', a:true},
@@ -230,17 +222,17 @@ hoeren: [
  { id:'k4-hb3', opt:true, buch:{b:'AB', t:'1.30 bis 1.33', note:'Übung 3b (4 Nachrichten auf dem Anrufbeantworter)'}, title:'Hören 3: Antworten auf eine Einladung', sit:'Sonja hat zu ihrer Party eingeladen. Vier Freunde sprechen auf ihren Anrufbeantworter. Wer kommt, wer kommt nicht?',
    items:[
     {t:'mc', q:'Wann ist die Party?', o:['am Freitag','am Samstag','am Sonntag'], a:1},
-    {t:'mc', q:'Nachricht 1: Wann kommt Momo?', o:['schon um 19 Uhr','erst um 21 Uhr','gar nicht'], a:1, e:'Momo kommt erst an diesem Tag aus dem Urlaub zurück.'},
+    {t:'mc', q:'Nachricht 1: Wann kommt Momo?', o:['schon um 19 Uhr','erst um 21 Uhr','gar nicht'], a:1, e:'Momo only comes back from holiday on that day, so Momo is late.'},
     {t:'mc', q:'Nachricht 2: Was möchte Anja wissen?', o:['ob sie Patrick mitbringen kann','wann die Party beginnt','was sie mitbringen soll'], a:0},
     {t:'mc', q:'Nachricht 3: Warum kommt Emma nicht?', o:['Sie ist krank.','Ihr Vater feiert seinen 60. Geburtstag.','Sie muss arbeiten.'], a:1},
-    {t:'tf', q:'Nachricht 4: Tom kann bis zum Ende der Party bleiben.', a:false, e:'Er muss um zehn gehen, weil er später noch arbeitet.'}
+    {t:'tf', q:'Nachricht 4: Tom kann bis zum Ende der Party bleiben.', a:false, e:'Tom has to leave at ten, because he is working later: *Er muss um zehn gehen.*'}
    ]},
  { id:'k4-hb4', opt:true, buch:{b:'AB', t:'1.34', note:'Übung 8c (Hannes und Anja)'}, title:'Hören 4: So ein Glück!', sit:'Hannes ruft Anja an. Er hat eine große Neuigkeit.',
    items:[
     {t:'mc', q:'Wer hat eine Reise gewonnen?', o:['Hannes','Anja'], a:0},
     {t:'mc', q:'Wohin geht die Reise?', o:['nach Kiel','nach Sevilla','nach Rom'], a:1},
-    {t:'tf', q:'Anja braucht Geld für die Reise.', a:false, e:'Sie braucht kein Geld, nur Zeit.'},
-    {t:'mc', q:'Wie viel hat Hannes für die Lose bezahlt?', o:['2 Euro','5 Euro','10 Euro'], a:2, e:'Fünf Lose, zwei Euro pro Stück.'},
+    {t:'tf', q:'Anja braucht Geld für die Reise.', a:false, e:'She does not need any money, only time: *Sie braucht kein Geld, nur Zeit.*'},
+    {t:'mc', q:'Wie viel hat Hannes für die Lose bezahlt?', o:['2 Euro','5 Euro','10 Euro'], a:2, e:'He bought five tickets for two euros each: that is ten euros.'},
     {t:'mc', q:'Wie lange bleiben sie in Sevilla?', o:['zwei Tage','vier Tage','eine Woche'], a:1}
    ]}
 ],
@@ -258,24 +250,24 @@ lesen: [
    text:'Freitag, 23. Juni\nIch bin in Kiel! Mein Kollege Jonas kommt aus Kiel und hat mich eingeladen. Leider hat es heute den ganzen Tag geregnet, und meine neuen Schuhe waren nach zehn Minuten nass. Wie ärgerlich! Wir sind dann in ein kleines Café gegangen und haben Fischbrötchen gegessen. Jonas sagt: „Wenn es in Kiel regnet, wartest du einfach zehn Minuten.“ Mal sehen …\n\nSamstag, 24. Juni\nHeute war der schönste Tag! Die Sonne hat geschienen, und am Hafen waren tausend Segelboote. An den vielen Ständen gab es Essen aus der ganzen Welt. Und dann habe ich etwas Tolles gefunden: einen Stand mit Momos aus Nepal! Der nette Koch kommt aus Pokhara. Wir haben eine halbe Stunde Nepali gesprochen. Ich war so glücklich!\n\nSonntag, 25. Juni\nHeute fahre ich zurück nach Ingolstadt. Ich bin ein bisschen traurig, weil die Tage so schnell vorbei waren. Gestern Abend gab es noch ein großes Feuerwerk über dem Wasser. Wenn ich nächstes Jahr Urlaub bekomme, fahre ich wieder hin, und dann nehme ich Jenisha und Sushil mit!',
    gloss:[['nass','wet'],['das Fischbrötchen','fish sandwich'],['das Segelboot','sailing boat'],['der Koch','cook'],['vorbei','over, past']],
    items:[
-    {t:'mc', q:'Welche Überschrift passt zu Freitag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:0},
-    {t:'mc', q:'Welche Überschrift passt zu Samstag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:1},
-    {t:'mc', q:'Welche Überschrift passt zu Sonntag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:2},
-    {t:'tf', q:'Anil ist allein nach Kiel gefahren und kennt dort niemanden.', a:false, e:'Sein Kollege Jonas kommt aus Kiel und hat ihn eingeladen.'},
-    {t:'tf', q:'Am Freitag hat Anil sich über das Wetter geärgert.', a:true},
-    {t:'mc', q:'Warum war Anil am Samstag so glücklich?', o:['Er hat einen Preis gewonnen.','Er hat einen Koch aus Nepal getroffen.','Er ist mit einem Segelboot gefahren.'], a:1},
-    {t:'tf', q:'Anil möchte nächstes Jahr wieder zur Kieler Woche fahren.', a:true}
+    {t:'mc', q:'Welche Überschrift passt zu Freitag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:0, e:'On Friday it rained all day, and they ate *Fischbrötchen* (fish sandwiches) in a small café.'},
+    {t:'mc', q:'Welche Überschrift passt zu Samstag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:1, e:'On Saturday he found a stand with momos from Nepal: that is *ein Stück Heimat* (a piece of home).'},
+    {t:'mc', q:'Welche Überschrift passt zu Sonntag?', o:['Regen und Fischbrötchen','Ein Stück Heimat','Abschied von Kiel'], a:2, e:'On Sunday he goes back to Ingolstadt. *Abschied* means goodbye.'},
+    {t:'tf', q:'Anil ist allein nach Kiel gefahren und kennt dort niemanden.', a:false, e:'He knows Jonas: *Mein Kollege Jonas kommt aus Kiel und hat mich eingeladen.* (My colleague Jonas is from Kiel and invited me.)'},
+    {t:'tf', q:'Am Freitag hat Anil sich über das Wetter geärgert.', a:true, e:'It rained all day and his new shoes were wet: *Wie ärgerlich!* (How annoying!)'},
+    {t:'mc', q:'Warum war Anil am Samstag so glücklich?', o:['Er hat einen Preis gewonnen.','Er hat einen Koch aus Nepal getroffen.','Er ist mit einem Segelboot gefahren.'], a:1, e:'Anil writes: *Der nette Koch kommt aus Pokhara. Wir haben eine halbe Stunde Nepali gesprochen.* (The nice cook is from Pokhara.)'},
+    {t:'tf', q:'Anil möchte nächstes Jahr wieder zur Kieler Woche fahren.', a:true, e:'Anil writes: *Wenn ich nächstes Jahr Urlaub bekomme, fahre ich wieder hin.* (If I get time off next year, I will go there again.)'}
    ]},
  { id:'k4-l2', title:'Lesen 2: Eine Einladung und eine Dankeskarte', kind:'Einladung · Dankeskarte', instr:'Lies die Einladung und die Karte. Richtig oder falsch? Oder wähle die richtige Antwort.',
    text:'Liebe Kolleginnen und Kollegen,\nich werde 30! Das möchte ich mit euch feiern. Die Party ist am Freitag, 14. Juli, ab 19 Uhr in meinem Garten (Gartenweg 12). Für Essen und Getränke ist gesorgt. Wenn ihr wollt, könnt ihr gern einen Salat oder einen Nachtisch mitbringen. Bitte sagt mir bis Montag Bescheid, ob ihr kommt. Wenn es regnet, feiern wir im Keller, also keine Sorge!\nIch freue mich auf euch!\nLena\n\nLiebe Lena,\nvielen Dank für die wunderschöne Party! Das leckere Essen, die tolle Musik und die nette Stimmung … es war ein super Abend. Und den kleinen Kuchen in Form von einer 30 haben wir alle fotografiert! Entschuldige, dass ich so früh gegangen bin, aber ich musste am Samstag um sechs Uhr arbeiten.\nHerzliche Grüße\nMonika Berger',
    gloss:[['für etwas ist gesorgt','something is taken care of'],['der Nachtisch','dessert'],['Bescheid sagen','to let someone know'],['der Keller','basement, cellar'],['entschuldige','sorry, excuse me']],
    items:[
-    {t:'mc', q:'Warum macht Lena eine Party?', o:['Sie hat Geburtstag.','Sie hat eine neue Wohnung.','Sie hat geheiratet.'], a:0},
-    {t:'tf', q:'Die Gäste müssen Getränke mitbringen.', a:false, e:'Für Essen und Getränke ist gesorgt. Salat oder Nachtisch kann man mitbringen, wenn man will.'},
-    {t:'mc', q:'Bis wann sollen die Kollegen antworten?', o:['bis Freitag','bis Montag','bis Samstag'], a:1},
-    {t:'tf', q:'Wenn es regnet, gibt es keine Party.', a:false, e:'Dann feiern sie im Keller.'},
-    {t:'tf', q:'Die Party hat Frau Berger gut gefallen.', a:true},
-    {t:'mc', q:'Warum ist Frau Berger früh gegangen?', o:['Sie war krank.','Sie musste am nächsten Morgen früh arbeiten.','Die Musik war zu laut.'], a:1}
+    {t:'mc', q:'Warum macht Lena eine Party?', o:['Sie hat Geburtstag.','Sie hat eine neue Wohnung.','Sie hat geheiratet.'], a:0, e:'Lena writes: *Ich werde 30!* (I am turning 30!) So it is her birthday.'},
+    {t:'tf', q:'Die Gäste müssen Getränke mitbringen.', a:false, e:'They don’t have to: *Für Essen und Getränke ist gesorgt.* (Food and drinks are taken care of.)'},
+    {t:'mc', q:'Bis wann sollen die Kollegen antworten?', o:['bis Freitag','bis Montag','bis Samstag'], a:1, e:'Lena writes: *Bitte sagt mir bis Montag Bescheid, ob ihr kommt.* (Please tell me by Monday if you are coming.)'},
+    {t:'tf', q:'Wenn es regnet, gibt es keine Party.', a:false, e:'The party still takes place: *Wenn es regnet, feiern wir im Keller.* (If it rains, we will celebrate in the basement.)'},
+    {t:'tf', q:'Die Party hat Frau Berger gut gefallen.', a:true, e:'Monika writes: *Es war ein super Abend.* (It was a great evening.)'},
+    {t:'mc', q:'Warum ist Frau Berger früh gegangen?', o:['Sie war krank.','Sie musste am nächsten Morgen früh arbeiten.','Die Musik war zu laut.'], a:1, e:'Monika writes: *Ich musste am Samstag um sechs Uhr arbeiten.* (I had to work at six on Saturday.)'}
    ]}
 ],
 
@@ -316,44 +308,43 @@ sprechen: [
 ],
 
 aussprache: { id:'k4-aus', title:'Mit Gefühl sprechen',
-  html:'<p>In German, the <b>melody</b> shows your feeling. When you are happy or surprised, your voice goes <b>up</b> and is loud and fast: Wie <b>schön</b>! ↗ When you are sad or sorry, your voice goes <b>down</b> and is quiet and slow: Wie <b>schade</b>. ↘ When you are annoyed, you speak short and hard: So ein <b>Mist</b>! When something does not matter to you, the voice goes <b>up</b> at the end: Na <b>und</b>? ↗</p><p>Listen to Kursbuch track 1.43 to 1.45: the same sentence sounds fröhlich, ärgerlich, traurig or gestresst. Then try it yourself with „Heute regnet es schon wieder.“ in four different ways.</p><div class="tip">Practise in pairs: one person says a sentence with a feeling, the other guesses the feeling. Also try saying the word „Kuchen“ only, but happy, angry, sad, tired.</div>',
   groups:[ {label:'Freude ↗', words:['Super!','Wie schön!','Toll!','Das freut mich!','So ein Glück!','Herzlichen Glückwunsch!']},
            {label:'Bedauern / Ärger ↘', words:['Wie schade!','So ein Pech!','Das tut mir leid.','Wie unangenehm!','Oh nein!']},
            {label:'Gleichgültigkeit ↗', words:['Na und?','Und?','Na und? Ist doch egal.']} ],
   tongue:'Fröhliche Frösche feiern fünf Feste, aber Fritz findet Feiern furchtbar.',
   instr:'Was sagst du? Wähle die passende Reaktion und sag sie dann laut mit Gefühl.',
   items:[
-   {t:'mc', q:'Dein Freund hat die Prüfung bestanden.', o:['Wie schade!','Super, herzlichen Glückwunsch!','Na und?'], a:1},
-   {t:'mc', q:'Deine Freundin kann nicht zu deiner Party kommen.', o:['Wie schön!','Oh, wie schade!','Toll!'], a:1},
-   {t:'mc', q:'Du hast den Namen deiner neuen Nachbarin vergessen.', o:['Wie unangenehm!','So ein Glück!','Das freut mich!'], a:0},
-   {t:'mc', q:'Dein Kollege hat eine Reise gewonnen.', o:['So ein Pech!','So ein Glück!','Das tut mir leid.'], a:1},
-   {t:'mc', q:'Deine Nachbarin ist krank.', o:['Das tut mir leid. Gute Besserung!','Super!','Na und?'], a:0},
-   {t:'mc', q:'Jemand sagt: „Du hast einen Fehler gemacht.“ Du findest das nicht schlimm.', o:['Na und?','Wie schön!','Herzlichen Glückwunsch!'], a:0},
-   {t:'tf', q:'Wenn man sich freut, geht die Stimme meistens nach oben.', a:true},
-   {t:'tf', q:'„Wie schade!“, sagt man laut und schnell, mit der Stimme nach oben.', a:false, e:'Bedauern: eher leise und langsam, die Stimme geht nach unten.'}
+   {t:'mc', q:'Dein Freund hat die Prüfung bestanden.', o:['Wie schade!','Super, herzlichen Glückwunsch!','Na und?'], a:1, e:'This is good news, so you say *Herzlichen Glückwunsch!* (Congratulations!) with a happy voice.'},
+   {t:'mc', q:'Deine Freundin kann nicht zu deiner Party kommen.', o:['Wie schön!','Oh, wie schade!','Toll!'], a:1, e:'This is sad for you, so you say *Wie schade!* (What a pity!) Your voice is quiet and goes down.'},
+   {t:'mc', q:'Du hast den Namen deiner neuen Nachbarin vergessen.', o:['Wie unangenehm!','So ein Glück!','Das freut mich!'], a:0, e:'You feel bad about it, so you say *Wie unangenehm!* (How embarrassing!)'},
+   {t:'mc', q:'Dein Kollege hat eine Reise gewonnen.', o:['So ein Pech!','So ein Glück!','Das tut mir leid.'], a:1, e:'A free trip is good luck: *So ein Glück!* *Pech* is bad luck.'},
+   {t:'mc', q:'Deine Nachbarin ist krank.', o:['Das tut mir leid. Gute Besserung!','Super!','Na und?'], a:0, e:'She is ill, so you say *Gute Besserung!* (Get well soon!)'},
+   {t:'mc', q:'Jemand sagt: „Du hast einen Fehler gemacht.“ Du findest das nicht schlimm.', o:['Na und?','Wie schön!','Herzlichen Glückwunsch!'], a:0, e:'It does not matter to you, so you say *Na und?* (So what?)'},
+   {t:'tf', q:'Wenn man sich freut, geht die Stimme meistens nach oben.', a:true, e:'When you are happy, your voice goes up. It is loud and fast.'},
+   {t:'tf', q:'„Wie schade!“, sagt man laut und schnell, mit der Stimme nach oben.', a:false, e:'*Wie schade!* means that you are sorry. So your voice is quiet and slow, and it goes down.'}
   ]},
 
 test: { id:'k4-test', items:[
- {t:'mc', q:'Was sagt man zur Hochzeit?', o:['Gute Besserung!','Herzlichen Glückwunsch!','Viel Glück bei der Prüfung!'], a:1, e:'For a wedding (or a birthday) you say: Herzlichen Glückwunsch!'},
- {t:'gap', q:'Vielen Dank für die ___! Ich komme gern. (E…)', a:['Einladung'], e:'die Einladung = invitation.'},
- {t:'mc', q:'Ich kann leider nicht kommen. Ich muss ___.', o:['zusagen','absagen','einladen'], a:1, e:'You can’t come → absagen (to decline). zusagen = to accept.'},
- {t:'mc', q:'Welches Wort ist kein Gefühl?', o:['glücklich','traurig','Feuerwerk','wütend'], a:2, e:'glücklich, traurig and wütend are feelings. das Feuerwerk = fireworks.'},
- {t:'gap', q:'Ich freue mich schon ___ die Party am nächsten Samstag.', a:['auf'], e:'A future event (the party on Saturday) → sich freuen auf.', why:{'über':'über is for something that has already happened. Future → auf.', 'für':'sich freuen goes with auf (future) or über (now / past).'}},
- {t:'gap', q:'Ich ärgere mich ___ den Regen.', a:['über'], e:'sich ärgern über + Akkusativ: über den Regen.', why:{'auf':'sich ärgern always goes with über.'}},
- {t:'gap', q:'Wenn ich Zeit ___, komme ich. (haben)', a:['habe'], e:'wenn → the verb goes to the end; ich → habe.', why:{'hat':'ich → habe.', 'haben':'ich → habe.'}},
- {t:'mc', q:'Wenn es regnet, ___', o:['wir feiern im Keller.','feiern wir im Keller.','im Keller wir feiern.'], a:1, e:'wenn-part first → the main sentence starts with the verb: feiern wir.'},
- {t:'gap', q:'Ruf mich an, wenn du zu Hause ___. (ankommen)', a:['ankommst'], e:'A separable verb at the end of a wenn-part is one word: ankommst.', why:{'kommst an':'In a wenn-part the separable verb is one word: ankommst.', 'ankommen':'du → ankommst.'}},
- {t:'order', w:'Wenn ich nervös bin, trinke ich Tee', e:'verb , verb: bin (end of the wenn-part), trinke (start of the main sentence).'},
- {t:'gap', q:'Der klein___ Junge hat heute Schulanfang.', a:['e'], e:'der, Nominativ singular → -e.', why:{'en':'Nominativ singular → -e.', 'er':'-er comes after ein. After der: -e.'}},
- {t:'gap', q:'Ich habe den neu___ Kollegen eingeladen.', a:['en'], e:'den (Akkusativ masculine) → -en.', why:{'e':'After den the ending is -en.'}},
- {t:'gap', q:'Die bunt___ Lichter sind wunderschön.', a:['en'], e:'Plural → -en.', why:{'e':'Lichter is plural → -en.'}},
- {t:'mc', q:'Wie findest du ___ Kleid?', o:['das rote','das roten','den roten'], a:0, e:'das Kleid in the Akkusativ (neuter) → das rote.'},
- {t:'gap', q:'Wir feiern mit den lieb___ Nachbarn.', a:['en'], e:'mit + Dativ plural → -en.', why:{'e':'Dativ plural → -en.'}},
- {t:'mc', q:'Herzlichen Glückwunsch ___ neuen Wohnung!', o:['zum','zur','zu den'], a:1, e:'die Wohnung (feminine) → zu der = zur.'},
- {t:'mc', q:'Deine Freundin hat ihr Handy verloren. Du sagst:', o:['So ein Pech!','Wie schön!','So ein Glück!'], a:0, e:'Bad luck for her → So ein Pech!'},
- {t:'tf', q:'In Deutschland gratuliert man nicht vor dem Geburtstag.', a:true, e:'People say congratulating before the birthday brings bad luck.'},
- {t:'mc', q:'Was ist die Kieler Woche?', o:['ein großes Fest mit Segelbooten in Kiel','eine Woche Ferien für Schüler','ein Filmfestival in Berlin'], a:0, e:'The Kieler Woche is the world’s biggest sailing festival, in Kiel in June.'},
- {t:'tf', q:'Wenn man traurig ist, spricht man oft leise und langsam.', a:true, e:'Sad or sorry: quiet and slow, and the voice goes down.'}
+ {t:'mc', q:'Was sagt man zur Hochzeit?', o:['Gute Besserung!','Herzlichen Glückwunsch!','Viel Glück bei der Prüfung!'], a:1, e:'For a wedding or a birthday you say *Herzlichen Glückwunsch!* (Congratulations!)', ea:'What do you say at a wedding? Congratulations!'},
+ {t:'gap', q:'Vielen Dank für die ___! Ich komme gern. (E…)', a:['Einladung'], e:'*die Einladung* is the invitation. You thank somebody for it.', ea:'Thank you very much for the invitation! I’d love to come.'},
+ {t:'mc', q:'Ich kann leider nicht kommen. Ich muss ___.', o:['zusagen','absagen','einladen'], a:1, e:'You can’t come, so you say no: *absagen*. When you say yes, it is *zusagen*.', ea:'Unfortunately I can’t come. I have to say no.'},
+ {t:'mc', q:'Welches Wort ist kein Gefühl?', o:['glücklich','traurig','Feuerwerk','wütend'], a:2, e:'*glücklich* (happy), *traurig* (sad) and *wütend* (angry) are feelings. *das Feuerwerk* means fireworks.', ea:'Which word is not a feeling? happy, sad, fireworks, angry'},
+ {t:'gap', q:'Ich freue mich schon ___ die Party am nächsten Samstag.', a:['auf'], e:'The party comes later, so you say *sich freuen auf*. For something that you have now you say *über*.', why:{'über':'*über* is for something that you have now. The party comes later, so it is *auf*.', 'für':'*sich freuen* never goes with *für*. The party comes later, so it is *auf*.'}, ea:'I am already looking forward to the party next Saturday.'},
+ {t:'gap', q:'Ich ärgere mich ___ den Regen.', a:['über'], e:'You learn the small word with the verb: *sich ärgern über* (to be annoyed about).', why:{'auf':'*auf* goes with *sich freuen*. But it is always *sich ärgern über*.'}, ea:'I am annoyed about the rain.'},
+ {t:'gap', q:'Wenn ich Zeit ___, komme ich. (haben)', a:['habe'], e:'After *wenn* the verb goes to the end. For *ich* it is *habe*.', why:{'hat':'*hat* goes with *er* and *sie*. For *ich* it is *habe*.', 'haben':'*haben* is the basic form. For *ich* it is *habe*.'}, ea:'If I have time, I will come.'},
+ {t:'mc', q:'Wenn es regnet, ___', o:['wir feiern im Keller.','feiern wir im Keller.','im Keller wir feiern.'], a:1, e:'When you start with *wenn*, the other part starts with its verb: *feiern wir*.', ea:'If it rains, we will celebrate in the basement.'},
+ {t:'gap', q:'Ruf mich an, wenn du zu Hause ___. (ankommen)', a:['ankommst'], e:'*ankommen* has two parts: *du kommst an*. After *wenn* they become one word at the end: *ankommst*.', why:{'kommst an':'That is right in a normal sentence. After *wenn* it is one word at the end: *ankommst*.', 'ankommen':'*ankommen* is the basic form. For *du* it is *ankommst*.'}, ea:'Call me when you get home.'},
+ {t:'order', w:'Wenn ich nervös bin, trinke ich Tee', e:'The two verbs stand side by side, with a comma between them: *bin, trinke*.', ea:'When I am nervous, I drink tea.'},
+ {t:'gap', q:'Der klein___ Junge hat heute Schulanfang.', a:['e'], e:'After *der* the ending is *‑e*: *der kleine Junge*.', why:{'en':'You need *‑en* after *den*: *Ich sehe den kleinen Jungen.* After *der* it is *‑e*.', 'er':'You need *‑er* after *ein*: *ein kleiner Junge*. After *der* it is *‑e*.'}, ea:'The little boy starts school today.'},
+ {t:'gap', q:'Ich habe den neu___ Kollegen eingeladen.', a:['en'], e:'After *den* the ending is always *‑en*: *den neuen Kollegen*.', why:{'e':'You need *‑e* after *der*: *der neue Kollege*. After *den* it is *‑en*.'}, ea:'I invited the new colleague.'},
+ {t:'gap', q:'Die bunt___ Lichter sind wunderschön.', a:['en'], e:'*Lichter* is plural (more than one). In the plural the ending is always *‑en*.', why:{'e':'*‑e* is for one: *das bunte Licht*. Here there are several lights, so it is *‑en*.'}, ea:'The colourful lights are beautiful.'},
+ {t:'mc', q:'Wie findest du ___ Kleid?', o:['das rote','das roten','den roten'], a:0, e:'*Kleid* is a das-word, and *das* stays the same here. After *das* the ending is *‑e*: *das rote Kleid*.', ea:'What do you think of the red dress?'},
+ {t:'gap', q:'Wir feiern mit den lieb___ Nachbarn.', a:['en'], e:'After *mit den* the ending is always *‑en*: *mit den lieben Nachbarn*.', why:{'e':'The ending *‑e* never comes after *den*. It is always *‑en*: *lieben*.'}, ea:'We are celebrating with our dear neighbours.'},
+ {t:'mc', q:'Herzlichen Glückwunsch ___ neuen Wohnung!', o:['zum','zur','zu den'], a:1, e:'*Wohnung* is a die-word. *zu der* gets short: *zur*.', ea:'Congratulations on your new flat!'},
+ {t:'mc', q:'Deine Freundin hat ihr Handy verloren. Du sagst:', o:['So ein Pech!','Wie schön!','So ein Glück!'], a:0, e:'Losing your phone is bad luck: *So ein Pech!* Good luck is *Glück*.', ea:'Your friend has lost her phone. You say: What bad luck!'},
+ {t:'tf', q:'In Deutschland gratuliert man nicht vor dem Geburtstag.', a:true, e:'In Germany people think that it brings bad luck. So you wait until the birthday.', ea:'In Germany you don’t say happy birthday before the day.'},
+ {t:'mc', q:'Was ist die Kieler Woche?', o:['ein großes Fest mit Segelbooten in Kiel','eine Woche Ferien für Schüler','ein Filmfestival in Berlin'], a:0, e:'It is a big sailing festival. It takes place in Kiel, in the north of Germany, every June.', ea:'What is the Kieler Woche? A big festival with sailing boats in Kiel.'},
+ {t:'tf', q:'Wenn man traurig ist, spricht man oft leise und langsam.', a:true, e:'When you are sad, your voice is quiet and slow, and it goes down.', ea:'When people are sad, they often speak quietly and slowly.'}
 ]}
 };
 

@@ -1,7 +1,7 @@
 /* Kapitel 7: Gelernt ist gelernt! Original material written for this site. */
 (window.KAP = window.KAP || {})[7] = {
 n: 7, title: 'Gelernt ist gelernt!', en: 'Once learned, never forgotten!', hours: 10,
-intro: 'In diesem Kapitel geht es ums Lernen: Was ist schwer, was hilft dir, und was machst du vor einer Prüfung? Du gibst Ratschläge, sprichst über den Arbeitsalltag und hältst eine kleine Präsentation. In der Grammatik lernst du denn und weil, Ratschläge mit sollte, Namen im Genitiv (Lenas Buch) und Zeitangaben mit bis, über und ab.',
+intro: "Was hilft dir beim Lernen? In diesem Kapitel sprichst du über Prüfungen und Probleme und gibst gute Tipps. Du sprichst über die Arbeit und hältst eine kleine Präsentation.",
 goals: [
  ['Probleme beim Lernen beschreiben', 'describe problems with learning'],
  ['Ratschläge geben: Du solltest mehr Pausen machen.', 'give advice: You should take more breaks.'],
@@ -13,10 +13,26 @@ goals: [
  ['sagen, wie lange etwas dauert: bis Freitag, ab Montag', 'say how long something lasts: until Friday, from Monday'],
  ['b, d und g am Wortende richtig aussprechen', 'pronounce b, d and g correctly at the end of a word']
 ],
-culture: { title: 'Landeskunde: Jung und Alt lernen zusammen', html:
- '<p>Viele Erwachsene in Deutschland lernen in ihrer Freizeit weiter. Fast jede Stadt hat eine <b>Volkshochschule</b> (VHS). Dort gibt es günstige Kurse am Abend und am Wochenende: Sprachen, Computer, Kochen, Yoga oder Fotografie. Für Studierende und Rentner sind die Kurse oft noch billiger.</p>' +
- '<p>In vielen Städten gibt es auch <b>Projekte für Jung und Alt</b>. Schüler zeigen älteren Menschen, wie ein Smartphone funktioniert. Studenten lesen im Seniorenheim vor. Rentner helfen Kindern nach der Schule bei den Hausaufgaben oder werden „Leihoma“ und „Leihopa“ für Familien ohne Großeltern in der Nähe. In <b>Mehrgenerationenhäusern</b> treffen sich Menschen von 2 bis 92 Jahren zum Essen, Spielen und Reden. Von diesen Projekten haben beide Seiten etwas: Die einen sind nicht allein, die anderen lernen viel über das Leben früher.</p>' +
- '<p>Und die Prüfungen? An deutschen Universitäten ist die <b>Prüfungszeit</b> am Ende vom Semester sehr anstrengend. Dann sind die Bibliotheken voll. Viele Unis bieten deshalb Beratung an, wenn jemand Prüfungsangst hat. Das ist kostenlos und ganz normal.</p>' },
+culture: { t: "Jung und Alt lernen zusammen", e: "Young and old learn together", p: [
+ [
+  ["Fast jede Stadt hat eine Volkshochschule, kurz: VHS.","Almost every town has a Volkshochschule, VHS for short."],
+  ["Das ist eine Schule für Erwachsene.","That is a school for adults."],
+  ["Dort lernt man Sprachen, Kochen, Yoga und vieles mehr.","There you learn languages, cooking, yoga and much more."],
+  ["Die Kurse sind oft am Abend und nicht so teuer.","The courses are often in the evening and not so expensive."],
+  ["Es gibt dort auch Deutschkurse.","They have German courses too."]
+ ],
+ [
+  ["In vielen Städten helfen sich Jung und Alt.","In many towns young and old help each other."],
+  ["Schüler erklären älteren Menschen das Smartphone.","Pupils explain the smartphone to older people."],
+  ["Rentner helfen Kindern bei den Hausaufgaben.","Pensioners help children with their homework."],
+  ["So ist niemand allein, und alle lernen etwas.","That way nobody is alone, and everybody learns something."]
+ ],
+ [
+  ["Hast du Angst vor einer Prüfung an der Uni?","Are you afraid of an exam at university?"],
+  ["Das ist ganz normal.","That is completely normal."],
+  ["Viele Unis haben eine Beratung für Studierende, und sie kostet nichts.","Many universities have an advice service for students, and it costs nothing."]
+ ]
+] },
 
 vocab: [
  // Lernen
@@ -82,116 +98,87 @@ vocab: [
 ],
 
 grammar: [
- { id:'k7-g1', vid:{id:'nymodKZcdpU',t:'A2 Lesson 4: weil und denn',min:13}, easy:'Both <b>denn</b> and <b>weil</b> mean “because”. The only difference is <b>where the verb goes</b>. After <b>denn</b> comes a normal sentence, the verb stays in position 2: …, denn ich <b>habe</b> keine Zeit. After <b>weil</b> the verb goes to the very end: …, weil ich keine Zeit <b>habe</b>.', a1t:'Main sentence: the verb is in position 2', a1:'<p>In a normal German sentence the <b>verb is always in position 2</b>. Position 1 can be the subject or something else.</p><table><tr><th>1</th><th>2 (verb)</th><th>rest</th><th>end</th></tr><tr><td>Ich</td><td><b>lerne</b></td><td>heute Deutsch.</td><td></td></tr><tr><td>Heute</td><td><b>lerne</b></td><td>ich Deutsch.</td><td></td></tr><tr><td>Ich</td><td><b>muss</b></td><td>heute Deutsch</td><td><b>lernen</b>.</td></tr></table><p><b>und, oder, aber, denn</b> stand in <b>position 0</b>: they don’t change the word order after them.</p>', title:'denn und weil', instr:'denn oder weil? Achte auf das Verb.',
-   html:'<table><tr><th></th><th>0</th><th>1</th><th>2</th><th>rest</th><th>end</th></tr>' +
-   '<tr><td>Ich bleibe hier,</td><td><b>denn</b></td><td>ich</td><td><span class="hl">muss</span></td><td>noch</td><td>lernen.</td></tr>' +
-   '<tr><td>Ich bleibe hier,</td><td><b>weil</b></td><td>ich</td><td></td><td>noch lernen</td><td><span class="hl">muss</span>.</td></tr></table>' +
-   '<p>A sentence with <b>weil</b> can also come first. Then the main sentence starts with the verb: <b>Weil</b> ich noch lernen <b>muss</b>, <b>bleibe</b> ich hier. With <b>denn</b> this is not possible: denn never starts the first sentence.</p>' +
-   '<p>Answering <i>Warum?</i> with a single sentence: <b>Weil</b> ich keine Zeit <b>habe</b>. (Not with denn.)</p>' +
-   '<div class="tip">Look at the verb first. Verb at the end → <b>weil</b>. Verb right after the subject → <b>denn</b>. When you speak, use whichever is easier for you: both are correct and mean the same.</div>',
-   items:[
-    {t:'mc', q:'Ich lerne heute nicht, ___ ich bin müde.', o:['denn','weil'], a:0, e:'The verb bin is in position 2 → denn. With weil: …, weil ich müde bin.'},
-    {t:'mc', q:'Mira ist nervös, ___ sie morgen eine Prüfung hat.', o:['denn','weil'], a:1, e:'The verb hat is at the end → weil.'},
-    {t:'gap', q:'Anil macht eine Pause, ___ er kann sich nicht mehr konzentrieren.', a:['denn'], e:'kann is in position 2 → denn.', why:{'weil':'After weil the verb kann would be at the end. Here it is in position 2 → denn.'}},
-    {t:'gap', q:'Ich mag den Kurs, ___ die Lehrerin alles gut erklärt.', a:['weil'], e:'erklärt is at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here erklärt is at the end → weil.'}},
-    {t:'order', pre:'Jonas kommt nicht mit,', w:'weil er noch arbeiten muss', e:'After weil the verb (muss) goes to the very end.'},
-    {t:'order', pre:'Ich frage Lena,', w:'denn sie versteht die Regel', e:'denn is in position 0, then a normal sentence: sie versteht …'},
-    {t:'mc', q:'Weil ich viele Fehler mache, ___ jeden Tag.', o:['ich übe','übe ich','jeden Tag ich übe'], a:1, e:'The weil-part is position 1, so the main sentence starts with the verb: übe ich.'},
-    {t:'mc', q:'Warum bist du durchgefallen? – ___', o:['Denn ich habe nicht gelernt.','Weil ich nicht gelernt habe.','Weil ich habe nicht gelernt.'], a:1, e:'A short answer to Warum? starts with weil, and the verb goes to the end.'}
+ { id:'k7-g1', title:'denn und weil', instr:'denn oder weil? Achte auf das Verb.',
+   
+  items:[
+    {t:'mc', q:'Ich lerne heute nicht, ___ ich bin müde.', o:['denn','weil'], a:0, e:'Look at the verb. *bin* is in its normal place, right after *ich*. So you say *denn*.'},
+    {t:'mc', q:'Mira ist nervös, ___ sie morgen eine Prüfung hat.', o:['denn','weil'], a:1, e:'Look at the verb. *hat* is at the end. So you say *weil*.'},
+    {t:'gap', q:'Anil macht eine Pause, ___ er kann sich nicht mehr konzentrieren.', a:['denn'], e:'Look at the verb. *kann* is in its normal place, right after *er*. So you say *denn*.', why:{'weil':'After *weil* the verb is at the end. Here *kann* is right after *er*, so it is *denn*.'}},
+    {t:'gap', q:'Ich mag den Kurs, ___ die Lehrerin alles gut erklärt.', a:['weil'], e:'Look at the verb. *erklärt* is at the end. So you say *weil*.', why:{'denn':'After *denn* the verb is in its normal place. Here *erklärt* is at the end, so it is *weil*.'}},
+    {t:'order', pre:'Jonas kommt nicht mit,', w:'weil er noch arbeiten muss', e:'After *weil* the verb goes to the end. *muss* changes with the person, so it is the very last word.'},
+    {t:'order', pre:'Ich frage Lena,', w:'denn sie versteht die Regel', e:'After *denn* comes a normal sentence: *sie versteht die Regel*.'},
+    {t:'mc', q:'Weil ich viele Fehler mache, ___ jeden Tag.', o:['ich übe','übe ich','jeden Tag ich übe'], a:1, e:'When you start with *weil*, the other part starts with its verb: *übe ich*.'},
+    {t:'mc', q:'Warum bist du durchgefallen? – ___', o:['Denn ich habe nicht gelernt.','Weil ich nicht gelernt habe.','Weil ich habe nicht gelernt.'], a:1, e:'A short answer to *Warum?* starts with *Weil*. The verb goes to the end: *gelernt habe*.'}
   ], more:[
-    {t:'mc', q:'Er lernt mit Zetteln, ___ er vergisst Wörter schnell.', o:['weil','denn'], a:1, e:'vergisst is in position 2 → denn.'},
-    {t:'mc', q:'Wir treffen uns online, ___ die Bibliothek geschlossen ist.', o:['weil','denn'], a:0, e:'ist is at the end → weil.'},
-    {t:'gap', q:'Ich brauche Hilfe, ___ ich habe die Aufgabe nicht verstanden.', a:['denn'], e:'habe is in position 2 → denn.', why:{'weil':'With weil: …, weil ich die Aufgabe nicht verstanden habe.'}},
-    {t:'gap', q:'Sie ist glücklich, ___ sie die Prüfung bestanden hat.', a:['weil'], e:'hat is at the end → weil.', why:{'denn':'With denn: …, denn sie hat die Prüfung bestanden.'}},
-    {t:'order', w:'Weil ich Stress habe, schlafe ich schlecht', e:'Weil … habe (verb at the end), then the main sentence with the verb first: schlafe ich.'},
-    {t:'order', pre:'Ich lerne Deutsch,', w:'weil ich in Deutschland arbeiten möchte', e:'möchte is the verb that changes with the person, so it goes to the very end.'}
+    {t:'mc', q:'Er lernt mit Zetteln, ___ er vergisst Wörter schnell.', o:['weil','denn'], a:1, e:'Look at the verb. *vergisst* is in its normal place, right after *er*. So you say *denn*.'},
+    {t:'mc', q:'Wir treffen uns online, ___ die Bibliothek geschlossen ist.', o:['weil','denn'], a:0, e:'Look at the verb. *ist* is at the end. So you say *weil*.'},
+    {t:'gap', q:'Ich brauche Hilfe, ___ ich habe die Aufgabe nicht verstanden.', a:['denn'], e:'Look at the verb. *habe* is in its normal place, right after *ich*. So you say *denn*.', why:{'weil':'After *weil* the verb is at the end. Here *habe* is right after *ich*, so it is *denn*.'}},
+    {t:'gap', q:'Sie ist glücklich, ___ sie die Prüfung bestanden hat.', a:['weil'], e:'Look at the verb. *hat* is at the end. So you say *weil*.', why:{'denn':'After *denn* the verb is in its normal place. Here *hat* is at the end, so it is *weil*.'}},
+    {t:'order', w:'Weil ich Stress habe, schlafe ich schlecht', e:'The two verbs stand side by side, with a comma between them: *habe, schlafe*.'},
+    {t:'order', pre:'Ich lerne Deutsch,', w:'weil ich in Deutschland arbeiten möchte', e:'There are two verbs. *möchte* changes with the person, so it is the very last word.'}
   ]},
- { id:'k7-g2', vid:{id:'Y9KJfcUYir8',t:'A2 Lesson 42: Ratschläge geben (sollte)',min:10}, easy:'<b>sollte</b> = “should”. Use it for friendly advice: Du <b>solltest</b> mehr schlafen. The second verb stays in its basic form (schlafen) at the end, like after können or müssen. <b>Du sollst</b> is different: it is an order from somebody else (the doctor said so).', vids:[], a1t:'Modal verbs: the infinitive goes to the end', a1:'<p>können, müssen, dürfen, wollen, sollen and möchte work together with a second verb. The modal verb is in <b>position 2</b>, the second verb is an <b>infinitive at the end</b>.</p><table><tr><th></th><th>müssen</th><th>können</th><th>sollen</th></tr><tr><td>ich</td><td>muss</td><td>kann</td><td>soll</td></tr><tr><td>du</td><td>musst</td><td>kannst</td><td>sollst</td></tr><tr><td>er / sie / es</td><td>muss</td><td>kann</td><td>soll</td></tr><tr><td>wir</td><td>müssen</td><td>können</td><td>sollen</td></tr><tr><td>ihr</td><td>müsst</td><td>könnt</td><td>sollt</td></tr><tr><td>sie / Sie</td><td>müssen</td><td>können</td><td>sollen</td></tr></table>', title:'Ratschläge mit sollte', instr:'Ergänze die richtige Form von „sollte“.',
-   html:'<table><tr><th></th><th>sollte</th><th>Beispiel</th></tr>' +
-   '<tr><td>ich</td><td>sollt<span class="hl">e</span></td><td>Ich sollte früher ins Bett gehen.</td></tr>' +
-   '<tr><td>du</td><td>sollt<span class="hl">est</span></td><td>Du solltest eine Pause machen.</td></tr>' +
-   '<tr><td>er / sie / es</td><td>sollt<span class="hl">e</span></td><td>Er sollte die Lehrerin fragen.</td></tr>' +
-   '<tr><td>wir</td><td>sollt<span class="hl">en</span></td><td>Wir sollten zusammen lernen.</td></tr>' +
-   '<tr><td>ihr</td><td>sollt<span class="hl">et</span></td><td>Ihr solltet keine Angst haben.</td></tr>' +
-   '<tr><td>sie / Sie</td><td>sollt<span class="hl">en</span></td><td>Sie sollten mehr trinken.</td></tr></table>' +
-   '<table><tr><th>From strong to soft</th><th></th></tr><tr><td>Mach eine Pause!</td><td>order (imperative)</td></tr><tr><td>Mach <b>doch mal</b> eine Pause!</td><td>friendly tip</td></tr><tr><td>Du <b>solltest</b> eine Pause machen.</td><td>polite advice</td></tr></table>' +
-   '<div class="tip">ich and er/sie/es have the <b>same form</b>: ich sollte, er sollte (no -t!). Negative advice: Du solltest <b>nicht so viel</b> Kaffee trinken. / Du solltest <b>keinen</b> Kaffee trinken.</div>' +
-   '<p>Two more friendly ways: Du <b>könntest</b> eine Lerngruppe suchen. (You could …) <b>An deiner Stelle würde</b> ich mehr schlafen. (If I were you, I would …) You will practise würde in Kapitel 11.</p>',
-   items:[
-    {t:'gap', q:'Du ___ mehr Pausen machen. (sollte)', a:['solltest'], e:'du → solltest.', why:{'sollst':'sollst is an order from somebody else. Advice → solltest.', 'sollte':'sollte is for ich and er/sie/es. du → solltest.'}},
-    {t:'gap', q:'Er ___ die Lehrerin fragen. (sollte)', a:['sollte'], e:'er → sollte, no -t at the end.', why:{'solltet':'solltet is for ihr. er → sollte.', 'solltest':'solltest is for du. er → sollte.', 'soll':'soll = somebody told him to. Advice → sollte.'}},
-    {t:'gap', q:'Ihr ___ nicht erst am letzten Tag lernen. (sollte)', a:['solltet'], e:'ihr → solltet.', why:{'sollten':'sollten is for wir and sie/Sie. ihr → solltet.', 'solltest':'solltest is for du. ihr → solltet.'}},
-    {t:'gap', q:'Frau Berger, Sie ___ einmal Urlaub machen. (sollte)', a:['sollten'], e:'Sie → sollten.', why:{'solltest':'solltest is for du. The polite Sie → sollten.', 'sollte':'Sie (formal) takes the plural form: sollten.'}},
-    {t:'mc', q:'Ich vergesse alle neuen Wörter. Welcher Ratschlag passt?', o:['Du solltest sie jeden Tag kurz wiederholen.','Du solltest keine Wörter lernen.','Du solltest früher aufstehen.'], a:0, e:'The problem is forgetting words, so repeating them helps.'},
-    {t:'mc', q:'Welcher Satz ist ein freundlicher Ratschlag?', o:['Du musst jetzt lernen!','Du solltest die Regel noch einmal lesen.','Lern jetzt!'], a:1, e:'solltest + infinitive is polite advice. Lern jetzt! is an order.'},
-    {t:'order', w:'Wir sollten zusammen eine Lerngruppe gründen', alt:['Wir sollten eine Lerngruppe zusammen gründen','Zusammen sollten wir eine Lerngruppe gründen'], e:'sollten in position 2, the infinitive gründen at the end.'},
-    {t:'order', w:'Du solltest nicht so viel Kaffee trinken', alt:['So viel Kaffee solltest du nicht trinken'], e:'nicht so viel stands before the thing you mean, the infinitive goes to the end.'}
+ { id:'k7-g2', title:'Ratschläge mit sollte', instr:'Ergänze die richtige Form von „sollte“.',
+   
+  items:[
+    {t:'gap', q:'Du ___ mehr Pausen machen. (sollte)', a:['solltest'], e:'For *du* you say *solltest*: *Du solltest …* (You should …)', why:{'sollst':'*du sollst* means that another person wants it. For your own advice you say *solltest*.', 'sollte':'*sollte* goes with *ich* and *er*. For *du* it is *solltest*.'}},
+    {t:'gap', q:'Er ___ die Lehrerin fragen. (sollte)', a:['sollte'], e:'For *er* you say *sollte*. *ich* and *er* are the same.', why:{'solltet':'*solltet* goes with *ihr*. For *er* it is *sollte*.', 'solltest':'*solltest* goes with *du*. For *er* it is *sollte*.', 'soll':'*er soll* means that another person wants it. For your own advice you say *sollte*.'}},
+    {t:'gap', q:'Ihr ___ nicht erst am letzten Tag lernen. (sollte)', a:['solltet'], e:'For *ihr* you say *solltet*.', why:{'sollten':'*sollten* goes with *wir* and *Sie*. For *ihr* it is *solltet*.', 'solltest':'*solltest* goes with *du*. For *ihr* it is *solltet*.'}},
+    {t:'gap', q:'Frau Berger, Sie ___ einmal Urlaub machen. (sollte)', a:['sollten'], e:'You say *Sie* to Frau Berger. For *Sie* it is *sollten*.', why:{'solltest':'*solltest* goes with *du*. You say *Sie* to Frau Berger, so it is *sollten*.', 'sollte':'*sollte* goes with *ich* and *er*. For *Sie* it is *sollten*.'}},
+    {t:'mc', q:'Ich vergesse alle neuen Wörter. Welcher Ratschlag passt?', o:['Du solltest sie jeden Tag kurz wiederholen.','Du solltest keine Wörter lernen.','Du solltest früher aufstehen.'], a:0, e:'You forget the words, so the best advice is to repeat them: *wiederholen*.'},
+    {t:'mc', q:'Welcher Satz ist ein freundlicher Ratschlag?', o:['Du musst jetzt lernen!','Du solltest die Regel noch einmal lesen.','Lern jetzt!'], a:1, e:'*Du solltest …* (You should …) sounds friendly. *Du musst …!* and *Lern jetzt!* sound like an order.'},
+    {t:'order', w:'Wir sollten zusammen eine Lerngruppe gründen', alt:['Wir sollten eine Lerngruppe zusammen gründen','Zusammen sollten wir eine Lerngruppe gründen'], e:'*sollten* is in place 2. The second verb, *gründen* (to start a group), goes to the end.'},
+    {t:'order', w:'Du solltest nicht so viel Kaffee trinken', alt:['So viel Kaffee solltest du nicht trinken'], e:'*solltest* is in place 2. The second verb, *trinken*, goes to the end.'}
   ], more:[
-    {t:'gap', q:'Ich ___ wirklich früher ins Bett gehen. (sollte)', a:['sollte'], e:'ich → sollte.', why:{'sollten':'sollten is for wir and sie/Sie.'}},
-    {t:'gap', q:'Wir ___ den Termin nicht vergessen. (sollte)', a:['sollten'], e:'wir → sollten.', why:{'solltet':'solltet is for ihr. wir → sollten.'}},
-    {t:'gap', q:'Mira ___ vor der Prüfung gut schlafen. (sollte)', a:['sollte'], e:'Mira = sie → sollte.', why:{'solltet':'solltet is for ihr. Mira → sollte.'}},
-    {t:'mc', q:'Mein Arzt sagt, ich ___ mehr Sport machen.', o:['soll','sollt','sollst'], a:0, e:'Somebody else says it: ich soll. Your own friendly advice would be: Du solltest …'},
-    {t:'mc', q:'Ihr seid so nervös. Ihr ___ mal tief atmen!', o:['solltest','sollten','solltet'], a:2, e:'ihr → solltet.'},
-    {t:'order', w:'Du solltest jeden Tag zehn Minuten üben', alt:['Jeden Tag solltest du zehn Minuten üben','Du solltest zehn Minuten jeden Tag üben','Zehn Minuten solltest du jeden Tag üben'], e:'solltest in position 2, üben at the end.'},
-    {t:'gap', q:'Du ___ auch einen Kurs an der VHS machen. (könnte)', a:['könntest'], e:'könnte has the same endings as sollte: du könntest.', why:{'könnte':'du → könntest.', 'kannst':'Correct German, but könntest is softer advice.', 'konntest':'Without the dots it is the past. Advice: könntest.'}}
+    {t:'gap', q:'Ich ___ wirklich früher ins Bett gehen. (sollte)', a:['sollte'], e:'For *ich* you say *sollte*. *ich* and *er* are the same.', why:{'sollten':'*sollten* goes with *wir* and *Sie*. For *ich* it is *sollte*.'}},
+    {t:'gap', q:'Wir ___ den Termin nicht vergessen. (sollte)', a:['sollten'], e:'For *wir* you say *sollten*.', why:{'solltet':'*solltet* goes with *ihr*. For *wir* it is *sollten*.'}},
+    {t:'gap', q:'Mira ___ vor der Prüfung gut schlafen. (sollte)', a:['sollte'], e:'Mira is *sie* (she). For *sie* (she) you say *sollte*.', why:{'solltet':'*solltet* goes with *ihr*. Mira is *sie* (she), so it is *sollte*.'}},
+    {t:'mc', q:'Mein Arzt sagt, ich ___ mehr Sport machen.', o:['soll','sollt','sollst'], a:0, e:'Another person wants it: the doctor. Then you say *ich soll*, without *‑t*.'},
+    {t:'mc', q:'Ihr seid so nervös. Ihr ___ mal tief atmen!', o:['solltest','sollten','solltet'], a:2, e:'For *ihr* you say *solltet*.'},
+    {t:'order', w:'Du solltest jeden Tag zehn Minuten üben', alt:['Jeden Tag solltest du zehn Minuten üben','Du solltest zehn Minuten jeden Tag üben','Zehn Minuten solltest du jeden Tag üben'], e:'*solltest* is in place 2. The second verb, *üben*, goes to the end.'},
+    {t:'gap', q:'Du ___ auch einen Kurs an der VHS machen. (könnte)', a:['könntest'], e:'*könnte* (could) has the same endings as *sollte*. For *du* it is *könntest*.', why:{'könnte':'*könnte* goes with *ich* and *er*. For *du* it is *könntest*.', 'kannst':'That is good German too. But *könntest* (you could) sounds softer.', 'konntest':'Without the two dots it is the past: you were able to. For advice you say *könntest*.'}}
   ]},
- { id:'k7-g3', vid:{id:'9eiw7yDTBI8',t:'A2 Lesson 9: Der Genitiv',min:12}, easy:'To say who something belongs to, put an <b>-s</b> on the name, <b>without an apostrophe</b>: Lena<b>s</b> Buch = Lena’s book. If the name already ends in s, ß, x or z, you only write an apostrophe: Jonas<b>’</b> Laptop. In everyday German you can also say: das Buch <b>von Lena</b>. For speaking, names are enough in A2. The second table shows the Genitiv with an article, so that you understand it when you read.', a1t:'Possessive articles: mein, dein, sein, ihr', a1:'<p>Without a name you use a possessive article. Look at <b>who</b> owns it, then at the noun after it.</p><table><tr><th>Person</th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><td>Lena → sie</td><td>ihr Laptop</td><td>ihre Tasche</td><td>ihr Buch</td><td>ihre Bücher</td></tr><tr><td>Jonas → er</td><td>sein Laptop</td><td>seine Tasche</td><td>sein Buch</td><td>seine Bücher</td></tr></table><p>Lenas Tasche = <b>ihre</b> Tasche. Jonas’ Tasche = <b>seine</b> Tasche.</p>', title:'Namen im Genitiv', instr:'Wem gehört das? Ergänze die richtige Form.',
-   html:'<table><tr><th></th><th>Genitiv</th><th>mit von + Dativ</th></tr>' +
-   '<tr><td>Lena</td><td>Lena<span class="hl">s</span> Fahrrad</td><td>das Fahrrad von Lena</td></tr>' +
-   '<tr><td>Anil</td><td>Anil<span class="hl">s</span> Prüfung</td><td>die Prüfung von Anil</td></tr>' +
-   '<tr><td>Frau Berger</td><td>Frau Berger<span class="hl">s</span> Büro</td><td>das Büro von Frau Berger</td></tr>' +
-   '<tr><td>Jonas, Max, Moritz</td><td>Jonas<span class="hl">’</span> Laptop</td><td>der Laptop von Jonas</td></tr></table>' +
-   '<p>After a name in the Genitiv there is <b>no article</b>: Lenas <s>das</s> Fahrrad → Lenas Fahrrad. It also works with Mama and Papa (Mamas Auto) and with cities and countries: Münchens Straßen, Deutschlands Städte.</p>' +
-   '<div class="tip">English writes Lena<b>’s</b>, German writes Lena<b>s</b>. The apostrophe is only for names that already end in an s-sound. In spoken German people nearly always say <b>von Jonas</b>.</div>' +
-   '<p><b>Genitiv with an article:</b> you will see it in letters, newspapers and books.</p><table><tr><th></th><th>Genitiv</th><th>when you speak</th></tr><tr><td>maskulin</td><td>das Büro <span class="hl">des</span> Chef<span class="hl">s</span> / mein<span class="hl">es</span> Chefs</td><td>das Büro vom Chef / von meinem Chef</td></tr><tr><td>feminin</td><td>die Tasche <span class="hl">der</span> Lehrerin / mein<span class="hl">er</span> Lehrerin</td><td>die Tasche von der Lehrerin</td></tr><tr><td>neutral</td><td>der Name <span class="hl">des</span> Kind<span class="hl">es</span> / mein<span class="hl">es</span> Kindes</td><td>der Name von dem Kind</td></tr><tr><td>Plural</td><td>die Fragen <span class="hl">der</span> Studenten / mein<span class="hl">er</span> Eltern</td><td>die Fragen von den Studenten</td></tr></table><p>Masculine and neuter nouns get <b>-s</b> or <b>-es</b> (short words: des Mann<b>es</b>, des Kind<b>es</b>). The Genitiv also comes after <b>wegen</b> (because of) and <b>während</b> (during): wegen <b>des</b> Wetters, während <b>der</b> Prüfung.</p>',
-   items:[
-    {t:'gap', q:'Das ist ___ Fahrrad. (Lena)', a:['Lenas'], e:'Name + s, no apostrophe: Lenas Fahrrad.', why:{'Lena':'Add -s to show who it belongs to: Lenas.', 'Lena’s':'English uses an apostrophe. In German: Lenas.', 'Lena\'s':'English uses an apostrophe. In German: Lenas.'}},
-    {t:'gap', q:'Wo ist ___ Handy? (Anil)', a:['Anils'], e:'Name + s: Anils Handy.', why:{'Anil':'Add -s: Anils.', 'Anil\'s':'No apostrophe in German: Anils.', 'Anil’s':'No apostrophe in German: Anils.'}},
-    {t:'mc', q:'Das ist ___ Laptop. (Jonas)', o:['Jonas’','Jonass','Jonases'], a:0, e:'Jonas already ends in s, so only an apostrophe: Jonas’ Laptop.'},
-    {t:'mc', q:'Was ist richtig?', o:['Miras die Prüfung ist am Montag.','Miras Prüfung ist am Montag.','Die Miras Prüfung ist am Montag.'], a:1, e:'No article with a name in the Genitiv.'},
-    {t:'gap', q:'Das Büro ___ Frau Berger ist im ersten Stock.', a:['von'], e:'The other way to say it: das Büro von Frau Berger.', why:{'vom':'vom = von dem. Before a name you use von alone.'}},
-    {t:'mc', q:'„Lenas Bruder wohnt in Köln.“ Das heißt:', o:['Der Bruder von Lena wohnt in Köln.','Lena wohnt bei ihrem Bruder.','Lenas wohnt in Köln.'], a:0, e:'Lenas Bruder = der Bruder von Lena.'},
-    {t:'mc', q:'„Jonas’ Tasche“ ist ___ Tasche.', o:['ihre','seine','sein'], a:1, e:'Jonas → er → sein-; die Tasche is feminine → seine Tasche.'},
-    {t:'order', w:'Morgen lernen wir in Miras Wohnung', alt:['Wir lernen morgen in Miras Wohnung'], e:'Miras Wohnung: name + s, no article.'}
+ { id:'k7-g3', title:'Lenas Buch, Anils Handy', instr:'Wem gehört das? Ergänze die richtige Form.',
+   
+  items:[
+    {t:'gap', q:'Das ist ___ Fahrrad. (Lena)', a:['Lenas'], e:'Name and *s*, without an apostrophe: *Lenas Fahrrad* (Lena’s bike).', why:{'Lena':'You need an *s* to show whose bike it is: *Lenas*.', 'Lena’s':'English writes an apostrophe here, German does not: *Lenas*.', 'Lena\'s':'English writes an apostrophe here, German does not: *Lenas*.'}},
+    {t:'gap', q:'Wo ist ___ Handy? (Anil)', a:['Anils'], e:'Name and *s*, without an apostrophe: *Anils Handy* (Anil’s phone).', why:{'Anil':'You need an *s* to show whose phone it is: *Anils*.', 'Anil\'s':'English writes an apostrophe here, German does not: *Anils*.', 'Anil’s':'English writes an apostrophe here, German does not: *Anils*.'}},
+    {t:'mc', q:'Das ist ___ Laptop. (Jonas)', o:['Jonas’','Jonass','Jonases'], a:0, e:'*Jonas* ends in s already. Then you only write an apostrophe: *Jonas’ Laptop*.'},
+    {t:'mc', q:'Was ist richtig?', o:['Miras die Prüfung ist am Montag.','Miras Prüfung ist am Montag.','Die Miras Prüfung ist am Montag.'], a:1, e:'After *Miras* you don’t say *die*: *Miras Prüfung* (Mira’s exam).'},
+    {t:'gap', q:'Das Büro ___ Frau Berger ist im ersten Stock.', a:['von'], e:'The other way to say it is *von*: *das Büro von Frau Berger* is the same as *Frau Bergers Büro*.', why:{'vom':'*vom* is short for *von dem*. Before a name you only say *von*.'}},
+    {t:'mc', q:'„Lenas Bruder wohnt in Köln.“ Das heißt:', o:['Der Bruder von Lena wohnt in Köln.','Lena wohnt bei ihrem Bruder.','Lenas wohnt in Köln.'], a:0, e:'*Lenas Bruder* and *der Bruder von Lena* mean the same: Lena’s brother.'},
+    {t:'mc', q:'„Jonas’ Tasche“ ist ___ Tasche.', o:['ihre','seine','sein'], a:1, e:'Jonas is a man, so you say *sein* (his). *Tasche* is a die-word: *seine Tasche*.'},
+    {t:'order', w:'Morgen lernen wir in Miras Wohnung', alt:['Wir lernen morgen in Miras Wohnung'], e:'The verb *lernen* is in place 2. *Miras Wohnung* means Mira’s flat.'}
   ], more:[
-    {t:'gap', q:'___ Kinder gehen schon zur Schule. (Frau Berger)', a:['Frau Bergers'], e:'The -s goes on the last name: Frau Bergers Kinder.', why:{'Frau Berger':'Add -s to the last name: Frau Bergers.'}},
-    {t:'gap', q:'Heute feiern wir ___ Geburtstag. (Mira)', a:['Miras'], e:'Name + s: Miras Geburtstag.', why:{'Mira':'Add -s: Miras.'}},
-    {t:'mc', q:'Ich kenne ___ Eltern. (Max)', o:['Maxs','Max’','Maxes'], a:1, e:'Max ends in x (an s-sound) → only an apostrophe.'},
-    {t:'mc', q:'Lenas Tasche = ___', o:['seine Tasche','ihre Tasche','ihr Tasche'], a:1, e:'Lena → sie → ihr-; die Tasche is feminine → ihre.'},
-    {t:'mc', q:'Berlin ist ___ Hauptstadt.', o:['Deutschlands','Deutschland','der Deutschland'], a:0, e:'Country + s: Deutschlands Hauptstadt.'},
-    {t:'mc', q:'„Das Auto meines Vaters“ heißt:', o:['das Auto von meinem Vater','das Auto für meinen Vater','mein Vater im Auto'], a:0, e:'Genitiv: meines Vaters = von meinem Vater.'},
-    {t:'mc', q:'Wie ist der Name ___ Kindes?', o:['der','des','dem'], a:1, e:'das Kind → des Kindes. Neutral and maskulin: des … -(e)s.'},
-    {t:'mc', q:'Das ist die Meinung ___ Lehrerin.', o:['des','den','der'], a:2, e:'die Lehrerin → der Lehrerin, no ending on the noun.'}
+    {t:'gap', q:'___ Kinder gehen schon zur Schule. (Frau Berger)', a:['Frau Bergers'], e:'The *s* goes to the last name: *Frau Bergers Kinder*.', why:{'Frau Berger':'You need an *s* to show whose children they are: *Frau Bergers*.'}},
+    {t:'gap', q:'Heute feiern wir ___ Geburtstag. (Mira)', a:['Miras'], e:'Name and *s*: *Miras Geburtstag* (Mira’s birthday).', why:{'Mira':'You need an *s* to show whose birthday it is: *Miras*.'}},
+    {t:'mc', q:'Ich kenne ___ Eltern. (Max)', o:['Maxs','Max’','Maxes'], a:1, e:'*Max* ends in x, and x sounds like s already. Then you only write an apostrophe: *Max’ Eltern*.'},
+    {t:'mc', q:'Lenas Tasche = ___', o:['seine Tasche','ihre Tasche','ihr Tasche'], a:1, e:'Lena is a woman, so you say *ihr* (her). *Tasche* is a die-word: *ihre Tasche*.'},
+    {t:'mc', q:'Berlin ist ___ Hauptstadt.', o:['Deutschlands','Deutschland','der Deutschland'], a:0, e:'Name and *s* also works with countries: *Deutschlands Hauptstadt* (Germany’s capital).'},
+    {t:'mc', q:'„Das Auto meines Vaters“ heißt:', o:['das Auto von meinem Vater','das Auto für meinen Vater','mein Vater im Auto'], a:0, e:'*meines Vaters* means "of my father". When you speak, you say *von meinem Vater*.'},
+    {t:'mc', q:'Wie ist der Name ___ Kindes?', o:['der','des','dem'], a:1, e:'*of the* is *des* for der-words and das-words: *des Kindes* (of the child).'},
+    {t:'mc', q:'Das ist die Meinung ___ Lehrerin.', o:['des','den','der'], a:2, e:'*of the* is *der* for die-words: *der Lehrerin* (of the teacher).'}
   ]},
- { id:'k7-g4', easy:'Three small words for time. <b>bis</b> = until (the end): bis Freitag. <b>ab</b> = from … on (the start): ab Montag, ab <b>dem</b> 1. März (Dativ). <b>über</b> = longer than: über <b>einen</b> Monat (Akkusativ).', vids:[{id:'MgNqZFKTRko',t:'Temporale Präpositionen: in, am, seit, bis, über …',c:'Learn German Fast'}], a1t:'um, am, im: the first time words', a1:'<table><tr><th>Word</th><th>for</th><th>Example</th></tr><tr><td><b>um</b></td><td>clock time</td><td>um 8 Uhr</td></tr><tr><td><b>am</b></td><td>day, date, part of the day</td><td>am Montag, am 3. Mai, am Abend</td></tr><tr><td><b>im</b></td><td>month, season</td><td>im Juli, im Winter</td></tr><tr><td><b>von … bis</b></td><td>start and end</td><td>von 9 bis 17 Uhr</td></tr><tr><td><b>seit</b> + Dat.</td><td>started in the past, still true</td><td>seit einem Jahr</td></tr><tr><td><b>vor</b> + Dat.</td><td>ago</td><td>vor einem Jahr</td></tr></table>', title:'Zeit: bis, über, ab', instr:'bis, über oder ab? Und welche Endung?',
-   html:'<table><tr><th></th><th>Bedeutung</th><th>Kasus</th><th>Beispiele</th></tr>' +
-   '<tr><td><b>bis</b></td><td>until: the end</td><td>Akk. (mostly without article)</td><td>bis Freitag, bis 18 Uhr, bis nächst<span class="hl">en</span> Montag</td></tr>' +
-   '<tr><td><b>bis zu</b></td><td>until + noun with article</td><td>Dat.</td><td>bis <span class="hl">zum</span> Wochenende, bis <span class="hl">zur</span> Prüfung</td></tr>' +
-   '<tr><td><b>ab</b></td><td>from … on: the start</td><td>Dat.</td><td>ab Montag, ab <span class="hl">dem</span> 1. März, ab nächst<span class="hl">er</span> Woche</td></tr>' +
-   '<tr><td><b>über</b></td><td>longer than</td><td>Akk.</td><td>über ein<span class="hl">en</span> Monat, über ein<span class="hl">e</span> Stunde, über ein Jahr</td></tr>' +
-   '<tr><td><b>während</b></td><td>during</td><td>Gen.</td><td>während <span class="hl">der</span> Prüfung, während <span class="hl">des</span> Kurses</td></tr>' +
-   '<tr><td><b>vor / nach</b></td><td>before / after</td><td>Dat.</td><td>vor <span class="hl">dem</span> Essen, nach <span class="hl">der</span> Arbeit</td></tr></table>' +
-   '<p><b>ab</b> or <b>seit</b>? <b>ab</b> is for now or the future: <b>Ab</b> morgen lerne ich jeden Tag. <b>seit</b> is for something that started in the past and still goes on: <b>Seit</b> einem Jahr lerne ich Deutsch.</p>' +
-   '<div class="tip">Picture a line: <b>ab</b> |──→ is the starting point, ──→| <b>bis</b> is the end point. <b>Bis Freitag!</b> also means “See you on Friday!” And don’t mix up <b>ab</b> (from … on) and <b>ob</b> (if, whether).</div>',
-   items:[
-    {t:'mc', q:'Der Kurs beginnt nächste Woche: ___ Montag lernen wir zusammen.', o:['Ab','Bis','Über'], a:0, e:'Monday is the start → ab.'},
-    {t:'mc', q:'Ich muss die Präsentation ___ Freitag fertig machen, dann ist sie im Kurs.', o:['ab','bis','seit'], a:1, e:'Friday is the end point → bis.'},
-    {t:'mc', q:'Das dauert lange: ___ zwei Stunden!', o:['bis','ab','über'], a:2, e:'longer than two hours → über.'},
-    {t:'gap', q:'Ab ___ 1. März habe ich einen neuen Job. (der)', a:['dem'], e:'ab + Dativ: der 1. März → ab dem 1. März.', why:{'den':'ab takes the Dativ, not the Akkusativ: dem.', 'der':'ab takes the Dativ: der → dem.'}},
-    {t:'gap', q:'Anil lernt schon über ein___ Monat für die Prüfung.', a:['en'], e:'über + Akkusativ; der Monat → über einen Monat.', why:{'em':'über (time) takes the Akkusativ: einen.', 'e':'der Monat is masculine → einen.'}},
-    {t:'gap', q:'Bis ___ Prüfung habe ich noch drei Tage. (die)', a:['zur|zu der'], e:'bis + noun with article → bis zu + Dativ: bis zur Prüfung.', why:{'die':'With an article you need zu: bis zur Prüfung.', 'zum':'die Prüfung is feminine → zur.'}},
-    {t:'mc', q:'___ einem Jahr wohne ich in Ingolstadt. (Ich wohne immer noch hier.)', o:['Ab','Seit','Bis'], a:1, e:'It started in the past and still goes on → seit + Dativ.'},
-    {t:'order', w:'Ab morgen lerne ich jeden Tag eine Stunde', alt:['Jeden Tag lerne ich ab morgen eine Stunde','Ich lerne ab morgen jeden Tag eine Stunde','Ab morgen lerne ich eine Stunde jeden Tag'], e:'Ab morgen is position 1, so the verb comes next: lerne ich.'}
+ { id:'k7-g4', title:'Zeit: bis, über, ab', instr:'bis, über oder ab? Und welche Endung?',
+   
+  items:[
+    {t:'mc', q:'Der Kurs beginnt nächste Woche: ___ Montag lernen wir zusammen.', o:['Ab','Bis','Über'], a:0, e:'The course starts on Monday. From Monday on is *ab Montag*.'},
+    {t:'mc', q:'Ich muss die Präsentation ___ Freitag fertig machen, dann ist sie im Kurs.', o:['ab','bis','seit'], a:1, e:'It has to be ready on Friday, not later. Until or by Friday is *bis Freitag*.'},
+    {t:'mc', q:'Das dauert lange: ___ zwei Stunden!', o:['bis','ab','über'], a:2, e:'It takes longer than two hours. More than is *über*.'},
+    {t:'gap', q:'Ab ___ 1. März habe ich einen neuen Job. (der)', a:['dem'], e:'*ab* needs the Dativ. *der 1. März* becomes *dem 1. März*.', why:{'den':'After *ab* you say *dem*: *ab dem 1. März*.', 'der':'*der* is the normal form. After *ab* it becomes *dem*.'}},
+    {t:'gap', q:'Anil lernt schon über ein___ Monat für die Prüfung.', a:['en'], e:'*über* (more than) needs the Akkusativ. *Monat* is a der-word, so it is *einen Monat*.', why:{'em':'You say *seit einem Monat*, but *über einen Monat*.', 'e':'*eine* goes with die-words. *Monat* is a der-word, so it is *einen*.'}},
+    {t:'gap', q:'Bis ___ Prüfung habe ich noch drei Tage. (die)', a:['zur|zu der'], e:'With *die Prüfung* you need *bis zu*. *zu der* gets short: *zur*.', why:{'die':'You can’t say *bis die*. You say *bis zur Prüfung*.', 'zum':'*zum* goes with der-words and das-words. *Prüfung* is a die-word, so it is *zur*.'}},
+    {t:'mc', q:'___ einem Jahr wohne ich in Ingolstadt. (Ich wohne immer noch hier.)', o:['Ab','Seit','Bis'], a:1, e:'You moved here a year ago, and you still live here. Then you say *seit*.'},
+    {t:'order', w:'Ab morgen lerne ich jeden Tag eine Stunde', alt:['Jeden Tag lerne ich ab morgen eine Stunde','Ich lerne ab morgen jeden Tag eine Stunde','Ab morgen lerne ich eine Stunde jeden Tag'], e:'*Ab morgen* comes first, then the verb: *lerne ich*.'}
   ], more:[
-    {t:'gap', q:'Das Büro ist von 9 ___ 17 Uhr offen.', a:['bis'], e:'von … bis = from … to.', why:{'ab':'von … bis belong together.'}},
-    {t:'gap', q:'Ab nächst___ Woche habe ich Ferien.', a:['er|e'], e:'ab + Dativ; die Woche → ab nächster Woche. (People also say: ab nächste Woche.)', why:{'en':'die Woche is feminine, Dativ without article → -er.'}},
-    {t:'gap', q:'Ich warte schon über ein___ Stunde!', a:['e'], e:'über + Akkusativ; die Stunde → über eine Stunde.', why:{'er':'über (time) takes the Akkusativ: eine.'}},
-    {t:'mc', q:'Tschüs, ___ morgen!', o:['ab','bis','über'], a:1, e:'Bis morgen! = See you tomorrow!'},
-    {t:'mc', q:'Die Bibliothek ist ___ zum 6. Januar geschlossen.', o:['bis','ab','über'], a:0, e:'bis zum + date = until.'},
-    {t:'mc', q:'Kinder ___ 12 Jahren dürfen allein ins Schwimmbad. (12, 13, 14 …)', o:['bis','ab','über'], a:1, e:'12 and older → ab 12 Jahren.'},
-    {t:'mc', q:'___ der Prüfung darf man nicht sprechen.', o:['Während','Über','Bis'], a:0, e:'during → während + Genitiv: während der Prüfung.'},
-    {t:'mc', q:'Weißt du, ___ der Kurs heute stattfindet?', o:['ab','ob','bis'], a:1, e:'An indirect yes/no question → ob. ab = from … on.'},
-    {t:'gap', q:'Nach ___ Kurs gehen wir einen Kaffee trinken. (der)', a:['dem'], e:'nach + Dativ: der Kurs → nach dem Kurs.', why:{'den':'nach takes the Dativ: dem.', 'der':'nach takes the Dativ: der Kurs → dem Kurs.'}}
+    {t:'gap', q:'Das Büro ist von 9 ___ 17 Uhr offen.', a:['bis'], e:'From nine to five is *von 9 bis 17 Uhr*. *von* and *bis* belong together.', why:{'ab':'*ab* means from … on. For the end you say *bis*: *von 9 bis 17 Uhr*.'}},
+    {t:'gap', q:'Ab nächst___ Woche habe ich Ferien.', a:['er|e'], e:'*ab* needs the Dativ. *die Woche* becomes *nächster Woche*. Many people also say *ab nächste Woche*.', why:{'en':'*Woche* is a die-word. Without *der* the ending shows it: *nächster Woche*.'}},
+    {t:'gap', q:'Ich warte schon über ein___ Stunde!', a:['e'], e:'*über* (more than) needs the Akkusativ. *Stunde* is a die-word, so it is *eine Stunde*.', why:{'er':'You say *seit einer Stunde*, but *über eine Stunde*.'}},
+    {t:'mc', q:'Tschüs, ___ morgen!', o:['ab','bis','über'], a:1, e:'*Bis morgen!* means "See you tomorrow!".'},
+    {t:'mc', q:'Die Bibliothek ist ___ zum 6. Januar geschlossen.', o:['bis','ab','über'], a:0, e:'It is closed now, and it opens again after 6 January. Until is *bis zum*.'},
+    {t:'mc', q:'Kinder ___ 12 Jahren dürfen allein ins Schwimmbad. (12, 13, 14 …)', o:['bis','ab','über'], a:1, e:'Children who are 12 or older may go in. From 12 on is *ab 12 Jahren*.'},
+    {t:'mc', q:'___ der Prüfung darf man nicht sprechen.', o:['Während','Über','Bis'], a:0, e:'During the exam is *während der Prüfung*.'},
+    {t:'mc', q:'Weißt du, ___ der Kurs heute stattfindet?', o:['ab','ob','bis'], a:1, e:'The question is yes or no: does it take place or not? Then you use *ob* (if).'},
+    {t:'gap', q:'Nach ___ Kurs gehen wir einen Kaffee trinken. (der)', a:['dem'], e:'*nach* (after) needs the Dativ. *der Kurs* becomes *dem Kurs*.', why:{'den':'After *nach* you say *dem*: *nach dem Kurs*.', 'der':'*der* is the normal form. After *nach* it becomes *dem*.'}}
   ]}
 ],
 
@@ -201,7 +188,7 @@ hoeren: [
     {t:'mc', q:'Radfahren: Wer hat geholfen?', o:['der Vater','ein Freund','die Lehrerin'], a:0},
     {t:'mc', q:'Radfahren: Wie lange hat es gedauert?', o:['einen Nachmittag','eine Woche','einen Sommer'], a:0},
     {t:'mc', q:'Chinesisch: Warum hat die Frau angefangen?', o:['Sie war beruflich in China.','Ihr Mann kommt aus China.','Sie hat Chinesisch studiert.'], a:0},
-    {t:'tf', q:'Chinesisch: Allein mit dem Computer lernen war genau richtig für sie.', a:false, e:'Ihr haben ein Lehrer und andere Leute gefehlt. Jetzt macht sie Kurse.'},
+    {t:'tf', q:'Chinesisch: Allein mit dem Computer lernen war genau richtig für sie.', a:false, e:'She missed a teacher and other people. Now she takes a course.'},
     {t:'mc', q:'Chinesisch: Was ist für sie schwer?', o:['nur die Grammatik','die Aussprache und das Schreiben','das Lesen von Zeitungen'], a:1},
     {t:'tf', q:'Garten: Im ersten Jahr ist fast alles kaputtgegangen.', a:true},
     {t:'mc', q:'Garten: Was hat danach geholfen?', o:['ein Kurs an der Universität','Bücher und die Nachbarn','ein Video aus dem Internet'], a:1}
@@ -213,7 +200,7 @@ hoeren: [
     {t:'mc', q:'Welche Prüfung ist für Emily ein Problem?', o:['die schriftliche','die mündliche','beide'], a:1},
     {t:'mc', q:'Was passiert, wenn Emily sofort antworten muss?', o:['Sie bekommt Panik.','Sie lacht.','Sie spricht zu leise.'], a:0},
     {t:'mc', q:'Warum hat Giorgos Probleme?', o:['Er war lange krank.','Er hat viel gearbeitet und Stunden verpasst.','Er versteht den Lehrer nicht.'], a:1},
-    {t:'tf', q:'Giorgos hat alle Materialien aus dem Kurs.', a:false, e:'Ihm fehlen Materialien, weil er nicht immer da war.'}
+    {t:'tf', q:'Giorgos hat alle Materialien aus dem Kurs.', a:false, e:'Some materials are missing, because he was not always there.'}
    ]},
  { id:'k7-hb3', opt:true, buch:{b:'AB', t:'Übung 1a', note:'Kapitel 7, Anruf bei der VHS'}, title:'Prüfung üben: Anruf bei der Volkshochschule', sit:'Clara Gillhaus ruft bei der VHS Kassel an und fragt nach Kursen. Achte auf Tage und Uhrzeiten.',
    items:[
@@ -226,7 +213,7 @@ hoeren: [
  { id:'k7-hb4', opt:true, buch:{b:'AB', t:'Übung 6a', note:'Kapitel 7, Interview am Tag der Sprachen'}, title:'Hören 4: Sprachen im Beruf', sit:'Am Tag der Sprachen erzählen zwei Personen, welche Sprachen sie bei der Arbeit brauchen.',
    items:[
     {t:'mc', q:'Was macht Marlene Schröder beruflich?', o:['Sie unterrichtet Deutsch als Fremdsprache.','Sie übersetzt Bücher.','Sie arbeitet im Reisebüro.'], a:0},
-    {t:'tf', q:'Sie verdient sehr gut und hat eine sichere Stelle.', a:false, e:'Das Gehalt ist niedrig, und die Stelle ist nicht sicher.'},
+    {t:'tf', q:'Sie verdient sehr gut und hat eine sichere Stelle.', a:false, e:'The salary is low, and the job is not secure.'},
     {t:'mc', q:'Was ist Jonas Wellmann von Beruf?', o:['Pilot','Flugbegleiter','Reiseleiter'], a:1},
     {t:'mc', q:'Welche Sprache lernt er gerade?', o:['Russisch','Französisch','Dänisch'], a:0},
     {t:'mc', q:'Was ist ein Nachteil von seinem Beruf?', o:['Die Arbeitszeiten sind unregelmäßig.','Er spricht nur Englisch.','Er ist immer im Büro.'], a:0}
@@ -246,23 +233,23 @@ lesen: [
    text:'Mira, 26: Hallo zusammen! In drei Wochen habe ich eine wichtige Deutschprüfung, und ich habe ein Problem: Ich lerne am Abend zwanzig neue Wörter, und am nächsten Morgen habe ich fünfzehn davon vergessen. Beim Sprechen ist es noch schlimmer. Ich habe Angst vor Fehlern, deshalb sage ich im Kurs fast nichts. Was soll ich machen? Habt ihr Tipps für mich?\n\nJonas: Hi Mira, das kenne ich! Zwanzig Wörter an einem Abend sind einfach zu viel. Du solltest lieber sieben Wörter lernen und sie am nächsten Tag und nach einer Woche noch einmal wiederholen. Ich schreibe die Wörter auf Zettel und hänge sie in der Küche auf. So lerne ich, wenn ich auf meinen Kaffee warte.\n\nFrau Berger: Liebe Mira, ich habe mit 50 Jahren Italienisch gelernt und auch viele Fehler gemacht. Na und? Die Leute in Rom waren trotzdem nett zu mir, denn sie haben sich über jeden Satz gefreut. Du solltest mit Menschen sprechen, die Geduld haben. Vielleicht findest du ein Sprachcafé in deiner Stadt? Dort darf man Fehler machen!\n\nAnil: Ich habe die gleiche Prüfung letztes Jahr gemacht und bestanden. Mein Tipp: Mach bis zur Prüfung jede Woche einen alten Test, mit Uhr! Dann weißt du genau, was kommt, und bist nicht mehr so nervös. Und am Abend vorher solltest du nicht lernen, sondern früh schlafen gehen. Du schaffst das!',
    gloss:[['schlimm','bad'],['aufhängen','to hang up'],['die Geduld','patience'],['das Sprachcafé','language café (meet and talk)'],['nicht …, sondern','not … but']],
    items:[
-    {t:'mc', q:'Was ist Miras Problem?', o:['Sie vergisst viele neue Wörter.','Sie hat keine Zeit zum Lernen.','Sie findet den Kurs langweilig.'], a:0},
-    {t:'tf', q:'Mira spricht im Kurs viel.', a:false, e:'Sie sagt fast nichts, weil sie Angst vor Fehlern hat.'},
-    {t:'mc', q:'Wer lernt in der Küche?', o:['Mira','Jonas','Anil'], a:1},
-    {t:'tf', q:'Frau Berger hat als Kind Italienisch gelernt.', a:false, e:'Sie hat es mit 50 Jahren gelernt.'},
-    {t:'mc', q:'Was empfiehlt Frau Berger?', o:['einen neuen Lehrer suchen','ins Sprachcafé gehen','nach Rom fahren'], a:1},
-    {t:'mc', q:'Was sollte Mira nach Anils Meinung am Abend vor der Prüfung machen?', o:['einen alten Test machen','Wörter wiederholen','früh ins Bett gehen'], a:2}
+    {t:'mc', q:'Was ist Miras Problem?', o:['Sie vergisst viele neue Wörter.','Sie hat keine Zeit zum Lernen.','Sie findet den Kurs langweilig.'], a:0, e:'Mira writes: *Am nächsten Morgen habe ich fünfzehn davon vergessen.* (The next morning I have forgotten fifteen of them.)'},
+    {t:'tf', q:'Mira spricht im Kurs viel.', a:false, e:'She is afraid of mistakes: *Deshalb sage ich im Kurs fast nichts.* (That is why I say almost nothing in class.)'},
+    {t:'mc', q:'Wer lernt in der Küche?', o:['Mira','Jonas','Anil'], a:1, e:'Jonas writes: *Ich schreibe die Wörter auf Zettel und hänge sie in der Küche auf.* (I hang them up in the kitchen.)'},
+    {t:'tf', q:'Frau Berger hat als Kind Italienisch gelernt.', a:false, e:'She was not a child: *Ich habe mit 50 Jahren Italienisch gelernt.* (I learned Italian when I was 50.)'},
+    {t:'mc', q:'Was empfiehlt Frau Berger?', o:['einen neuen Lehrer suchen','ins Sprachcafé gehen','nach Rom fahren'], a:1, e:'She writes: *Vielleicht findest du ein Sprachcafé in deiner Stadt?* (Maybe you can find a language café in your town?)'},
+    {t:'mc', q:'Was sollte Mira nach Anils Meinung am Abend vor der Prüfung machen?', o:['einen alten Test machen','Wörter wiederholen','früh ins Bett gehen'], a:2, e:'Anil writes: *Am Abend vorher solltest du nicht lernen, sondern früh schlafen gehen.* (The evening before you should go to bed early.)'}
    ]},
  { id:'k7-l2', title:'Lesen 2: Das Projekt „Handy-Helfer“', kind:'Zeitung · Ingolstadt lokal', instr:'Wie in der Goethe-Prüfung A2, Lesen Teil 1: Lies den Text und wähle a, b oder c.',
    text:'Donnerstag, 15 Uhr, im Seniorenzentrum: Vor Hermann Huber, 81, liegt ein neues Smartphone. Neben ihm sitzt Sofia, 16. „Und jetzt tippen Sie hier auf das grüne Symbol“, sagt sie. Kurz danach lacht Herr Huber laut, denn auf dem kleinen Bildschirm sieht er seinen Enkel in Kanada.\n\nSeit zwei Jahren gibt es das Projekt „Handy-Helfer“ in Ingolstadt. Die Idee kommt von Carla Weiß. Sie ist Lehrerin an Sofias Schule. „Mein Vater hatte Probleme mit seinem Handy, und ich hatte keine Geduld“, erzählt sie. „Meine Schüler haben ihm das in zehn Minuten erklärt. Da habe ich gedacht: Das sollten wir für alle machen!“\n\nHeute machen über 30 Schülerinnen und Schüler mit. Sie kommen einmal pro Woche für eine Stunde. Geld bekommen sie nicht, aber ein Zeugnis über ihre Arbeit. Das hilft später bei Bewerbungen. Sofia findet etwas anderes wichtiger: „Herr Huber erzählt mir, wie das Leben hier früher war. Das steht in keinem Schulbuch.“\n\nAb Februar sucht das Projekt neue Helfer, weil einige Schüler dann ihre Prüfungen haben. Interessierte sollten bis zum 20. Januar eine E-Mail schreiben. Man muss kein Computer-Profi sein, sagt Frau Weiß: „Wichtig ist nur, dass man gut zuhören kann.“',
    gloss:[['tippen','to tap; to type'],['das Symbol','icon'],['der Enkel','grandson'],['mitmachen','to join in'],['der Profi','expert, professional']],
    items:[
-    {t:'mc', q:'Warum lacht Herr Huber?', o:['Er sieht seinen Enkel auf dem Handy.','Sofia erzählt einen Witz.','Sein Handy ist kaputt.'], a:0},
-    {t:'mc', q:'Frau Weiß hatte die Idee, weil …', o:['die Schule neue Handys hatte.','ihr Vater Hilfe mit seinem Handy brauchte.','ihre Schüler Geld verdienen wollten.'], a:1},
-    {t:'mc', q:'Was bekommen die Schüler für ihre Arbeit?', o:['ein bisschen Geld','ein neues Handy','ein Zeugnis'], a:2},
-    {t:'mc', q:'Was gefällt Sofia besonders?', o:['Sie hört Geschichten von früher.','Sie muss keine Hausaufgaben machen.','Sie lernt viel über Computer.'], a:0},
-    {t:'mc', q:'Wer mitmachen will, muss …', o:['ein Computer-Profi sein.','sich bis zum 20. Januar melden.','erst eine Prüfung machen.'], a:1},
-    {t:'tf', q:'Beim Projekt helfen weniger als 30 Schüler.', a:false, e:'Es sind über 30, also mehr als 30.'}
+    {t:'mc', q:'Warum lacht Herr Huber?', o:['Er sieht seinen Enkel auf dem Handy.','Sofia erzählt einen Witz.','Sein Handy ist kaputt.'], a:0, e:'The text says: *Auf dem kleinen Bildschirm sieht er seinen Enkel in Kanada.* (On the small screen he sees his grandson.)'},
+    {t:'mc', q:'Frau Weiß hatte die Idee, weil …', o:['die Schule neue Handys hatte.','ihr Vater Hilfe mit seinem Handy brauchte.','ihre Schüler Geld verdienen wollten.'], a:1, e:'Frau Weiß says: *Mein Vater hatte Probleme mit seinem Handy.* (My father had problems with his phone.)'},
+    {t:'mc', q:'Was bekommen die Schüler für ihre Arbeit?', o:['ein bisschen Geld','ein neues Handy','ein Zeugnis'], a:2, e:'The text says: *Geld bekommen sie nicht, aber ein Zeugnis über ihre Arbeit.* (They don’t get money, but a certificate.)'},
+    {t:'mc', q:'Was gefällt Sofia besonders?', o:['Sie hört Geschichten von früher.','Sie muss keine Hausaufgaben machen.','Sie lernt viel über Computer.'], a:0, e:'Sofia says: *Herr Huber erzählt mir, wie das Leben hier früher war.* (He tells me what life here used to be like.)'},
+    {t:'mc', q:'Wer mitmachen will, muss …', o:['ein Computer-Profi sein.','sich bis zum 20. Januar melden.','erst eine Prüfung machen.'], a:1, e:'The text says: *Interessierte sollten bis zum 20. Januar eine E-Mail schreiben.* (… should write an email by 20 January.)'},
+    {t:'tf', q:'Beim Projekt helfen weniger als 30 Schüler.', a:false, e:'It is more than 30: *Heute machen über 30 Schülerinnen und Schüler mit.* (Today more than 30 pupils take part.)'}
    ]}
 ],
 
@@ -303,43 +290,42 @@ sprechen: [
 ],
 
 aussprache: { id:'k7-aus', title:'b, d, g am Wortende',
-  html:'<p>At the <b>end of a word</b> (or syllable) German <b>b, d, g</b> become hard: they sound like <b>p, t, k</b>. You write gel<b>b</b> but say “gel<b>p</b>”, Han<b>d</b> → “Han<b>t</b>”, Ta<b>g</b> → “Ta<b>k</b>”.</p><p>As soon as a vowel follows, they are soft again: ein Ta<b>g</b> [k] → zwei Ta<b>g</b>e [g]; das Kin<b>d</b> [t] → die Kin<b>d</b>er [d].</p><p>One exception: <b>-ig</b> at the end sounds like <b>-ich</b> in standard German: ruh<b>ig</b>, zwanz<b>ig</b>, wicht<b>ig</b>.</p><div class="tip">Hold a thin piece of paper in front of your mouth. With the hard sound at the end (Tag, Bad, gelb) the paper should move.</div>',
   groups:[ {label:'hart: p, t, k', words:['Urlaub','gelb','Hund','Kind','Bad','Tag','Weg','Flugzeug']},
            {label:'weich: b, d, g', words:['Urlaube','gelbe','Hunde','Kinder','Bäder','Tage','Wege','Flugzeuge']} ],
   tongue:'Der Hund liegt halb im Bad und halb am Rand vom Weg.',
   instr:'Wie klingt der Buchstabe in der Klammer? Hart oder weich? Sag das Wort dann laut.',
   items:[
-   {t:'mc', q:'der Hun(d)', o:['hart: t','weich: d'], a:0, e:'At the end of the word: hard, like t.'},
-   {t:'mc', q:'die Hun(d)e', o:['hart: t','weich: d'], a:1, e:'A vowel follows: soft d.'},
-   {t:'mc', q:'der Urlau(b)', o:['hart: p','weich: b'], a:0, e:'At the end of the word: hard, like p.'},
-   {t:'mc', q:'der Ta(g)', o:['hart: k','weich: g'], a:0, e:'At the end of the word: hard, like k.'},
-   {t:'mc', q:'die Ta(g)e', o:['hart: k','weich: g'], a:1, e:'A vowel follows: soft g.'},
-   {t:'mc', q:'gel(b)e Blumen', o:['hart: p','weich: b'], a:1, e:'A vowel follows: soft b.'},
-   {t:'mc', q:'aben(d)s', o:['hart: t','weich: d'], a:0, e:'At the end of the syllable: hard, like t.'},
-   {t:'mc', q:'wicht(ig)', o:['wie „ich“','wie „ik“'], a:0, e:'-ig at the end sounds like -ich in standard German.'}
+   {t:'mc', q:'der Hun(d)', o:['hart: t','weich: d'], a:0, e:'The d is at the end of the word, so it is hard, like t.'},
+   {t:'mc', q:'die Hun(d)e', o:['hart: t','weich: d'], a:1, e:'There is an e after the d, so it stays soft.'},
+   {t:'mc', q:'der Urlau(b)', o:['hart: p','weich: b'], a:0, e:'The b is at the end of the word, so it is hard, like p.'},
+   {t:'mc', q:'der Ta(g)', o:['hart: k','weich: g'], a:0, e:'The g is at the end of the word, so it is hard, like k.'},
+   {t:'mc', q:'die Ta(g)e', o:['hart: k','weich: g'], a:1, e:'There is an e after the g, so it stays soft.'},
+   {t:'mc', q:'gel(b)e Blumen', o:['hart: p','weich: b'], a:1, e:'There is an e after the b, so it stays soft.'},
+   {t:'mc', q:'aben(d)s', o:['hart: t','weich: d'], a:0, e:'The word has two parts: *abend* and *s*. The d is at the end of the first part, so it is hard, like t.'},
+   {t:'mc', q:'wicht(ig)', o:['wie „ich“','wie „ik“'], a:0, e:'*‑ig* at the end of a word sounds like *ich*. In the south many people say "ik".'}
   ]},
 
 test: { id:'k7-test', items:[
- {t:'mc', q:'Hurra, ich habe die Prüfung ___!', o:['bestanden','durchgefallen','verstanden'], a:0, e:'eine Prüfung bestehen = to pass an exam.'},
- {t:'mc', q:'Man spricht in dieser Prüfung. Sie ist ___.', o:['schriftlich','mündlich','unregelmäßig'], a:1, e:'mündlich = oral, schriftlich = written.'},
- {t:'gap', q:'Neue Wörter vergesse ich schnell. Ich kann sie mir nicht ___. (m…)', a:['merken'], e:'sich etwas merken = to memorise something.'},
- {t:'mc', q:'Welches Wort passt nicht?', o:['Folie','Vortrag','Zuhörer','Zeugnis'], a:3, e:'Folie, Vortrag and Zuhörer belong to a presentation. das Zeugnis = certificate.'},
- {t:'gap', q:'Kannst du mir die Regel bitte noch einmal ___? (er…)', a:['erklären'], e:'erklären = to explain.'},
- {t:'mc', q:'„Ich verstehe nur Bahnhof“ heißt:', o:['Ich verstehe gar nichts.','Ich suche den Bahnhof.','Ich fahre gern Zug.'], a:0, e:'An idiom: I don’t understand a thing.'},
- {t:'mc', q:'Ich bleibe zu Hause, ___ ich bin krank.', o:['weil','denn'], a:1, e:'bin is in position 2 → denn.'},
- {t:'gap', q:'Er lernt viel, ___ er die Prüfung bestehen will.', a:['weil|da'], e:'will is at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here will is at the end → weil.'}},
- {t:'order', pre:'Ich brauche eine Pause,', w:'weil ich mich nicht mehr konzentrieren kann', e:'After weil the verb (kann) goes to the end.'},
- {t:'gap', q:'Du ___ mehr schlafen. (sollte)', a:['solltest'], e:'du → solltest.', why:{'sollte':'du → solltest.', 'sollst':'sollst is an order. Advice → solltest.'}},
- {t:'gap', q:'Ihr ___ zusammen üben. (sollte)', a:['solltet'], e:'ihr → solltet.', why:{'sollten':'sollten is for wir and sie/Sie. ihr → solltet.'}},
- {t:'mc', q:'Mein Rücken tut weh. – ___', o:['Du solltest weniger am Computer sitzen.','Du solltest mehr Fehler machen.','Du solltest lauter sprechen.'], a:0, e:'The advice that fits back pain.'},
- {t:'gap', q:'Das ist ___ Tasche. (Mira)', a:['Miras'], e:'Name + s, no apostrophe.', why:{'Mira':'Add -s: Miras.', 'Mira\'s':'No apostrophe in German: Miras.', 'Mira’s':'No apostrophe in German: Miras.'}},
- {t:'mc', q:'Ist das ___ Fahrrad? (Jonas)', o:['Jonass','Jonas’','der Jonas'], a:1, e:'Jonas ends in s → only an apostrophe.'},
- {t:'mc', q:'Das ist das Auto ___ Frau Berger.', o:['von','bei','aus'], a:0, e:'von + name shows who it belongs to.'},
- {t:'mc', q:'Der Kurs endet am Freitag. Er geht also ___ Freitag.', o:['ab','bis','über'], a:1, e:'Friday is the end → bis.'},
- {t:'gap', q:'Ab ___ 15. Mai habe ich Urlaub. (der)', a:['dem'], e:'ab + Dativ → ab dem 15. Mai.', why:{'den':'ab takes the Dativ: dem.', 'der':'ab takes the Dativ: dem.'}},
- {t:'gap', q:'Die Prüfung dauert über ein___ Stunde.', a:['e'], e:'über + Akkusativ; die Stunde → über eine Stunde.', why:{'er':'über (time) takes the Akkusativ: eine.'}},
- {t:'mc', q:'Wie spricht man das „d“ in „Hund“?', o:['wie t','wie d','gar nicht'], a:0, e:'At the end of a word d sounds like t.'},
- {t:'mc', q:'Was ist eine Volkshochschule?', o:['eine Schule für Kinder','ein Ort mit Kursen für Erwachsene','eine Universität für Lehrer'], a:1, e:'A VHS offers affordable courses for adults.'}
+ {t:'mc', q:'Hurra, ich habe die Prüfung ___!', o:['bestanden','durchgefallen','verstanden'], a:0, e:'*eine Prüfung bestehen* means to pass an exam: *Ich habe die Prüfung bestanden.*', ea:'Hooray, I passed the exam!'},
+ {t:'mc', q:'Man spricht in dieser Prüfung. Sie ist ___.', o:['schriftlich','mündlich','unregelmäßig'], a:1, e:'When you speak in an exam, it is *mündlich*. When you write, it is *schriftlich*.', ea:'In this exam you speak. It is oral.'},
+ {t:'gap', q:'Neue Wörter vergesse ich schnell. Ich kann sie mir nicht ___. (m…)', a:['merken'], e:'*sich etwas merken* means to keep something in your head: *Ich kann sie mir nicht merken.*', ea:'I forget new words quickly. I can’t remember them.'},
+ {t:'mc', q:'Welches Wort passt nicht?', o:['Folie','Vortrag','Zuhörer','Zeugnis'], a:3, e:'*Folie* (slide), *Vortrag* (talk) and *Zuhörer* (listener) belong together. *Zeugnis* is a school report.', ea:'Which word does not fit? slide, talk, listener, school report'},
+ {t:'gap', q:'Kannst du mir die Regel bitte noch einmal ___? (er…)', a:['erklären'], e:'You did not understand the rule, so somebody has to explain it: *erklären*.', ea:'Can you please explain the rule to me again?'},
+ {t:'mc', q:'„Ich verstehe nur Bahnhof“ heißt:', o:['Ich verstehe gar nichts.','Ich suche den Bahnhof.','Ich fahre gern Zug.'], a:0, e:'*Bahnhof* means station, but this is a saying: I don’t understand anything at all.', ea:'“Ich verstehe nur Bahnhof” means: I don’t understand anything at all.'},
+ {t:'mc', q:'Ich bleibe zu Hause, ___ ich bin krank.', o:['weil','denn'], a:1, e:'Look at the verb. *bin* is in its normal place, right after *ich*. So you say *denn*.', ea:'I am staying at home because I am ill.'},
+ {t:'gap', q:'Er lernt viel, ___ er die Prüfung bestehen will.', a:['weil|da'], e:'Look at the verb. *will* is at the end. So you say *weil*.', why:{'denn':'After *denn* the verb is in its normal place. Here *will* is at the end, so it is *weil*.'}, ea:'He studies a lot because he wants to pass the exam.'},
+ {t:'order', pre:'Ich brauche eine Pause,', w:'weil ich mich nicht mehr konzentrieren kann', e:'After *weil* the verb goes to the end. *kann* changes with the person, so it is the very last word.', ea:'I need a break because I can’t concentrate any more.'},
+ {t:'gap', q:'Du ___ mehr schlafen. (sollte)', a:['solltest'], e:'For *du* you say *solltest*: *Du solltest …* (You should …)', why:{'sollte':'*sollte* goes with *ich* and *er*. For *du* it is *solltest*.', 'sollst':'*du sollst* means that another person wants it. For your own advice you say *solltest*.'}, ea:'You should sleep more.'},
+ {t:'gap', q:'Ihr ___ zusammen üben. (sollte)', a:['solltet'], e:'For *ihr* you say *solltet*.', why:{'sollten':'*sollten* goes with *wir* and *Sie*. For *ihr* it is *solltet*.'}, ea:'You two should practise together.'},
+ {t:'mc', q:'Mein Rücken tut weh. – ___', o:['Du solltest weniger am Computer sitzen.','Du solltest mehr Fehler machen.','Du solltest lauter sprechen.'], a:0, e:'*Mein Rücken tut weh* means "My back hurts". So the advice is to sit less.', ea:'My back hurts. You should sit at the computer less.'},
+ {t:'gap', q:'Das ist ___ Tasche. (Mira)', a:['Miras'], e:'Name and *s*, without an apostrophe: *Miras Tasche* (Mira’s bag).', why:{'Mira':'You need an *s* to show whose bag it is: *Miras*.', 'Mira\'s':'English writes an apostrophe here, German does not: *Miras*.', 'Mira’s':'English writes an apostrophe here, German does not: *Miras*.'}, ea:'That is Mira’s bag.'},
+ {t:'mc', q:'Ist das ___ Fahrrad? (Jonas)', o:['Jonass','Jonas’','der Jonas'], a:1, e:'*Jonas* ends in s already. Then you only write an apostrophe: *Jonas’ Fahrrad*.', ea:'Is that Jonas’s bike?'},
+ {t:'mc', q:'Das ist das Auto ___ Frau Berger.', o:['von','bei','aus'], a:0, e:'*von* and the name show whose car it is: *das Auto von Frau Berger*.', ea:'That is Frau Berger’s car.'},
+ {t:'mc', q:'Der Kurs endet am Freitag. Er geht also ___ Freitag.', o:['ab','bis','über'], a:1, e:'Friday is the last day. Until Friday is *bis Freitag*.', ea:'The course ends on Friday. So it runs until Friday.'},
+ {t:'gap', q:'Ab ___ 15. Mai habe ich Urlaub. (der)', a:['dem'], e:'*ab* needs the Dativ. *der 15. Mai* becomes *dem 15. Mai*.', why:{'den':'After *ab* you say *dem*: *ab dem 15. Mai*.', 'der':'*der* is the normal form. After *ab* it becomes *dem*.'}, ea:'I am on holiday from 15 May.'},
+ {t:'gap', q:'Die Prüfung dauert über ein___ Stunde.', a:['e'], e:'*über* (more than) needs the Akkusativ. *Stunde* is a die-word, so it is *eine Stunde*.', why:{'er':'You say *seit einer Stunde*, but *über eine Stunde*.'}, ea:'The exam takes more than an hour.'},
+ {t:'mc', q:'Wie spricht man das „d“ in „Hund“?', o:['wie t','wie d','gar nicht'], a:0, e:'At the end of a word the d sounds like t: *Hund*.', ea:'How do you say the “d” in “Hund”? Like t.'},
+ {t:'mc', q:'Was ist eine Volkshochschule?', o:['eine Schule für Kinder','ein Ort mit Kursen für Erwachsene','eine Universität für Lehrer'], a:1, e:'At a *Volkshochschule* (VHS) adults can take courses, for example German, cooking or yoga. They don’t cost much.', ea:'What is a Volkshochschule? A place with courses for adults.'}
 ]}
 };
 

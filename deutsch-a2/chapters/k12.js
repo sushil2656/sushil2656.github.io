@@ -1,7 +1,7 @@
 /* Kapitel 12: Typisch, oder? Original material written for this site. */
 (window.KAP = window.KAP || {})[12] = {
 n: 12, title: 'Typisch, oder?', en: 'Typical, right?', hours: 10,
-intro: 'In diesem Kapitel geht es um andere Kulturen: Feste, Benehmen, du oder Sie und Klischees. Was ist typisch deutsch, und was ist nur ein Klischee? In der Grammatik lernst du, ein Ziel zu nennen (um … zu, damit), Personen und Dinge genauer zu beschreiben (der Mann, den ich kenne) und Sätze sicher zu verbinden. Das ist das letzte Kapitel im Buch. Danach kommt noch das Extra-Kapitel, dann bist du bereit für die Prüfung!',
+intro: "Was ist typisch deutsch? Und was ist typisch für Nepal? In diesem Kapitel vergleichst du Länder, sprichst über Feste und gutes Benehmen und lernst, wann man du oder Sie sagt. Es ist das letzte Kapitel im Buch. Danach kommt noch das Extra-Kapitel.",
 goals: [
  ['über Feste und Bräuche sprechen', 'talk about celebrations and customs'],
  ['sagen, wie man sich richtig benimmt', 'say how to behave properly'],
@@ -13,10 +13,27 @@ goals: [
  ['Sätze mit obwohl, trotzdem, weil verbinden', 'connect sentences with although, still, because'],
  ['Aussagen als Fragen sprechen: Du kommst?', 'say statements as questions: You’re coming?']
 ],
-culture: { title: 'Landeskunde: Feste, gutes Benehmen und du oder Sie', html:
- '<p>In den deutschsprachigen Ländern gibt es viele <b>Bräuche</b>, und fast jede Region hat eigene. Im Februar oder März feiert man im Rheinland <b>Karneval</b>, in Bayern heißt das Fest <b>Fasching</b> und in Basel <b>Fasnacht</b>. In Bayern steht im Mai in vielen Dörfern ein großer <b>Maibaum</b>. Im Herbst danken die Menschen auf dem Land beim <b>Erntedankfest</b> für Obst, Gemüse und Brot. Am 11. November gehen Kinder am Abend mit bunten <b>Laternen</b> durch die Straßen.</p>' +
- '<p>Ein paar Regeln helfen im Alltag: Vor dem Essen sagt man „Guten Appetit“. Beim <b>Anstoßen</b> sieht man sich in die Augen und sagt „Prost“ oder „Zum Wohl“. Zu einer Einladung bringt man eine Kleinigkeit mit, zum Beispiel Blumen oder Schokolade. In vielen Wohnungen zieht man die Schuhe aus. Frag einfach: „Soll ich die Schuhe ausziehen?“</p>' +
- '<p><b>Du oder Sie?</b> Zu Kindern, Freunden, der Familie und anderen Studierenden sagt man <b>du</b>. Zu fremden Erwachsenen, beim Arzt und auf dem Amt sagt man <b>Sie</b>. In vielen Firmen duzen sich heute alle, in anderen nicht. Das Du bietet normalerweise die ältere Person oder die Chefin an: „Wollen wir uns duzen?“ Bist du nicht sicher? Dann ist <b>Sie</b> immer richtig.</p>' },
+culture: { t: "Feste, Regeln und du oder Sie", e: "Celebrations, rules, and du or Sie", p: [
+ [
+  ["Im Februar oder März feiert man in Bayern Fasching.","In February or March people in Bavaria celebrate Fasching (carnival)."],
+  ["In Köln heißt das Fest Karneval.","In Cologne it is called Karneval."],
+  ["Im Mai steht in vielen Dörfern in Bayern ein großer Baum, der Maibaum.","In May many villages in Bavaria have a tall tree, the Maibaum (maypole)."],
+  ["Am 11. November gehen die Kinder am Abend mit Laternen durch die Straßen.","On 11 November the children walk through the streets with lanterns in the evening."]
+ ],
+ [
+  ["Vor dem Essen sagt man „Guten Appetit“.","Before a meal you say “Guten Appetit” (enjoy your meal)."],
+  ["Vor dem Trinken sagt man „Prost“ und sieht die anderen an.","Before you drink you say “Prost” (cheers) and look at the others."],
+  ["Bei einer Einladung bringt man Blumen oder Schokolade mit.","When you are invited you bring flowers or chocolate."],
+  ["An der Tür kannst du fragen: „Soll ich die Schuhe ausziehen?“","At the door you can ask: “Should I take off my shoes?”"]
+ ],
+ [
+  ["Zu Freunden, Kindern und anderen Studierenden sagt man du.","To friends, children and other students you say du."],
+  ["Beim Arzt, auf dem Amt und zu fremden Erwachsenen sagt man Sie.","At the doctor’s, at a public office and to adults you don’t know you say Sie."],
+  ["Die ältere Person oder die Chefin fragt zuerst: „Wollen wir du sagen?“","The older person or the boss asks first: “Shall we say du?”"],
+  ["Du bist nicht sicher?","You are not sure?"],
+  ["Dann sag Sie, das ist nie falsch.","Then say Sie, that is never wrong."]
+ ]
+] },
 
 vocab: [
  // Feste und Bräuche
@@ -35,7 +52,7 @@ vocab: [
  {id:'k12-012', de:'sich benehmen', f:'er benimmt sich, hat sich benommen', en:'to behave', ex:'Die Kinder haben sich gut benommen.', g:'Benehmen'},
  {id:'k12-013', de:'die Regel', pl:'die Regeln', en:'rule', ex:'Kennst du die Regeln?', g:'Benehmen'},
  {id:'k12-014', de:'höflich', en:'polite', ex:'Der Kellner war sehr höflich.', g:'Benehmen'},
- {id:'k12-015', de:'unhöflich', en:'impolite', ex:'Es ist unhöflich, laut zu telefonieren.', g:'Benehmen'},
+ {id:'k12-015', de:'unhöflich', en:'impolite', ex:'Im Zug laut telefonieren? Das ist unhöflich.', g:'Benehmen'},
  {id:'k12-016', de:'der Gast', pl:'die Gäste', en:'guest', ex:'Die Gäste kommen um acht.', g:'Benehmen'},
  {id:'k12-017', de:'der Gastgeber', pl:'die Gastgeber', f:'fem.: die Gastgeberin, die Gastgeberinnen', en:'host', ex:'Man dankt dem Gastgeber für die Einladung.', g:'Benehmen'},
  {id:'k12-018', de:'anbieten', f:'hat angeboten', en:'to offer', ex:'Darf ich Ihnen einen Kaffee anbieten?', g:'Benehmen'},
@@ -77,81 +94,61 @@ vocab: [
 ],
 
 grammar: [
- { id:'k12-g1', easy:'Both answer <b>Wozu?</b> (What for?). <b>Same person</b> in both parts → <b>um … zu</b> + the basic verb: Ich lerne, <b>um</b> die Prüfung <b>zu</b> bestehen. <b>Two different people</b> → <b>damit</b>: Ich spreche langsam, <b>damit du</b> mich <b>verstehst</b>.', vids:[{id:'QymIz42WLx0',t:'How to use damit and um + zu + Infinitiv',c:'With English explanations'},{id:'7PFtwz8kqMc',t:'damit oder um … zu? Finale Nebensätze (A2/B1)',c:'In German'}], a1t:'Trennbare Verben: anrufen, einkaufen', a1:'<p>With verbs you can split, <b>zu</b> goes <b>into</b> the verb. So first check: does the verb split?</p><table><tr><th>Infinitive</th><th>Sentence</th><th>with zu</th></tr><tr><td>lernen</td><td>Ich lerne.</td><td>um <b>zu</b> lernen</td></tr><tr><td>anrufen</td><td>Ich rufe Oma <b>an</b>.</td><td>um Oma an<b>zu</b>rufen</td></tr><tr><td>einkaufen</td><td>Ich kaufe <b>ein</b>.</td><td>um ein<b>zu</b>kaufen</td></tr><tr><td>besuchen</td><td>Ich besuche dich.</td><td>um dich <b>zu</b> besuchen</td></tr></table>', title:'Wozu? um … zu und damit', instr:'Ergänze um, zu oder damit und ordne die Sätze.',
-   html:'<table><tr><th></th><th>Hauptsatz</th><th>Ziel (goal)</th></tr>' +
-   '<tr><td>same person</td><td><b>Ich</b> lerne Deutsch,</td><td><span class="hl">um</span> in Deutschland <span class="hl">zu</span> arbeiten.</td></tr>' +
-   '<tr><td>same person</td><td><b>Ich</b> gehe in die Stadt,</td><td><span class="hl">um</span> ein<span class="hl">zu</span>kaufen.</td></tr>' +
-   '<tr><td>two people</td><td><b>Ich</b> erkläre es noch einmal,</td><td><span class="hl">damit du</span> es <span class="hl">verstehst</span>.</td></tr></table>' +
-   '<p>In the <b>um … zu</b> part there is <b>no subject</b>: not „um ich zu arbeiten“. With <b>damit</b> you need a subject, and the verb goes to the end as after weil.</p>' +
-   '<table><tr><th>Question</th><th>Asks for</th><th>Answer with</th></tr><tr><td>Warum?</td><td>the reason</td><td>weil: …, weil ich Hunger habe.</td></tr><tr><td>Wozu?</td><td>the goal</td><td>um … zu: …, um etwas zu essen.</td></tr></table>' +
-   '<div class="tip">Leave out <b>möchte</b> and <b>wollen</b>: not „um zu lernen wollen“, just <b>um zu lernen</b>. The goal is already in um … zu. Always put a <b>comma</b> before um and damit.</div>',
-   items:[
-    {t:'mc', q:'Ich fahre nach Köln, ___ den Karneval zu sehen.', o:['damit','um','weil'], a:1, e:'Same person (ich) and zu + infinitive → um … zu.'},
-    {t:'mc', q:'Ich mache das Fenster zu, ___ die Nachbarn nichts hören.', o:['damit','um','für'], a:0, e:'Two different subjects (ich, die Nachbarn) → damit.'},
-    {t:'gap', q:'Sie lernt jeden Tag, um die Prüfung ___ bestehen.', a:['zu'], e:'um … zu + infinitive: zu stands directly before the infinitive.', why:{'damit':'um and zu belong together → zu bestehen.'}},
-    {t:'gap', q:'Mein Vater ruft an, ___ ich den Termin nicht vergesse.', a:['damit'], e:'Two subjects (mein Vater, ich) → damit.', why:{'um':'um … zu has no subject of its own. Here you see ich → damit.', 'dass':'A goal → damit.'}},
-    {t:'mc', q:'Ich gehe in den Supermarkt, um ___.', o:['zu einkaufen','einkaufen zu','einzukaufen'], a:2, e:'einkaufen can be split → ein-zu-kaufen, one word.'},
-    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich spare, um ich eine Reise zu machen.','Ich spare, um eine Reise zu machen.','Ich spare, um eine Reise machen.'], a:1, e:'No subject after um, and zu before the infinitive.'},
-    {t:'order', w:'Ich brauche Geld, um meine Familie zu besuchen', e:'um, then the object, zu + infinitive at the end.'},
-    {t:'order', w:'Ich spreche leise, damit das Baby schläft', e:'damit + subject, the verb at the end.'}
+ { id:'k12-g1', title:'Wozu? um … zu und damit', instr:'Ergänze um, zu oder damit und ordne die Sätze.',
+   
+  items:[
+    {t:'mc', q:'Ich fahre nach Köln, ___ den Karneval zu sehen.', o:['damit','um','weil'], a:1, e:'It is the same person (*ich*), and there is *zu* before the verb. So you say *um … zu*.'},
+    {t:'mc', q:'Ich mache das Fenster zu, ___ die Nachbarn nichts hören.', o:['damit','um','für'], a:0, e:'There are two different people: *ich* and *die Nachbarn*. So you say *damit*.'},
+    {t:'gap', q:'Sie lernt jeden Tag, um die Prüfung ___ bestehen.', a:['zu'], e:'*um* and *zu* belong together: *um die Prüfung zu bestehen* (to pass the exam).', why:{'damit':'*um* needs its partner *zu*: *um die Prüfung zu bestehen*.'}},
+    {t:'gap', q:'Mein Vater ruft an, ___ ich den Termin nicht vergesse.', a:['damit'], e:'There are two different people: *mein Vater* and *ich*. So you say *damit*.', why:{'um':'After *um* there is no *ich*. Here you see *ich*, so it is *damit*.', 'dass':'You say what it is for: so that. That is *damit*.'}},
+    {t:'mc', q:'Ich gehe in den Supermarkt, um ___.', o:['zu einkaufen','einkaufen zu','einzukaufen'], a:2, e:'*einkaufen* has two parts. Then *zu* goes in the middle: *einzukaufen*.'},
+    {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich spare, um ich eine Reise zu machen.','Ich spare, um eine Reise zu machen.','Ich spare, um eine Reise machen.'], a:1, e:'After *um* there is no *ich*, and *zu* stands before the verb: *zu machen*.'},
+    {t:'order', w:'Ich brauche Geld, um meine Familie zu besuchen', e:'*um* comes first. *zu* and the verb go to the end: *zu besuchen*.'},
+    {t:'order', w:'Ich spreche leise, damit das Baby schläft', e:'After *damit* comes the new person (*das Baby*). The verb goes to the end: *schläft*.'}
   ], more:[
-    {t:'gap', q:'Wir treffen uns, ___ das Fest zu planen.', a:['um'], e:'Same person, zu + infinitive → um.', why:{'damit':'You see zu + infinitive → um.'}},
-    {t:'gap', q:'Er schreibt alles auf, ___ er nichts vergisst.', a:['damit'], e:'After the gap there is a subject (er) and a verb → damit. Same person is possible with damit too.', why:{'um':'After um there is no subject. Here you see er → damit.'}},
-    {t:'mc', q:'Wozu lernst du Deutsch?', o:['Weil es regnet.','Um hier zu studieren.','Damit zu studieren.'], a:1, e:'Wozu? asks for the goal → um … zu.'},
-    {t:'mc', q:'Ich nehme das Handy, um dich ___.', o:['anzurufen','zu anrufen','anrufen zu'], a:0, e:'anrufen can be split → an-zu-rufen.'},
-    {t:'order', w:'Die Gäste kommen früher, um uns zu helfen', e:'Same person (die Gäste) → um … zu.'},
-    {t:'order', w:'Wir machen Kerzen an, damit es gemütlich ist', e:'Different subjects (wir, es) → damit, verb at the end.'}
+    {t:'gap', q:'Wir treffen uns, ___ das Fest zu planen.', a:['um'], e:'It is the same person (*wir*), and there is *zu* before the verb. So you say *um*.', why:{'damit':'*damit* never goes with *zu*. Here you see *zu planen*, so it is *um*.'}},
+    {t:'gap', q:'Er schreibt alles auf, ___ er nichts vergisst.', a:['damit'], e:'There is a person after the gap (*er*) and no *zu*. So you say *damit*.', why:{'um':'After *um* there is no *er*. Here you see *er*, so it is *damit*.'}},
+    {t:'mc', q:'Wozu lernst du Deutsch?', o:['Weil es regnet.','Um hier zu studieren.','Damit zu studieren.'], a:1, e:'*Wozu?* asks what it is for. You answer with *Um … zu*: *Um hier zu studieren.*'},
+    {t:'mc', q:'Ich nehme das Handy, um dich ___.', o:['anzurufen','zu anrufen','anrufen zu'], a:0, e:'*anrufen* has two parts. Then *zu* goes in the middle: *anzurufen*.'},
+    {t:'order', w:'Die Gäste kommen früher, um uns zu helfen', e:'It is the same people (*die Gäste*), so you say *um … zu*. *zu helfen* goes to the end.'},
+    {t:'order', w:'Wir machen Kerzen an, damit es gemütlich ist', e:'After *damit* the verb goes to the end: *damit es gemütlich ist* (so that it is cosy).'}
   ]},
- { id:'k12-g2', vid:{id:'-ArdZ0v55dM',t:'A2 Lesson 19: Relativsätze im Akkusativ',min:11}, easy:'In Kapitel 10 you learned: der Mann, <b>der</b> dort steht (he does something). Now somebody <b>else</b> does something: der Mann, <b>den ich</b> kenne (I know him). Only the masculine form changes: <b>der → den</b>. die, das and plural die stay the same.', vids:[{id:'wAytibSksmo',t:'Relative Clauses Part 2: Accusative Case (A2-B1)',c:'Learn German, with English explanations'}], a1t:'Nominativ und Akkusativ: der, den', a1:'<p>Find the subject first. Who does something? That is the Nominativ. The other one is the Akkusativ.</p><table><tr><th></th><th>m</th><th>f</th><th>n</th><th>Plural</th></tr><tr><td>Nominativ</td><td><b>der</b> Gast</td><td><b>die</b> Regel</td><td><b>das</b> Fest</td><td><b>die</b> Leute</td></tr><tr><td>Akkusativ</td><td><b>den</b> Gast</td><td><b>die</b> Regel</td><td><b>das</b> Fest</td><td><b>die</b> Leute</td></tr></table><p>Verbs like sehen, kennen, haben, kaufen, treffen, mögen, essen take the Akkusativ.</p>', title:'Relativsätze im Akkusativ', instr:'der, den, die oder das? Ergänze.',
-   html:'<table><tr><th></th><th>Two sentences</th><th>One sentence</th></tr>' +
-   '<tr><td>m</td><td>Der Gast ist nett. Ich kenne <b>ihn</b>.</td><td>Der Gast, <span class="hl">den</span> ich kenne, ist nett.</td></tr>' +
-   '<tr><td>f</td><td>Die Regel ist neu. Ich verstehe <b>sie</b> nicht.</td><td>Die Regel, <span class="hl">die</span> ich nicht verstehe, ist neu.</td></tr>' +
-   '<tr><td>n</td><td>Das Fest ist alt. Wir feiern <b>es</b>.</td><td>Das Fest, <span class="hl">das</span> wir feiern, ist alt.</td></tr>' +
-   '<tr><td>Plural</td><td>Die Leute sind lustig. Ich treffe <b>sie</b>.</td><td>Die Leute, <span class="hl">die</span> ich treffe, sind lustig.</td></tr></table>' +
-   '<table><tr><th>der or den?</th><th>Example</th></tr><tr><td>Next comes a verb or an object, no new subject → <b>der</b></td><td>der Mann, <b>der</b> mich kennt</td></tr><tr><td>Next comes a new subject → <b>den</b></td><td>der Mann, <b>den ich</b> kenne</td></tr></table>' +
-   '<div class="tip">The gender comes from the word <b>before</b> the comma, the case comes from the job <b>inside</b> the Relativsatz. The verb goes to the end, and there is a comma before and after.</div>',
-   items:[
-    {t:'mc', q:'Der Kollege, ___ ich gestern getroffen habe, kommt aus Brasilien.', o:['der','den','dem'], a:1, e:'ich is the subject, I met him → Akkusativ: den.'},
-    {t:'mc', q:'Der Kollege, ___ aus Brasilien kommt, heißt Rafael.', o:['der','den','das'], a:0, e:'He comes from Brazil, he is the subject → Nominativ: der.'},
-    {t:'gap', q:'Das ist die Torte, ___ Oma gebacken hat.', a:['die'], e:'die Torte → feminine, Akkusativ: die.', why:{'den':'den is for masculine words. die Torte → die.', 'das':'die Torte → die.'}},
-    {t:'gap', q:'Kennst du den Film, ___ wir gesehen haben?', a:['den'], e:'der Film, wir is the subject → den.', why:{'der':'wir is the subject, the film is the object → den.', 'dem':'sehen + Akkusativ → den.'}},
-    {t:'gap', q:'Das Fest, ___ wir im Herbst feiern, heißt Dashain.', a:['das'], e:'das Fest → neuter: das.', why:{'dass':'A relative word is written with one s: das.', 'den':'das Fest → das.'}},
-    {t:'mc', q:'Die Freunde, ___ ich eingeladen habe, bringen Salat mit.', o:['den','denen','die'], a:2, e:'Plural, Akkusativ → die.'},
-    {t:'order', w:'Das ist der Mann, den ich im Zug getroffen habe', e:'den + subject ich, the verb at the end.'},
-    {t:'order', w:'Hier ist das Buch, das du gesucht hast', e:'das Buch → das, the verb at the end.'}
+ { id:'k12-g2', title:'Der Mann, den ich kenne', instr:'der, den, die oder das? Ergänze.',
+   
+  items:[
+    {t:'mc', q:'Der Kollege, ___ ich gestern getroffen habe, kommt aus Brasilien.', o:['der','den','dem'], a:1, e:'Another person (*ich*) does something: I met him. Then *der* becomes *den*.'},
+    {t:'mc', q:'Der Kollege, ___ aus Brasilien kommt, heißt Rafael.', o:['der','den','das'], a:0, e:'The man does it himself: he comes from Brazil. So you say *der*.'},
+    {t:'gap', q:'Das ist die Torte, ___ Oma gebacken hat.', a:['die'], e:'Another person (*Oma*) does something. But *Torte* is a die-word, and *die* never changes here.', why:{'den':'*den* is only for der-words. *Torte* is a die-word, so it is *die*.', 'das':'*das* is only for das-words. *Torte* is a die-word, so it is *die*.'}},
+    {t:'gap', q:'Kennst du den Film, ___ wir gesehen haben?', a:['den'], e:'Another person (*wir*) does something: we saw it. Then *der* becomes *den*.', why:{'der':'*der* is right when the film does something itself. Here *wir* saw it, so it is *den*.', 'dem':'*dem* comes after words like *mit*. We saw the film, so it is *den*.'}},
+    {t:'gap', q:'Das Fest, ___ wir im Herbst feiern, heißt Dashain.', a:['das'], e:'*Fest* is a das-word, and *das* never changes here. You write it with one s.', why:{'dass':'*dass* with ss is another word: *Ich weiß, dass …* After *das Fest* you write *das*.', 'den':'*den* is only for der-words. *Fest* is a das-word, so it is *das*.'}},
+    {t:'mc', q:'Die Freunde, ___ ich eingeladen habe, bringen Salat mit.', o:['den','denen','die'], a:2, e:'*Freunde* is plural, and *die* never changes here.'},
+    {t:'order', w:'Das ist der Mann, den ich im Zug getroffen habe', e:'Another person (*ich*) does something, so it is *den*. The verb goes to the end: *getroffen habe*.'},
+    {t:'order', w:'Hier ist das Buch, das du gesucht hast', e:'*Buch* is a das-word, so it is *das*. The verb goes to the end: *gesucht hast*.'}
   ], more:[
-    {t:'gap', q:'Der Pullover, ___ du trägst, gefällt mir.', a:['den'], e:'du is the subject, der Pullover is the object → den.', why:{'der':'du is the subject → den.'}},
-    {t:'gap', q:'Der Nachbar, ___ über uns wohnt, ist sehr laut.', a:['der'], e:'He lives there, he is the subject → der.', why:{'den':'There is no other subject → der.'}},
-    {t:'mc', q:'Ein Wort, ___ ich nicht aussprechen kann: „Eichhörnchen“.', o:['dass','das','den'], a:1, e:'das Wort → das, with one s.'},
-    {t:'mc', q:'Die Regeln, ___ in Japan gelten, kenne ich nicht.', o:['die','den','das'], a:0, e:'Plural → die (here Nominativ).'},
-    {t:'gap', q:'Wie heißt die Frau, ___ du begrüßt hast?', a:['die'], e:'die Frau → die.', why:{'den':'die Frau is feminine → die.', 'der':'begrüßen + Akkusativ → die.'}},
-    {t:'order', w:'Der Tee, den wir in Nepal trinken, ist sehr süß', e:'The Relativsatz stands in the middle, with a comma before and after.'}
+    {t:'gap', q:'Der Pullover, ___ du trägst, gefällt mir.', a:['den'], e:'Another person (*du*) does something: you wear it. Then *der* becomes *den*.', why:{'der':'*der* is right when the pullover does something itself. Here *du* wear it, so it is *den*.'}},
+    {t:'gap', q:'Der Nachbar, ___ über uns wohnt, ist sehr laut.', a:['der'], e:'The neighbour does it himself: he lives above us. So you say *der*.', why:{'den':'*den* needs a new person after it (*ich*, *du*, *wir*). There is none, so it is *der*.'}},
+    {t:'mc', q:'Ein Wort, ___ ich nicht aussprechen kann: „Eichhörnchen“.', o:['dass','das','den'], a:1, e:'*Wort* is a das-word, and *das* never changes here. You write it with one s.'},
+    {t:'mc', q:'Die Regeln, ___ in Japan gelten, kenne ich nicht.', o:['die','den','das'], a:0, e:'*Regeln* is plural, so you say *die*.'},
+    {t:'gap', q:'Wie heißt die Frau, ___ du begrüßt hast?', a:['die'], e:'*Frau* is a die-word, and *die* never changes here.', why:{'den':'*den* is only for der-words. *Frau* is a die-word, so it is *die*.', 'der':'*die* never changes here: *die Frau, die du begrüßt hast*.'}},
+    {t:'order', w:'Der Tee, den wir in Nepal trinken, ist sehr süß', e:'*den wir in Nepal trinken* comes right after *Der Tee*, with a comma before it and a comma after it.'}
   ]},
- { id:'k12-g3', vid:{id:'usRE0VHXQ6U',t:'A2 Lesson 13: Nebensätze mit obwohl',min:10}, easy:'<b>obwohl</b> = although: Er kommt, <b>obwohl</b> er krank <b>ist</b>. It works like weil: the verb goes to the end. You also know <b>trotzdem</b> = still, anyway: Er ist krank. <b>Trotzdem kommt</b> er. Same idea, different word order. This topic also sorts all the linking words you know, which you need for the exam and for B1.', vids:[], a1t:'und, aber, oder, denn: Position 0', a1:'<p>These four change <b>nothing</b>. They stand between two normal sentences and don’t count as a position.</p><table><tr><th>Sentence 1</th><th>0</th><th>1</th><th>2 (verb)</th><th></th></tr><tr><td>Ich bin müde,</td><td><b>aber</b></td><td>ich</td><td>gehe</td><td>noch aus.</td></tr><tr><td>Ich bleibe hier,</td><td><b>denn</b></td><td>es</td><td>regnet.</td><td></td></tr></table>', title:'obwohl und alle Verbindungswörter', instr:'Welches Wort passt? Achte auf die Position vom Verb.',
-   html:'<table><tr><th>Meaning</th><th>Verb at the end</th><th>Verb right after it</th><th>Nothing changes</th></tr>' +
-   '<tr><td>reason</td><td><span class="hl">weil</span> ich müde <b>bin</b></td><td></td><td><span class="hl">denn</span> ich <b>bin</b> müde</td></tr>' +
-   '<tr><td>result</td><td></td><td><span class="hl">deshalb</span> <b>gehe</b> ich ins Bett</td><td></td></tr>' +
-   '<tr><td>against expectation</td><td><span class="hl">obwohl</span> ich müde <b>bin</b></td><td><span class="hl">trotzdem</span> <b>arbeite</b> ich</td><td><span class="hl">aber</span> ich <b>arbeite</b></td></tr>' +
-   '<tr><td>goal</td><td><span class="hl">damit</span> du es <b>verstehst</b></td><td></td><td></td></tr>' +
-   '<tr><td>condition, time</td><td><span class="hl">wenn</span>, <span class="hl">als</span></td><td><span class="hl">dann</span> <b>komme</b> ich</td><td></td></tr>' +
-   '<tr><td>content</td><td><span class="hl">dass</span>, <span class="hl">ob</span>, wo, wann …</td><td></td><td></td></tr></table>' +
-   '<p>If the part with obwohl (weil, wenn …) comes <b>first</b>, the main sentence starts with the <b>verb</b>: Obwohl es <b>regnet, gehen</b> wir spazieren.</p>' +
-   '<div class="tip"><b>weil</b> gives a normal reason: Ich bleibe zu Hause, <b>weil</b> es regnet. <b>obwohl</b> is the surprise: Ich gehe spazieren, <b>obwohl</b> es regnet.</div>',
-   items:[
-    {t:'mc', q:'Er friert, ___ er eine dicke Jacke trägt.', o:['weil','obwohl','damit'], a:1, e:'You don’t expect it: thick jacket, but cold → obwohl.'},
-    {t:'mc', q:'Sie lernt viel. ___ hat sie eine schlechte Note bekommen.', o:['Trotzdem','Obwohl','Deshalb'], a:0, e:'You don’t expect it, and the verb (hat) comes directly after → Trotzdem.'},
-    {t:'gap', q:'Ich gehe zur Arbeit, ___ ich krank bin. (although)', a:['obwohl'], e:'although = obwohl, the verb goes to the end.', why:{'trotzdem':'The verb (bin) is at the end → obwohl.', 'weil':'weil = because. Here you need although → obwohl.'}},
-    {t:'gap', q:'Ich kann nicht kommen, ___ ich arbeiten muss. (because)', a:['weil|da'], e:'A reason, the verb at the end → weil.', why:{'denn':'After denn the verb is in position 2. Here it is at the end → weil.', 'deshalb':'deshalb = that’s why. Here you need because → weil.'}},
-    {t:'mc', q:'Obwohl es spät ist, ___.', o:['wir noch tanzen','noch wir tanzen','tanzen wir noch'], a:2, e:'After the obwohl part the main sentence starts with the verb.'},
-    {t:'mc', q:'Der Bus kommt nicht, ___ nehmen wir ein Taxi.', o:['deshalb','weil','obwohl'], a:0, e:'The result, and the verb comes directly after → deshalb.'},
-    {t:'order', w:'Wir gehen spazieren, obwohl es regnet', e:'obwohl + subject, the verb at the end.'},
-    {t:'order', w:'Obwohl er wenig Geld hat, reist er viel', alt:['Obwohl er viel Geld hat, reist er wenig'], e:'The obwohl part is position 1, then the verb of the main sentence.'}
+ { id:'k12-g3', title:'obwohl und alle Verbindungswörter', instr:'Welches Wort passt? Achte auf die Position vom Verb.',
+   
+  items:[
+    {t:'mc', q:'Er friert, ___ er eine dicke Jacke trägt.', o:['weil','obwohl','damit'], a:1, e:'He has a thick jacket, but he is cold. That is a surprise, and the verb is at the end: *obwohl*.'},
+    {t:'mc', q:'Sie lernt viel. ___ hat sie eine schlechte Note bekommen.', o:['Trotzdem','Obwohl','Deshalb'], a:0, e:'She studied a lot, but the mark was bad. That is a surprise, and the verb comes right after: *Trotzdem*.'},
+    {t:'gap', q:'Ich gehe zur Arbeit, ___ ich krank bin. (although)', a:['obwohl'], e:'You are ill, but you go to work. That is a surprise, and the verb is at the end: *obwohl*.', why:{'trotzdem':'After *trotzdem* the verb comes right away. Here *bin* is at the end, so it is *obwohl*.', 'weil':'*weil* means because. Nobody goes to work because of being ill, so it is *obwohl*.'}},
+    {t:'gap', q:'Ich kann nicht kommen, ___ ich arbeiten muss. (because)', a:['weil|da'], e:'You have to work. That is the reason, and the verb is at the end: *weil*.', why:{'denn':'After *denn* the verb is in its normal place. Here *muss* is at the end, so it is *weil*.', 'deshalb':'*deshalb* means that’s why. Here you need because: *weil*.'}},
+    {t:'mc', q:'Obwohl es spät ist, ___.', o:['wir noch tanzen','noch wir tanzen','tanzen wir noch'], a:2, e:'When you start with *Obwohl*, the other part starts with its verb: *tanzen wir*.'},
+    {t:'mc', q:'Der Bus kommt nicht, ___ nehmen wir ein Taxi.', o:['deshalb','weil','obwohl'], a:0, e:'No bus, so we take a taxi. That is a normal result, and the verb comes right after: *deshalb*.'},
+    {t:'order', w:'Wir gehen spazieren, obwohl es regnet', e:'After *obwohl* the verb goes to the end. The verb here is *regnet*.'},
+    {t:'order', w:'Obwohl er wenig Geld hat, reist er viel', alt:['Obwohl er viel Geld hat, reist er wenig'], e:'The two verbs stand side by side, with a comma between them: *hat, reist*.'}
   ], more:[
-    {t:'gap', q:'Es ist kalt, ___ gehen die Kinder schwimmen. (still, anyway)', a:['trotzdem'], e:'The verb (gehen) comes directly after → trotzdem.', why:{'obwohl':'After obwohl the verb goes to the end. Here it comes directly after → trotzdem.'}},
-    {t:'mc', q:'Ich weiß nicht, ___ der Laden heute offen ist.', o:['dass','ob','wenn'], a:1, e:'An indirect yes/no question → ob.'},
-    {t:'mc', q:'___ ich klein war, haben wir in Pokhara gewohnt.', o:['Als','Wenn','Ob'], a:0, e:'One time in the past → als.'},
-    {t:'mc', q:'Ich mag den Winter, ___ ich mag den Schnee.', o:['weil','deshalb','denn'], a:2, e:'The verb is in position 2 → denn.'},
-    {t:'order', w:'Sie ist müde, trotzdem lernt sie weiter', e:'trotzdem, then the verb.'}
+    {t:'gap', q:'Es ist kalt, ___ gehen die Kinder schwimmen. (still, anyway)', a:['trotzdem'], e:'It is cold, but they go swimming. That is a surprise, and the verb comes right after: *trotzdem*.', why:{'obwohl':'After *obwohl* the verb goes to the end. Here *gehen* comes right after the gap, so it is *trotzdem*.'}},
+    {t:'mc', q:'Ich weiß nicht, ___ der Laden heute offen ist.', o:['dass','ob','wenn'], a:1, e:'The question is yes or no: is the shop open or not? Then you use *ob* (if).'},
+    {t:'mc', q:'___ ich klein war, haben wir in Pokhara gewohnt.', o:['Als','Wenn','Ob'], a:0, e:'You were little only one time, and it was in the past. So you say *Als*.'},
+    {t:'mc', q:'Ich mag den Winter, ___ ich mag den Schnee.', o:['weil','deshalb','denn'], a:2, e:'Look at the verb. *mag* is in its normal place, right after *ich*. So you say *denn*.'},
+    {t:'order', w:'Sie ist müde, trotzdem lernt sie weiter', e:'After *trotzdem* comes the verb: *trotzdem lernt sie*.'}
   ]}
 ],
 
@@ -168,14 +165,14 @@ hoeren: [
    items:[
     {t:'mc', q:'Was hat Jenny über die Schweizer gedacht?', o:['Sie essen nur Käse.','Alle machen viel Sport.','Sie sind nie pünktlich.'], a:1},
     {t:'mc', q:'Wie oft war Jenny in den Bergen?', o:['nur zweimal','jedes Wochenende','nie'], a:0},
-    {t:'tf', q:'Die Züge in der Schweiz waren oft zu spät.', a:false, e:'Sie waren immer pünktlich.'},
+    {t:'tf', q:'Die Züge in der Schweiz waren oft zu spät.', a:false, e:'It is the other way round. They were always on time: *Sie waren immer pünktlich.*'},
     {t:'mc', q:'Was kochen die Deutschen nach Nathans Erfahrung oft zu Hause?', o:['Bratwurst und Sauerkraut','Fisch','Nudeln und Reis'], a:2},
     {t:'mc', q:'Was hat Nathan auf der Autobahn überrascht?', o:['Es gibt fast nur neue Autos.','Alle fahren langsam.','Es gibt keine Lastwagen.'], a:0}
    ]},
  { id:'k12-hb3', opt:true, buch:{b:'AB', t:'Übung 3', note:'Kapitel 12, Radio: Tipps für die Einladung'}, title:'Hören 3: Zu Gast auf einer Party', sit:'Herr Kleinschmidt gibt im Radio Tipps: Wie benimmt man sich auf einer Party oder bei einer Einladung?',
    items:[
     {t:'mc', q:'Wie viel später darf man zum Abendessen kommen?', o:['5 bis 10 Minuten','eine halbe Stunde','eine Stunde'], a:0},
-    {t:'tf', q:'Man darf immer Freunde mitbringen und muss nicht fragen.', a:false, e:'Man soll vorher fragen.'},
+    {t:'tf', q:'Man darf immer Freunde mitbringen und muss nicht fragen.', a:false, e:'You should ask before: *Man soll vorher fragen.*'},
     {t:'mc', q:'Welches Geschenk nennt er?', o:['ein Buch','Blumen','Geld'], a:1},
     {t:'mc', q:'Wann ruft man am nächsten Tag an und bedankt sich?', o:['nach jeder Party','nach einem Grillfest','nach einem besonderen Fest, zum Beispiel einer Hochzeit'], a:2},
     {t:'mc', q:'Sie können doch nicht kommen. Was machen Sie?', o:['schnell anrufen und absagen','am nächsten Tag eine Karte schreiben','nichts'], a:0}
@@ -203,28 +200,28 @@ lesen: [
    text:'Anil aus Nepal: In meiner Heimat lehnt man Essen zuerst höflich ab, und dann bietet es der Gastgeber noch einmal an. Bei meiner ersten Einladung in Ingolstadt hat Frau Berger gefragt: „Möchten Sie noch Kuchen?“ Ich habe „Nein, danke“ gesagt und gewartet. Sie hat den Kuchen in die Küche gebracht! Ich war noch hungrig, aber heute lache ich darüber. Jetzt sage ich sofort: „Ja, gern!“\n\nCamila aus Kolumbien: Eine Kollegin, die ich sehr mag, hat mich zum Essen eingeladen, „um sieben“. Um acht war ich da, denn bei uns kommt niemand pünktlich zu einem Fest. Alle saßen schon am Tisch, und die Suppe war kalt. Das war mir so peinlich! Ich habe mich entschuldigt und am nächsten Tag Blumen mitgebracht. Heute komme ich pünktlich. Nur meine kolumbianischen Freunde kommen immer noch eine Stunde später.\n\nDaniel aus den USA: Alle haben mir gesagt, dass die Deutschen kalt sind. Das stimmt nicht. Am Anfang sprechen sie vielleicht weniger mit Fremden. Aber als ich mit einem gebrochenen Bein zu Hause war, hat mein Nachbar jeden Tag für mich eingekauft, obwohl wir uns noch siezten. Danach hat er gesagt: „Ich bin übrigens der Karl.“ So bekommt man in Deutschland das Du!',
    gloss:[['darüber lachen','to laugh about it'],['bei uns','where I come from'],['saßen','were sitting (sitzen)'],['gebrochen','broken'],['übrigens','by the way']],
    items:[
-    {t:'mc', q:'Warum hat Anil keinen Kuchen mehr bekommen?', o:['Er hat aus Höflichkeit „Nein, danke“ gesagt.','Der Kuchen war schon weg.','Er mag keinen Kuchen.'], a:0},
-    {t:'tf', q:'Frau Berger hat Anil noch einmal gefragt.', a:false, e:'Sie hat den Kuchen in die Küche gebracht.'},
-    {t:'mc', q:'Was war Camila peinlich?', o:['Sie hatte keine Blumen dabei.','Sie ist eine Stunde zu spät gekommen.','Sie hat die Suppe nicht gegessen.'], a:1},
-    {t:'mc', q:'Wie sind Camilas kolumbianische Freunde heute?', o:['Sie kommen jetzt pünktlich.','Sie kommen nicht mehr.','Sie kommen immer noch später.'], a:2},
-    {t:'mc', q:'Warum hat Karl für Daniel eingekauft?', o:['Daniel hatte ein gebrochenes Bein.','Daniel hatte kein Geld.','Karl arbeitet im Supermarkt.'], a:0},
-    {t:'tf', q:'Seit dieser Zeit sagen Daniel und Karl du.', a:true}
+    {t:'mc', q:'Warum hat Anil keinen Kuchen mehr bekommen?', o:['Er hat aus Höflichkeit „Nein, danke“ gesagt.','Der Kuchen war schon weg.','Er mag keinen Kuchen.'], a:0, e:'In his home country you first say no to be polite. So he said *Nein, danke* and waited for the second time.'},
+    {t:'tf', q:'Frau Berger hat Anil noch einmal gefragt.', a:false, e:'She did not ask again: *Sie hat den Kuchen in die Küche gebracht!* (She took the cake to the kitchen!)'},
+    {t:'mc', q:'Was war Camila peinlich?', o:['Sie hatte keine Blumen dabei.','Sie ist eine Stunde zu spät gekommen.','Sie hat die Suppe nicht gegessen.'], a:1, e:'She was invited for seven, but: *Um acht war ich da.* (I was there at eight.) *peinlich* means embarrassing.'},
+    {t:'mc', q:'Wie sind Camilas kolumbianische Freunde heute?', o:['Sie kommen jetzt pünktlich.','Sie kommen nicht mehr.','Sie kommen immer noch später.'], a:2, e:'Camila says: *Nur meine kolumbianischen Freunde kommen immer noch eine Stunde später.* (… still come an hour later.)'},
+    {t:'mc', q:'Warum hat Karl für Daniel eingekauft?', o:['Daniel hatte ein gebrochenes Bein.','Daniel hatte kein Geld.','Karl arbeitet im Supermarkt.'], a:0, e:'Daniel was at home *mit einem gebrochenen Bein* (with a broken leg), so his neighbour did the shopping.'},
+    {t:'tf', q:'Seit dieser Zeit sagen Daniel und Karl du.', a:true, e:'Karl told him his first name. Daniel says: *So bekommt man in Deutschland das Du!*'}
    ]},
  { id:'k12-l2', title:'Lesen 2: Tipps für den ersten Tag', kind:'Broschüre · Willkommen in unserer Firma', instr:'Lies die Informationen für neue Mitarbeiterinnen und Mitarbeiter. Was ist richtig?',
    text:'Liebe neue Kolleginnen und Kollegen! Damit Sie sich bei uns schnell zu Hause fühlen, haben wir hier die wichtigsten Tipps gesammelt.\n\nBegrüßung: Am ersten Tag begrüßt Sie um 8.30 Uhr eine Person, die Sie schon aus dem Vorstellungsgespräch kennen. Danach machen Sie zusammen einen Rundgang durch das Haus.\n\nDu oder Sie: In den Büros duzen sich fast alle, auch die Chefs. In der Abteilung Verkauf sagen wir aber Sie, wenn Kunden dabei sind. Sie sind nicht sicher? Fragen Sie einfach! Niemand findet das komisch.\n\nPausen: Um Punkt 12 Uhr gehen viele zusammen in die Kantine. Kommen Sie mit, um die anderen besser kennenzulernen! Das Essen, das Sie dort bekommen, kostet nur vier Euro. Bezahlen kann man nur mit der Mitarbeiterkarte.\n\nGeburtstag: Bei uns bringt das Geburtstagskind den Kuchen mit, nicht die Kollegen. Einen Kuchen aus dem Supermarkt finden wir auch gut.\n\nFeierabend: Nach 18 Uhr und am Wochenende müssen Sie keine E-Mails beantworten. Bitte rufen Sie Kollegen in dieser Zeit nur an, wenn es wirklich wichtig ist.',
    gloss:[['der Rundgang','tour'],['die Abteilung','department'],['um Punkt 12','at 12 on the dot'],['die Mitarbeiterkarte','staff card'],['der Feierabend','end of the working day']],
    items:[
-    {t:'mc', q:'Wer begrüßt die neue Person am ersten Tag?', o:['der Chef von der Firma','jemand aus dem Vorstellungsgespräch','alle aus der Kantine'], a:1},
-    {t:'mc', q:'Wann sagt man im Verkauf Sie?', o:['wenn Kunden da sind','immer','nur am ersten Tag'], a:0},
-    {t:'mc', q:'Wozu soll man mit in die Kantine gehen?', o:['um Geld zu sparen','um mit dem Chef zu sprechen','um die Kollegen kennenzulernen'], a:2},
-    {t:'tf', q:'In der Kantine kann man mit Bargeld bezahlen.', a:false, e:'Man braucht die Mitarbeiterkarte.'},
-    {t:'mc', q:'Sie haben Geburtstag. Was ist in dieser Firma normal?', o:['Sie bekommen einen Kuchen.','Sie bringen einen Kuchen mit.','Sie haben frei.'], a:1},
-    {t:'tf', q:'Am Samstag muss man auf E-Mails antworten.', a:false, e:'Am Wochenende muss man das nicht.'}
+    {t:'mc', q:'Wer begrüßt die neue Person am ersten Tag?', o:['der Chef von der Firma','jemand aus dem Vorstellungsgespräch','alle aus der Kantine'], a:1, e:'The text says: *eine Person, die Sie schon aus dem Vorstellungsgespräch kennen* (a person you know from the job interview).'},
+    {t:'mc', q:'Wann sagt man im Verkauf Sie?', o:['wenn Kunden da sind','immer','nur am ersten Tag'], a:0, e:'The text says: *Wir sagen aber Sie, wenn Kunden dabei sind.* (But we say *Sie* when customers are there.)'},
+    {t:'mc', q:'Wozu soll man mit in die Kantine gehen?', o:['um Geld zu sparen','um mit dem Chef zu sprechen','um die Kollegen kennenzulernen'], a:2, e:'The text says: *Kommen Sie mit, um die anderen besser kennenzulernen!* (Come along to get to know the others better!)'},
+    {t:'tf', q:'In der Kantine kann man mit Bargeld bezahlen.', a:false, e:'You need your staff card: *Bezahlen kann man nur mit der Mitarbeiterkarte.*'},
+    {t:'mc', q:'Sie haben Geburtstag. Was ist in dieser Firma normal?', o:['Sie bekommen einen Kuchen.','Sie bringen einen Kuchen mit.','Sie haben frei.'], a:1, e:'The text says: *Bei uns bringt das Geburtstagskind den Kuchen mit.* (Here the birthday person brings the cake.)'},
+    {t:'tf', q:'Am Samstag muss man auf E-Mails antworten.', a:false, e:'You don’t have to: *Nach 18 Uhr und am Wochenende müssen Sie keine E-Mails beantworten.*'}
    ]}
 ],
 
 schreiben: [
- { id:'k12-w1', chk:[['\\bum\\b[^.!?]*\\bzu\\b|\\bum\\b[^.!?]*zu[a-z]+en\\b|\\bdamit\\b','gi',1,'A goal with um … zu or damit'],[', (der|die|das|den) [^.,!?]+','g',1,'A Relativsatz (ein Fest, das …)'],['\\b(weil|denn|deshalb|obwohl|trotzdem|wenn|dass|damit|aber)\\b','gi',2,'Two linking words']], title:'Schreiben 1: Ein Fest aus meiner Heimat', min:50,
+ { id:'k12-w1', chk:[['\\bum\\b[^.!?]*\\bzu\\b|\\bum\\b[^.!?]*zu[a-z]+en\\b|\\bdamit\\b','gi',1,'A goal with um … zu or damit'],[', (der|die|das|den) [^.,!?]+','g',1,'A sentence with that or who (ein Fest, das …)'],['\\b(weil|denn|deshalb|obwohl|trotzdem|wenn|dass|damit|aber)\\b','gi',2,'Two linking words']], title:'Schreiben 1: Ein Fest aus meiner Heimat', min:50,
    task:'Schreib einen Text für die Kurszeitung: Stell ein Fest aus deinem Land vor (60 bis 80 Wörter).',
    points:['Wie heißt das Fest, und wann ist es?','Was macht man dort? Was isst man?','Warum ist das Fest wichtig?','Was gefällt dir am besten?'],
    phrases:['Ein Fest, das ich sehr mag, ist …','Wir feiern es im …','Alle kommen zusammen, um … zu …','Das Essen, das … kocht, …','Es ist wichtig, weil …','Am besten gefällt mir, dass …'],
@@ -260,43 +257,42 @@ sprechen: [
 ],
 
 aussprache: { id:'k12-aus', title:'Aussagesätze als Fragen: Du kommst?',
-  html:'<p>In spoken German you can make a question <b>without changing the word order</b>. Only the melody changes: at the end your voice goes <b>up ↗</b>.</p><table><tr><th>Sentence</th><th>Melody</th><th>Meaning</th></tr><tr><td>Du kommst morgen.</td><td>↘ down</td><td>a statement: I know it.</td></tr><tr><td>Du kommst morgen?</td><td>↗ up</td><td>a question: Really? I want to be sure.</td></tr><tr><td>Kommst du morgen?</td><td>↗ up</td><td>a neutral yes/no question</td></tr><tr><td>Wann kommst du?</td><td>↘ down</td><td>a question with a question word</td></tr></table><p>You use Du kommst morgen? when you are <b>surprised</b> or want to <b>check</b> something: Sie sind der neue Kollege? Das kostet 80 Euro?</p><div class="tip">Listen to the last stressed word. That is where the voice starts to go up or down: Du ziehst nach Ber<b>LIN</b>? ↗</div>',
   groups:[ {label:'↘ Aussage', words:['Du kommst mit.','Das ist typisch.','Wir duzen uns.','Er ist verheiratet.']},
            {label:'↗ Frage', words:['Du kommst mit?','Das ist typisch?','Wir duzen uns?','Er ist verheiratet?']} ],
   tongue:'Bierbrauer Bauer braut braunes Bier, braunes Bier braut Bierbrauer Bauer.',
   instr:'Geht die Stimme am Ende nach oben oder nach unten?',
   items:[
-   {t:'mc', q:'Du hast morgen Geburtstag? (Das ist neu für mich!)', o:['nach oben','nach unten'], a:0, e:'You are surprised and want to check → up.'},
-   {t:'mc', q:'Ich komme aus Nepal.', o:['nach oben','nach unten'], a:1, e:'A normal statement → down.'},
-   {t:'mc', q:'Wo wohnst du?', o:['nach oben','nach unten'], a:1, e:'With a question word the voice normally goes down.'},
-   {t:'mc', q:'Trinkst du einen Tee?', o:['nach oben','nach unten'], a:0, e:'A yes/no question → up.'},
-   {t:'mc', q:'Das kostet 80 Euro? Das ist aber teuer!', o:['nach oben','nach unten'], a:0, e:'A statement as a question → up.'},
-   {t:'mc', q:'Wir feiern im Garten.', o:['nach oben','nach unten'], a:1, e:'A statement → down.'},
-   {t:'mc', q:'Sie sind der neue Kollege? Herzlich willkommen!', o:['nach oben','nach unten'], a:0, e:'You want to check something → up.'},
-   {t:'mc', q:'Was bedeutet das Wort?', o:['nach oben','nach unten'], a:1, e:'Question word (was) → down.'}
+   {t:'mc', q:'Du hast morgen Geburtstag? (Das ist neu für mich!)', o:['nach oben','nach unten'], a:0, e:'You are surprised and want to be sure. Then your voice goes up.'},
+   {t:'mc', q:'Ich komme aus Nepal.', o:['nach oben','nach unten'], a:1, e:'This is a normal sentence and no question. Then your voice goes down.'},
+   {t:'mc', q:'Wo wohnst du?', o:['nach oben','nach unten'], a:1, e:'This is a normal question with *Wo*. Then your voice goes down.'},
+   {t:'mc', q:'Trinkst du einen Tee?', o:['nach oben','nach unten'], a:0, e:'You can answer with yes or no. Then your voice goes up.'},
+   {t:'mc', q:'Das kostet 80 Euro? Das ist aber teuer!', o:['nach oben','nach unten'], a:0, e:'You are surprised about the price. Then your voice goes up.'},
+   {t:'mc', q:'Wir feiern im Garten.', o:['nach oben','nach unten'], a:1, e:'This is a normal sentence and no question. Then your voice goes down.'},
+   {t:'mc', q:'Sie sind der neue Kollege? Herzlich willkommen!', o:['nach oben','nach unten'], a:0, e:'You want to be sure that it is him. Then your voice goes up.'},
+   {t:'mc', q:'Was bedeutet das Wort?', o:['nach oben','nach unten'], a:1, e:'This is a normal question with *Was*. Then your voice goes down.'}
   ]},
 
 test: { id:'k12-test', items:[
- {t:'mc', q:'Der 25. Dezember ist in Deutschland ein ___. Die Geschäfte sind geschlossen.', o:['Feiertag','Umzug','Gast'], a:0, e:'der Feiertag = public holiday.'},
- {t:'gap', q:'Ich habe mich an das Wetter ___. (ge…)', a:['gewöhnt'], e:'sich gewöhnen an → hat sich gewöhnt.'},
- {t:'mc', q:'„Alle Deutschen trinken Bier.“ Das ist ein ___.', o:['Brauch','Klischee','Ziel'], a:1, e:'das Klischee = stereotype.'},
- {t:'mc', q:'Darf ich Ihnen einen Kaffee ___?', o:['ablehnen','absagen','anbieten'], a:2, e:'anbieten = to offer.'},
- {t:'mc', q:'Sie sind krank und können nicht zur Party kommen. Sie müssen ___.', o:['absagen','begrüßen','schmücken'], a:0, e:'absagen = to cancel.'},
- {t:'gap', q:'Er spart Geld, ___ ein Auto zu kaufen.', a:['um'], e:'Same person, zu + infinitive → um … zu.', why:{'damit':'You see zu + infinitive → um.', 'für':'A goal with a verb → um … zu.'}},
- {t:'gap', q:'Ich schreibe dir die Adresse auf, ___ du sie nicht vergisst.', a:['damit'], e:'Two subjects (ich, du) → damit.', why:{'um':'After um there is no subject → damit.', 'dass':'A goal → damit.'}},
- {t:'mc', q:'Sie nimmt ihr Handy, um ihre Mutter ___.', o:['zu anrufen','anzurufen','anrufen'], a:1, e:'anrufen can be split → an-zu-rufen.'},
- {t:'order', w:'Wir lernen zusammen, um die Prüfung zu bestehen', e:'um, then the object, zu + infinitive at the end.'},
- {t:'gap', q:'Der Mann, ___ du begrüßt hast, ist mein Chef.', a:['den'], e:'du is the subject, der Mann is the object → den.', why:{'der':'du is the subject → Akkusativ: den.', 'dem':'begrüßen + Akkusativ → den.'}},
- {t:'gap', q:'Das Geschenk, ___ ich bekommen habe, ist toll.', a:['das'], e:'das Geschenk → das.', why:{'dass':'A relative word has one s: das.'}},
- {t:'mc', q:'Der Mann, ___ neben mir wohnt, kommt aus Wien.', o:['den','der','dem'], a:1, e:'He lives there, he is the subject → der.'},
- {t:'mc', q:'Die Leute, ___ wir getroffen haben, waren sehr nett.', o:['den','das','die'], a:2, e:'Plural, Akkusativ → die.'},
- {t:'order', w:'Das ist der Film, den ich sehen möchte', e:'den + subject, both verbs at the end.'},
- {t:'gap', q:'Wir gehen schwimmen, ___ das Wasser kalt ist. (ob…)', a:['obwohl'], e:'although = obwohl, the verb at the end.', why:{'trotzdem':'The verb (ist) is at the end → obwohl.', 'weil':'weil = because. Here you need obwohl.'}},
- {t:'mc', q:'Es regnet. ___ machen wir ein Picknick.', o:['Obwohl','Trotzdem','Weil'], a:1, e:'The verb comes directly after → Trotzdem.'},
- {t:'order', w:'Obwohl ich müde bin, lerne ich noch', alt:['Obwohl ich noch müde bin, lerne ich'], e:'The obwohl part is position 1, then the verb.'},
- {t:'mc', q:'Wer bietet normalerweise das Du an?', o:['die jüngere Person','die ältere Person oder die Chefin','immer der Gast'], a:1, e:'The older person or the boss offers it. If you are not sure, say Sie.'},
- {t:'mc', q:'Was macht man beim Anstoßen in Deutschland?', o:['Man sieht sich in die Augen.','Man sagt „Guten Appetit“.','Man steht immer auf.'], a:0, e:'You look each other in the eye and say Prost or Zum Wohl.'},
- {t:'mc', q:'„Du ziehst nach Berlin?“ Wie ist die Melodie am Ende?', o:['nach unten','nach oben'], a:1, e:'A statement as a question → the voice goes up.'}
+ {t:'mc', q:'Der 25. Dezember ist in Deutschland ein ___. Die Geschäfte sind geschlossen.', o:['Feiertag','Umzug','Gast'], a:0, e:'*der Feiertag* is a public holiday: nobody has to work, and the shops are closed.', ea:'In Germany 25 December is a public holiday. The shops are closed.'},
+ {t:'gap', q:'Ich habe mich an das Wetter ___. (ge…)', a:['gewöhnt'], e:'*sich gewöhnen an* means to get used to something. The past form is *gewöhnt*.', ea:'I have got used to the weather.'},
+ {t:'mc', q:'„Alle Deutschen trinken Bier.“ Das ist ein ___.', o:['Brauch','Klischee','Ziel'], a:1, e:'Not all Germans drink beer. Such an idea about a whole country is a *Klischee*. *Brauch* means custom.', ea:'“All Germans drink beer.” That is a stereotype.'},
+ {t:'mc', q:'Darf ich Ihnen einen Kaffee ___?', o:['ablehnen','absagen','anbieten'], a:2, e:'*anbieten* means to offer. *ablehnen* means to say no to an offer.', ea:'May I offer you a coffee?'},
+ {t:'mc', q:'Sie sind krank und können nicht zur Party kommen. Sie müssen ___.', o:['absagen','begrüßen','schmücken'], a:0, e:'You can’t go, so you tell them: *absagen* (to cancel). *begrüßen* means to welcome.', ea:'You are ill and can’t come to the party. You have to cancel.'},
+ {t:'gap', q:'Er spart Geld, ___ ein Auto zu kaufen.', a:['um'], e:'It is the same person (*er*), and there is *zu* before the verb. So you say *um*.', why:{'damit':'*damit* never goes with *zu*. Here you see *zu kaufen*, so it is *um*.', 'für':'Before a verb with *zu* you say *um*: *um ein Auto zu kaufen*.'}, ea:'He is saving money to buy a car.'},
+ {t:'gap', q:'Ich schreibe dir die Adresse auf, ___ du sie nicht vergisst.', a:['damit'], e:'There are two different people: *ich* and *du*. So you say *damit*.', why:{'um':'After *um* there is no *du*. Here you see *du*, so it is *damit*.', 'dass':'You say what it is for: so that. That is *damit*.'}, ea:'I will write down the address for you so that you don’t forget it.'},
+ {t:'mc', q:'Sie nimmt ihr Handy, um ihre Mutter ___.', o:['zu anrufen','anzurufen','anrufen'], a:1, e:'*anrufen* has two parts. Then *zu* goes in the middle: *anzurufen*.', ea:'She takes her phone to call her mother.'},
+ {t:'order', w:'Wir lernen zusammen, um die Prüfung zu bestehen', e:'*um* comes first. *zu* and the verb go to the end: *zu bestehen*.', ea:'We study together to pass the exam.'},
+ {t:'gap', q:'Der Mann, ___ du begrüßt hast, ist mein Chef.', a:['den'], e:'Another person (*du*) does something: you greeted him. Then *der* becomes *den*.', why:{'der':'*der* is right when the man does something himself. Here *du* greeted him, so it is *den*.', 'dem':'*dem* comes after words like *mit*. You greeted the man, so it is *den*.'}, ea:'The man you greeted is my boss.'},
+ {t:'gap', q:'Das Geschenk, ___ ich bekommen habe, ist toll.', a:['das'], e:'*Geschenk* is a das-word, and *das* never changes here. You write it with one s.', why:{'dass':'*dass* with ss is another word: *Ich weiß, dass …* After *das Geschenk* you write *das*.'}, ea:'The present I got is great.'},
+ {t:'mc', q:'Der Mann, ___ neben mir wohnt, kommt aus Wien.', o:['den','der','dem'], a:1, e:'The man does it himself: he lives next to me. So you say *der*.', ea:'The man who lives next to me is from Vienna.'},
+ {t:'mc', q:'Die Leute, ___ wir getroffen haben, waren sehr nett.', o:['den','das','die'], a:2, e:'*Leute* is plural, and *die* never changes here.', ea:'The people we met were very nice.'},
+ {t:'order', w:'Das ist der Film, den ich sehen möchte', e:'Another person (*ich*) does something, so it is *den*. *möchte* changes with the person, so it is the very last word.', ea:'That is the film I want to see.'},
+ {t:'gap', q:'Wir gehen schwimmen, ___ das Wasser kalt ist. (ob…)', a:['obwohl'], e:'The water is cold, but we go swimming. That is a surprise, and the verb is at the end: *obwohl*.', why:{'trotzdem':'After *trotzdem* the verb comes right away. Here *ist* is at the end, so it is *obwohl*.', 'weil':'*weil* means because. Nobody swims because the water is cold, so it is *obwohl*.'}, ea:'We are going swimming although the water is cold.'},
+ {t:'mc', q:'Es regnet. ___ machen wir ein Picknick.', o:['Obwohl','Trotzdem','Weil'], a:1, e:'It is raining, but we have a picnic. That is a surprise, and the verb comes right after: *Trotzdem*.', ea:'It is raining. We are having a picnic anyway.'},
+ {t:'order', w:'Obwohl ich müde bin, lerne ich noch', alt:['Obwohl ich noch müde bin, lerne ich'], e:'The two verbs stand side by side, with a comma between them: *bin, lerne*.', ea:'Although I am tired, I am still studying.'},
+ {t:'mc', q:'Wer fragt zuerst: „Wollen wir du sagen?“', o:['die jüngere Person','die ältere Person oder die Chefin','immer der Gast'], a:1, e:'The older person or the boss asks first. If you are not sure, say *Sie*.', ea:'Who asks first: “Shall we say du?” The older person or the boss.'},
+ {t:'mc', q:'Was macht man, wenn man „Prost“ sagt?', o:['Man sieht die anderen an.','Man sagt „Guten Appetit“.','Man steht immer auf.'], a:0, e:'You look at the others and say *Prost!* or *Zum Wohl!*', ea:'What do you do when you say “Prost”? You look at the others.'},
+ {t:'mc', q:'„Du ziehst nach Berlin?“ Wie ist die Melodie am Ende?', o:['nach unten','nach oben'], a:1, e:'The sentence is really a question. Then your voice goes up at the end: *nach oben*.', ea:'“Du ziehst nach Berlin?” What does the voice do at the end? It goes up.'}
 ]}
 };
 

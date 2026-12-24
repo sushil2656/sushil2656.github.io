@@ -101,7 +101,7 @@
       ["die Wolke","die Wolken","cloud","Am Himmel sind dunkle Wolken.","There are dark clouds in the sky."],
       ["bewölkt","","cloudy","Am Nachmittag ist es bewölkt.","It's cloudy in the afternoon."],
       ["windig","","windy","Auf der Brücke ist es immer windig.","It's always windy on the bridge."],
-      ["der Sturm","die Stürme","storm","Wegen des Sturms fahren keine Züge.","Because of the storm no trains are running."]
+      ["der Sturm","die Stürme","storm","Bei Sturm fahren oft keine Züge.","When there is a storm, there are often no trains."]
     ],
     7: [
       ["die Disziplin","","discipline","Zum Lernen braucht man Disziplin.","You need discipline to study."],
@@ -130,7 +130,7 @@
       ["die Meisterschaft","die Meisterschaften","championship","Wer gewinnt dieses Jahr die Meisterschaft?","Who will win the championship this year?"],
       ["der Wettkampf","die Wettkämpfe","competition","Vor dem Wettkampf ist sie nervös.","She is nervous before the competition."],
       ["die Niederlage","die Niederlagen","defeat","Nach der Niederlage waren alle traurig.","After the defeat everybody was sad."],
-      ["die Verletzung","die Verletzungen","injury","Wegen einer Verletzung kann er nicht spielen.","Because of an injury he can't play."],
+      ["die Verletzung","die Verletzungen","injury","Er hat eine Verletzung und kann nicht spielen.","He has an injury and can’t play."],
       ["der Muskel","die Muskeln","muscle","Nach dem Training tun mir die Muskeln weh.","After training my muscles hurt."],
       ["der Körper","die Körper","body","Schwimmen ist gut für den ganzen Körper.","Swimming is good for the whole body."],
       ["die Gesundheit","","health","Bewegung ist wichtig für die Gesundheit.","Exercise is important for your health."],
@@ -201,7 +201,7 @@
       ["der Eindruck","die Eindrücke","impression","Mein erster Eindruck war sehr gut.","My first impression was very good."],
       ["das Missverständnis","die Missverständnisse","misunderstanding","Das war nur ein Missverständnis.","That was only a misunderstanding."],
       ["sich unterhalten (mit + Dat., über + Akk.)","","to talk, to chat","Wir haben uns lange über unsere Länder unterhalten.","We talked about our countries for a long time.","er unterhält sich, hat sich unterhalten"],
-      ["üblich","","usual, customary","Hier ist es üblich, die Schuhe auszuziehen.","Here it's customary to take off your shoes."],
+      ["üblich","","usual, customary","In Nepal zieht man die Schuhe aus. Das ist üblich.","In Nepal you take off your shoes. That is usual."],
       ["tolerant","","tolerant","In meiner Klasse sind alle sehr tolerant.","Everybody in my class is very tolerant."],
       ["allerdings","","however, though","Das Fest ist schön, allerdings sehr laut.","The festival is lovely, though very loud."],
       ["auswandern","","to emigrate","Mein Onkel ist nach Kanada ausgewandert.","My uncle emigrated to Canada.","er wandert aus, ist ausgewandert"]
