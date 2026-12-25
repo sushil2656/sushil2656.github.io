@@ -44,7 +44,7 @@ The listening exercises use your device's German voice.
 - Mac: System Settings › Accessibility › Spoken Content › System voice › Manage voices › German.
 - Android / Chrome: Google's German voice is usually built in.
 
-The microphone check in "Sprechen" works in Chrome, Edge and Safari.
+In "Sprechen" you can record your answer in Chrome, Edge, Firefox and Safari (allow the microphone once). You hear yourself and then the example. The recording stays on your device and is gone when you leave the page. Nobody marks it.
 
 ## English help and offline use
 

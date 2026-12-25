@@ -431,7 +431,7 @@ if (window.K13) { for (const k in window.K13.hw) window.HOERW[k] = window.K13.hw
 /* two courses on one site, the page loads only one of them (index.html): A2 has the chapters 1 to 13 (the 13th is ours, the book has 12), B1 is our own course with the numbers 21 to 32, shown as 1 to 12 */
 const LV = window.LEVEL === 'B1' ? 'B1' : 'A2', isB1 = LV === 'B1', NR = n => n > 20 ? n - 20 : +n, LAST = isB1 ? 32 : 12;
 /* A2 without the Netzwerk book (Settings): Hören then works like in B1, with our own story and dialogues */
-let NOBOOK = false; const ownWay = K => !!K.own || (NOBOOK && !isB1 && !K.extra);
+let NOBOOK = false, ASKBOOK = false; const ownWay = K => !!K.own || (NOBOOK && !isB1 && !K.extra);
 if (isB1 && !Object.keys(KAP).length) { localStorage.setItem('a2:lv', 'A2'); location.reload(); } /* offline and never opened: back to A2 */
 const KN = n => (window.KAP[n] || {}).extra ? 'Extra' : 'Kapitel ' + NR(n);
 const NBH = h => typeof h === 'string' ? h.replace(/(^|[\s(+>„/])-(?=(?:<[^>]+>)?[a-zäöü]{1,4}(?![a-zäöüß]))/g, '$1\u2011') : h;
@@ -522,7 +522,7 @@ function fitTables() {
 document.addEventListener('toggle', fitTables, true); window.addEventListener('resize', fitTables); if (document.fonts) document.fonts.ready.then(fitTables);
 document.addEventListener('scroll', e => { const t = e.target; if (!t.classList) return; const left = t.scrollWidth - t.clientWidth - t.scrollLeft; if (t.classList.contains('swipe')) t.classList.toggle('end', left <= 3); else if (t.classList.contains('stepper')) t.classList.toggle('fit', left <= 22); }, true);
 function goSlide(i, quiet) {
-  const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; stopSpeak();
+  const S = A.sl; if (!S) return; i = Math.max(0, Math.min(S.list.length - 1, i)); S.i = i; if (!XR.play) stopSpeak();
   $$('.slide').forEach((x, k) => { x.hidden = k !== i; if (k !== i) $$('iframe', x).forEach(f => f.remove()); });
   const pills = $$('.stepper button'); pills.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   const gr = S.list[i].g2; if (gr) { $$('.stepper button').forEach((b, k) => { b.hidden = S.list[k].g2 !== gr; }); $$('.grp2 button').forEach(b => { b.classList.toggle('on', +b.dataset.g === gr); b.setAttribute('aria-pressed', +b.dataset.g === gr); }); }
@@ -963,7 +963,7 @@ function MINS(K) {
     grammatik: K.grammar.reduce((a, g) => a + 5 + Math.round((g.items.length + buildOf(g).length) * 0.45), 0),
     hoeren: (STORY[K.n] ? 8 : 0) + (ownWay(K) ? talksOf(K).length * 9 + 5 : K.extra ? req(K.hoeren).length * 9 + 5 : window.BUCH[K.n].filter(r => !r.x).length * 5),
     lesen: req(K.lesen).length * 9,
-    schreiben: req(K.schreiben).length * 15,
+    schreiben: req(K.schreiben).reduce((a, x) => a + (x.max <= 30 ? 7 : x.min < 40 ? 12 : 15), 0),
     sprechen: req(K.sprechen).reduce((a, x) => a + (sp[x.t] || 8), 0),
     aussprache: 6,
     test: Math.round(K.test.items.length * 0.5)
@@ -986,7 +986,7 @@ async function chProg(n) {
     grammatik: sc(K.grammar.flatMap(g => buildOf(g).length ? [g.id, g.id + '-b'] : [g.id])),
     hoeren: ownWay(K) ? sc([...(STORY[n] ? ['k' + n + '-story'] : []), ...talksOf(K).map(h => h.id), K.diktat.id]) : avg([...(STORY[n] ? [sc(['k' + n + '-story'])] : []), Math.max(bookVal(K, p), sc([...req(K.hoeren).map(h => h.id), K.diktat.id]), ownVal(K, p))]), /* the story, and the list for the book or our own listening */
     lesen: sc(req(K.lesen).map(x => x.id)),
-    schreiben: req(K.schreiben).filter(w => (p.w || {})[w.id]).length / req(K.schreiben).length,
+    schreiben: !isB1 && !K.extra && !p.wv && (p.w || {})[req(K.schreiben)[0].id] ? 1 /* finished before 26 Dec 2026, when there was only one normal text */ : req(K.schreiben).filter(w => (p.w || {})[w.id]).length / req(K.schreiben).length,
     sprechen: req(K.sprechen).filter(x => (p.s || {})[x.id]).length / req(K.sprechen).length,
     aussprache: sc([K.aussprache.id]),
     test: sc([K.test.id])
@@ -1358,7 +1358,7 @@ async function showHome() {
   const cur = await curChapter(prs), pr = prs[cur], K = KAP[cur], ns = nextStep(pr);
   const mins = Math.floor((day.s || 0) / 60), pc = Math.round(pr.pct * 100), allDone = window.EXAM && Object.values(prs).every(x => x.pct >= 1);
   const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
-  world(cur); A.map = { cur, prs, w: 0 }; const xv = window.EXAM ? xVerdict(xPoints(await xDoc())) : null;
+  world(cur); A.map = { cur, prs, w: 0 }; const xv = window.EXAM ? await xBest() : null;
   const anyw = (await Promise.all(Object.keys(KAP).map(n => cardPool(+n)))).some(x => Object.keys(x.s.c).length), mix = (await mixedItems(1)).length;
   main().innerHTML = `
   <section class="hero"><div class="scene">${artFor(cur)}</div>
@@ -1521,7 +1521,7 @@ async function watchHTML(K, g, lead = 'Watch this first', chan = VCH) {
   return `<div class="watch${seen ? ' seen' : ''}"><button class="vthumb" data-act="vplay" data-id="${esc(g.vid.id)}" data-g="${esc(g.id)}" aria-label="Play video: ${esc(g.vid.t)}" style="background-image:url('https://i.ytimg.com/vi/${esc(g.vid.id)}/hqdefault.jpg')"><span class="pbtn">${ic('play')}</span><span class="vdur">${g.vid.min} min</span></button>
     <div class="wmeta"><b>${esc(lead)}${seen ? ' ✓' : ''}</b><small>${esc(g.vid.t)} · ${esc(chan)} on YouTube</small></div></div>`;
 }
-const REC = !!(navigator.mediaDevices && window.MediaRecorder);
+const REC = !!(navigator.mediaDevices && window.MediaRecorder && (!MediaRecorder.isTypeSupported || ['audio/mp4', 'audio/webm', 'audio/ogg'].some(t => MediaRecorder.isTypeSupported(t))));
 const blockStart = x => x.opt ? optHead() : '';
 
 /* ---------------- the writing check: typical A2 mistakes the page can find on its own. Quiet when unsure ----------------
@@ -1867,7 +1867,7 @@ const VIEWS = {
     const p = await getDoc('prog-k' + K.n), S = STORY[K.n], sid = 'k' + K.n + '-story', own = talksOf(K);
     const L = [...(S ? [{ l: 'Story', q: 1, d: exDone(sid), h: talkHTML({ id: sid, title: S.t, en: S.en, kick: `The story · Episode ${NR(K.n)}`, prev: S.p, lines: S.l }) + `<div class="tkq">${exHTML({ id: sid, title: '', instr: '', items: S.q, quiet: true, easy: true })}</div>` }] : []),
     ...(ownWay(K) ? await ownSlides(K, p) : K.extra ? await filmSlides(K, p) : [
-      { l: 'Your book', q: 1, d: p => bookVal(K, p) >= 1, h: bookHTML(K, p) },
+      { l: 'Your book', q: 1, d: p => bookVal(K, p) >= 1, h: ASKBOOK ? bookAsk : bookHTML(K, p) },
       ...moreSlide(K),
       { l: 'Videos', x: 1, h: optHead() + await videoHTML(K) },
       { l: 'Extra questions', x: 1, h: `<p class="xnote"><span class="optb">Extra</span> Only if you have time.</p><div class="card"><h2>Check yourself</h2><p class="sit">More questions about some of the book tracks. Look at the words, play the track again, then answer.</p>${K.hoeren.filter(h => h.buch).map(h => trackFold(K, h)).join('')}
@@ -1901,7 +1901,7 @@ const VIEWS = {
     $$('textarea[data-w]', el).forEach(ta => { const upd = () => { const n = ta.value.trim().split(/\s+/).filter(Boolean).length; const x = K.schreiben.find(x => x.id === ta.dataset.w); $(`[data-wc="${ta.dataset.w}"]`, el).textContent = x && x.max ? `${n} words (${x.min} to ${x.max})` : `${n} / ${x ? x.min : ''} words`;
         const ul = $(`[data-chk="${ta.dataset.w}"]`, el);
         if (x && x.chk && ul) x.chk.forEach((c, i) => { const f = c[1].includes('g') ? c[1] : c[1] + 'g'; const hits = (ta.value.match(chkRe(c[0], f)) || []).length; ul.children[i].classList.toggle('ok', hits >= c[2]); });
-        const live = document.activeElement === ta && !document.hidden, tx = live ? ta.value.replace(/[^.!?\n]*$/, '') : ta.value, hs = tx.trim() ? findHints(tx) : [], hb = $(`[data-hint="${ta.dataset.w}"]`, el); hb.innerHTML = !hs.length && !live && n > 4 ? NOHINT : hs.map(([m, msg]) => `<p>${ic('bulb')}<span><q>${esc(m.length > 60 ? m.slice(0, 58) + '…' : m)}</q>${esc(msg)}</span></p>`).join(''); }; upd(); ta.addEventListener('blur', upd);
+        const live = document.activeElement === ta && !document.hidden, tx = live ? ta.value.replace(/[^.!?\n]*$/, '') : ta.value, hs = tx.trim() ? findHints(tx) : [], hb = $(`[data-hint="${ta.dataset.w}"]`, el); hb.innerHTML = !hs.length && !live && n > 4 ? NOHINT : hs.map(([m, msg]) => `<p>${ic('bulb')}<span><q>${esc(m.length > 60 ? m.slice(0, 58) + '…' : m)}</q>${esc(msg)}</span></p>`).join(''); }; upd(); ta.addEventListener('blur', () => afterTap(upd));
       ta.addEventListener('input', () => { upd(); w.t[ta.dataset.w] = ta.value; save('write-k' + K.n, 1500); }); });
   },
 
@@ -1915,7 +1915,7 @@ const VIEWS = {
       <div class="two2 mt"><button class="btn ghost" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Listen</button><button class="btn teal" data-act="solo" data-x="${esc(x.id)}">${ic('mic')} Practise alone</button></div>
       <div class="script dlg">${x.model.map(l => `<p><b>${esc(l.s)}:</b> ${T(l.t)}</p>`).join('')}</div>
       <details class="fold"><summary>Play it freely, without the text</summary><p class="sit">${T(x.sit)}</p><div class="roles">${[['A', x.a], ['B', x.b]].map(([l, r]) => `<div class="role"><h4>${l}${/^Person [AB]$/.test(r.who) ? '' : ': ' + T(r.who).replace(/Person [AB]: /g, '')}</h4><ul class="tk">${r.tasks.map(t => `<li data-act="tk">${T(t)}</li>`).join('')}</ul></div>`).join('')}</div>
-        <p class="kick">Useful phrases. Tap one to hear it${x.phrases.some(f => FILL[f]) ? ' in a full sentence' : ''}.</p><div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}${FILL[f] ? `<small hidden>${esc(FILL[f])}</small>` : ''}</button>`).join('')}</div></details>${fin(x)}</div>`;
+        <p class="kick">Useful phrases. Tap one to hear it${x.phrases.some(f => FILL[f]) ? ' in a full sentence' : ''}.</p><div class="chipz">${x.phrases.map(f => `<button data-act="say" data-t="${esc(f)}">${T(f)}${FILL[f] ? `<small hidden>${esc(FILL[f])}</small>` : ''}</button>`).join('')}</div></details>${chatFold(x)}${fin(x)}</div>`;
     const talk = x => `<div class="card"><h2>${ttl(x)}</h2><p class="sit">${K.own ? 'Like Teil 2 of the exam: a short presentation of about three minutes, in five steps.' : 'Like Teil 2 of the exam: you talk about yourself for one to two minutes.'}</p>
       <h3>1. Read the example out loud</h3><div class="script"><p>${esc(x.model)}</p></div><div class="row"><button class="btn sm ghost" data-act="playx" data-x="${esc(x.id)}">${ic('play')} Listen</button></div>${(window.EN || {})[x.model] ? `<details class="fold tr"><summary>In English</summary><p>${esc(window.EN[x.model])}</p></details>` : ''}
       <h3>2. Now you: ${K.own ? 'go through these steps' : 'answer these questions'}</h3><p class="note">${K.own ? 'Three or four' : 'One or two'} sentences for each. Tap it when you have said it.</p><ul class="tk">${x.points.map(t => `<li data-act="tk">${T(t)}</li>`).join('')}</ul>
@@ -1924,7 +1924,7 @@ const VIEWS = {
       <details class="fold"><summary>Example questions and answers</summary><div class="script${isB1 ? ' dlg' : ''}">${x.model.map(q => isB1 ? q.map((t, i) => `<p><b>${'AB'[i]}:</b> ${T(t)}</p>`).join('') : `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>${fin(x)}</div>`;
     const slide = x => ({ l: { role: /^Zusammen planen/.test(x.title) ? 'Plan together' : 'Dialogue', talk: K.own ? 'Presentation' : 'About you', cards: 'Cards' }[x.t], x: !!x.opt, q: 1, d: p => (p.s || {})[x.id], h: blockStart(x) + { role, talk, cards }[x.t](x) });
     const word = w => `<button class="chip" data-act="${hasRec(w) ? 'sayw' : 'say'}" data-w="${esc(w)}" data-t="${esc(w)}">${ic('play')} ${esc(w)}</button>`;
-    const L = [{ l: 'Sentences', q: 1, d: p => (p.s || {})[sh.id], h: `${say('You must be able to say', S.filter(x => x.top), 'Tap a sentence, listen, and repeat it out loud.')}${say('More useful sentences', S.filter(x => !x.top))}<div class="card"><h2>Now without looking</h2><p class="sit">You see the English and say the German sentence. What was hard comes back at the end.</p><button class="btn teal full" data-act="saygo">${ic('mic')} Practise all ${S.length} sentences</button><p class="note">The voices here are made by a computer. For real German, repeat after the people in ${ownWay(K) || NOBOOK ? 'the videos' : 'your book tracks and the videos'}.</p></div>` },
+    const L = [{ l: 'Sentences', q: 1, d: p => (p.s || {})[sh.id], h: `${say('You must be able to say', S.filter(x => x.top), 'Tap a sentence, listen, and repeat it out loud.')}${say('More useful sentences', S.filter(x => !x.top))}<div class="card"><h2>Now without looking</h2><p class="sit">You see the English and say the German sentence.${REC ? ' Record it, then you hear yourself and the example.' : ''} What was hard comes back at the end.</p><button class="btn teal full" data-act="saygo">${ic('mic')} Practise all ${S.length} sentences</button><p class="note">The voices here are made by a computer. For real German, repeat after the people in ${ownWay(K) || NOBOOK ? 'the videos' : 'your book tracks and the videos'}.</p></div>` },
       ...req(K.sprechen).filter(x => x !== sh).map(slide),
       { l: 'Pronunciation', a: 1, q: 1, d: exDone(X.id), h: `<div class="card"><h2>${T(X.title)}</h2><div class="les aus">${lesson(window.GRAM[X.id].l)}</div></div><div class="card"><h2>Now say the words</h2><p class="sit">Tap a word, listen, and repeat it out loud.</p>${X.groups.map(g => `<h3>${T(g.label)}</h3><div class="chips wch">${g.words.map(word).join('')}</div>`).join('')}
         ${X.tongue ? `<h3>Zungenbrecher<span class="tr">Tongue twister</span></h3><div class="row twist">${sayBtn(X.tongue)}<b lang="de">${T(X.tongue)}</b></div>` : ''}</div>${exHTML({ id: X.id, title: '', instr: X.instr, items: X.items })}` },
@@ -2018,16 +2018,86 @@ async function recordInto(b) {
   mr.onstop = () => { clearInterval(tm); recOn = null; st.getTracks().forEach(t => t.stop()); b.innerHTML = label; b.classList.remove('live'); const au = document.createElement('audio'); au.controls = true; au.src = URL.createObjectURL(new Blob(parts, { type: mr.mimeType })); out.replaceChildren(au); if (+b.dataset.max > 60) toast('Listen to yourself. What would you say better?'); };
   mr.start();
 }
+/* one short answer in a practice window: the first tap starts, the second one stops. then(url) gets the sound, '' when it was silent, null without a microphone.
+   The sound stays on this device and is gone with the next answer */
+let RC1 = null;
+const oneOff = () => { if (RC1) { const o = RC1; RC1 = null; o.end(null); } };
+async function recOne(b, then, sec = 25) {
+  if (RC1) return RC1.stop(); stopSpeak(); let st = null, tm = 0, mr = null, over = false, got = false; const parts = [], label = b.innerHTML, at = Date.now();
+  const end = v => { if (over) return; over = true; clearInterval(tm); if (st) st.getTracks().forEach(t => t.stop()); RC1 = null; if (b.isConnected) { b.innerHTML = label; b.classList.remove('live'); } if (v !== null) then(v); };
+  const halt = () => { clearInterval(tm); if (mr.state === 'recording') mr.stop(); setTimeout(() => { if (!got) end(''); }, 1500); }; /* no sound comes back: never leave the button hanging */
+  RC1 = { end, stop: () => { if (mr && Date.now() - at > 900) halt(); } }; const me = RC1;
+  try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { end(null); toast('Allow the microphone to record yourself. Without it, tap “Show an example”.'); return; }
+  if (RC1 !== me || !b.isConnected) { st.getTracks().forEach(t => t.stop()); return; }
+  try { mr = new MediaRecorder(st); mr.start(); } catch (e) { end(null); toast('This browser cannot record. Tap “Show an example”.'); return; } let left = sec; const show = () => { b.innerHTML = `<i class="rdot"></i> Stop <small>${left} s</small>`; }; show(); b.classList.add('live');
+  tm = setInterval(() => { if (!b.isConnected) return end(null); if (--left <= 0) halt(); else show(); lastAct = Date.now(); }, 1000);
+  mr.ondataavailable = e => parts.push(e.data);
+  mr.onstop = async () => { got = true; clearInterval(tm); st.getTracks().forEach(t => t.stop()); if (over) return; const blob = new Blob(parts, { type: mr.mimeType }), l = await loudOf(blob); if (HOLD['~me']) URL.revokeObjectURL(HOLD['~me']); HOLD['~me'] = URL.createObjectURL(blob); end(l >= 0 && l < .006 ? '' : HOLD['~me']); };
+}
+/* was there a voice? The loudest part of the recording, 0 to 1; -1 when this browser cannot read its own recording */
+async function loudOf(blob) {
+  try { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, a = await new C(1, 44100, 44100).decodeAudioData(await blob.arrayBuffer()), x = a.getChannelData(0), w = Math.round(a.sampleRate * .1); let m = 0;
+    for (let i = 0; i + w <= x.length; i += w) { let e = 0; for (let k = i; k < i + w; k += 4) e += x[k] * x[k]; m = Math.max(m, Math.sqrt(e * 4 / w)); } return m; } catch (e) { return -1; }
+}
+/* first you, then the example. The two buttons play one of them again */
+async function playDuo(de, only) {
+  stopSpeak(); const run = TTS.run; TTS.busy = true;
+  for (const k of only ? [only] : ['me', 'ex']) { if (run !== TTS.run || !FC) return; const b = $(`.duo [data-k=${k}]`, FC.el); if (b) b.classList.add('playing');
+    if (k === 'me') { const ok = await playKey('~me'); if (!ok && run === TTS.run && !only) { if (b) b.classList.remove('playing'); TTS.busy = false; return; } } else await speakOne(de, 0);
+    if (b) b.classList.remove('playing'); if (run === TTS.run && !only) await sleep(300); }
+  if (run === TTS.run) TTS.busy = false;
+}
+const duoHTML = (de, en) => `<div class="prog">First you, then the example</div><div class="face me"><div class="line2" lang="de">${esc(de)}</div>${en ? `<div class="note" lang="en">${esc(en)}</div>` : ''}<div class="duo"><button data-k="me">${ic('play')} You</button><button data-k="ex">${ic('play')} Example</button></div></div>${sttHTML()}`;
+const silentHTML = en => `<div class="prog">Nothing to hear</div><div class="face me"><div class="en" lang="en">${esc(en)}</div><p class="note">Your recording is silent. Speak closer to the microphone and a little louder.</p></div>`;
+function duoOn(de) { $$('.duo [data-k]', FC.el).forEach(b => b.onclick = () => playDuo(de, b.dataset.k)); sttOn(de); playDuo(de); }
+
+/* extra, switched on by the learner: the phone writes what it hears. Always possible with the microphone key of the keyboard, on a computer also with the browser's own speech recognition */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition, byTouch = () => !matchMedia('(pointer:fine)').matches, ownSR = () => !!SR && !byTouch() && !navigator.standalone;
+const sttOpen = () => { try { return localStorage.getItem('a2:stt') === '1'; } catch (e) { return false; } };
+const sttHTML = () => `<details class="fold stt"${sttOpen() ? ' open' : ''}><summary>Extra: let the ${byTouch() ? 'phone' : 'computer'} write what it hears</summary><p class="note">${ownSR() ? 'Tap the button and say the sentence again. Your browser sends the sound to its own speech service.' : 'Tap the field, then the microphone key on your German keyboard, and say the sentence again.'} It is only a help, not a mark: a ${byTouch() ? 'phone' : 'computer'} makes mistakes too.</p>${ownSR() ? `<button class="btn sm ghost" data-stt>${ic('mic')} Speak now</button>` : ''}<textarea class="gap" rows="2" lang="de" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Here you see your words …" aria-label="What was understood"></textarea><div class="sttr" role="status"></div></details>`;
+const EINS = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' '), ZEHN = ', , zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+const numWord = n => n < 20 ? EINS[n] : n < 100 ? (n % 10 ? (n % 10 === 1 ? 'ein' : EINS[n % 10]) + 'und' : '') + ZEHN[Math.floor(n / 10)] : String(n);
+const heardKey = w => fold(w).replace(/[^a-z0-9]/g, '').replace(/^\d{1,2}$/, n => fold(numWord(+n))).replace(/^eine?$/, 'eins');
+/* the words of the example that were understood, in their order */
+function heardWords(de, said) {
+  const W = de.split(/\s+/).filter(x => /[\wäöüß]/i.test(x)), a = W.map(heardKey), b = said.replace(/(\d)[.:](\d)/g, '$1 Uhr $2').split(/\s+/).map(heardKey).filter(Boolean), L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ok = new Set(); let i = 0, j = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok.add(i); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return { W, ok };
+}
+function sttOn(de) {
+  const box = $('.stt', FC.el); if (!box) return; const ta = $('textarea', box), out = $('.sttr', box);
+  const show = () => { const v = ta.value.trim(); if (!v) { out.innerHTML = ''; return; } const { W, ok } = heardWords(de, v); out.innerHTML = `<p lang="de">${W.map((w, i) => `<span class="${ok.has(i) ? 'y' : 'n'}">${esc(w)}</span>`).join(' ')}</p><p class="note">${ok.size === W.length ? 'Every word was understood. Great!' : `${ok.size} of ${W.length} words were understood. Say the marked words again, slowly and clearly.`}</p>`; };
+  ta.addEventListener('input', show); ta.addEventListener('focus', () => stopSpeak());
+  box.addEventListener('toggle', () => { try { localStorage.setItem('a2:stt', box.open ? '1' : '0'); } catch (e) { } });
+  const b = $('[data-stt]', box); if (b) b.onclick = () => { stopSpeak(); const r = new SR(); r.lang = 'de-DE'; r.interimResults = false; b.classList.add('live'); const off = () => b.classList.remove('live'); r.onresult = e => { ta.value = [...e.results].map(x => x[0].transcript).join(' '); show(); }; r.onerror = e => { off(); toast(e.error === 'no-speech' ? 'I heard nothing. Try again.' : 'The browser could not listen. Type or dictate into the field.'); }; r.onend = off; try { r.start(); } catch (e) { off(); } };
+}
+/* a role play for the voice chat of ChatGPT or Claude: they play the other person */
+function chatText(K, x) {
+  const E = window.EN || {}, en = t => E[t] || t, r = o => [en(o.who).replace(/^Person [AB]:? ?/, ''), ...(o.tasks || []).map(en)].filter(Boolean).join(' / ');
+  return `Let's do a role play in German. I am learning German, level ${LV}. I am Person A, you are Person B.\n\nThe scene: ${en(x.sit).replace(/[^.!?:]*swap roles[^.!?]*[.!?]/gi, '').trim()}\n\nPerson A (me): ${r(x.a)}\n\nPerson B (you): ${r(x.b)}\n\nRules:\n- Speak only German, with easy ${LV} words and short sentences.\n- Say only one or two sentences, then wait for my answer.\n- Do not correct me while we talk.\n- When I say "Stopp", or after about ten turns, stop the role play. Then tell me in simple English my three most important mistakes and the right German sentences.\n\nYou start.`;
+}
+const chatFold = x => `<details class="fold"><summary><span>Talk to ChatGPT or Claude<small>They play the other person and answer you in German</small></span></summary><ol class="how2"><li>Open one of them. The role play is already written in the text field. Send it.</li><li>Then tap the voice button next to the text field, and speak German.</li><li>Say “Stopp” at the end. You get your three most important mistakes.</li></ol><div class="row vch"><button class="btn sm" data-act="vchat" data-to="gpt" data-x="${esc(x.id)}">ChatGPT</button><button class="btn sm" data-act="vchat" data-to="claude" data-x="${esc(x.id)}">Claude</button><button class="btn sm ghost" data-act="vchat" data-to="copy" data-x="${esc(x.id)}">Copy the text</button></div><p class="note">You play A, they play B. You need a free account there, and it works best with their app on the phone.</p></details>`;
+async function voiceChat(K, id, to) {
+  const x = K && K.sprechen.find(x => x.id === id); if (!x) return; const t = chatText(K, x);
+  if (to !== 'copy') open((to === 'claude' ? 'https://claude.ai/new?q=' : 'https://chatgpt.com/?q=') + encodeURIComponent(t), '_blank', 'noopener');
+  try { await navigator.clipboard.writeText(t); toast(to === 'copy' ? 'Copied. Paste it into ChatGPT or Claude.' : 'The text is also copied. Paste it if the field is empty.'); } catch (e) { if (to === 'copy') toast('Copy failed.'); }
+}
 function startSolo(K, id) {
-  const x = K.sprechen.find(x => x.id === id), who = [...new Set(x.model.map(l => l.s))]; let me = '', i = 0;
+  const x = K.sprechen.find(x => x.id === id), who = [...new Set(x.model.map(l => l.s))]; let me = '', i = 0, said = 0;
   const F = openFocus('Practise alone');
-  const pick = () => { F.prog(0, 1, ' '); F.step(`<div class="prog">${T(x.sit)}</div><div class="face"><div class="en">Who are you?</div><p class="note">The computer plays the other person.</p></div>`, who.map(w => `<button class="btn full" data-w="${esc(w)}">${esc(w)}${w === 'A' || w === 'B' ? ': ' + esc(x[w.toLowerCase()].who) : ''}</button>`).join('')); $$('[data-w]', FC.el).forEach(b => b.onclick = () => { me = b.dataset.w; i = 0; turn(); }); };
+  const pick = () => { F.prog(0, 1, ' '); F.step(`<div class="prog">${T(x.sit)}</div><div class="face"><div class="en">Who are you?</div><p class="note">The computer plays the other person.${REC ? ' You record your answers, then you hear yourself and the example: 10 XP. Without recording: 5 XP.' : ''}</p></div>`, who.map(w => `<button class="btn full" data-w="${esc(w)}">${esc(w)}${w === 'A' || w === 'B' ? ': ' + esc(x[w.toLowerCase()].who) : ''}</button>`).join('')); $$('[data-w]', FC.el).forEach(b => b.onclick = () => { me = b.dataset.w; i = 0; said = 0; turn(); }); };
   const turn = async () => {
     if (!FC) return; const l = x.model[i]; F.prog(i, x.model.length);
-    if (!l) { addXP(5); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', 'Now swap roles, and try it without looking at the example.', 5), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who.find(w => w !== me) || me; i = 0; turn(); }; return; }
+    if (!l) { const all = x.model.filter(l => l.s === me).length, xp = said && said * 2 >= all ? 10 : 5; addXP(xp); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `${said ? `You recorded ${said} of ${all} answers. ` : ''}Now swap roles, and try it without looking at the example.`, xp), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who.find(w => w !== me) || me; i = 0; said = 0; turn(); }; return; }
     if (l.s !== me) { F.step(`<div class="prog">${esc(l.s)} says</div><div class="face"><div class="line2">${T(l.t)}</div>${sayBtn(l.t)}</div>`, '<button class="btn full" id="go">My turn</button>'); $('#go').onclick = () => { i++; turn(); }; $('#go').focus(); speakOne(l.t, 1); return; }
-    F.step(`<div class="prog">Your turn, ${esc(me)}. Say it out loud</div><div class="face me"><div class="en" lang="en">${esc((window.EN || {})[l.t] || 'Answer in your own words.')}</div><div id="ex2" hidden><div class="line2">${esc(l.t)}</div>${sayBtn(l.t)}</div></div>`, '<button class="btn full" id="go">Show an example</button>');
-    $('#go').onclick = () => { $('#ex2').hidden = false; $('#go').textContent = 'Continue'; $('#go').onclick = () => { i++; turn(); }; }; $('#go').focus();
+    const en = (window.EN || {})[l.t] || '', on = () => { i++; turn(); }, ask = en || 'Answer in your own words.'; let counted = false;
+    const after = url => { if (!FC) return; if (url && !counted) { counted = true; said++; }
+      F.step(url ? duoHTML(l.t, en) : silentHTML(ask), url ? '<button class="btn full" id="go">Continue</button><button class="btn ghost" id="rec">Record again</button>' : '<button class="btn full" id="rec">Record again</button><button class="btn ghost" id="go">Show an example</button>');
+      $('#go').onclick = url ? on : show; $('#rec').onclick = e => recOne(e.currentTarget, after); if (url) { $('#go').focus(); duoOn(l.t); } };
+    const show = () => { oneOff(); F.step(`<div class="prog">Listen and compare</div><div class="face me"><div class="line2" lang="de">${esc(l.t)}</div>${sayBtn(l.t)}${en ? `<div class="note" lang="en">${esc(en)}</div>` : ''}</div>`, '<button class="btn full" id="go">Continue</button>'); $('#go').onclick = on; $('#go').focus(); speakOne(l.t, 0); };
+    F.step(`<div class="prog">Your turn, ${esc(me)}. Say it out loud</div><div class="face me"><div class="en" lang="en">${esc(ask)}</div></div>`, REC ? `<button class="btn full" id="rec">${ic('mic')} Record my answer</button><button class="btn ghost" id="go">Show an example</button>` : '<button class="btn full" id="go">Show an example</button>');
+    $('#go').onclick = show; const r = $('#rec'); if (r) r.onclick = () => recOne(r, after); (r || $('#go')).focus();
   };
   pick();
 }
@@ -2053,7 +2123,7 @@ function openFocus(label, onClose) {
     say(ok, html, foot) { const f = $('.ffoot', d); f.className = 'ffoot ' + (ok ? 'ok' : 'bad'); f.innerHTML = `<div class="fmsg">${html}</div>${foot}`; }
   };
 }
-function closeFocus(silent, back) { if (!FC) return; const f = FC; stale = back ? false : f.h; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
+function closeFocus(silent, back) { if (!FC) return; const f = FC; oneOff(); stale = back ? false : f.h; FC = null; f.off(); f.el.remove(); document.body.classList.remove('focusing'); stopSpeak(); if (!silent && f.onClose) f.onClose(); }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && $('.finmodal')) { const x = $$('.finmodal [data-act=finclose]').pop(); if (x) x.click(); return; }
   if (e.key === 'Escape' && FC && $('#helpbox').hidden) closeFocus();
@@ -2096,10 +2166,12 @@ function bookRows(K, p, b, x) {
   return I.length ? `<div class="wles"><div class="wlh"><h2 lang="de">${BOOKN[b][0]}<small lang="en">${BOOKN[b][1]}</small></h2><span class="wn">${n}/${I.length}</span></div><div class="wrows">${I.map(i => { const r = R[i], on = bookOn(r, p);
     return `<label class="wr bt${on ? ' known' : ''}${r.tr ? '' : ' nt0'}">${r.tr ? `<span class="tno"><small>Track</small><b>${esc(r.tr)}</b></span>` : ''}<span class="st1"><b lang="de">${esc(r.ex)}</b><span lang="de">${esc(r.t)}</span><span class="tr">${esc(r.en)}</span></span><input type="checkbox" data-act="bt" data-i="${i}"${on ? ' checked' : ''}><i class="wtk">${ic('tick')}</i></label>${playChips(r.play)}`; }).join('')}</div></div>` : '';
 }
+/* asked once, the first time somebody opens Hören */
+const bookAsk = `<div class="card bask"><h2>Do you have the book?</h2><p class="sit">The <b>old Netzwerk A2</b> from Klett (not “Netzwerk neu”): Kursbuch and Arbeitsbuch.</p><div class="bk2"><button class="btn teal" data-act="book" data-v="1">Yes, I have the book</button><button class="btn ghost" data-act="book" data-v="0">No, I don’t have it</button></div><p class="note"><b>With the book:</b> here you see which tracks to play. <b>Without it:</b> you listen to our own dialogues on this page. You can change this at any time.</p></div>`;
 function bookHTML(K, p) {
   const own = p.ba || [], tx = window.KLETT.text, no = K.n < 7 ? 1 : 2, nr = !!window.BUCH[K.n][0].tr, ab = window.BUCH[K.n].some(r => !r.x && r.b === 'AB');
   return `<div class="card"><h2>Listen with your Netzwerk book</h2><ol class="how2"><li><b>Play the track.</b> It is on the CD in your book, or free <a href="https://www.klett-sprachen.de/netzwerk/r-1/187#reiter=mediathek&niveau=A2" target="_blank" rel="noopener">from Klett</a> with the code on page 2 of the book.${nr ? '' : ' The track number is printed next to the exercise, beside the small CD symbol.'}${window.BUCH[K.n].some(r => r.play) ? ' In this chapter some tracks also play here: tap the small buttons.' : ''}</li><li><b>Do the exercise in the book.</b> Listen twice: first only for the topic, then for the answers.</li><li><b>Tick it here.</b> You get 15 XP.</li></ol>
-    <details class="fold"><summary>Too fast? Read along</summary><p>Klett has the text of every track, free as a PDF: <a href="${esc(tx['KB' + no])}" target="_blank" rel="noopener">Kursbuch</a> and <a href="${esc(tx['AB' + no])}" target="_blank" rel="noopener">Arbeitsbuch</a>, Kapitel ${K.n}. Listen first, then read along, then listen once more without the text.</p></details></div>
+    <details class="fold"><summary>Too fast? Read along</summary><p>Klett has the text of every track, free as a PDF: <a href="${esc(tx['KB' + no])}" target="_blank" rel="noopener">Kursbuch</a> and <a href="${esc(tx['AB' + no])}" target="_blank" rel="noopener">Arbeitsbuch</a>, Kapitel ${K.n}. Listen first, then read along, then listen once more without the text.</p></details><p class="note nob">No book? <button class="lnk" data-act="book" data-v="0">I don’t have the book</button></p></div>
   <div class="card">${bookRows(K, p, 'KB', false)}</div>${ab ? `<div class="card">${bookRows(K, p, 'AB', false)}</div>` : ''}
   <details class="fold card"><summary><span>More tracks<small>Workbook and pronunciation. Only if you have time</small></span></summary>${bookRows(K, p, 'KB', true)}${bookRows(K, p, 'AB', true)}${own.length ? `<p class="kick">Your own tracks</p><ul class="blist">${own.map(x => `<li class="${(p.bd || {})[x.id] ? 'done' : ''}"><label><input type="checkbox" data-act="bown" data-id="${esc(x.id)}" ${(p.bd || {})[x.id] ? 'checked' : ''}><span class="bt"><b>${trk(x.t)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label><button class="bx" data-act="bdel" data-id="${esc(x.id)}" aria-label="Remove">×</button></li>`).join('')}</ul>` : ''}</details>${goalCard(K, p)}`;
 }
@@ -2123,7 +2195,8 @@ function moreSlide(K) {
 }
 /* B1 (and A2 for people without the book): our story, two or three listening texts like in the exam, the Diktat, and films as an extra */
 async function ownSlides(K, p) {
-  return [...talksOf(K).map((h, i) => ({ l: 'Listening ' + (i + 1), q: 1, d: exDone(h.id), h: talkHTML({ id: h.id, title: noNr(h.title), en: isB1 ? EN[h.title] : moreEn(h), kick: h.kind || 'A conversation', sit: T(h.sit), lines: h.lines.map(l => Array.isArray(l) ? l : [l.s, l.t, EN[l.t]]) }) + `<div class="tkq">${exHTML({ id: h.id, title: '', instr: '', items: h.items, quiet: true, easy: true })}</div>` })),
+  const back = NOBOOK && !isB1 && !K.extra ? '<p class="note nob">You learn without the book. <button class="lnk" data-act="book" data-v="1">I have the book now</button></p>' : '';
+  return [...talksOf(K).map((h, i) => ({ l: 'Listening ' + (i + 1), q: 1, d: exDone(h.id), h: talkHTML({ id: h.id, title: noNr(h.title), en: isB1 ? EN[h.title] : moreEn(h), kick: h.kind || 'A conversation', sit: T(h.sit), lines: h.lines.map(l => Array.isArray(l) ? l : [l.s, l.t, EN[l.t]]) }) + `<div class="tkq">${exHTML({ id: h.id, title: '', instr: '', items: h.items, quiet: true, easy: true })}</div>${i ? '' : back}` })),
     { l: 'Diktat', q: 1, d: exDone(K.diktat.id), h: `<div class="card"><h2>Diktat</h2><p class="sit">Listen and write the sentence. Punctuation does not matter, words and umlauts do.${hasVox(K.diktat.s[0]) ? '' : ' (Computer voice.)'}</p></div>${diktatHTML(K)}${goalCard(K, p)}` },
     ...((window.VIDEO[K.n] || []).length ? [{ l: 'Videos', x: 1, h: optHead() + await videoHTML(K) }] : [])];
 }
@@ -2150,10 +2223,13 @@ function startSay(K) {
   const F = openFocus('Say it without looking', async () => { if ($('.s-sprechen')) { await VIEWS.sprechen(K, $('#sec')); await startSlides(A.sl && A.end); } });
   const next = () => {
     if (!FC) return; const x = q[0]; if (!x) return end(); F.prog(ok, all.length);
-    F.step(`<div class="prog">Say it in German, out loud</div><div class="face me"><div class="en" lang="en">${esc(x.en || x.top)}</div></div>`, '<button class="btn full" id="go">Show the sentence</button>');
-    $('#go').onclick = () => { F.step(`<div class="prog">Listen and compare</div><div class="face me"><div class="line2" lang="de">${esc(x.de)}</div>${sayBtn(x.de)}<div class="note" lang="en">${esc(x.en || x.top)}</div></div>`, '<button class="btn full" id="yes">I said it</button><button class="btn ghost" id="no">Not yet</button>'); speakOne(x.de, 0);
-      $('#yes').onclick = async () => { ok++; q.shift(); const p = await getDoc('prog-k' + K.n); p.z = p.z || {}; if (!p.z[x.k]) { p.z[x.k] = true; save('prog-k' + K.n); } next(); };
-      $('#no').onclick = () => { q.push(q.shift()); next(); }; $('#yes').focus(); }; $('#go').focus();
+    const en = x.en || x.top, foot = '<button class="btn full" id="yes">I said it</button><button class="btn ghost" id="no">Not yet</button>';
+    const rate = () => { $('#yes').onclick = async () => { ok++; q.shift(); const p = await getDoc('prog-k' + K.n); p.z = p.z || {}; if (!p.z[x.k]) { p.z[x.k] = true; save('prog-k' + K.n); } next(); };
+      $('#no').onclick = () => { q.push(q.shift()); next(); }; $('#yes').focus(); };
+    const show = () => { oneOff(); F.step(`<div class="prog">Listen and compare</div><div class="face me"><div class="line2" lang="de">${esc(x.de)}</div>${sayBtn(x.de)}<div class="note" lang="en">${esc(en)}</div></div>`, foot); rate(); speakOne(x.de, 0); };
+    const after = url => { if (!FC) return; if (url) { F.step(duoHTML(x.de, en), foot); rate(); duoOn(x.de); return; } F.step(silentHTML(en), '<button class="btn full" id="rec">Record again</button><button class="btn ghost" id="go">Show the sentence</button>'); $('#rec').onclick = e => recOne(e.currentTarget, after); $('#go').onclick = show; };
+    F.step(`<div class="prog">Say it in German, out loud</div><div class="face me"><div class="en" lang="en">${esc(en)}</div></div>`, REC ? `<button class="btn full" id="rec">${ic('mic')} Record</button><button class="btn ghost" id="go">Show the sentence</button>` : '<button class="btn full" id="go">Show the sentence</button>');
+    $('#go').onclick = show; const r = $('#rec'); if (r) r.onclick = () => recOne(r, after); (r || $('#go')).focus();
   };
   const end = async () => { const first = await sayDone(K); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `You said all ${all.length} sentences without looking.`, first ? 10 : 0), '<button class="btn full" data-act="fclose">Done</button><button class="btn ghost" data-act="saygo">Once more</button>'); };
   next();
@@ -2609,8 +2685,9 @@ document.addEventListener('click', async e => {
   else if (act === 'fclose') closeFocus();
   else if (act === 'xneed') { try { sessionStorage.setItem('a2:sl:' + XS + 'wissen', b.dataset.i); } catch (err) { } location.hash = 'pruefung-wissen'; }
   else if (act === 'solo') startSolo(K, b.dataset.x);
+  else if (act === 'vchat') voiceChat(K, b.dataset.x, b.dataset.to);
   else if (act === 'rec') recordInto(b);
-  else if (act === 'book') { const s = await getDoc('settings'); s.book = +b.dataset.v; NOBOOK = !s.book; save('settings'); toast('Saved'); await showSettings(); }
+  else if (act === 'book') { const s = await getDoc('settings'); s.book = +b.dataset.v; NOBOOK = !s.book; ASKBOOK = false; save('settings'); if ($('.settings')) { toast('Saved'); await showSettings(); } else { await route(); toast(NOBOOK ? 'Without the book: listen to our own dialogues' : 'Now you see the tracks of your book'); } }
   else if (act === 'ckdel') { const d = await getDoc('check'); d.l = (d.l || []).filter(x => +x.at !== +b.dataset.at); save('check'); showReview(); }
   else if (act === 'ckcopy') {
     const l = (await getDoc('check')).l || [], txt = `Sentences to check, German ${LV}\nI wrote these sentences on my learning site. The site did not know them. Is each one right? If not: what is the right sentence, and why? Please explain in easy English.\n\n${l.map((x, i) => `${i + 1}. ${srcName(x.s)} (${dayMon(x.at)})\nEnglish: ${x.q}\nMy German: ${x.v}`).join('\n\n')}`;
@@ -2624,7 +2701,7 @@ document.addEventListener('click', async e => {
     const miss = (x.chk || []).filter(c => (ta.value.match(chkRe(c[0], c[1].includes('g') ? c[1] : c[1] + 'g')) || []).length < c[2]).map(c => c[3]), hb = $(`[data-hint="${x.id}"]`);
     if (miss.length && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Finish anyway'; const o = $('.wmiss', hb.parentElement); if (o) o.remove(); hb.insertAdjacentHTML('beforebegin', `<div class="whint wmiss" role="status"><p>${ic('bulb')}<span><q>I could not find: ${esc(miss.join(' · '))}</q>Add it, or tap “Finish anyway” if you said it in other words.</span></p></div>`); return; }
     const om = $('.wmiss', hb.parentElement); if (om) om.remove(); b.dataset.sure = ''; b.textContent = "I'm finished";
-    const p = await getDoc('prog-k' + CUR.n); p.w = p.w || {}; if (!p.w[x.id]) { p.w[x.id] = true; addXP(15); } save('prog-k' + CUR.n); toast('Great, saved!'); refreshTabs(); pushBoard();
+    const p = await getDoc('prog-k' + CUR.n); p.w = p.w || {}; if (!p.w[x.id]) { if (!req(K.schreiben).some(y => p.w[y.id])) p.wv = 2; p.w[x.id] = true; addXP(15); } save('prog-k' + CUR.n); toast('Great, saved!'); refreshTabs(); pushBoard();
   }
   else if (act === 'wcopy') {
     const ta = $(`textarea[data-w="${b.dataset.id}"]`); const x = K.schreiben.find(x => x.id === b.dataset.id);
@@ -2635,7 +2712,7 @@ document.addEventListener('click', async e => {
   else if (act === 'draw') { const x = K.sprechen.find(x => x.id === b.dataset.x); const kc = $('#kc-' + x.id + ' .wd'); let w; do { w = x.words[Math.floor(Math.random() * x.words.length)]; } while (x.words.length > 1 && w === kc.dataset.w); kc.dataset.w = w; kc.innerHTML = T(w); }
   else if (act === 'logout') { if (PUSH.can() && Notification.permission === 'granted') { await PUSH.off(); await flush('push'); } flushAll(); if (A.mode === 'cloud') { b.disabled = true; for (let i = 0; i < 30 && Object.values(A.busy).some(Boolean); i++) await sleep(100); for (let i = 0; i < 80 && !A.fb; i++) await sleep(100); if (!A.fb) { b.disabled = false; toast('No connection. Please try again when you are online.'); return; } MIR.leave(); MIR.on = false; try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } try { Object.keys(sessionStorage).filter(k => k.startsWith('a2:sl:')).forEach(k => sessionStorage.removeItem(k)); } catch (err) { } location.hash = ''; location.reload(); }
   else if (act === 'export') { /* an iPhone wants the copy to start at the tap, even when the text is not ready yet */
-    const make = async () => { for (const k of ['settings', 'stats', 'exam', 'examb', 'daily', 'duel', 'mist', 'check', 'words', ...[...Array(13)].map((_, i) => i + 1).concat([...Array(12)].map((_, i) => i + 21)).flatMap(n => ['prog-k', 'srs-k', 'write-k', 'notes-k'].map(x => x + n))]) await getDoc(k); return JSON.stringify(A.cache); };
+    const make = async () => { for (const k of ['settings', 'stats', 'exam', 'exam2', 'examb', 'daily', 'duel', 'mist', 'check', 'words', ...[...Array(13)].map((_, i) => i + 1).concat([...Array(12)].map((_, i) => i + 21)).flatMap(n => ['prog-k', 'srs-k', 'write-k', 'notes-k'].map(x => x + n))]) await getDoc(k); return JSON.stringify(A.cache); };
     let ok = 0; try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': make().then(t => new Blob([t], { type: 'text/plain' })) })]); ok = 1; } catch (err) { try { await navigator.clipboard.writeText(await make()); ok = 1; } catch (e2) { } }
     toast(ok ? 'Backup copied' : 'Copy failed');
   }
@@ -2655,14 +2732,23 @@ function aboveKeys() {
   const over = $('.exbar', x).getBoundingClientRect().bottom + 14 - VV.offsetTop - VV.height; if (over > 0) scrollBy({ top: over, behavior: 'smooth' });
 }
 if (VV) VV.addEventListener('resize', aboveKeys);
-document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input:not([type=radio]):not([type=checkbox]),textarea')) { $('#umlauts').hidden = true; document.body.classList.remove('typing', 'kb'); } }, 150));
+/* a click takes the focus out of a text field before it reaches its button: whatever then moves on the page waits until the click is over */
+let tapOn = false; document.addEventListener('pointerdown', () => { tapOn = true; }, true); for (const e of ['pointerup', 'pointercancel']) document.addEventListener(e, () => { tapOn = false; }, true);
+const afterTap = (f, n = 0) => setTimeout(() => tapOn && n < 60 ? afterTap(f, n + 1) : f(), 40);
+document.addEventListener('focusout', () => setTimeout(() => afterTap(() => { const a = document.activeElement; if (!a || !a.matches('input:not([type=radio]):not([type=checkbox]),textarea')) { $('#umlauts').hidden = true; document.body.classList.remove('typing', 'kb'); } }), 110));
 document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-ch]'); if (!b || !lastField) return; e.preventDefault(); lastField.setRangeText(b.dataset.ch, lastField.selectionStart, lastField.selectionEnd, 'end'); lastField.dispatchEvent(new Event('input', { bubbles: true })); lastField.focus(); });
 
 /* ---------------- Goethe practice exam and the bridge to B1 (data: chapters/exam.js) ---------------- */
-/* XD = where the answers are saved, XN = questions in Lesen and in Hören, XM = points for each part */
-const EX = window.EXAM, BR = window.BRIDGE, XD = isB1 ? 'examb' : 'exam', XN = isB1 ? 30 : 20, XM = isB1 ? 100 : 25, XS = isB1 ? 'xb-' : 'x-';
+/* XN = questions in Lesen and in Hören, XM = points for each part */
+const BR = window.BRIDGE, XN = isB1 ? 30 : 20, XM = isB1 ? 100 : 25, XB = isB1 ? 'examb' : 'exam', XALL = !isB1 && window.EXAM2 ? ['exam', 'exam2'] : [XB];
+/* A2 has two exams. EX = the open one, XE = its number, XD = where its answers are saved, XS = its places in the browser. What does not belong to one exam (ticks, bridge to B1) is always in XB */
+let XE = 1, EX = window.EXAM, XD = XB, XS = isB1 ? 'xb-' : 'x-';
+function pickExam(n) { XE = XALL[n - 1] ? +n : 1; XD = XALL[XE - 1]; if (XE === 2) { EX = { ...window.EXAM, ...window.EXAM2 }; XS = 'x2-'; } else { EX = window.EXAM; XS = isB1 ? 'xb-' : 'x-'; } }
+try { pickExam(+localStorage.getItem('a2:ex') || 1); } catch (e) { }
+/* its listening texts, as soon as they have a voice */
+const xTalks = () => ((window.TALKS || {})[XE === 2 ? 'ex2' : 'ex'] || []).filter(t => VOICE[t.id]);
 const XP = [['lesen', 'Lesen', isB1 ? 65 : 30], ['hoeren', 'Hören', isB1 ? 40 : 30], ['schreiben', 'Schreiben', isB1 ? 60 : 30], ['sprechen', 'Sprechen', 15]];
-const xDoc = async () => { const d = await getDoc(XD); d.a = d.a || {}; d.r = d.r || {}; d.s = d.s || {}; d.t = d.t || {}; d.b = d.b || {}; d.c = d.c || {}; return d; };
+const xDoc = async (n = XD) => { const d = await getDoc(n); d.a = d.a || {}; d.r = d.r || {}; d.s = d.s || {}; d.t = d.t || {}; d.b = d.b || {}; d.c = d.c || {}; return d; };
 const rnd = x => Math.round(x * 100) / 100;
 /* points out of 25 for each part, null while a part is still open */
 function xPoints(d) {
@@ -2674,6 +2760,8 @@ function xVerdict(p) {
   const v = Object.values(p); if (v.some(x => x == null)) return null; if (isB1) { const n = v.filter(x => x >= 60).length; return { n, ok: n === 4 }; } const wr = p.lesen + p.hoeren + p.schreiben, tot = wr + p.sprechen;
   return { tot: rnd(tot), wr: rnd(wr), ok: tot >= 60 && wr >= 45 && p.sprechen >= 15 };
 }
+/* the better result of the two exams, for the card on the home page */
+async function xBest() { let b = null; for (const n of XALL) { const v = xVerdict(xPoints(await xDoc(n))); if (v && (!b || (isB1 ? v.n > b.n : v.tot > b.tot))) b = v; } return b; }
 const xLeft = k => { try { return +(localStorage.getItem('a2:' + A.uid + ':' + XS + 't:' + k) || 0); } catch (e) { return 0; } };
 const xSet = (k, v) => { try { if (v) localStorage.setItem('a2:' + A.uid + ':' + XS + 't:' + k, v); else localStorage.removeItem('a2:' + A.uid + ':' + XS + 't:' + k); } catch (e) { } };
 setInterval(() => { const e = $('.xclock'); if (!e) return; const end = xLeft(e.dataset.k); if (!end) { e.hidden = true; return; } const s = Math.round((end - Date.now()) / 1000); e.hidden = false; e.classList.toggle('low', s < 300);
@@ -2692,30 +2780,82 @@ const xRate2 = (x, s) => (isB1 ? XCRB : XCR).map(([c, t, st], k) => `<p class="k
 /* the answers of a question: matching has letters, the rest has its own answers. A2 matching: a to f and X */
 const xOpts = (T1, it) => T1.match ? [...(T1.match === 1 ? 'abcdefX' : T1.match)] : it.o, xRight = (T1, it) => typeof it.a === 'string' ? xOpts(T1, it).indexOf(it.a) : it.a;
 const hOpts = (t, it) => it.t === 'tf' ? (isB1 ? ['Richtig', 'Falsch'] : ['Ja', 'Nein']) : it.t === 'who' ? t.who : it.o, hRight = it => it.t === 'tf' ? (it.a ? 0 : 1) : it.a;
-const lessonHTML = (cls, back, k) => `<div id="sec" class="s-${cls}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button>${k ? `<span class="xclock" data-k="${k}" hidden></span>` : ''}<button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${back}"></a></div></div>`;
+const lessonHTML = (cls, back, k) => `<div id="sec" class="s-${cls}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button>${k ? `<span class="xclock" data-k="${k}" hidden></span>` : ''}${k === 'hoeren' ? `<button class="xclock" id="xrb" data-act="xrp" hidden>${ic('play')}<i></i><span></span></button>` : ''}<button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${back}"></a></div></div>`;
+/* one answer of a listening question: a word or a picture */
+const hOpt = (t, it, o, j, q, my, right, fin) => `<label class="opt${it.t === 'pic' ? ' pc' : ''}${fin && j === right ? ' right' : ''}"><input type="radio" name="h${q}" data-xh="${q}" value="${j}" ${my === j ? 'checked' : ''} ${fin ? 'disabled' : ''}><span>${it.t === 'pic' ? `<b>${'abc'[j]}</b><img src="pics/${it.p[j]}.svg" alt="${esc(o)}" width="72" height="72">${fin ? `<small>${esc(o)}</small>` : ''}` : it.t === 'mc' && !isB1 ? `<b>${'abc'[j]}</b>${esc(o)}` : esc(o)}</span></label>`;
+/* Teil 2: nine pictures and five lines. Tap a line, then its picture; every picture fits only once */
+const LET = 'abcdefghi';
+function hMatch(t, from, me, fin) {
+  const cur = fin ? -1 : t.items.findIndex((_, i) => me[from + i] == null), own = j => t.items.findIndex((_, i) => me[from + i] === j), right = j => t.items.findIndex(it => it.a === j);
+  return `<div class="xpics">${t.pics.map(([p, w], j) => { const ex = t.ex[1] === j, i = ex ? -1 : own(j), r = right(j), cap = ex ? t.ex[0] : fin ? w : i >= 0 ? t.items[i].q : ''; return `<button ${ex || fin ? 'disabled' : `data-act="xpic" data-j="${j}"`} class="${ex ? 'exa' : ''}${i >= 0 ? ' pme' : ''}${fin && r >= 0 ? ' pok' : ''}"><b>${LET[j]}</b><img src="pics/${p}.svg" alt="${esc(w)}" width="72" height="72"><small>${ex ? '<i>Beispiel</i> ' : ''}${esc(cap)}</small></button>`; }).join('')}</div>
+    <ol class="xq xl" start="${from + 1}">${t.items.map((it, i) => { const my = me[from + i], ok = my === it.a; return `<li data-n="${from + i + 1}" class="${fin ? ok ? 'ok' : 'bad' : ''}">${fin ? `<div class="xrow"><i>${from + i + 1}</i><span>${esc(it.q)}</span><em>${my != null && !ok ? `<s>${LET[my]}</s> ` : ''}${LET[it.a]}</em></div>${ok ? '' : `<button class="lnk tka" data-act="tkat" data-id="${esc(t.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>`}` : `<button class="xrow${i === cur ? ' on' : ''}" data-act="xrow" data-q="${from + i}" aria-pressed="${i === cur}"><i>${from + i + 1}</i><span>${esc(it.q)}</span><em>${my != null ? LET[my] : ''}</em></button>`}</li>`; }).join('')}</ol>${fin ? '' : '<p class="note xexa">Tap a line, then its picture.</p>'}`;
+}
+
+/* Hören like in the real exam: one long recording runs by itself and the page follows it. VOICE[…].m = [second, Teil, number, kind], see voices/exam.py */
+const XR = { on: false, play: false, t: 0, at: -1, lock: null };
+const xrV = () => isB1 ? null : VOICE[(XE === 2 ? 'ex2' : 'ex') + '-full'], xrKey = () => 'a2:' + A.uid + ':' + XS + 'run';
+const xrPos = () => { try { return +(localStorage.getItem(xrKey()) || 0); } catch (e) { return 0; } };
+const xrKeep = t => { try { if (t > 3) localStorage.setItem(xrKey(), Math.floor(t)); else localStorage.removeItem(xrKey()); } catch (e) { } };
+const xrMin = s => `${Math.max(1, Math.round(s / 60))} min`;
+function xrText(teil, nr, kind, left) {
+  const s = `<b>${Math.max(1, Math.ceil(left))} s</b>`;
+  return kind === 'i' ? 'Instructions' : kind === 'r' ? `${nr ? `Read question ${nr}` : teil === 2 ? 'Look at the pictures' : 'Read the questions'} ${s}` : kind === 'a' ? `Choose your answer ${s}` : kind === 'e' ? 'The end. Check your answers' : `Listen${nr ? ` to number ${nr}` : ''} <i>${teil === 2 || teil === 3 ? 'only once' : kind === '2' ? 'second time' : 'first time'}</i>`;
+}
+/* everything on the page that depends on the second we are at */
+function xrShow() {
+  const V = xrV(), box = $('.s-hoeren'); if (!V || !box) return; box.classList.toggle('xr', XR.on); const b = $('#xrb'); if (b) { b.hidden = !XR.on; b.classList.toggle('on', XR.play); b.setAttribute('aria-label', XR.play ? 'Pause' : 'Go on'); const t = mmss(Math.max(0, V.d - XR.t)); if ($('span', b).textContent !== t) $('span', b).textContent = t; }
+  if (!XR.on) return $$('.xq li.now', box).forEach(l => l.classList.remove('now'));
+  let i = 0; while (i + 1 < V.m.length && V.m[i + 1][0] <= XR.t + .05) i++; const [from, teil, nr, kind] = V.m[i], to = V.m[i + 1] ? V.m[i + 1][0] : V.d;
+  $$('.xnow', box).forEach(e => { const k = +e.dataset.t, h = k < teil ? 'This part is over' : k > teil ? 'This part comes later' : XR.play ? xrText(teil, nr, kind, to - XR.t) : 'Paused. Go on with the button below'; if (e.dataset.h !== h) { e.dataset.h = h; $('span', e).innerHTML = h; } e.classList.toggle('cur', k === teil); $('i.p', e).style.width = k === teil ? Math.min(100, (XR.t - from) / (to - from) * 100) + '%' : 0; });
+  if (i === XR.at) return; const old = V.m[XR.at] || [0, 0, 0]; XR.at = i;
+  if (teil !== old[1] && XR.play) { const S = A.sl, k = S ? S.list.findIndex(x => x.teil === teil) : -1; if (k >= 0 && S.i !== k) goSlide(k); }
+  $$('.xq li', box).forEach(l => l.classList.toggle('now', !!nr && +l.dataset.n === nr));
+  if (!nr && kind === 'r' && XR.play && A.sl && A.sl.list[A.sl.i].teil === teil) { const c = $('.slide:not([hidden]) .xhq', box); if (c) scrollTo({ top: c.getBoundingClientRect().top + scrollY - 84, behavior: 'smooth' }); }
+  if (nr && nr !== old[2] && XR.play && A.sl && A.sl.list[A.sl.i].teil === teil) { const l = $('.xq li.now', box); if (l) { const r = l.getBoundingClientRect(); if (r.top < 100 || r.bottom > innerHeight - 110) l.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+}
+/* the phone must not go dark while the exam runs */
+async function xrLock(on) { try { if (!on) { const l = XR.lock; XR.lock = null; if (l) await l.release(); } else if ('wakeLock' in navigator && !XR.lock) { XR.lock = await navigator.wakeLock.request('screen'); XR.lock.addEventListener('release', () => { XR.lock = null; }); } } catch (e) { } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && XR.play) { xrLock(true); XR.t = PLAYER.currentTime; xrShow(); } });
+function xrRun(from) {
+  stopSpeak(); const V = xrV(), run = TTS.run; XR.on = XR.play = true; XR.t = from; XR.at = -1; TTS.busy = true; let set = !from, kept = from;
+  const off = () => { ['onended', 'onerror', 'ontimeupdate', 'onloadedmetadata', 'onpause', 'onplay'].forEach(k => PLAYER[k] = null); };
+  const stop = () => { XR.play = false; xrKeep(XR.t); xrLock(false); if (run === TTS.run) TTS.busy = false; xrShow(); };
+  const fin = playEnd = () => { if (playEnd !== fin) return; playEnd = null; off(); stop(); }; /* another sound starts, or the page is left */
+  PLAYER.onloadedmetadata = () => { if (!set) { set = true; PLAYER.currentTime = from; } };
+  PLAYER.ontimeupdate = () => { if (!set) { if (PLAYER.readyState) { set = true; PLAYER.currentTime = from; } return; } if (PLAYER.seeking) return; XR.t = PLAYER.currentTime; lastAct = Date.now(); if (Math.abs(XR.t - kept) > 4) { kept = XR.t; xrKeep(kept); } xrShow(); };
+  /* pause and play also come from the lock screen or the headphones */
+  PLAYER.onpause = () => { if (!PLAYER.ended && playEnd === fin) stop(); }; PLAYER.onplay = () => { if (playEnd !== fin) return; XR.play = true; TTS.busy = true; xrLock(true); xrShow(); };
+  PLAYER.onended = () => { if (playEnd !== fin) return; playEnd = null; off(); stop(); XR.on = false; XR.t = 0; xrKeep(0); xrShow(); const S = A.sl, k = S ? S.list.findIndex(x => x.hand) : -1; if (k >= 0) goSlide(k); toast('The listening part is over. Hand in your answers.'); };
+  PLAYER.onerror = () => { if (playEnd !== fin) return; fin(); toast('The sound did not load. Are you online?'); };
+  PLAYER.src = 'audio/' + V.f; PLAYER.defaultPlaybackRate = PLAYER.playbackRate = 1;
+  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: `Exam ${XE}, Hören`, artist: 'Deutsch ' + LV, artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  PLAYER.play().catch(() => { if (playEnd === fin) fin(); }); xrLock(true); xrShow();
+}
+const xrStart = at => { const V = xrV(); return `<div class="card"><h2>Four parts, 20 questions</h2><p class="sit">Like in the real exam: one tap, then everything runs by itself. You get time to read. Teil 1 and Teil 4 play twice, Teil 2 and Teil 3 only once.</p><div class="xgo">${at ? `<button class="btn full big" data-act="xrgo" data-at="${at}">Go on, ${xrMin(V.d - at)} left</button><button class="btn full ghost" data-act="xrgo" data-at="0">Start from the beginning</button><button class="btn full ghost" data-act="xroff">Stop it and practise freely</button>` : `<button class="btn full big" data-act="xrgo" data-at="0">Start the exam, ${xrMin(V.d)}</button>`}</div><p class="note" style="text-align:center;margin:12px 0 0">${at ? 'You can stop at any time and go on later.' : 'Headphones help. Or tap Next and practise freely: then you play every text yourself, as often as you like.'}</p></div>${xTips('hoeren')}`; };
 const xStart = (k, min, what) => `<div class="card"><h2>${what}</h2><p class="sit">Do it like in the real exam: no dictionary, no phone, no English. The answers come at the end.</p><button class="btn full big" data-act="xgo" data-k="${k}" data-min="${min}">Start the ${min} minutes</button><p class="note" style="text-align:center;margin:12px 0 0">Or tap Next and work without a clock.</p></div>${xTips(k)}`;
 
 async function showExam(k) {
-  const d = await xDoc(), p = xPoints(d), v = xVerdict(p); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null;
+  XR.on = XR.play = false; const d = await xDoc(), p = xPoints(d), v = xVerdict(p); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null;
   if (!k) {
     main().className = 'full'; const open = XP.find(x => p[x[0]] == null), n = XP.filter(x => p[x[0]] != null).length;
-    const got = Object.values(p).reduce((a, x) => a + (x || 0), 0);
+    const got = Object.values(p).reduce((a, x) => a + (x || 0), 0), st = []; for (const x of XALL) { const q = xPoints(await xDoc(x)), w = xVerdict(q), c = Object.values(q).filter(y => y != null).length; st.push(w ? isB1 ? `${w.n} of 4 passed` : `${w.tot} of 100 points` : c ? `${c} of 4 parts done` : 'not started'); }
     main().innerHTML = `<section class="hero ch"><div class="scene">${window.SCENE(13)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
-      <h1>${LV} practice exam</h1><p class="ps">${v ? isB1 ? `${v.n} of 4 parts passed` : `${v.tot} of 100 points · ${v.ok ? 'passed' : 'not passed yet'}` : n ? `${n} of 4 parts done${isB1 ? '' : ` · ${rnd(got)} points so far`}` : `Four parts like in the Goethe exam, about ${isB1 ? '3 hours' : '1 hour 45 minutes'}. You can stop after each part.`}</p><div class="bar"><i style="width:${n * 25}%"></i></div></div></div></section>
+      <h1>${LV} practice exam${XALL[1] ? ' ' + XE : ''}</h1><p class="ps">${v ? isB1 ? `${v.n} of 4 parts passed` : `${v.tot} of 100 points · ${v.ok ? 'passed' : 'not passed yet'}` : n ? `${n} of 4 parts done${isB1 ? '' : ` · ${rnd(got)} points so far`}` : `Four parts like in the Goethe exam, about ${isB1 ? '3 hours' : '1 hour 45 minutes'}. You can stop after each part.`}</p><div class="bar"><i style="width:${n * 25}%"></i></div></div></div></section>
+    ${XALL[1] ? `<div class="xpick" role="group" aria-label="Which exam?">${XALL.map((_, i) => `<button data-act="xpick" data-n="${i + 1}" class="${XE === i + 1 ? 'on' : ''}" aria-pressed="${XE === i + 1}"><b>Exam ${i + 1}</b><small>${st[i]}</small></button>`).join('')}</div>` : ''}
     <section class="tiles x4">${XP.map(([id, l, m]) => { const x = p[id], cur = open && open[0] === id; return `<a class="st${x != null ? ' done' : ''}${cur ? ' cur' : ''}" href="#pruefung-${id}">${spot(id)}<span class="stt"><b>${l}</b><small>${x != null ? `${x} of ${XM} points` : m + ' minutes'}</small></span>${x != null ? `<i class="mk">${ic('tick')}</i>` : cur ? `<span class="go">Start ${ic('arrow')}</span>` : ''}</a>`; }).join('')}</section>
     <div class="page">${v ? `<div class="card xres ${v.ok ? 'ok' : ''}"><div class="ring" style="--p:${isB1 ? v.n * 25 : v.tot}"><b class="score">${isB1 ? v.n + '/4' : v.tot}</b></div><div><h2>${v.ok ? 'Bestanden!' : 'Noch nicht ganz'}</h2><p>${isB1 ? `${XP.map(x => `${x[1]} <b>${p[x[0]]}</b>`).join(', ')}. You need 60 in every part.` : `Lesen, Hören and Schreiben: <b>${v.wr} of 75</b> (you need 45). Sprechen: <b>${p.sprechen} of 25</b> (you need 15).`}</p><p class="note">${v.ok ? 'Schreiben and Sprechen are your own marks, so stay a little careful.' : `Start with your weakest part: ${XP.reduce((a, x) => p[x[0]] < p[a[0]] ? x : a)[1]}.`}</p></div></div>` : ''}
-      <a class="topic" href="#pruefung-wissen"${v ? ' style="margin-top:20px"' : ''}><span class="tn">${LV}</span><span class="t"><b>What you must know</b><small>Hören, Sprechen and Schreiben: every part, example sentences, checklist</small></span>${ic('right')}</a>
-      <h2>How the real exam works</h2><div class="card"><ul class="points xfacts"><li><b>4 parts, ${XM} points each.</b> Lesen ${XP[0][2]} min, Hören ${XP[1][2]} min, Schreiben ${XP[2][2]} min, Sprechen about 15 min with a partner.</li>${isB1 ? '<li><b>You need 60 points in every part.</b> You can take the four parts together or on different days, and repeat only the part that went wrong.</li><li><b>Words:</b> Goethe has an official word list for B1. Every new word on it is in this course, as an important word or an extra word of a chapter.</li>' : '<li><b>You pass with 60 of 100.</b> At least 45 of 75 in the first three parts together, and at least 15 of 25 in Sprechen.</li>'}<li>No dictionary and no phone.</li></ul><p class="note">The four parts above are our own. They have the same form as the Goethe exam, but they are not from the Goethe-Institut.</p></div>
-      <h2>Two more complete exams, free</h2><div class="card"><p class="sit">Official papers from the Goethe-Institut with audio. Print them, or read them on the laptop, and sit at a table with a clock.</p><div class="vids">${EX.links.sets.map(s => `<div class="vid xset"><span class="t"><b>${esc(s.t)}</b><small>all four parts</small></span><a class="btn sm" href="${s.pdf}" target="_blank" rel="noopener">Paper</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio</a></div>`).join('')}</div><p class="note">Links not working? Everything is on the <a href="${EX.links.page}" target="_blank" rel="noopener">Goethe practice page</a>.</p></div>
+      <a class="topic" href="#pruefung-wissen"${v ? ' style="margin-top:20px"' : ''}><span class="tn">${LV}</span><span class="t"><b>What you must know</b><small>${isB1 ? 'Hören, Sprechen and Schreiben' : 'Hören, Sprechen, Schreiben and Lesen'}: every part, example sentences, checklist</small></span>${ic('right')}</a>
+      <h2>How the real exam works</h2><div class="card"><ul class="points xfacts"><li><b>4 parts, ${XM} points each.</b> Lesen ${XP[0][2]} min, Hören ${XP[1][2]} min, Schreiben ${XP[2][2]} min, Sprechen about 15 min with a partner.</li>${isB1 ? '<li><b>You need 60 points in every part.</b> You can take the four parts together or on different days, and repeat only the part that went wrong.</li><li><b>Words:</b> Goethe has an official word list for B1. Every new word on it is in this course, as an important word or an extra word of a chapter.</li>' : '<li><b>You pass with 60 of 100.</b> At least 45 of 75 in the first three parts together, and at least 15 of 25 in Sprechen.</li>'}<li>No dictionary and no phone.</li></ul><p class="note">${isB1 ? 'The four parts above are' : 'Exam 1 and Exam 2 above are'} our own. They have the same form as the Goethe exam, but they are not from the Goethe-Institut.</p></div>
+      <h2>Two official exams, free</h2><div class="card"><p class="sit">Official papers from the Goethe-Institut with audio. Print them, or read them on the laptop, and sit at a table with a clock.</p><div class="vids">${EX.links.sets.map(s => `<div class="vid xset"><span class="t"><b>${esc(s.t)}</b><small>all four parts</small></span><a class="btn sm" href="${s.pdf}" target="_blank" rel="noopener">Paper</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio</a></div>`).join('')}</div><p class="note">Links not working? Everything is on the <a href="${EX.links.page}" target="_blank" rel="noopener">Goethe practice page</a>.</p></div>
       ${isB1 ? '' : `<a class="topic" href="#b1" style="margin-top:20px"><span class="tn">B1</span><span class="t"><b>What comes next: the bridge to B1</b><small>Five B1 topics in simple English</small></span>${ic('right')}</a>`}
       ${n ? '<p style="text-align:center;margin-top:24px"><button class="btn sm ghost" data-act="xclear">Take the exam again from zero</button></p>' : ''}</div>`;
     return;
   }
   if (k === 'wissen') {
-    main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML('wissen', '#pruefung'); const N = window.NEED; d.n = d.n || {};
-    $('#sec').innerHTML = LH({ back: '#pruefung', backL: 'Practice exam', title: 'What you must know', sub: 'For the Goethe ' + LV + ' exam: what you have to understand, say and write.', spot: 'test' }) + slides(XS + 'wissen', Object.entries(N).map(([id, x]) => ({ l: x.l, d: () => x.can.every((_, i) => d.n[id + i]), h: `<div class="card"><h2>${x.l}</h2><p class="sit">${x.head}</p><ol class="xparts">${x.parts.map(([t, a, b, c]) => `<li><small>${t}</small><b>${esc(a)}</b><span>${esc(b)}</span><span class="must">${ic('tick')} ${esc(c)}</span></li>`).join('')}</ol><p class="note">${esc(x.note)}</p></div>
-      <div class="card"><h2>${id === 'hoeren' ? 'Sentences you should understand' : id === 'sprechen' ? 'Sentences you should be able to say' : 'Sentences you should be able to write'}</h2><ul class="xsent">${x.sent.map(([t, de]) => `<li><small>${cap(t)}</small>${T(de)}</li>`).join('')}</ul></div>
-      <div class="card"><h2>Check yourself</h2><p class="sit">Tick only what you can do without help. The empty ones are your homework.</p><div class="can">${x.can.map((t, i) => `<label><input type="checkbox" data-xn="${id + i}" ${d.n[id + i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div></div>` })));
+    main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML('wissen', '#pruefung'); const N = window.NEED, dn = await xDoc(XB); dn.n = dn.n || {};
+    $('#sec').innerHTML = LH({ back: '#pruefung', backL: 'Practice exam', title: 'What you must know', sub: 'For the Goethe ' + LV + ' exam: what you have to understand, say and write.', spot: 'test' }) + slides(XS + 'wissen', Object.entries(N).map(([id, x]) => ({ l: x.l, d: () => x.can.every((_, i) => dn.n[id + i]), h: `<div class="card"><h2>${x.l}</h2><p class="sit">${x.head}</p><ol class="xparts">${x.parts.map(([t, a, b, c]) => `<li><small>${t}</small><b>${esc(a)}</b><span>${esc(b)}</span><span class="must">${ic('tick')} ${esc(c)}</span></li>`).join('')}</ol><p class="note">${esc(x.note)}</p></div>
+      <div class="card"><h2>${id === 'hoeren' ? 'Sentences you should understand' : id === 'sprechen' ? 'Sentences you should be able to say' : id === 'lesen' ? 'Sentences like in the texts' : 'Sentences you should be able to write'}</h2><ul class="xsent">${x.sent.map(([t, de]) => `<li><small>${cap(t)}</small>${T(de)}</li>`).join('')}</ul></div>
+      <div class="card"><h2>Check yourself</h2><p class="sit">Tick only what you can do without help. The empty ones are your homework.</p><div class="can">${x.can.map((t, i) => `<label><input type="checkbox" data-xn="${id + i}" ${dn.n[id + i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div></div>` })));
     await startSlides({ href: '#pruefung', label: 'Go to the practice exam' }); return;
   }
   const inf = XP.find(x => x[0] === k); if (!inf) { location.hash = 'pruefung'; return; } const at = XP.indexOf(inf), nx = XP[at + 1];
@@ -2733,18 +2873,20 @@ async function showExam(k) {
   }
   if (k === 'hoeren') {
     /* our own listening part: 4 Teile; Goethe's free test is one slide further */
-    const X = ((window.TALKS || {}).ex || []).filter(t => VOICE[t.id]), me = d.h = d.h || {}, fin = d.hx != null; let no = 0;
+    /* exam 1 got new texts on 25 Dec 2026: answers to the old questions go away, the points stay */
+    if (XD === 'exam' && d.hv !== 2) { const had = Object.keys(d.h || {}).length || d.hx != null; d.h = {}; delete d.hx; d.hv = 2; if (had) save(XD); }
+    const X = xTalks(), me = d.h = d.h || {}, fin = d.hx != null, RV = X.length && !fin ? xrV() : null, at = RV ? xrPos() : 0; let no = 0; XR.on = !!at; XR.t = at; XR.at = -1;
     if (X.length) {
-      if (!fin) L.push({ l: 'Start', d: () => !!xLeft('hoeren') || Object.keys(me).length > 0, h: xStart('hoeren', inf[2], `Four parts, ${XN} questions`) });
+      if (!fin) L.push({ l: 'Start', d: () => !!xLeft('hoeren') || Object.keys(me).length > 0, h: RV ? xrStart(at) : xStart('hoeren', inf[2], `Four parts, ${XN} questions`) });
       X.forEach((t, ti) => { const from = no; no += t.items.length;
-        L.push({ l: 'Teil ' + (ti + 1), d: () => t.items.every((_, i) => me[from + i] != null), h: `${talkHTML({ id: t.id, title: t.title, en: t.kind, sit: esc(t.sit), lines: t.lines, exam: !fin })}<div class="card noen xhq" lang="de"><ol class="xq" start="${from + 1}">${t.items.map((it, i) => { const q = from + i, opts = hOpts(t, it), right = hRight(it), my = me[q];
-          return `<li class="${fin ? my === right ? 'ok' : 'bad' : ''}"><div class="q"><i>${q + 1}</i><span>${esc(it.q)}</span></div><div class="opts${it.t === 'who' || opts.length > 3 ? ' two' : ''}">${opts.map((o, j) => `<label class="opt${fin && j === right ? ' right' : ''}"><input type="radio" name="h${q}" data-xh="${q}" value="${j}" ${my === j ? 'checked' : ''} ${fin ? 'disabled' : ''}><span>${esc(o)}</span></label>`).join('')}</div>${fin && my !== right ? `<button class="lnk tka" data-act="tkat" data-id="${esc(t.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}</li>`; }).join('')}</ol></div>` }); });
-      L.push({ l: fin ? 'Result' : 'Hand in', h: fin ? `<div class="card xres"><div class="ring" style="--p:${d.hx / XN * 100}"><b class="score">${d.hx}/${XN}</b></div><div><h2>${p.hoeren} of ${XM} points</h2><p>${d.hx >= XN * .8 ? 'Strong! You understand more than you need for the exam.' : d.hx >= XN * .6 ? 'Enough to pass. Go back to the red ones and listen to that part again.' : 'Go back to the red ones, listen to that part again and open the text.'}</p><button class="btn sm ghost" data-act="xhagain">Do Hören again</button></div></div>` : `<div class="card"><h2>Finished?</h2><p class="sit" id="xhcount"></p><button class="btn full big" data-act="xhhand">Hand in and see my points</button></div>` });
+        L.push({ l: 'Teil ' + (ti + 1), teil: ti + 1, d: () => t.items.every((_, i) => me[from + i] != null), h: `${talkHTML({ id: t.id, title: t.title, en: t.kind, sit: t.de ? `<span lang="de">${esc(t.de)}</span><span class="tr">${esc(t.sit)}</span>` : esc(t.sit), lines: t.lines, exam: !fin })}${RV ? `<div class="xnow" data-t="${ti + 1}"><span></span><i class="p"></i></div>` : ''}<div class="card noen xhq" lang="de"${t.pics ? ` data-m="${ti}" data-from="${from}"` : ''}>${t.pics ? hMatch(t, from, me, fin) + '</div>' : `<ol class="xq" start="${from + 1}">${t.items.map((it, i) => { const q = from + i, opts = hOpts(t, it), right = hRight(it), my = me[q];
+          return `<li data-n="${q + 1}" class="${fin ? my === right ? 'ok' : 'bad' : ''}"><div class="q"><i>${q + 1}</i><span>${esc(it.q)}</span></div><div class="opts${it.t === 'pic' ? ' ps' : it.t === 'who' || opts.length > 3 ? ' two' : ''}">${opts.map((o, j) => hOpt(t, it, o, j, q, my, right, fin)).join('')}</div>${fin && my !== right ? `<button class="lnk tka" data-act="tkat" data-id="${esc(t.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}</li>`; }).join('')}</ol></div>`}` }); });
+      L.push({ l: fin ? 'Result' : 'Hand in', hand: true, h: fin ? `<div class="card xres"><div class="ring" style="--p:${d.hx / XN * 100}"><b class="score">${d.hx}/${XN}</b></div><div><h2>${p.hoeren} of ${XM} points</h2><p>${d.hx >= XN * .8 ? 'Strong! You understand more than you need for the exam.' : d.hx >= XN * .6 ? 'Enough to pass. Go back to the red ones and listen to that part again.' : 'Go back to the red ones, listen to that part again and open the text.'}</p><button class="btn sm ghost" data-act="xhagain">Do Hören again</button></div></div>` : `<div class="card"><h2>Finished?</h2><p class="sit" id="xhcount"></p><button class="btn full big" data-act="xhhand">Hand in and see my points</button></div>` });
     }
     L.push({ l: X.length ? 'Goethe test' : 'Listen', x: !!X.length, d: () => d.r.hoeren != null, h: `<div class="card"><h2>Real voices from the Goethe-Institut</h2><p class="sit">Goethe has a free online test with the original recordings, so it sounds just like the real exam: 4 parts, ${XN} questions, ${inf[2]} minutes.</p><ol class="how2"><li>Put on headphones and open the test. It opens in a new tab.</li><li>Do Teil 1 to 4. Teil 1 and 4 may play twice, Teil 2 and 3 only once.</li><li>Look how many of the ${XN} were right, then come back here.</li></ol><a class="btn full big" style="margin-top:18px" href="${EX.links.online}" target="_blank" rel="noopener">Open the listening test ${ic('arrow')}</a></div>${xTips('hoeren')}` });
     L.push({ l: 'My points', x: !!X.length, d: () => d.r.hoeren != null, h: `<div class="card"><h2>How many of ${XN} were right?</h2><div class="xnum"><button data-act="xnum" data-v="-1" aria-label="One less">−</button><b id="xn">${d.r.hoeren ?? XN * .6}</b><button data-act="xnum" data-v="1" aria-label="One more">+</button></div><button class="btn full big" data-act="xhsave">${d.r.hoeren != null ? 'Change my points' : 'Save my points'}</button><p class="note" id="xhn" style="text-align:center;margin:12px 0 0">${d.r.hoeren != null ? `Saved: ${p.hoeren} of ${XM} points.` : ''}</p></div>
       <div class="card"><h2>Not happy yet?</h2><p class="sit">Listen again and read along with the transcript at the end of the practice paper. That helps more than a new test.</p><div class="row">${EX.links.sets.map((s, i) => `<a class="btn sm ghost" href="${s.pdf}" target="_blank" rel="noopener">Paper ${i + 1}</a><a class="btn sm ghost" href="${s.au}" target="_blank" rel="noopener">Audio ${i + 1}</a>`).join('')}</div></div>` });
-    $('#sec').innerHTML = head + slides(XS + 'hoeren', L); if (X.length) { warmTalk(X.map(t => t.id)); xhCount(d); } if (fin && A.xfin) { try { sessionStorage.setItem('a2:sl:' + XS + 'hoeren', X.length); } catch (e) { } A.xfin = 0; }
+    $('#sec').innerHTML = head + slides(XS + 'hoeren', L); if (X.length) { warmTalk(X.map(t => t.id)); xhCount(d); xrShow(); } if (fin && A.xfin) { try { sessionStorage.setItem('a2:sl:' + XS + 'hoeren', X.length); } catch (e) { } A.xfin = 0; }
   }
   if (k === 'schreiben') {
     if (!done) L.push({ l: 'Start', d: () => !!xLeft('schreiben') || !!(d.t.w1 || d.t.w2), h: xStart('schreiben', inf[2], isB1 ? 'Three texts' : 'Two short texts') });
@@ -2758,27 +2900,27 @@ async function showExam(k) {
   }
   if (k === 'sprechen') {
     const dlg = (x, open) => `<details class="fold"${open ? ' open' : ''}><summary>Example</summary><div class="script" lang="de">${x.model.map(l => `<p><b>${l.s}:</b> ${T(l.t)}</p>`).join('')}</div></details>`, pts = x => `<ul class="points xpts" lang="de">${x.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
-    const cal = (n, c) => `<details class="fold xcal"><summary>Kalender ${n}: Samstag</summary><table>${c.map(([h, t]) => `<tr><th>${esc(h)}</th><td>${t ? esc(t) : '<i>frei</i>'}</td></tr>`).join('')}</table></details>`;
+    const cal = (n, c, day) => `<details class="fold xcal"><summary>Kalender ${n}: ${day || 'Samstag'}</summary><table>${c.map(([h, t]) => `<tr><th>${esc(h)}</th><td>${t ? esc(t) : '<i>frei</i>'}</td></tr>`).join('')}</table></details>`;
     EX.sprechen.forEach(x => { let b = '';
       if (isB1) b = x.talk ? x.talk.map(t => `<div class="xtalk" lang="de"><b>${esc(t.t)}</b><ol>${t.p.map(y => `<li>${esc(y.replace(/^Folie \d: /, ''))}</li>`).join('')}</ol></div>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="180">${ic('mic')} Record 3 minutes</button><span class="recout"></span></div>` : ''}<details class="fold"><summary>Example and extra questions</summary><div class="script" lang="de">${t.m.map((l, i) => `<p><b>${i + 1}.</b> ${T(l)}</p>`).join('')}<p><b>Fragen:</b> ${esc(t.f.join(' '))}</p></div></details>`).join('') : pts(x) + (x.id === 's1' ? `<button class="btn teal" data-act="xsolo">${ic('mic')} Practise alone</button>` : '') + dlg(x);
-      else if (x.id === 's1') b = `<div class="xcards" id="xcards">${xDraw(x)}</div><button class="btn teal" data-act="xdraw">Four new cards</button><details class="fold"><summary>Example</summary><div class="script" lang="de">${x.model.map(l => `<p><b>${l[0]}:</b> ${esc(l[1])}</p>`).join('')}</div></details>`;
-      else if (x.id === 's2') b = x.talk.map((t, i) => `<div class="xtalk" lang="de"><b>${esc(t.t)}</b><ul>${t.p.map(y => `<li>${esc(y)}</li>`).join('')}</ul></div>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="120">${ic('mic')} Record 2 minutes</button><span class="recout"></span></div>` : ''}<details class="fold"><summary>Example and extra questions</summary><div class="script" lang="de"><p>${esc(t.m)}</p><p><b>Fragen:</b> ${esc(t.f.join(' '))}</p></div></details>`).join('');
-      else if (x.id === 's3') b = `<p class="note">Together: one opens calendar A, the other calendar B. Alone: practise with the computer.</p>${cal('A', x.cal.A)}${cal('B', x.cal.B)}<button class="btn teal" data-act="xsolo">${ic('mic')} Practise alone</button><details class="fold"><summary>Solution and example</summary><p lang="de">${esc(x.sol)}</p><div class="script" lang="de">${x.model.map(l => `<p><b>${l.s}:</b> ${esc(l.t)}</p>`).join('')}</div></details>`;
+      else if (x.id === 's1') b = `<div class="xcards" id="xcards">${xDraw(x)}</div><button class="btn teal" data-act="xdraw">Four new cards</button><details class="fold"><summary>Example</summary><div class="script" lang="de">${x.model.map(l => `<p><b>${l[0]}:</b> ${T(l[1])}</p>`).join('')}</div></details>`;
+      else if (x.id === 's2') b = x.talk.map((t, i) => `<div class="xtalk" lang="de"><b>${esc(t.t)}</b><ul>${t.p.map(y => `<li>${esc(y)}</li>`).join('')}</ul></div>${REC ? `<div class="recrow"><button class="btn teal" data-act="rec" data-max="120">${ic('mic')} Record 2 minutes</button><span class="recout"></span></div>` : ''}<details class="fold"><summary>Example and extra questions</summary><div class="script" lang="de"><p>${T(t.m)}</p><p><b>Fragen:</b> ${esc(t.f.join(' '))}</p></div></details>`).join('');
+      else if (x.id === 's3') b = `<p class="note">Together: one opens calendar A, the other calendar B. Alone: practise with the computer.</p>${cal('A', x.cal.A, x.day)}${cal('B', x.cal.B, x.day)}<button class="btn teal" data-act="xsolo">${ic('mic')} Practise alone</button><details class="fold"><summary>Solution and example</summary><p lang="de">${esc(x.sol)}</p><div class="script" lang="de">${x.model.map(l => `<p><b>${l.s}:</b> ${T(l.t)}</p>`).join('')}</div></details>`;
       L.push({ l: x.l, d: () => d.s[x.id] != null, h: `<div class="card"><h2 lang="de">${esc(x.title)}</h2><p class="sit" lang="de">${esc(x.instr)}</p>${b}</div><div class="card"><h2>How did it go?</h2><p class="sit">Better: let your partner choose for you.</p>${xRate(x.id, x.max, d.s[x.id])}</div>${x.id === 's1' ? xTips('sprechen') : ''}` }); });
     L.push({ l: 'Aussprache', d: () => d.s.s4 != null, h: `<div class="card"><h2>Your pronunciation</h2><p class="sit">In the exam it counts for all three parts together. An accent is fine. The question is only: can people understand you easily? Ask your partner, or listen to your recording.</p>${xRate('s4', isB1 ? 16 : 5, d.s.s4, [['Very easy to understand', 'an accent is no problem'], ['Easy to understand', 'some sounds are wrong'], ['Mostly clear', 'sometimes you have to ask again'], ['Hard to understand', 'many words are not clear']])}</div>` });
     $('#sec').innerHTML = head + slides(XS + 'sprechen', L);
   }
-  await startSlides((k === 'lesen' && !done) || (k === 'hoeren' && d.hx == null && ((window.TALKS || {}).ex || []).some(t => VOICE[t.id])) ? { href: '#pruefung', label: 'Hand in later', sub: 'your answers stay saved' } : nx ? { href: '#pruefung-' + nx[0], label: 'Next: ' + nx[1] } : { href: '#pruefung', label: 'See my result' }); xCount(d);
+  await startSlides((k === 'lesen' && !done) || (k === 'hoeren' && d.hx == null && xTalks().length) ? { href: '#pruefung', label: 'Hand in later', sub: 'your answers stay saved' } : nx ? { href: '#pruefung-' + nx[0], label: 'Next: ' + nx[1] } : { href: '#pruefung', label: 'See my result' }); xCount(d);
 }
 const xDraw = x => shuffle(x.cards).slice(0, 4).map(c => `<span lang="de"><small>Fragen zur Person</small>${esc(c)}</span>`).join('');
 function xhCount(d) { const e = $('#xhcount'); if (!e) return; const n = Object.keys(d.h || {}).length; e.textContent = n >= XN ? `All ${XN} questions have an answer.` : `${n} of ${XN} questions have an answer. A guess is better than an empty box.`; }
 function xCount(d) { const e = $('#xcount'); if (!e) return; const n = Array.from({ length: XN }, (_, i) => d.a[i]).filter(x => x != null).length; e.textContent = n === XN ? `All ${XN} questions have an answer.` : `${n} of ${XN} questions have an answer. A guess is better than an empty box.`; }
 
 async function showBridge() {
-  const d = await xDoc(); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null; main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML('b1', '#');
+  const d = await xDoc(XB); CUR = { n: 0, sec: '' }; setNav(''); document.body.dataset.c = 'x'; A.sl = null; main().className = 'lesson'; document.body.classList.add('inles'); main().innerHTML = lessonHTML('b1', '#');
   const have = BR.can.filter((_, i) => d.c[i]).length;
   const L = [{ l: 'Ready?', d: () => BR.can.every((_, i) => d.c[i]), h: `<div class="card"><h2>Are you ready for B1?</h2><p class="sit">Tick what you can do without help. Not sure? Open the chapter and do that exercise again.</p><div class="can">${BR.can.map((c, i) => `<div class="xcan"><label><input type="checkbox" data-xc2="${i}" ${d.c[i] ? 'checked' : ''}><span>${T(c[0])}</span></label><a href="#${c[2]}">${esc(c[3])}</a></div>`).join('')}</div><p class="note" id="xready"></p></div>` },
-    ...await Promise.all(BR.topics.map(async g => ({ l: g.l, d: () => (d.b[g.id] || 0) >= .7, h: `<div class="card"><p class="kick">B1 preview</p><h2>${T(g.title)}</h2><div class="les">${lesson(window.GRAM[g.id].l)}</div></div><div class="card gvid">${await watchHTML({ n: 0 }, g, 'Extra: the same topic as a video', g.vid.ch)}</div>${exHTML({ id: g.id, free: true, nb: 1, title: '', instr: 'Ergänze oder wähle die richtige Antwort.', items: g.items, done: sc => { if (sc > (d.b[g.id] || 0)) { d.b[g.id] = rnd(sc); save(XD); } markSteps(); } })}` }))),
+    ...await Promise.all(BR.topics.map(async g => ({ l: g.l, d: () => (d.b[g.id] || 0) >= .7, h: `<div class="card"><p class="kick">B1 preview</p><h2>${T(g.title)}</h2><div class="les">${lesson(window.GRAM[g.id].l)}</div></div><div class="card gvid">${await watchHTML({ n: 0 }, g, 'Extra: the same topic as a video', g.vid.ch)}</div>${exHTML({ id: g.id, free: true, nb: 1, title: '', instr: 'Ergänze oder wähle die richtige Antwort.', items: g.items, done: sc => { if (sc > (d.b[g.id] || 0)) { d.b[g.id] = rnd(sc); save(XB); } markSteps(); } })}` }))),
     { l: 'What now?', h: `<div class="card"><h2>After A2</h2><ol class="xnext">${BR.next.map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ol><div class="row"><button class="btn" data-act="level" data-l="B1">Open the B1 course</button><a class="btn ghost" href="#pruefung">Practice exam</a></div></div>` }];
   $('#sec').innerHTML = LH({ back: '#', backL: 'All chapters', title: 'The bridge to B1', sub: 'Check your A2, then look at five topics that B1 starts with.', spot: 'grammatik' }) + slides('b1', L);
   restoreDrafts($('#sec')); await startSlides({ href: '#', label: 'Back to start' }); xReady(d);
@@ -2788,8 +2930,8 @@ document.addEventListener('change', async e => { const t = e.target; if (!t.data
   if (t.dataset.xh) { const d = await xDoc(); d.h = d.h || {}; d.h[t.dataset.xh] = +t.value; save(XD, 1500); xhCount(d); markSteps(); }
   if (t.dataset.xq) { const d = await xDoc(); d.a[t.dataset.xq] = +t.value; save(XD, 1500); xCount(d); markSteps(); }
   if (t.dataset.z) { const p = await getDoc('prog-k' + CUR.n); p.z = p.z || {}; p.z[t.dataset.z] = t.checked; save('prog-k' + CUR.n); markSteps(); }
-  if (t.dataset.xn) { const d = await xDoc(); d.n = d.n || {}; d.n[t.dataset.xn] = t.checked; save(XD); markSteps(); }
-  if (t.dataset.xc2) { const d = await xDoc(); d.c[t.dataset.xc2] = t.checked; save(XD); xReady(d); markSteps(); } });
+  if (t.dataset.xn) { const d = await xDoc(XB); d.n = d.n || {}; d.n[t.dataset.xn] = t.checked; save(XB); markSteps(); }
+  if (t.dataset.xc2) { const d = await xDoc(XB); d.c[t.dataset.xc2] = t.checked; save(XB); xReady(d); markSteps(); } });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act^=x]'); if (!b) return; const act = b.dataset.act, d = await xDoc();
   if (act === 'xgo') { xSet(b.dataset.k, Date.now() + b.dataset.min * 60000); goSlide(1); }
@@ -2799,10 +2941,20 @@ document.addEventListener('click', async e => {
     d.r.lesen = n; save(XD); xSet('lesen'); addXP(20 + n); if (n >= XN * .6) confetti(60); A.xfin = 1; await showExam('lesen'); scrollTo(0, 0);
   }
   else if (act === 'xhhand') {
-    const n = window.TALKS.ex.flatMap(x => x.items).reduce((a, it, i) => a + (d.h[i] === hRight(it) ? 1 : 0), 0); if (!Object.keys(d.h).length) return toast('Answer the questions first.');
-    d.hx = n; d.r.hoeren = n; save(XD); xSet('hoeren'); addXP(20 + n); if (n >= XN * .6) confetti(60); stopSpeak(); A.xfin = 1; await showExam('hoeren'); scrollTo(0, 0);
+    const n = xTalks().flatMap(x => x.items).reduce((a, it, i) => a + (d.h[i] === hRight(it) ? 1 : 0), 0); if (!Object.keys(d.h).length) return toast('Answer the questions first.');
+    d.hx = n; d.r.hoeren = n; save(XD); xSet('hoeren'); XR.on = false; xrKeep(0); addXP(20 + n); if (n >= XN * .6) confetti(60); stopSpeak(); A.xfin = 1; await showExam('hoeren'); scrollTo(0, 0);
   }
-  else if (act === 'xhagain') { d.h = {}; delete d.hx; delete d.r.hoeren; save(XD); try { sessionStorage.removeItem('a2:sl:' + XS + 'hoeren'); } catch (err) { } showExam('hoeren'); }
+  else if (act === 'xrow') { $$('.xrow', b.closest('.xl')).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }
+  else if (act === 'xpic') {
+    const box = b.closest('.xhq'), t = xTalks()[+box.dataset.m], from = +box.dataset.from, on = $('.xrow.on', box); d.h = d.h || {}; const j = +b.dataset.j, had = t.items.findIndex((_, i) => d.h[from + i] === j);
+    if (had >= 0) delete d.h[from + had]; /* a second tap takes the picture back, with another line open it moves there */
+    if (on && +on.dataset.q !== from + had) d.h[on.dataset.q] = j; save(XD, 1500); box.innerHTML = hMatch(t, from, d.h, false); xhCount(d); markSteps();
+  }
+  else if (act === 'xrgo') xrRun(+b.dataset.at);
+  else if (act === 'xrp') { if (XR.play) PLAYER.pause(); else if (playEnd && !PLAYER.ended && PLAYER.src.endsWith(xrV().f)) PLAYER.play().catch(() => { }); else xrRun(XR.t); }
+  else if (act === 'xroff') { stopSpeak(); xrKeep(0); try { sessionStorage.setItem('a2:sl:' + XS + 'hoeren', 1); } catch (err) { } showExam('hoeren'); }
+  else if (act === 'xpick') { pickExam(+b.dataset.n); try { localStorage.setItem('a2:ex', XE); } catch (err) { } const y = scrollY; await showExam(''); scrollTo(0, y); }
+  else if (act === 'xhagain') { xrKeep(0); d.h = {}; delete d.hx; delete d.r.hoeren; save(XD); try { sessionStorage.removeItem('a2:sl:' + XS + 'hoeren'); } catch (err) { } showExam('hoeren'); }
   else if (act === 'xagain') { d.a = {}; delete d.r.lesen; save(XD); try { sessionStorage.removeItem('a2:sl:' + XS + 'lesen'); } catch (err) { } showExam('lesen'); }
   else if (act === 'xnum') { const x = $('#xn'); x.textContent = Math.max(0, Math.min(XN, +x.textContent + +b.dataset.v)); }
   else if (act === 'xhsave') { const first = d.r.hoeren == null; d.r.hoeren = +$('#xn').textContent; save(XD); if (first) addXP(30); $('#xhn').textContent = `Saved: ${xPoints(d).hoeren} of ${XM} points.`; b.textContent = 'Change my points'; markSteps(); }
@@ -2811,7 +2963,7 @@ document.addEventListener('click', async e => {
   else if (act === 'xsolo') startSolo(EX, isB1 ? 's1' : 's3');
   else if (act === 'xcopy') { const x = EX.schreiben.find(x => x.id === b.dataset.id), txt = `Du bist Prüferin für das Goethe-Zertifikat ${LV} (Schreiben, ${x.l}). Korrigiere meinen Text bitte.\n1) Zeig den korrigierten Text.\n2) Liste jeden Fehler: falsch → richtig, mit einer kurzen Erklärung auf Englisch.\n3) Sag, ob ich ${isB1 ? 'die ganze Aufgabe' : 'alle drei Punkte'} erfüllt habe.\n4) Bewerte ehrlich wie beim Goethe-Zertifikat ${LV}: ${!isB1 ? 'Aufgabenerfüllung und Sprache, jeweils 5, 3,5, 2, 0,5 oder 0 Punkte.' : x.id === 'w3' ? 'Erfüllung und Kohärenz je 0 bis 4 Punkte, Wortschatz und Strukturen je 0 bis 6 Punkte.\n5) Zeig mir einen Satz, den ich noch besser sagen kann.' : 'Erfüllung, Kohärenz, Wortschatz und Strukturen, jeweils 10, 7,5, 5, 2,5 oder 0 Punkte.\n5) Zeig mir zwei Sätze, die ich noch besser sagen kann.'}\n\nAufgabe: ${x.instr}${x.quote ? ' „' + x.quote[1] + '“' : ''}\nPunkte: ${x.points.join(' ')}\n${x.note}\n\nMein Text:\n${d.t[x.id] || ''}`;
     try { await navigator.clipboard.writeText(txt); toast('Copied. Now paste it into Claude or ChatGPT.'); } catch (err) { toast('Copy failed.'); } }
-  else if (act === 'xclear') { if (!b.dataset.sure) { b.dataset.sure = Date.now(); b.textContent = 'Really delete my answers and points? Tap again'; return; } if (Date.now() - b.dataset.sure < 1200) return; d.a = {}; d.r = {}; d.s = {}; d.t = {}; d.h = {}; delete d.hx; save(XD); XP.forEach(x => { xSet(x[0]); try { sessionStorage.removeItem('a2:sl:' + XS + x[0]); } catch (err) { } }); showExam(); scrollTo(0, 0); }
+  else if (act === 'xclear') { if (!b.dataset.sure) { b.dataset.sure = Date.now(); b.textContent = 'Really delete my answers and points? Tap again'; return; } if (Date.now() - b.dataset.sure < 1200) return; d.a = {}; d.r = {}; d.s = {}; d.t = {}; d.h = {}; delete d.hx; save(XD); xrKeep(0); XP.forEach(x => { xSet(x[0]); try { sessionStorage.removeItem('a2:sl:' + XS + x[0]); } catch (err) { } }); showExam(); scrollTo(0, 0); }
 });
 
 /* ---------------- the duel: one week, two learners, most XP wins ---------------- */
@@ -3005,9 +3157,9 @@ async function afterLogin() {
   document.body.classList.remove('out'); document.body.classList.toggle('guest', isGuest());
   if (A.mode === 'cloud' && !A.early) {
     MIR.left(); await loadAll();
-    if (!A.col) for (const n of ['settings', 'stats', 'mist', XD, 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
+    if (!A.col) for (const n of ['settings', 'stats', 'mist', ...XALL, 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
   }
-  const s = await getDoc('settings'); TTS.rate = s.rate || 1; NOBOOK = s.book === 0;
+  const s = await getDoc('settings'); TTS.rate = s.rate || 1; NOBOOK = s.book === 0; ASKBOOK = s.book == null;
   if (A.mode === 'cloud') {
     if (isGuest()) { }
     else if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;

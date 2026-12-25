@@ -94,7 +94,7 @@
     KAP[n].schreiben.push({ id, opt: true, exam: true, title: 'Prüfungstraining: E-Mail (Sie)', task: put(x.task), points: x.points.map(put), phrases: x.phrases.map(put), model: x.model[0], min: 30, chk: [...x.chk, ...formal] });
   }
 
-  /* Schreiben Teil 1: a short message to a friend, 20 to 30 words. Kapitel 8 and the extra chapter have their own. */
+  /* Schreiben Teil 1: a short message to a friend, 20 to 30 words, the second normal task of every chapter. Kapitel 8 and the extra chapter have their own. */
   const GREET = ['^\\s*(Hallo|Hi|Hey|Liebe|Lieber)\\b', 'i', 1, 'Greeting (Hallo …,)'], BYE = ['(Grüße|Gruß|Bis (bald|dann|gleich|später|morgen|heute|\\S+tag)|Tschüss?|Danke?|\\bDein|\\bDeine)', 'i', 1, 'A short closing (Bis später!)'];
   const Y = {
     1: { t: ['Sie kochen heute Abend mit Ihrer Freundin Mira, aber im Kühlschrank fehlt etwas. Schreiben Sie eine Nachricht an Mira (20 bis 30 Wörter).', 'You are cooking with your friend Mira tonight, but something is missing in the fridge. Write a message to Mira (20 to 30 words).'],
@@ -157,6 +157,6 @@
   for (const n in Y) {
     const x = Y[n], put = ([de, en]) => { if (!EN[de]) EN[de] = en; return de; };
     x.m[0].split('\n').forEach((l, i) => put([l, x.m[1].split('\n')[i]]));
-    KAP[n].schreiben.push({ id: `k${n}-w4`, opt: true, exam: true, title: 'Prüfungstraining: Kurze Nachricht (du)', task: put(x.t), points: x.p.map(put), phrases: x.f.map(put), model: x.m[0], min: 20, chk: [GREET, ...x.c, ...(x.nb ? [] : [BYE])] });
+    KAP[n].schreiben.push({ id: `k${n}-w4`, exam: true, title: 'Prüfungstraining: Kurze Nachricht (du)', task: put(x.t), points: x.p.map(put), phrases: x.f.map(put), model: x.m[0], min: 20, chk: [GREET, ...x.c, ...(x.nb ? [] : [BYE])] });
   }
 })();
