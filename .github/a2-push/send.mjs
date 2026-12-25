@@ -85,6 +85,22 @@ export async function run(db, send, ms = Date.now()) {
   }
   return c;
 }
+/* for the log: only counts, no names. How many learners have switched it on, over which push services, and is a message still waiting? */
+export async function status(db, ms = Date.now()) {
+  const people = (await db.list('board')).filter(b => b.name === 'Sushil' || b.name === 'Jenisha'), sent = (await db.get('server/sent')) || {}, host = {}; let on = 0, wait = 0;
+  for (const me of people) {
+    const subs = Object.values(((await db.get(`users/${me.id}/data/push`)) || {}).subs || {}), mate = people.find(x => x.name !== me.name), n = mate && mate.nudge; if (subs.length) on++;
+    for (const s of subs) { const h = okHost(s.e) ? new URL(s.e).hostname : 'other'; host[h] = (host[h] || 0) + 1; }
+    if (n && NUDGES[n.i] && n.at > ((sent[me.id] || {}).n || 0) && ms - n.at < 864e5) wait++;
+  }
+  return `learners ${people.length}, switched on ${on}, devices ${JSON.stringify(host)}, messages waiting ${wait}`;
+}
+/* started by hand with "test": one real notification to the devices of the owner */
+export async function test(db, send) {
+  const v = await db.get('server/vapid'), me = (await db.list('board')).find(b => b.name === 'Sushil'), subs = Object.values(((me && await db.get(`users/${me.id}/data/push`)) || {}).subs || {}), out = [];
+  for (const s of subs) { let st = 0; try { st = await send(s, v, { t: 'Test: your notifications work', b: 'This one came the real way, from the sender to your phone.', u: '#duell', g: 'a2-test' }); } catch { } out.push(st); }
+  return `test: ${subs.length} devices, answers ${out.join(' ')}`;
+}
 /* GitHub starts scheduled jobs hours late or skips them. So the first run of a day stays until every message of that day is out. */
 export async function waiting(db, ms = Date.now()) {
   const { d, h } = berlin(ms), sent = (await db.get('server/sent')) || {}; let last = 0;
@@ -98,7 +114,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!process.env.FIREBASE_KEY) console.log('Not switched on yet: the secret FIREBASE_KEY is missing.');
   else {
     let key; try { key = JSON.parse(process.env.FIREBASE_KEY); } catch { throw new Error('FIREBASE_KEY is not the complete JSON file.'); }
-    const end = Date.now() + 5.5 * 36e5;
+    const end = Date.now() + 5.5 * 36e5; { const db = await store(key); console.log(await status(db)); if (process.env.A2_TEST === 'true') console.log(await test(db, push)); }
     for (;;) {
       const db = await store(key), c = await run(db, push), w = await waiting(db); console.log(`sent ${c.sent}, expired ${c.gone}, failed ${c.failed}, ${w ? 'next in ' + Math.ceil(w / 6e4) + ' min or less' : 'nothing left today'}`);
       if (!w) break;
