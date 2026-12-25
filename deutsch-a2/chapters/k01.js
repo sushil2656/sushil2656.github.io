@@ -19,7 +19,7 @@ culture: { t: "Essen im Dunkeln und Brotzeit", e: "Eating in the dark, and Brotz
   ["Die Gäste sehen nichts, auch nicht ihr Essen.","The guests see nothing, not even their food."],
   ["Die Kellner sind oft blind und finden alles ohne Licht.","The waiters are often blind and find everything without light."],
   ["Das erste Restaurant war 1999 in Zürich.","The first restaurant was in Zurich in 1999."],
-  ["Heute gibt es so etwas auch in Berlin und Köln.","Today you find them in Berlin and Cologne too."],
+  ["Heute gibt es so etwas auch in Berlin und in anderen Städten.","Today you find them in Berlin and in other cities too."],
   ["Viele Gäste sagen: „Im Dunkeln schmecke ich viel mehr.“","Many guests say: “In the dark I taste much more.”"]
  ],
  [

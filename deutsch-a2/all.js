@@ -1967,7 +1967,7 @@ async function showReview() {
     ${card('', 'quizall', 'frage', 'Word quiz', '10 random words from all your chapters, with points', '')}
     ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, the next one comes back ${back}` : 'Wrong answers land here automatically', mist.length)}
     ${card(mix.length ? '#mix' : '#wiederholen', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
-    ${card('#podcasts', '', 'buch', 'Podcasts & videos', 'What to listen to next to your book', '')}
+    ${card('#podcasts', '', 'buch', 'Podcasts & videos', 'More to listen to, for the bus or the kitchen', '')}
     </div>
     <div class="rmode"><span class="note">How do you want to review words?</span><div class="modes"><button class="btn sm ${mode === 'tippen' ? 'on' : ''}" data-act="rmode" data-m="tippen">Type the word</button><button class="btn sm ${mode === 'erkennen' ? 'on' : ''}" data-act="rmode" data-m="erkennen">Just recognise</button></div></div></div>`;
 }
@@ -2072,7 +2072,22 @@ gab|gab (geben)|gave; es gab = there was|k9-grammatik/3
 sah,sahen|sah (sehen)|saw|k9-grammatik/3
 wird,wirst,werde,werden|werden|to become; will (future)|k5-grammatik/3
 worauf|worauf?|what … for / on?|k11-grammatik/3
-wofür|wofür?|what … for?|k11-grammatik/3`);
+wofür|wofür?|what … for?|k11-grammatik/3
+den|den|the (der words): Ich sehe den Bus. Also: mit den Kindern = with the children|k2-grammatik/3
+dem|dem|the (der and das words) after mit, von, bei, zu, in …: mit dem Bus|k2-grammatik/3
+im,am|im, am|in the, at the, on the (in dem, an dem)|k2-grammatik/3
+ins,ans|ins, ans|to the, into the (in das, an das)|k2-grammatik/3
+zum,zur|zum, zur|to the: zum Arzt, zur Post|k6-grammatik/2
+einen|einen|a, an (der words): Ich brauche einen Stift.|k5-grammatik/1
+einem,einer|einem, einer|a, an after mit, von, bei, zu, in …: mit einem Freund, mit einer Freundin|k5-grammatik/2
+mit|mit|with. After it you say dem, der, den: mit dem Bus|k5-grammatik/2
+ohne|ohne|without. After it you say den, die, das: ohne den Hund|k5-grammatik/2
+mich,dich,sich|mich, dich, sich|myself, yourself, himself …|k1-grammatik/3
+mir,dir|mir, dir|(to) me, (to) you: Gib mir das Buch!|k8-grammatik/2
+ihm,ihnen|ihm, ihnen|(to) him, (to) them|k8-grammatik/2
+nicht,kein,keine,keinen|nicht, kein|not, no: Ich komme nicht. Ich habe keine Zeit.|k13-grammatik/5
+bis|bis|until|k7-grammatik/4
+ab|ab|from … on: ab Montag|k7-grammatik/4`);
 if (isB1) Object.assign(HELPW, helpList(`obwohl|obwohl|although (verb at the end)|k22-grammatik/1
 wegen|wegen|because of: wegen des Regens|k22-grammatik/3
 trotz|trotz|in spite of: trotz des Regens|k22-grammatik/3
@@ -2105,18 +2120,21 @@ würde,würden,würdest|würde|would|k24-grammatik/2
 könnte,könnten,könntest|könnte (können)|could, would be able to|k24-grammatik/1
 müsste,müssten,müsstest|müsste (müssen)|would have to|k24-grammatik/1
 dürfte,dürften|dürfte (dürfen)|would be allowed to|k24-grammatik/1
-dafür,darauf,damit,daran,darum,davon,dazu|dafür, darauf, damit …|for it, on it, with it …|k24-grammatik/3
+dafür,darauf,daran,darum,davon,dazu|dafür, darauf, damit …|for it, on it, with it …|k24-grammatik/3
 darüber|darüber|about it, about that|k24-grammatik/3
 meiner,meins,deiner,deins,seiner,ihrer|meiner, meins|mine, yours, his, hers|k31-grammatik/1
 rauf,runter,raus,rein|rauf, runter, raus, rein|up, down, out, in|k31-grammatik/4
-dem,denen|dem, denen|der Freund, dem ich vertraue = the friend (whom) I trust|k26-grammatik/3
+dem,denen|dem, denen|mit dem Bus = by bus; der Freund, dem ich vertraue = the friend I trust|k26-grammatik/3
+des,eines|des, eines|of the, of a: das Display des Handys = the screen of the phone|k22-grammatik/2
+nicht|nicht|not: Ich komme heute nicht.|k29-grammatik/2
+damit|damit|with it; so that (verb at the end)|k24-grammatik/3
 mal,doch,eben|doch, mal, eben|small words full of feeling|k27-grammatik/4
 bestimmt,wahrscheinlich,vermutlich|bestimmt, wahrscheinlich|surely, probably|k26-grammatik/2
 ziemlich,völlig|ziemlich, völlig|quite, completely|k29-grammatik/4`));
 /* grammar lessons in the word help: found by their name in grammar books, in German or English */
 const GNAME = { dative: 'dativ', accusative: 'akkusativ', genitive: 'genitiv genitiven', nominative: 'nominativ', perfect: 'perfekt', past: 'perfekt prateritum', preterite: 'prateritum', imperfect: 'prateritum', pluperfect: 'plusquamperfekt', subjunctive: 'konjunktiv', conditional: 'konjunktiv bedingungssatze', passive: 'passiv', relative: 'relativsatze relativsatz', comparative: 'komparativ', comparison: 'komparativ superlativ', superlative: 'superlativ', reflexive: 'reflexive', imperative: 'imperativ', command: 'imperativ', infinitive: 'infinitiv', adjective: 'adjektive adjektiv', adjectives: 'adjektive adjektiv', future: 'futur', pronoun: 'pronomen', pronouns: 'pronomen', preposition: 'prapositionen praposition', prepositions: 'prapositionen praposition', modal: 'modalverben', possessive: 'possessivartikel', connector: 'konnektoren nebensatz', connectors: 'konnektoren nebensatz', conjunction: 'konnektoren nebensatz', conjunctions: 'konnektoren nebensatz', negation: 'nicht', participle: 'partizip', compound: 'komposita', date: 'datum', dates: 'datum', question: 'fragen', questions: 'fragen', article: 'possessivartikel artikel', verbs: 'verben', partikel: 'modalpartikeln', particle: 'modalpartikeln' };
 const GMORE = { 'k13-g4': 'Datum', 'k13-g5': 'Negation mit nicht und kein', 'k5-g3': 'Futur mit werden', 'k10-g1': 'Fragen mit was für ein', 'k7-g4': 'Präpositionen der Zeit' };
-const ruleHits = k => { if (k.length < 4) return []; const w = (GNAME[k] || k).split(' '); return Object.keys(KAP).flatMap(n => KAP[n].grammar.map((g, i) => [g, (window.GRAM || {})[g.id] || {}, `k${n}-grammatik/${i + 1}`, +n]))
+const ruleHits = k => { if (k.length < 4) return []; const ws = k.split(' '); if (ws.length > 3) return []; const w = ws.flatMap(x => GNAME[x] ? GNAME[x].split(' ') : ws.length < 2 || x.length > 3 ? [x] : []); return Object.keys(KAP).flatMap(n => KAP[n].grammar.map((g, i) => [g, (window.GRAM || {})[g.id] || {}, `k${n}-grammatik/${i + 1}`, +n]))
   .filter(([g, x]) => { const t = ((x.g || '') + ' ' + (GMORE[g.id] || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/); return w.some(a => t.some(b => b.startsWith(a))); }); };
 const allVocab = () => Object.keys(KAP).flatMap(n => KAP[n].vocab.map(v => ({ ...v, n: +n })));
 const fold2 = x => fold(String(x)).replace(/^(der|die|das|to|sich)\s+/, '').trim();
@@ -2124,7 +2142,7 @@ function helpSearch(q) {
   const box = $('#hres'); const f = fold2(q); if (f.length < 2) { box.innerHTML = ''; return; }
   /* dots on ä ö ü do not matter, forms (Gäste, ging) count, the start of a word beats the middle */
   const p1 = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/^(der|die|das|to|sich|\(sich\))\s+/, '').trim(), k = p1(q), k2 = fold2(q);
-  const small = HELPW[k]; const hits = allVocab().map(v => { const de = p1(v.de), d2 = fold2(v.de), w = p1([v.pl || '', v.f || ''].join(' ')).split(/[^a-z]+/), en = p1(v.en), ew = en.split(/[^a-z]+/);
+  const ws = k.split(/[^a-z]+/).filter(Boolean), small = HELPW[k] || (ws.length > 1 && ws.length < 4 ? ws.map(w => HELPW[w]).find(Boolean) : undefined); const hits = allVocab().map(v => { const de = p1(v.de), d2 = fold2(v.de), w = p1([v.pl || '', v.f || ''].join(' ')).split(/[^a-z]+/), en = p1(v.en), ew = en.split(/[^a-z]+/);
     const sc = de === k || d2 === k2 ? 0 : w.includes(k) ? 1 : de.split(/[^a-z]+/).includes(k) || ew.includes(k) ? 2 : k.length < 3 ? 9 : de.startsWith(k) || d2.startsWith(k2) ? 3 : ew.some(x => x.startsWith(k)) ? 4 : k.length > 3 && !small && de.includes(k) ? 5 : 9; return [sc, v]; })
     .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
   const rules = ruleHits(k).filter(x => !small || x[2] !== small[2]).slice(0, 6);

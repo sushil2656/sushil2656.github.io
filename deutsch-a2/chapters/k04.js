@@ -16,7 +16,7 @@ goals: [
 culture: { t: "Feste im Norden und Geburtstage", e: "Festivals in the north, and birthdays", p: [
  [
   ["In Kiel ist jedes Jahr im Juni die Kieler Woche.","In Kiel there is the Kieler Woche (Kiel Week) every year in June."],
-  ["Dann kommen Tausende Boote und sehr viele Besucher.","Then thousands of boats and a great many visitors come."],
+  ["Dann kommen viele Segelboote und ungefähr drei Millionen Besucher.","Then many sailing boats and about three million visitors come."],
   ["Es gibt Musik, Essen aus vielen Ländern und ein großes Feuerwerk.","There is music, food from many countries and a big firework display."],
   ["Der Eintritt ist frei.","Admission is free."],
   ["Im Mai feiert der Hafen in Hamburg Geburtstag.","In May the harbour in Hamburg celebrates its birthday."],
