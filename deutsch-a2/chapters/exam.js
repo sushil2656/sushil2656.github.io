@@ -141,7 +141,7 @@ window.BRIDGE = {
     ['Take the exam or a class test', 'The free Goethe practice exams show you exactly where you stand. 75 of 100 or more is a comfortable A2.'],
     ['Keep the words alive', 'Ten minutes of Review a day. B1 uses about twice as many words, and these are the base.'],
     ['Listen to real German every day', 'Nicos Weg B1 and Langsam gesprochene Nachrichten by Deutsche Welle are free.'],
-    ['Then start your B1 course', 'For example Netzwerk neu B1 or the next class at your school. The five topics here will come back in the first months.']
+    ['Then start the B1 course on this site', 'Twelve chapters, built the same way as A2. The five topics here all come back there, so you already know the beginning.']
   ]
 };
 Object.assign(window.EN = window.EN || {}, {

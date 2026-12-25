@@ -353,7 +353,7 @@ body.en .tr{font-size:max(.84em,14px)}body.en .kcard .wd .tr{font-size:.5em}.opt
 .xq li{display:list-item;list-style:decimal inside none;list-style-type:none}.xq .opt span{padding:13px 17px;font-size:17px}
 .xq.m .opts{display:flex;flex-wrap:wrap;gap:8px}.xq.m .opt{flex:1 0 40px;margin:0}.xq.m .opt span{padding:12px 4px;text-align:center;justify-content:center;font-weight:700}
 .xq li.bad .opt input:checked+span{box-shadow:inset 0 0 0 2.5px var(--red);background:var(--badbg)}.xq .opt.right span{box-shadow:inset 0 0 0 2.5px var(--ok)!important;background:var(--okbg)}
-.xwhy{margin:10px 0 0;font-size:15.5px;color:var(--mute)}.xwhy b{color:var(--red)}
+.xwhy{margin:10px 0 0;font-size:15.5px;color:var(--mute)}.xwhy b{color:var(--ink);font-weight:650}.bad .xwhy>b:first-child:not([lang]){color:var(--red);font-weight:700}
 .xboard{width:100%;border-spacing:0 8px;border-collapse:separate;font-size:16.5px;line-height:1.4}.xboard th{text-align:left;vertical-align:top;white-space:nowrap;padding:12px 12px;background:var(--tealb);color:var(--on);border-radius:14px 0 0 14px;font:600 15.5px var(--head)}.xboard td{padding:12px 14px;background:var(--soft);border-radius:0 14px 14px 0}
 .xads{display:grid;gap:12px}.xads>div{position:relative;padding:14px 16px 14px 58px;border-radius:20px;background:var(--soft)}.xads>div>b{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tealb);color:var(--on);font:700 17px var(--head)}.xads h3{margin:3px 0 6px;font-size:18px}.xads p{margin:0;font-size:16px;line-height:1.5}
 .xres{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.xres .ring{flex:none;margin:0}.xres>div:last-child{flex:1 1 240px}.xres h2{margin:0 0 6px}.xres p{margin:0 0 10px}
@@ -646,8 +646,13 @@ body.en .ex.noen :is(.fb,.skills) .tr{display:block!important}
 /* build the sentence: English first */
 .bsay{font:600 21px/1.35 var(--sans)}.bpre{background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:600}.sol .say{margin-left:8px;vertical-align:middle}
 .xhq{margin-top:12px}.xhq .xq li+li{margin-top:22px}.xhq .xq .opts{grid-template-columns:1fr}
-@media(min-width:420px){.xhq .opts:not(.two):has(.opt:nth-child(2):last-child){grid-template-columns:1fr 1fr}}
+.xhq .opts:not(.two):has(.opt:nth-child(2):last-child){grid-template-columns:1fr 1fr}
 .xhq .opts.two{display:flex;flex-wrap:wrap;gap:8px}.xhq .opts.two .opt span{padding:10px 14px;font-size:16px}
+/* tick and cross stay inside the box, however long the answer is */
+.xq li.ok .opt input:checked+span,.xq li.bad .opt.right span,.xq li.bad .opt input:checked+span{position:relative;padding-right:40px}
+:is(li.ok .opt input:checked,li.bad .opt.right input,li.bad .opt input:checked)+span::after{margin-left:6px}
+.xq li.ok .opt input:checked+span::after,.xq li.bad .opt.right span::after,.xq li.bad .opt input:checked+span::after{position:absolute;right:15px;top:50%;transform:translateY(-50%);float:none}
+.xq.m li .opt input+span{padding-inline:4px}.xq.m li .opt input+span::after,.xhq li .opts.two .opt input+span::after{position:static;transform:none;margin-left:5px}
 /* pictures for words */
 .wl{display:grid;gap:12px;justify-items:center;align-self:start}.pic{display:block;width:44px;height:44px}.wr.now .pic{animation:picpop .35s}
 .pic.big{width:clamp(120px,38vw,168px);height:auto;margin:2px auto}.pen{display:block;margin-top:10px;font:600 16px var(--sans);color:var(--mute)}
@@ -659,3 +664,6 @@ body.en .ex.noen :is(.fb,.skills) .tr{display:block!important}
 button.gcard{border:0;text-align:left;font:inherit;cursor:pointer;width:100%}button.gcard.b{color:var(--ink)}.jhead p{text-wrap:balance}.nbr{white-space:nowrap}
 /* a useful phrase with a gap: after the tap the full example stands under it */
 .chipz button small{display:block;margin-top:6px;font:600 16px/1.35 var(--sans);color:var(--cink)}.chipz button small[hidden]{display:none}
+/* B1 practice exam: right or wrong side by side, the five steps of a presentation, the points of a plan */
+.xq.m6 .opts{grid-template-columns:repeat(6,minmax(0,1fr))}.xq.tf .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xq.tf .opt{margin:0}.xq.tf .opt span{justify-content:center;text-align:center}.xq.tf li+li{margin-top:0}
+.xtalk ol{margin:10px 0 0;padding-left:24px;display:grid;gap:7px}.xpts{margin:14px 0 18px}.xquote{margin:4px 0 14px}

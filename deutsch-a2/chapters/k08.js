@@ -235,7 +235,7 @@ schreiben: [
  { id:'k8-w2', opt:true, chk:[['(leider|kann .*nicht|können .*nicht)','i',1,'You cancel politely'],['\\b(deshalb|weil|denn)\\b','gi',1,'The reason'],['(Vorschlag|Wollen wir|Hast du|Lust|Wie wäre|treffen)','i',1,'A new suggestion'],['\\b(Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\\b','g',1,'A day or a time']], title:'Schreiben 2: Eine Nachricht an eine Freundin', min:20,
    task:'Wie in der Goethe-Prüfung A2, Schreiben Teil 1: Du wolltest heute mit deiner Freundin Lena schwimmen gehen, aber du kannst nicht. Schreib ihr eine Nachricht (20 bis 30 Wörter).',
    points:['Entschuldige dich: Du kannst heute nicht kommen.','Sag, warum.','Schlag einen anderen Tag und einen Treffpunkt vor.'],
-   phrases:['Hallo Lena,','leider kann ich heute nicht …','Ich muss …, deshalb …','Wollen wir … ?','Wir können uns … treffen.','Bis dann!'],
+   phrases:['Hallo Lena,','leider kann ich heute nicht …','Ich muss …, deshalb …','Wollen wir …?','Wir können uns … treffen.','Bis dann!'],
    model:'Hallo Lena,\nleider kann ich heute nicht schwimmen gehen, weil ich arbeiten muss. Wollen wir am Samstag gehen? Wir können uns um 14 Uhr am Schwimmbad treffen.\nBis dann! Mira' }
 ],
 
@@ -255,7 +255,7 @@ sprechen: [
  { id:'k8-s3', t:'role', title:'Rollenspiel: Gemeinsam etwas planen', sit:'Wie Goethe A2, Sprechen Teil 3: Ihr wollt am Wochenende zusammen etwas machen. Findet einen Termin und eine Aktivität. Person A ist sportlich, Person B nicht so.',
    a:{ who:'Person A: sportlich', tasks:['Schlag eine Sportart vor.','Du hast nur am Samstagnachmittag und am Sonntag Zeit. Sag das.','Reagiere auf den Vorschlag von Person B.','Macht Treffpunkt und Uhrzeit aus.'] },
    b:{ who:'Person B: nicht so sportlich', tasks:['Lehn den ersten Vorschlag freundlich ab und sag, warum.','Schlag etwas anderes vor.','Du musst am Samstag bis 16 Uhr arbeiten. Sag das.','Sag am Ende noch einmal, wann und wo ihr euch trefft.'] },
-   phrases:['Wollen wir … ?','Hast du Lust, … zu gehen?','Das ist eine gute Idee, aber …','Da kann ich leider nicht, weil …','Mir passt es besser am …','Was hältst du von … ?','Einverstanden!','Dann treffen wir uns um … vor …'],
+   phrases:['Wollen wir …?','Hast du Lust, … zu gehen?','Das ist eine gute Idee, aber …','Da kann ich leider nicht, weil …','Mir passt es besser am …','Was hältst du von …?','Einverstanden!','Dann treffen wir uns um … vor …'],
    model:[{s:'A', t:'Hallo! Wollen wir am Wochenende zusammen klettern gehen?'},{s:'B', t:'Klettern? Das ist mir zu anstrengend, und ich habe Angst vor der Höhe. Was hältst du von einem Spaziergang an der Donau?'},{s:'A', t:'Hm, das finde ich ein bisschen langweilig. Wir können auch mit dem Rad fahren.'},{s:'B', t:'Gut, eine kleine Radtour ist okay. Hast du am Samstag Zeit?'},{s:'A', t:'Ja, am Nachmittag. Passt es dir um 14 Uhr?'},{s:'B', t:'Da kann ich leider nicht, weil ich bis 16 Uhr arbeiten muss. Geht es auch am Sonntag?'},{s:'A', t:'Sonntag ist super. Dann treffen wir uns um elf Uhr vor dem Theater.'},{s:'B', t:'Einverstanden! Also, Sonntag, elf Uhr, vor dem Theater. Und danach gehen wir ein Eis essen!'}] },
  { id:'k8-s4', t:'talk', title:'Monolog: Eine Sehenswürdigkeit', sit:'Stell deinem Partner eine Sehenswürdigkeit aus deinem Land oder deiner Stadt vor (1 bis 2 Minuten).',
    points:['Wie heißt sie, und wo ist sie?','Wie sieht sie aus? Wie alt ist sie?','Was kann man dort machen?','Was ist deine Meinung? Empfiehlst du sie?'],
