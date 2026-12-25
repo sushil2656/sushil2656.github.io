@@ -1034,7 +1034,7 @@ You want to say that something belongs to a person. Put an *‑s* on the name.
 |! Name | Example | Another way with von
 | Lena | Lena*s* Fahrrad {Lena’s bike} | das Fahrrad *von* Lena
 | Anil | Anil*s* Prüfung {Anil’s exam} | die Prüfung *von* Anil
-| Frau Berger | Frau Berger*s* Büro {Ms Berger’s office} | das Büro *von* Frau Berger
+| Frau Berger | Frau Berger*s* Büro {Frau Berger’s office} | das Büro *von* Frau Berger
 | Jonas, Max | Jonas*’* Laptop {Jonas’s laptop} | der Laptop *von* Jonas
 # Three things to remember
 - English writes Lena’s. German writes Lena*s*, with no apostrophe.
@@ -1057,7 +1057,7 @@ In letters, books and news you will see this form. It means of the. You only hav
 mein, dein, sein get the same endings: das Auto mein*es* Vaters (my father’s car), das Auto mein*er* Mutter (my mother’s car).`, n: `Name + s tells you whose it is. No apostrophe and no article.
 |! Name | Example | Another way
 | Lena | Lena*s* Fahrrad {Lena’s bike} | das Fahrrad *von* Lena
-| Frau Berger | Frau Berger*s* Büro {Ms Berger’s office} | das Büro *von* Frau Berger
+| Frau Berger | Frau Berger*s* Büro {Frau Berger’s office} | das Büro *von* Frau Berger
 | ends in s, x, z | Jonas*’* Laptop {Jonas’s laptop} | der Laptop *von* Jonas
 In books and letters you also see des and der (of the):
 |! | In a text | When you speak
@@ -1821,7 +1821,7 @@ You give a tip or an instruction, or you ask somebody to do something. The verb 
 | sein {to be} | *Sei leise!* {Be quiet!} | Seid leise! | Seien Sie leise!
 | haben {to have} | *Hab keine Angst!* {Don’t be afraid!} | Habt keine Angst! | Haben Sie keine Angst!
 ? Anil, ___ bitte! {Anil, please come!} | *komm* / kommst / kommt | One friend: take du kommst and leave out du and ‑st.
-? Frau Berger, ___ bitte einen Moment! {Ms Berger, please wait a moment!} | warte / *warten Sie* | For Frau Berger you need the form with Sie.
+? Frau Berger, ___ bitte einen Moment! {Frau Berger, please wait a moment!} | warte / *warten Sie* | For Frau Berger you need the form with Sie.
 # Verbs that change their vowel
 - When e becomes i, the i stays: du nimmst: *Nimm!* (Take!), du hilfst: *Hilf!* (Help!), du isst: *Iss!* (Eat!), du liest: *Lies!* (Read!)
 - But a stays a: du fährst: *Fahr!* (Drive!), du schläfst: *Schlaf!* (Sleep!)
