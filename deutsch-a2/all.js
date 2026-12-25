@@ -2496,19 +2496,29 @@ function duelLine(s) {
 }
 const tug = s => { const v = s.my + s.his ? Math.max(8, Math.min(92, s.my / (s.my + s.his) * 100)) : 50; return `<div class="tug" role="img" aria-label="${s.my} to ${s.his} XP"><i class="p${pNo(s.me.name)}" style="width:${v}%"></i><i class="p${pNo(s.ot.name)}" style="width:${100 - v}%"></i></div>`; };
 const sides = s => `<div class="vs"><div>${avatar(s.me.name, s.my > s.his)}<b>${s.my}</b><small>You<i> · XP</i></small></div><div>${avatar(s.ot.name, s.his > s.my)}<b>${s.his}</b><small>${esc(s.ot.name)}<i> · XP</i></small></div></div>`;
+/* all points since the first day, for both */
+const totals = s => { const a = num(s.me.xp), b = num(s.ot.xp), no = s.ot.none; return `<div class="tot" role="group" aria-label="${esc(`Total score: you ${a} XP, ${s.ot.name} ${no ? 'not known yet' : b + ' XP'}`)}"><b class="${no || a >= b ? 'win' : ''}">${a}</b><span>Total score</span><b class="${!no && b >= a ? 'win' : ''}">${no ? '–' : b}</b></div>`; };
 /* the two cards on Home */
 async function dailyCard() {
   const q = window.DAILY.daily(ymd()), a = ((await getDoc('daily')).a || {})[q.d], o = !isGuest() && partner(), od = o && o.dq && o.dq.d === q.d ? o.dq : null;
   return `<a class="qday${a ? ' done' : ''}" href="#frage"><span class="k">${a ? a.ok ? 'Richtig! +10 XP' : 'Answered' : 'Question of the day'}</span><b lang="de">${esc(q.q)}</b><small>${a ? `The answer: ${esc(q.o[q.a])}` : od ? `${esc(o.name)} has already answered` : 'One tap, ten seconds, +10 XP'}</small>${a && a.ok ? `<i class="mk">${ic('tick')}</i>` : `<span class="go">${ic('arrow')}</span>`}</a>`;
 }
-async function duelCard() { const s = await duelState(); return `<a class="dcard" href="#duell"><span class="k">Weekly duel <em>${leftTxt(s.left)}</em></span>${sides(s)}${tug(s)}<small>${duelLine(s)}</small></a>`; }
+async function duelCard() { const s = await duelState(); return `<a class="dcard" href="#duell"><span class="k">Weekly duel <em>${leftTxt(s.left)}</em></span>${sides(s)}${tug(s)}<small>${duelLine(s)}</small>${totals(s)}</a>`; }
+const NMAX = 5; /* messages a day */
+/* My messages of today and where they are. The sender notes in board/push whose notifications are switched on and which message has arrived. */
+function sentList(ot, list) {
+  const st = A.pst || {}, on = (st.on || {})[ot.id], got = num(((st.got || {})[ot.id] || {}).n), o = esc(ot.name), h = new Date().getHours() + new Date().getMinutes() / 60, left = NMAX - list.length;
+  return `${list.length ? `<div class="sentl">${list.map(n => { const ok = n.at <= got; return `<p${ok ? ' class="ok"' : ''}><b lang="de">${esc(NUDGES[n.i][0])}</b><small>${ok ? ic('tick') : ''}${new Date(n.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} ${ok ? `on ${o}’s phone` : !on ? `on ${o}’s start page` : h < 7.5 || h >= 22 ? 'arrives at 7:30' : 'on its way'}</small></p>`; }).join('')}</div>` : ''}
+    <p class="note" style="margin-bottom:0">${left < 1 ? 'That was number five. More tomorrow.' : `${on ? `Arrives on ${o}’s phone as a notification, usually within a minute.` : `${o} sees it on the start page.${on === 0 ? ` Notifications are not switched on yet on ${o}’s phone.` : ''}`} ${list.length ? left + ' left today.' : 'Up to five a day.'}`}</p>`;
+}
 async function nudgeBand() {
   const o = partner(), all = ((o && o.nudges) || []).filter(n => n && NUDGES[n.i] && Date.now() - n.at < 2 * 864e5); if (!all.length) return '';
   const s = await getDoc('duel'), list = all.filter(n => n.at > (s.seen || 0)).slice(-3); if (!list.length) return '';
   return `<div class="nband">${avatar(o.name)}<div class="says"><small>${esc(o.name)} says</small>${list.map(n => `<p><b lang="de">${esc(NUDGES[n.i][0])}</b><span class="tr">${esc(NUDGES[n.i][1])}</span></p>`).join('')}</div><button class="bx" data-act="nseen" data-at="${Math.max(...list.map(n => num(n.at)))}" aria-label="Close">×</button></div>`;
 }
+const PHONE = () => /iPhone|iPad|iPod|Android/.test(navigator.userAgent);
 async function pushAsk() { let no = 0; try { no = localStorage.getItem('a2:nopush'); } catch (e) { } if (no || !PUSH.can() || !A.pushKey || Notification.permission === 'denied') return ''; if (Notification.permission === 'granted' && ((await getDoc('push')).subs || {})[PUSH.dev()]) return '';
-  return `<div class="nband ask"><span class="nb">${ic('bell')}</span><p><b>One small question a day?</b><small>A riddle or a word on your phone. That is all.</small></p><button class="btn sm" data-act="pushon">Yes, please</button><button class="bx" data-act="nopush" aria-label="No, thanks">×</button></div>`; }
+  return `<div class="nband ask"><span class="nb">${ic('bell')}</span><p><b>Notifications on this ${PHONE() ? 'phone' : 'device'}?</b><small>One small question a day, and the messages from ${esc((partner() || {}).name || 'your partner')}.</small></p><button class="btn sm" data-act="pushon">Yes, please</button><button class="bx" data-act="nopush" aria-label="No, thanks">×</button></div>`; }
 async function renderDuel() {
   if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
   else if ($('#duelpage')) showDuel(true);
@@ -2516,17 +2526,17 @@ async function renderDuel() {
 async function showDuel(quiet) {
   if (isGuest()) { location.hash = ''; return; }
   if (!quiet) setNav('duell'); const s = await duelState(), o = esc(s.ot.name), D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], dx = (b, i) => num(((b.days || {})[addDays(s.m, i)] || [])[0]);
-  const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => ymd(new Date(x.at)) === s.t).length;
+  const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => NUDGES[x.i] && ymd(new Date(x.at)) === s.t);
   const [nb, scr, open] = [await nudgeBand(), scrollY, !!$('#duelpage details[open]')]; if (quiet && !$('#duelpage')) return;
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Weekly duel<small class="hen">Das Duell</small>', sub: `Most XP from Monday to Sunday wins. ${cap(leftTxt(s.left))}.`, spot: 'cup' }) + `<div class="page" id="duelpage">${nb}
   <div class="card dbig">${sides(s)}${tug(s)}<p class="dl">${duelLine(s)}</p>
-    <div class="wdays">${D.map((n, i) => { const a = dx(s.me, i), b = dx(s.ot, i), on = addDays(s.m, i) === s.t; return `<div class="${on ? 'on' : ''}" title="${n}: you ${a}, ${o} ${b} XP"><span><i class="p${pNo(s.me.name)}" style="height:${a ? Math.max(8, a / top * 100) : 0}%"></i><i class="p${pNo(s.ot.name)}" style="height:${b ? Math.max(8, b / top * 100) : 0}%"></i></span><small>${n}</small></div>`; }).join('')}</div></div>
+    <div class="wdays">${D.map((n, i) => { const a = dx(s.me, i), b = dx(s.ot, i), on = addDays(s.m, i) === s.t; return `<div class="${on ? 'on' : ''}" title="${n}: you ${a}, ${o} ${b} XP"><span><i class="p${pNo(s.me.name)}" style="height:${a ? Math.max(8, a / top * 100) : 0}%"></i><i class="p${pNo(s.ot.name)}" style="height:${b ? Math.max(8, b / top * 100) : 0}%"></i></span><small>${n}</small></div>`; }).join('')}</div>${totals(s)}</div>
   <div class="tri"><div class="stat"><b>${s.won}<i>:</i>${s.lost}</b><small>weeks won, you and ${o}</small></div><div class="stat"><b>${s.team}</b><small>${s.team === 1 ? 'day' : 'days'} in a row you both studied${s.team && !s.teamToday ? ', keep it today' : ''}</small></div>
     <div class="stat"><b>${lm || lo ? `${lm}<i>:</i>${lo}` : '–'}</b><small>${lm || lo ? lm === lo ? 'last week, a draw' : `last week, ${lm > lo ? 'you' : o} won` : 'last week, no points'}</small></div></div>
   ${await wordRank()}
   <h2>What is at stake?</h2><div class="card"><p class="stk" lang="de">Wer verliert, <b>${s.stake ? esc(STAKES[s.stake.i][0]) : '…'}</b></p>${s.stake ? `<span class="tr">The loser ${esc(STAKES[s.stake.i][1])}</span>` : '<span class="tr">The loser …</span><p class="note" style="margin:4px 0 0">Choose one. It counts for both of you.</p>'}
     ${s.stake ? '<details class="fold"' + (open ? ' open' : '') + '><summary>Change it</summary>' : ''}<div class="chips">${STAKES.map(([d, e], i) => `<button class="chip${s.stake && s.stake.i === i ? ' on' : ''}" data-act="stake" data-i="${i}"><span lang="de">${esc(d.replace('.', ''))}</span><span class="tr">${esc(e.replace('.', ''))}</span></button>`).join('')}</div>${s.stake ? '</details>' : ''}</div>
-  <h2>Send ${o} a message</h2><div class="card"><div class="nudges">${NUDGES.map(([d, e], i) => `<button data-act="nudge" data-i="${i}" ${sent >= 3 ? 'disabled' : ''}><b lang="de">${esc(d)}</b><span class="tr">${esc(e)}</span></button>`).join('')}</div><p class="note" style="margin-bottom:0">${sent >= 3 ? 'That was number three. More tomorrow.' : `${o} sees it on the start page${sent ? `. ${3 - sent} left today` : ', up to three a day'}.`}</p></div>
+  <h2>Send ${o} a message</h2><div class="card"><div class="nudges">${NUDGES.map(([d, e], i) => `<button data-act="nudge" data-i="${i}" ${sent.length >= NMAX ? 'disabled' : ''}><b lang="de">${esc(d)}</b><span class="tr">${esc(e)}</span></button>`).join('')}</div>${sentList(s.ot, sent)}</div>
   <h2>How you get points</h2><div class="card"><ul class="points"><li><b>Question of the day:</b> 10 XP</li><li><b>Each finished lesson step:</b> 20 XP</li><li><b>Word quiz:</b> 2 or 3 XP for every right word</li><li><b>Exercises, texts and speaking:</b> from 1 XP</li><li><b>A finished chapter:</b> 100 XP</li></ul></div>
   <h2>You two</h2><div class="pair" id="board"></div></div>`;
   if (quiet) scrollTo(0, scr); renderBoard(true);
@@ -2558,7 +2568,7 @@ const PUSH = {
   reg: () => Promise.race([navigator.serviceWorker.ready, sleep(8000).then(() => { throw new Error('sw'); })]),
   async on() { /* called straight from the tap: iPhones only show the question then */
     const p = await Notification.requestPermission(); if (p !== 'granted') { toast(p === 'denied' ? 'Notifications are blocked. You can allow them in your phone settings.' : 'No problem. You can turn it on later in Settings.'); return false; }
-    try { await PUSH.sync(true); PUSH.want(1); toast('Done! One question a day from now on.'); return true; } catch (e) { toast('That did not work. Please try again in a moment.'); return false; }
+    try { await PUSH.sync(true); PUSH.want(1); toast('Done! Your notifications are on.'); return true; } catch (e) { toast('That did not work. Please try again in a moment.'); return false; }
   },
   async sync(make) {
     if (!PUSH.can() || !A.pushKey || Notification.permission !== 'granted') return; const d = await getDoc('push'), id = PUSH.dev(); d.subs = d.subs || {}; if (!make && !d.subs[id] && !PUSH.want()) return;
@@ -2568,7 +2578,8 @@ const PUSH = {
     if (!old || old.e !== j.endpoint || old.p !== j.keys.p256dh) { d.subs[id] = { e: j.endpoint, p: j.keys.p256dh, a: j.keys.auth, at: Date.now() }; if (d.h == null) d.h = 18; save('push', 0); }
   },
   async off() { PUSH.want(0); const d = await getDoc('push'), id = PUSH.dev(); if (d.subs && d.subs[id]) { delete d.subs[id]; save('push', 0); } try { const s = await (await PUSH.reg()).pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) { } },
-  async show() { const q = window.DAILY.daily(ymd()), r = await PUSH.reg(); await r.showNotification(q.q, { body: q.hook, icon: 'icons/icon-192.png', tag: 'a2-day', data: { u: '#frage' }, lang: 'de' }); }
+  /* a real test: the sender sees the wish and sends one to every device of this learner */
+  async test() { const d = await getDoc('push'); d.test = Date.now(); save('push', 0); }
 };
 async function pushCard() {
   if (isGuest()) return ''; const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone, d = await getDoc('push');
@@ -2578,18 +2589,18 @@ async function pushCard() {
   else if (!A.pushKey) h = '<p class="note">Almost ready. The sender still has to be switched on, then the button appears here.</p>';
   else if (Notification.permission === 'denied') h = '<p class="note">Notifications are blocked for this site. Allow them in your phone or browser settings, then come back.</p>';
   else if (!on) h = '<button class="btn" data-act="pushon">Turn it on</button>';
-  else h = `<label>When?<select id="sPush">${[[7.5, 'Morning, 7:30'], [12, 'Lunch break, 12:00'], [18, 'After work, 18:00'], [20, 'Evening, 20:00']].map(([v, l]) => `<option value="${v}" ${v === (d.h ?? 18) ? 'selected' : ''}>${l}</option>`).join('')}</select></label><div class="row"><button class="btn ghost" data-act="pushtest">Show an example</button><button class="btn ghost" data-act="pushoff">Turn it off</button></div>`;
-  return `<div class="card" id="pushcard"><h2>One question a day</h2><p class="note">A small riddle, word or saying arrives on this ${iOS || /Android/.test(navigator.userAgent) ? 'phone' : 'device'}. If you have already answered it, it stays quiet.</p>${h}</div>`;
+  else h = `<label>When?<select id="sPush">${[[7.5, 'Morning, 7:30'], [12, 'Lunch break, 12:00'], [18, 'After work, 18:00'], [20, 'Evening, 20:00']].map(([v, l]) => `<option value="${v}" ${v === (d.h ?? 18) ? 'selected' : ''}>${l}</option>`).join('')}</select></label><div class="row"><button class="btn ghost" data-act="pushtest">Send me a test</button><button class="btn ghost" data-act="pushoff">Turn it off</button></div>`;
+  return `<div class="card" id="pushcard"><h2>Notifications</h2><p class="note">Once a day a small riddle, word or saying arrives on this ${PHONE() ? 'phone' : 'device'}. Already answered? Then you get the score of your duel. Messages from ${esc((partner() || {}).name || 'your partner')} arrive too, between 7:30 and 22:00.</p>${h}</div>`;
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act;
   if (act === 'pushon') { b.disabled = true; const ok = await PUSH.on(); b.disabled = false; if (ok || Notification.permission === 'denied') { if ($('#pushcard')) $('#pushcard').outerHTML = await pushCard(); else renderDuel(); } }
   else if (act === 'nopush') { try { localStorage.setItem('a2:nopush', 1); } catch (x) { } renderDuel(); toast('You can turn it on later in Settings.'); }
-  else if (act === 'pushtest') PUSH.show().catch(() => toast('That did not work. Please try again.'));
+  else if (act === 'pushtest') { b.disabled = true; await PUSH.test(); toast('On its way. It takes up to a minute.'); await sleep(20000); b.disabled = false; }
   else if (act === 'pushoff') { await PUSH.off(); localStorage.setItem('a2:nopush', '1'); $('#pushcard').outerHTML = await pushCard(); toast('Notifications are off'); }
   else if (act === 'nseen') { const s = await getDoc('duel'); s.seen = +b.dataset.at; save('duel'); b.closest('.nband').remove(); }
   else if (act === 'stake') { const s = await getDoc('duel'); s.stakes = Object.fromEntries(Object.entries(s.stakes || {}).sort().slice(-4)); s.stakes[mondayOf(ymd())] = { i: +b.dataset.i, at: Date.now() }; $$('#duelpage details').forEach(x => x.open = false); save('duel'); await showDuel(true); pushBoard(true); }
-  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= 3) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); pushBoard(true); toast('Sent!'); }
+  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= NMAX) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); pushBoard(true); toast('Sent!'); }
   else if (act === 'dqtoday') { await showDaily(); scrollTo(0, 0); }
   else if (act === 'finclose' && b.closest('.wwin')) { const s = await getDoc('duel'); s.ws = b.closest('.wwin').dataset.w; save('duel'); }
   else if (act === 'dq') { const q = window.DAILY.daily(b.dataset.d), doc = await getDoc('daily'); doc.a = doc.a || {}; if (doc.a[q.d]) return showDaily(q.d); const v = +b.dataset.i, ok = v === q.a; doc.a[q.d] = { v, ok }; save('daily', 0); await addXP(ok ? 10 : 2); if (ok) confetti(40); await showDaily(q.d); pushBoard(true); }
@@ -2655,7 +2666,7 @@ async function afterLogin() {
 }
 function watchBoard() {
   if (isGuest()) return;
-  A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); MIR.board(); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pushKey = k && k.data().key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
+  A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); MIR.board(); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pst = k ? k.data() : {}; A.pushKey = A.pst.key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
 }
 function loginLocal() {
   document.body.classList.add('out');
