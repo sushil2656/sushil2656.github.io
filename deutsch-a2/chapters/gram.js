@@ -1228,16 +1228,16 @@ Two simple rules:
 Learn this one sentence by heart and copy it:
 > Gibst du *es mir*? | Will you give it to me?
 ? Das Buch? Ich gebe ___. {The book? I will give it to you.} | dir es / *es dir* | First the thing (es), then the person (dir).
-~ |! Who? | Whom? {Akkusativ} | To whom? {Dativ}
-~ | ich | mich | mir
-~ | du | dich | dir
-~ | er | ihn | ihm
-~ | sie | sie | ihr
-~ | es | es | ihm
-~ | wir | uns | uns
-~ | ihr | euch | euch
-~ | sie | sie | ihnen
-~ | Sie | Sie | Ihnen`, n: `A short word (ihn, es, dir …) comes before a noun. Two short words: first the thing, then the person.
+~ |! Who? | Whom? {Akkusativ} | To whom? {Dativ} | English
+~ | ich | mich | mir | I, me
+~ | du | dich | dir | you
+~ | er | ihn | ihm | he, him
+~ | sie | sie | ihr | she, her
+~ | es | es | ihm | it
+~ | wir | uns | uns | we, us
+~ | ihr | euch | euch | you (two or more)
+~ | sie | sie | ihnen | they, them
+~ | Sie | Sie | Ihnen | you (polite)`, n: `A short word (ihn, es, dir …) comes before a noun. Two short words: first the thing, then the person.
 |! Verb | First | Second
 | Ich gebe | meinem Bruder | den Ball.
 |= I give my brother the ball. (two nouns)
@@ -1247,12 +1247,16 @@ Learn this one sentence by heart and copy it:
 |= I give it to my brother. (the thing is short)
 | Ich gebe | *ihn* | *ihm*.
 |= I give it to him. (both are short)
-|! Who? | Whom? {Akk.} | To whom? {Dat.} | Who? | Whom? {Akk.} | To whom? {Dat.}
-| ich | mich | mir | wir | uns | uns
-| du | dich | dir | ihr | euch | euch
-| er | ihn | ihm | sie | sie | ihnen
-| sie | sie | ihr | Sie | Sie | Ihnen
-| es | es | ihm | | |
+|! Who? | Whom? {Akk.} | To whom? {Dat.} | English
+| ich | mich | mir | I, me
+| du | dich | dir | you
+| er | ihn | ihm | he, him
+| sie | sie | ihr | she, her
+| es | es | ihm | it
+| wir | uns | uns | we, us
+| ihr | euch | euch | you (two or more)
+| sie | sie | ihnen | they, them
+| Sie | Sie | Ihnen | you (polite)
 ! Learn one sentence by heart: Gibst du es mir? (Will you give it to me?)` },
 'k9-g1': { t: 'Could you …? Asking politely', g: 'Konjunktiv II: könnte', v: {"id":"c6MsAJELP_Y","min":10,"ch":"Learn German","t":"A2 Lesson 36: Asking politely"}, l: `# When do you need it?
 You want somebody to do something, and you want to be polite. *könnte* means could.

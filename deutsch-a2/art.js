@@ -260,6 +260,7 @@
       ${tree(150, 520, 1.8, '#5da04b', '#48873b')}${tree(1050, 526, 1.9, '#5da04b', '#48873b')}${tree(290, 500, 1, '#7fb95a', '#66a045')}${pine(930, 520, 1.1, '#3f8454', '#316c45')}
       ${[[360, 540], [420, 566], [860, 556], [800, 540], [250, 572], [980, 580]].map(([x, y], i) => L(`M${x} ${y + 12}v-14`, '#3f7a34', 3) + C(x, y - 6, 7, ['#fff', '#f6c53d', '#e8604c'][i % 3])).join('')}`
   };
+  if (window.ART1) Object.assign(SC, window.ART1({ grad, R, C, E, P, L, at, cloud, tree, pine, win, house, flag, bunting })); // the chapters of B1 (b1/art.js)
   window.SCENE = n => `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(SC[n] || SC[0])('s' + (++uid))}</svg>`;
 
   /* spot drawings for the seven steps: 96 x 96, coloured by the chapter (c = strong, t = tint) */

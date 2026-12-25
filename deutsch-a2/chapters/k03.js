@@ -108,7 +108,7 @@ vocab: [
  {id:'k3-067', de:'meinen', f:'hat gemeint', en:'to mean; to think (be of the opinion)', ex:'Was meinst du? Laptop oder Tablet?', g:'Meinung und Vergleich'},
  {id:'k3-068', de:'recht haben', f:'er hat recht, hat recht gehabt', en:'to be right', ex:'Da hast du recht.', g:'Meinung und Vergleich'},
  {id:'k3-069', de:'genauso … wie', en:'just as … as', ex:'Der Fernseher ist genauso wichtig wie der Computer.', g:'Meinung und Vergleich'},
- {id:'k3-070', de:'lieber', en:'rather, preferably (gern → lieber → am liebsten)', ex:'Ich lese lieber Bücher als E-Books.', g:'Meinung und Vergleich'},
+ {id:'k3-070', de:'lieber', en:'rather, preferably (gern, lieber, am liebsten)', ex:'Ich lese lieber Bücher als E-Books.', g:'Meinung und Vergleich'},
  {id:'k3-071', de:'öfter', en:'more often', ex:'Ich sehe öfter Filme im Internet als im Fernsehen.', g:'Meinung und Vergleich'}
 ],
 
