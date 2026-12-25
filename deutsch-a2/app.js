@@ -349,12 +349,9 @@ if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged
 const VOICE = window.VOICE || {}, VOX = new Set((window.VOX || '').match(/.{7}/g) || []);
 const fpr = t => { let h = 0x811c9dc5, g = 5381; for (const c of String(t).replace(/\s+/g, ' ').trim()) { const x = c.codePointAt(0); h = Math.imul(h ^ x, 16777619) >>> 0; g = (Math.imul(g, 33) ^ x) >>> 0; } return (h.toString(36).padStart(7, '0') + g.toString(36)).slice(0, 7); };
 const hasVox = t => VOX.has(fpr(t));
-/* a long text in sentences: a model talk is spoken sentence by sentence (voices/single.js has the same function) */
-const sents = t => { const o = []; let s = ''; for (const w of String(t).trim().split(/\s+/)) { s += (s ? ' ' : '') + w; if (/(^|[^\d])[.!?…][“"]?$/.test(w) && !/^(z\.|B\.|Dr\.|ca\.|bzw\.|Nr\.)$/.test(w)) { o.push(s); s = ''; } } if (s) o.push(s); return o; };
 const FILL = window.FILL || {}; /* phrases with a gap: the full example */
 function speakOne(text, v = 0, rate = 1) {
   if (hasVox(text)) return playKey('~' + fpr(text), rate * TTS.rate);
-  const parts = sents(text); if (parts.length > 1 && parts.every(hasVox)) return (async () => { const run = TTS.run; for (const x of parts) { if (run !== TTS.run) return; await playKey('~' + fpr(x), rate * TTS.rate); if (run === TTS.run) await new Promise(r => setTimeout(r, 180)); } })();
   return new Promise(res => {
     if (!('speechSynthesis' in window)) { toast('Your browser has no speech output.'); return res(); }
     const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE';
@@ -385,7 +382,7 @@ async function warm(list) {
 const PLAYER = new Audio(); let playEnd = null;
 function playKey(k, rate = 1) {
   return new Promise(res => {
-    if (playEnd) playEnd(false); const t = setTimeout(() => fin(!PLAYER.paused || PLAYER.ended), k[0] === '~' ? 20000 : 7000);
+    if (playEnd) playEnd(false); const long = k[0] === '~', late = () => { if (long && !PLAYER.paused && !PLAYER.ended && PLAYER.currentTime > 0) t = setTimeout(late, 5000); /* a talk of a minute */ else fin(!PLAYER.paused || PLAYER.ended); }; let t = setTimeout(late, long ? 20000 : 7000);
     const fin = playEnd = ok => { if (playEnd !== fin) return; playEnd = null; clearTimeout(t); PLAYER.onended = PLAYER.onerror = null; res(ok); };
     PLAYER.onended = () => fin(true); PLAYER.onerror = () => fin(false); PLAYER.src = HOLD[k] || (k[0] === '~' ? 'audio/s/' + k.slice(1) + '.mp3' : recUrl(k)); PLAYER.defaultPlaybackRate = PLAYER.playbackRate = rate; PLAYER.play().catch(() => fin(false));
   });
@@ -1123,7 +1120,7 @@ const VIEWS = {
     const w = await getDoc('write-k' + K.n), p = await getDoc('prog-k' + K.n); w.t = w.t || {};
     el.innerHTML = secHead('schreiben', K) + slides('k' + K.n + '-schreiben', [...req(K.schreiben), ...optOf(K.schreiben)].flatMap((x, i) => { const d = p => (p.w || {})[x.id], o = !!x.opt, no = o ? 'Extra ' + (i - req(K.schreiben).length + 1) + ': ' : req(K.schreiben).length > 1 ? (i + 1) + ': ' : ''; return [{ l: no + (no ? 'write' : 'Write'), x: o, q: 1, d, h: `${blockStart(x)}<div class="wgrid"><div class="card"><h2>${T(x.title)}</h2>
       <p class="task">${T(x.task)}</p><ul class="points">${x.points.map(pt => `<li>${T(pt)}</li>`).join('')}</ul>
-      ${x.exam ? `<p class="note xmk"><b>Like the real exam, Teil ${x.min < 50 ? 3 : /^Deine Meinung/.test(x.title) ? 2 : 1}:</b> about ${x.min} words${x.min < 50 ? ', with Sie' : ''}. Take ${x.min < 50 ? 15 : 25} minutes. The examiner looks at four things: every point of the task, the connection of your sentences, your words and your grammar.</p>` : ''}${isExam(x) ? `<p class="note xmk"><b>Like the real exam, Teil ${x.max <= 30 ? 1 : 2}:</b> 5 points for the three points of the task, 5 points for the language. Greeting and name count as words. Under ${x.max <= 30 ? 10 : 15} words you get 0. <button class="lnk" data-act="xneed" data-i="2">What the exam wants</button></p>` : ''}
+      ${isB1 && x.exam ? `<p class="note xmk"><b>Like the real exam, Teil ${x.min < 50 ? 3 : /^Deine Meinung/.test(x.title) ? 2 : 1}:</b> about ${x.min} words${x.min < 50 ? ', with Sie' : ''}. Take ${x.min < 50 ? 15 : 25} minutes. The examiner looks at four things: every point of the task, the connection of your sentences, your words and your grammar.</p>` : ''}${isExam(x) ? `<p class="note xmk"><b>Like the real exam, Teil ${x.max <= 30 ? 1 : 2}:</b> 5 points for the three points of the task, 5 points for the language. Greeting and name count as words. Under ${x.max <= 30 ? 10 : 15} words you get 0. <button class="lnk" data-act="xneed" data-i="2">What the exam wants</button></p>` : ''}
       <details class="fold"><summary>Useful phrases</summary><p class="note">Tap one to insert it.</p><div class="chipz">${x.phrases.map(f => `<button data-act="ins" data-id="${esc(x.id)}" data-t="${esc(f)}">${T(f)}</button>`).join('')}</div></details></div>
       <div class="card paper"><textarea lang="de" spellcheck="true" autocorrect="off" data-w="${esc(x.id)}" aria-label="Your text" placeholder="Write here (at least ${x.min} words)…${KEYS.matches ? '' : '&#10;Hold a, o, u or s for ä, ö, ü, ß.'}">${esc(w.t[x.id] || '')}</textarea>
       ${x.chk ? `<ul class="wchk" data-chk="${esc(x.id)}">${x.chk.map(c => `<li>${esc(c[3])}</li>`).join('')}</ul>` : ''}
@@ -1157,13 +1154,13 @@ const VIEWS = {
       <details class="fold"><summary>Example questions and answers</summary><div class="script">${x.model.map(q => `<p><b>${T(q[0])}</b><br>${T(q[1])}</p>`).join('')}</div></details>${fin(x)}</div>`;
     const slide = x => ({ l: { role: 'Dialogue', talk: K.own ? 'Presentation' : 'About you', cards: 'Cards' }[x.t], x: !!x.opt, q: 1, d: p => (p.s || {})[x.id], h: blockStart(x) + { role, talk, cards }[x.t](x) });
     const word = w => `<button class="chip" data-act="${hasRec(w) ? 'sayw' : 'say'}" data-w="${esc(w)}" data-t="${esc(w)}">${ic('play')} ${esc(w)}</button>`;
-    const L = [{ l: 'Sentences', q: 1, d: p => (p.s || {})[sh.id], h: `${say('You must be able to say', S.filter(x => x.top), 'Tap a sentence, listen, and repeat it out loud.')}${say('More useful sentences', S.filter(x => !x.top))}<div class="card"><h2>Now without looking</h2><p class="sit">You see the English and say the German sentence. What was hard comes back at the end.</p><button class="btn teal full" data-act="saygo">${ic('mic')} Practise all ${S.length} sentences</button><p class="note">This is a computer voice. For the real melody, repeat after the people in ${K.own ? 'our story' : 'your book tracks and videos'}.</p></div>` },
+    const L = [{ l: 'Sentences', q: 1, d: p => (p.s || {})[sh.id], h: `${say('You must be able to say', S.filter(x => x.top), 'Tap a sentence, listen, and repeat it out loud.')}${say('More useful sentences', S.filter(x => !x.top))}<div class="card"><h2>Now without looking</h2><p class="sit">You see the English and say the German sentence. What was hard comes back at the end.</p><button class="btn teal full" data-act="saygo">${ic('mic')} Practise all ${S.length} sentences</button><p class="note">The voices here are made by a computer. For real German, repeat after the people in ${K.own ? 'the videos' : 'your book tracks and the videos'}.</p></div>` },
       ...req(K.sprechen).filter(x => x !== sh).map(slide),
       { l: 'Pronunciation', a: 1, q: 1, d: exDone(X.id), h: `<div class="card"><h2>${T(X.title)}</h2><div class="les aus">${lesson(window.GRAM[X.id].l)}</div></div><div class="card"><h2>Now say the words</h2><p class="sit">Tap a word, listen, and repeat it out loud.</p>${X.groups.map(g => `<h3>${T(g.label)}</h3><div class="chips wch">${g.words.map(word).join('')}</div>`).join('')}
         ${X.tongue ? `<h3>Zungenbrecher<span class="tr">Tongue twister</span></h3><div class="row twist">${sayBtn(X.tongue)}<b lang="de">${T(X.tongue)}</b></div>` : ''}</div>${exHTML({ id: X.id, title: '', instr: X.instr, items: X.items })}` },
       ...optOf(K.sprechen).map(slide)];
     L.filter(s => s.x && s.l === 'Dialogue').forEach(s => { s.l = 'Dialogue 2'; });
-    el.innerHTML = secHead('sprechen', K) + slides('k' + K.n + '-speak', L); warmVox([...S.map(x => x.de), X.tongue || '', ...K.sprechen.filter(x => x.t === 'role').flatMap(x => x.model.map(l => l.t)), ...K.sprechen.filter(x => x.t === 'talk').flatMap(x => sents(x.model))]);
+    el.innerHTML = secHead('sprechen', K) + slides('k' + K.n + '-speak', L); warmVox([...S.map(x => x.de), X.tongue || '', ...K.sprechen.filter(x => x.t === 'role').flatMap(x => x.model.map(l => l.t)), ...K.sprechen.filter(x => x.t === 'talk').map(x => x.model)]);
   },
 
   async notizen(K, el) {
@@ -1203,8 +1200,8 @@ function lesson(txt) {
   };
   const unbox = () => { if (box) { out += box + '</div>'; box = ''; } }, unfold = () => { if (fold) { out += '</div></details>'; fold = 0; } };
   for (let l of (txt || '').trim().split('\n')) {
-    l = l.trim(); if (!l) continue; const a1 = l[0] === '~'; if (a1) l = l.slice(1).trim();
-    if (!a1 && box) { end(); unbox(); } else if (a1 && !box) { end(); box = '<div class="a1k"><p class="kick">You know this from A1</p>'; }
+    l = l.trim(); if (!l) continue; const a1 = l[0] === '~', from = a1 && l.match(/^~(\d+)/); if (a1) l = l.replace(/^~\d*\s*/, ''); // ~ from A1, ~4 from Kapitel 4
+    if (!a1 && box) { end(); unbox(); } else if (a1 && !box) { end(); box = '<div class="a1k"><p class="kick">You know this from ' + (from ? 'Kapitel ' + from[1] : 'A1') + '</p>'; }
     const k = '|>-?'.includes(l[0]) ? l[0] : /^x /.test(l) ? 'x' : ''; if (!k || k !== kind || l[1] === '!') end(); kind = k;
     if (k) { L.push(l); continue; }
     if (l[0] === '+') { unfold(); out += `<details class="fold"><summary>${inl(l.slice(1).trim())}</summary><div>`; fold = 1; continue; }
@@ -1344,9 +1341,10 @@ async function videoHTML(K) {
   return `<div class="card"><h2>Watch and understand</h2>${watchHow}${(await Promise.all(V.map(async v => await watchHTML(K, { id: v.g, vid: v }, v.s, v.c) + (v.l ? `<p class="dwl"><a href="${esc(v.l)}" target="_blank" rel="noopener">Exercises and text for this film ${ic('right')}</a></p>` : '')))).join('')}</div><a class="topic xneed" href="#podcasts"><span class="tn">${ic('head')}</span><span class="t"><b>Podcasts and videos</b><small>What else helps you to understand more</small></span>${ic('right')}</a>`;
 }
 /* our own short pieces: like the exam, or if you have no book here */
+const moreEn = h => (h.en || EN[h.title] || '').replace(/^(Listening \d+|Exam practice): /, '').replace(/^./, c => c.toUpperCase());
 function moreSlide(K) {
   const own = talksOf(K); if (!own.length) return [];
-  return [{ l: 'More to listen', x: 1, d: p => ownVal(K, p) >= 1, h: `<p class="xnote"><span class="optb">Extra</span> ${K.extra ? 'Good practice for the exam.' : 'Good practice for the exam, or if you have no book here.'}</p>${own.map(h => `<details class="fold tkf"><summary><span>${esc(noNr(h.title))}${h.kind ? `<small>${esc(h.kind)}</small>` : ''}</span></summary>${talkHTML({ id: h.id, title: noNr(h.title), sit: T(h.sit), lines: h.lines.map(l => Array.isArray(l) ? l : [l.s, l.t, EN[l.t]]) })}${exHTML({ id: h.id, title: '', instr: '', items: h.items, quiet: true, easy: true })}<p class="note">Done? Now read it out loud together. Each of you takes a role.</p></details>`).join('')}` }];
+  return [{ l: 'More to listen', x: 1, d: p => ownVal(K, p) >= 1, h: `<p class="xnote"><span class="optb">Extra</span> ${K.extra ? 'Good practice for the exam.' : 'Good practice for the exam, or if you have no book here.'}</p>${own.map(h => `<details class="fold tkf"><summary><span><span lang="de">${esc(noNr(h.title))}</span><small>${esc(moreEn(h))}${h.kind ? ' · ' + esc(h.kind) : ''}</small></span></summary>${talkHTML({ id: h.id, title: noNr(h.title), en: moreEn(h), sit: T(h.sit), lines: h.lines.map(l => Array.isArray(l) ? l : [l.s, l.t, EN[l.t]]) })}${exHTML({ id: h.id, title: '', instr: '', items: h.items, quiet: true, easy: true })}<p class="note">Done? Now read it out loud together. Each of you takes a role.</p></details>`).join('')}` }];
 }
 /* B1 has no book: our story, two or three listening texts like in the exam, the Diktat, and films as an extra */
 async function ownSlides(K, p) {
@@ -1433,12 +1431,13 @@ async function quizPool(K) {
   return out;
 }
 /* three wrong meanings: same kind of word, clearly different in English */
-const SYN = ['bekannt berühmt', 'früher damals', 'froh glücklich fröhlich', 'wütend ärgerlich böse sauer', 'traurig unglücklich', 'Abschluss Schulabschluss', 'probieren ausprobieren', 'häufig öfter oft', 'Feier Fest Party', 'Stelle Arbeitsplatz Job Arbeit', 'üblich typisch normal', 'Laune Stimmung', 'Beruf Job Arbeit', 'Wagen Auto', 'Nachricht Mitteilung', 'Gericht Speise Mahlzeit Essen', 'lecker köstlich', 'Fahrkarte Ticket Karte', 'Geschenk Präsent', 'Bild Gemälde Foto', 'Künstler Maler', 'antworten beantworten', 'Ratschlag Tipp', 'ansehen anschauen', 'Reise Ausflug', 'Straßenbahn U-Bahn S-Bahn', 'sich wundern überraschen'].map(x => x.split(' '));
+const SYN = ['bekannt berühmt', 'früher damals', 'froh glücklich fröhlich', 'wütend ärgerlich böse sauer', 'traurig unglücklich', 'Abschluss Schulabschluss', 'probieren ausprobieren', 'häufig öfter oft', 'Feier Fest Party', 'Stelle Arbeitsplatz Job Arbeit', 'üblich typisch normal', 'Laune Stimmung', 'Beruf Job Arbeit', 'Wagen Auto', 'Nachricht Mitteilung', 'Gericht Speise Mahlzeit Essen', 'lecker köstlich', 'Fahrkarte Ticket Karte', 'Geschenk Präsent', 'Bild Gemälde Foto', 'Künstler Maler', 'antworten beantworten', 'Ratschlag Tipp', 'ansehen anschauen', 'Reise Ausflug', 'Straßenbahn U-Bahn S-Bahn', 'sich wundern überraschen',
+  ...(isB1 ? ['Täter Verbrecher Einbrecher Dieb', 'Verbrechen Tat', 'Müll Abfall', 'Abfalleimer Mülleimer', 'Lehre Ausbildung Lehrstelle', 'Lehrling Azubi', 'nutzen benutzen gebrauchen verwenden nützen anwenden einsetzen', 'Beschäftigung Tätigkeit Job Arbeitsstelle Stelle Beruf', 'Gebrauchsanweisung Bedienungsanleitung Anleitung', 'Geschwindigkeit Tempo', 'vermutlich voraussichtlich wahrscheinlich offenbar', 'Dreck Schmutz Staub', 'kürzlich neulich vorhin', 'Knopf Taste', 'Gehalt Lohn Einkommen Einnahme', 'Referat Vortrag Rede', 'erhalten bekommen kriegen empfangen', 'eilen beeilen', 'Quittung Beleg Kassenbon', 'Gasthaus Gaststätte Wirtshaus Restaurant', 'Konfitüre Marmelade', 'gratis kostenlos umsonst', 'Andenken Souvenir', 'ereignen geschehen passieren vorkommen', 'Verzeihung! Entschuldigung', 'Heim Zuhause', 'Couch Sofa Sessel', 'gucken schauen ansehen zuschauen beobachten', 'Zone Gebiet Bereich Gegend Region', 'zurzeit nun mittlerweile', 'erforderlich nötig notwendig', 'benötigen brauchen', 'Beginn Anfang Start', 'Realität Wirklichkeit', 'Pille Tablette Medikament Schmerzmittel Medizin', 'Infektion Entzündung Krankheit', 'Angehörige Verwandte', 'Wettervorhersage Wetterbericht', 'genügen reichen ausreichen', 'Auftritt Aufführung Vorstellung', 'populär beliebt', 'Wohnort Wohnsitz', 'betreuen pflegen sorgen kümmern', 'Metropole Großstadt', 'Hallenbad Schwimmbad', 'Passagier Fahrgast', 'Abbildung Bild Darstellung Gemälde', 'Lebensmittel Nahrungsmittel', 'Nachspeise Dessert Nachtisch', 'abwaschen spülen', 'Versammlung Treffen Sitzung Besprechung', 'Erlaubnis Genehmigung', 'genehmigen erlauben', 'verlangen fordern auffordern', 'überzeugen überreden', 'begreifen verstehen', 'Netz Netzwerk Internet', 'Steward Flugbegleiter', 'total völlig absolut komplett', 'sauer böse ärgerlich wütend', 'Rechner Computer', 'Reform Änderung Veränderung', 'Meinung Ansicht Standpunkt Überzeugung', 'Fachmann Spezialist Profi Experte', 'Bauernhof Hof', 'Unglück Unfall Katastrophe', 'Gewissen Verständnis', 'verständlich eindeutig deutlich', 'Vermietung Miete', 'sich trennen scheiden', 'abmachen vereinbaren verabreden', 'Verabredung Treffen Termin', 'Abonnement Vertrag', 'Schriftsteller Autor', 'Erzählung Geschichte Roman', 'Rückkehr Rückfahrt', 'losfahren abfahren', 'sicher bestimmt garantieren', 'Unterkunft Pension Hotel', 'Distanz Entfernung Strecke', 'Reklame Werbung', 'Drogerie Apotheke', 'Absicht Plan Ziel', 'Methode Weise Art', 'Betrag Summe', 'leiten führen', 'Leitung Direktor Chef', 'Kranke Patient', 'heilen gesund', 'Zahncreme Zahnpasta', 'besorgen kaufen anschaffen', 'leihen ausleihen', 'klagen beschweren reklamieren', 'Zuschlag Gebühr', 'Dokument Unterlagen Papier'] : [])].map(x => x.split(' '));
 const near2 = (a, b) => { const w = x => String(x).replace(/^(der|die|das|sich)\s+/, '').split(/[\s(/]/)[0], p = w(a), q = w(b); return SYN.some(g => g.includes(p) && g.includes(q)); };
 function quizOptions(v, n) {
-  const noun = x => /^(der|die|das)\s/.test(x.de), key = new Set(glossKeys(v.en)), used = new Set([v.en]), out = [];
+  const kind = x => /^(der|die|das)\s/.test(x.de) ? 'n' : /^to /.test(x.en) ? 'v' : 'o', key = new Set(glossKeys(v.en)), used = new Set([v.en]), out = []; /* a verb stands between verbs, a noun between nouns */
   const near = shuffle(KAP[n].vocab), far = shuffle(allVocab());
-  for (const x of [...near.filter(x => noun(x) === noun(v)), ...far.filter(x => noun(x) === noun(v)), ...near]) {
+  for (const x of [...near.filter(x => kind(x) === kind(v)), ...far.filter(x => kind(x) === kind(v)), ...near]) {
     if (out.length === 3) break; if (used.has(x.en) || x.de === v.de || near2(x.de, v.de) || glossKeys(x.en).some(k => key.has(k))) continue; used.add(x.en); glossKeys(x.en).forEach(k => key.add(k)); out.push(x.en); }
   return shuffle([v.en, ...out]);
 }
@@ -1601,7 +1600,7 @@ async function showSettings() {
       <li><b>Mac:</b> System Settings › Accessibility › Spoken Content › System voice › Manage Voices › German › Anna (Premium).</li>
       <li><b>Android:</b> Settings › Google speech services (Text-to-speech) › Install voice data › Deutsch, and choose a high-quality voice.</li>
       <li><b>Windows / Edge:</b> Microsoft Edge has natural online German voices (Katja, Conrad, “Online (Natural)”). Open the site in Edge.</li></ul></details>
-    <p class="note"><b>The stories, the dialogues and most sentences</b> are spoken by natural computer voices, made only for this site (Qwen3-TTS, free licence Apache 2.0). They are not real people.</p><p class="note"><b>Every vocabulary word</b> is spoken by a real person. The recordings come from Wikimedia Commons, the free library behind Wikipedia and Wiktionary.</p><details class="vtip"><summary>Who recorded the words?</summary><p class="note">${(window.AUDIO_BY || []).map(([a, l]) => `${esc(a)} (${esc(l)})`).join(' · ')}. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">All files and licences on Wikimedia Commons</a></p></details><p class="note">The extra grammar videos are from free YouTube channels (Learn German, YourGermanTeacher, Coffee Break Languages, Herr Antrim). They explain in English.</p></div>
+    <p class="note"><b>The stories, the dialogues and most sentences</b> are spoken by natural computer voices, made only for this site (Qwen3-TTS, free licence Apache 2.0). They are not real people.</p><p class="note"><b>${isB1 ? 'Nearly every' : 'Every'} vocabulary word</b> is spoken by a real person. The recordings come from Wikimedia Commons, the free library behind Wikipedia and Wiktionary.</p><details class="vtip"><summary>Who recorded the words?</summary><p class="note">${(window.AUDIO_BY || []).map(([a, l]) => `${esc(a)} (${esc(l)})`).join(' · ')}. <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">All files and licences on Wikimedia Commons</a></p></details><p class="note">The extra grammar videos are from free YouTube channels (Learn German, YourGermanTeacher, Coffee Break Languages, Herr Antrim). They explain in English.</p></div>
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
@@ -1612,7 +1611,8 @@ async function showSettings() {
 
 /* ---------------- quick help (free: local word list + hand-off to ChatGPT / Claude / dictionary) ---------------- */
 /* little words that are grammar, not vocabulary */
-const HELPW = (() => { const o = {}; `weil|weil|because (verb at the end)|k1-grammatik/4
+const helpList = txt => { const o = {}; txt.split('\n').forEach(l => { const [w, a, b, h] = l.split('|'); w.split(',').forEach(x => { const k = x.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); o[k] = o[k] ? [o[k][0] + ' · ' + a, o[k][1] + ' · ' + b, o[k][2] || h] : [a, b, h]; }); }); return o; };
+const HELPW = helpList(`weil|weil|because (verb at the end)|k1-grammatik/4
 dass|dass|that (verb at the end)|k3-grammatik/3
 wenn|wenn|if, when(ever) (verb at the end)|k4-grammatik/1
 als|als|when (once in the past); than|k9-grammatik/2
@@ -1647,7 +1647,52 @@ gab|gab (geben)|gave; es gab = there was|k9-grammatik/3
 sah,sahen|sah (sehen)|saw|k9-grammatik/3
 wird,wirst,werde,werden|werden|to become; will (future)|k5-grammatik/3
 worauf|worauf?|what … for / on?|k11-grammatik/3
-wofür|wofür?|what … for?|k11-grammatik/3`.split('\n').forEach(l => { const [w, a, b, h] = l.split('|'); w.split(',').forEach(x => { const k = x.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); o[k] = o[k] ? [o[k][0] + ' · ' + a, o[k][1] + ' · ' + b, o[k][2] || h] : [a, b, h]; }); }); return o; })();
+wofür|wofür?|what … for?|k11-grammatik/3`);
+if (isB1) Object.assign(HELPW, helpList(`obwohl|obwohl|although (verb at the end)|k22-grammatik/1
+wegen|wegen|because of: wegen des Regens|k22-grammatik/3
+trotz|trotz|in spite of: trotz des Regens|k22-grammatik/3
+während|während|while (verb at the end); during: während des Festes|k27-grammatik/3
+seit,seitdem|seit, seitdem|since|k27-grammatik/3
+sobald|sobald|as soon as (verb at the end)|k27-grammatik/3
+solange|solange|as long as (verb at the end)|k27-grammatik/3
+bevor|bevor|before (verb at the end)|k27-grammatik/2
+nachdem|nachdem|after (verb at the end)|k27-grammatik/2
+sodass|sodass; so … dass|so that, so … that (verb at the end)|k23-grammatik/3
+da|da|because, since (verb at the end); there|k25-grammatik/1
+ohne|ohne; ohne … zu|without; without …ing|k21-grammatik/3
+statt,anstatt|statt; statt … zu|instead of; instead of …ing|k21-grammatik/3
+lassen,lässt,lasst,ließ|lassen|to let; etwas machen lassen = to have something done|k21-grammatik/2
+weder,noch|weder … noch|neither … nor (noch alone: still, yet)|k28-grammatik/3
+entweder|entweder … oder|either … or|k28-grammatik/3
+sowohl|sowohl … als auch|both … and|k28-grammatik/3
+zwar|zwar … aber|it's true that … but|k28-grammatik/3
+einerseits,andererseits|einerseits … andererseits|on the one hand … on the other hand|k28-grammatik/3
+brauchen,brauche,brauchst,braucht|nicht brauchen zu|don't need to: Du brauchst nicht zu warten.|k28-grammatik/2
+wird,werden,werde,wirst|werden|will: Ich werde dir helfen. · something is done: Hier wird gebaut.|k30-grammatik/1
+wurde,wurden|wurde (werden)|became; was done: Das Haus wurde 1990 gebaut.|k30-grammatik/1
+innerhalb|innerhalb von|within|k30-grammatik/3
+außerhalb,ausserhalb|außerhalb von|outside|k30-grammatik/3
+einige,manche|einige, manche|a few, some|k30-grammatik/4
+je,desto,umso|je …, desto …|the more …, the more …|k32-grammatik/1
+hätte,hätten,hättest|hätte (haben)|would have: Hätte ich das gewusst! If only I had known!|k32-grammatik/3
+wäre,wären,wärst|wäre (sein)|would be: Wenn ich Chefin wäre …|k24-grammatik/2
+würde,würden,würdest|würde|would|k24-grammatik/2
+könnte,könnten,könntest|könnte (können)|could, would be able to|k24-grammatik/1
+müsste,müssten,müsstest|müsste (müssen)|would have to|k24-grammatik/1
+dürfte,dürften|dürfte (dürfen)|would be allowed to|k24-grammatik/1
+dafür,darauf,damit,daran,darum,davon,dazu|dafür, darauf, damit …|for it, on it, with it …|k24-grammatik/3
+darüber|darüber|about it, about that|k24-grammatik/3
+meiner,meins,deiner,deins,seiner,ihrer|meiner, meins|mine, yours, his, hers|k31-grammatik/1
+rauf,runter,raus,rein|rauf, runter, raus, rein|up, down, out, in|k31-grammatik/4
+dem,denen|dem, denen|der Freund, dem ich vertraue = the friend (whom) I trust|k26-grammatik/3
+mal,doch,eben|doch, mal, eben|small words full of feeling|k27-grammatik/4
+bestimmt,wahrscheinlich,vermutlich|bestimmt, wahrscheinlich|surely, probably|k26-grammatik/2
+ziemlich,völlig|ziemlich, völlig|quite, completely|k29-grammatik/4`));
+/* grammar lessons in the word help: found by their name in grammar books, in German or English */
+const GNAME = { dative: 'dativ', accusative: 'akkusativ', genitive: 'genitiv genitiven', nominative: 'nominativ', perfect: 'perfekt', past: 'perfekt prateritum', preterite: 'prateritum', imperfect: 'prateritum', pluperfect: 'plusquamperfekt', subjunctive: 'konjunktiv', conditional: 'konjunktiv bedingungssatze', passive: 'passiv', relative: 'relativsatze relativsatz', comparative: 'komparativ', comparison: 'komparativ superlativ', superlative: 'superlativ', reflexive: 'reflexive', imperative: 'imperativ', command: 'imperativ', infinitive: 'infinitiv', adjective: 'adjektive adjektiv', adjectives: 'adjektive adjektiv', future: 'futur', pronoun: 'pronomen', pronouns: 'pronomen', preposition: 'prapositionen praposition', prepositions: 'prapositionen praposition', modal: 'modalverben', possessive: 'possessivartikel', connector: 'konnektoren nebensatz', connectors: 'konnektoren nebensatz', conjunction: 'konnektoren nebensatz', conjunctions: 'konnektoren nebensatz', negation: 'nicht', participle: 'partizip', compound: 'komposita', date: 'datum', dates: 'datum', question: 'fragen', questions: 'fragen', article: 'possessivartikel artikel', verbs: 'verben', partikel: 'modalpartikeln', particle: 'modalpartikeln' };
+const GMORE = { 'k13-g4': 'Datum', 'k13-g5': 'Negation mit nicht und kein', 'k5-g3': 'Futur mit werden', 'k10-g1': 'Fragen mit was für ein', 'k7-g4': 'Präpositionen der Zeit' };
+const ruleHits = k => { if (k.length < 4) return []; const w = (GNAME[k] || k).split(' '); return Object.keys(KAP).flatMap(n => KAP[n].grammar.map((g, i) => [g, (window.GRAM || {})[g.id] || {}, `k${n}-grammatik/${i + 1}`, +n]))
+  .filter(([g, x]) => { const t = ((x.g || '') + ' ' + (GMORE[g.id] || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/); return w.some(a => t.some(b => b.startsWith(a))); }); };
 const allVocab = () => Object.keys(KAP).flatMap(n => KAP[n].vocab.map(v => ({ ...v, n: +n })));
 const fold2 = x => fold(String(x)).replace(/^(der|die|das|to|sich)\s+/, '').trim();
 function helpSearch(q) {
@@ -1657,8 +1702,9 @@ function helpSearch(q) {
   const small = HELPW[k]; const hits = allVocab().map(v => { const de = p1(v.de), d2 = fold2(v.de), w = p1([v.pl || '', v.f || ''].join(' ')).split(/[^a-z]+/), en = p1(v.en), ew = en.split(/[^a-z]+/);
     const sc = de === k || d2 === k2 ? 0 : w.includes(k) ? 1 : de.split(/[^a-z]+/).includes(k) || ew.includes(k) ? 2 : k.length < 3 ? 9 : de.startsWith(k) || d2.startsWith(k2) ? 3 : ew.some(x => x.startsWith(k)) ? 4 : k.length > 3 && !small && de.includes(k) ? 5 : 9; return [sc, v]; })
     .filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
-  box.innerHTML = (small ? `<div class="hhit"><div><div class="w" lang="de">${esc(small[0])}</div><div class="e">${esc(small[1])}</div>${small[2] ? `<a class="rl" href="#${small[2]}">See the rule ${ic('right')}</a>` : ''}</div></div>` : '') + (hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de)}<div><div class="w">${deHTML(v.de)}${formText(v) ? ` <span class="note">${esc(formText(v))}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}<span class="note">Kapitel ${v.n}</span></div>` : ''}</div></div>`).join('')
-    : small ? '' : '<p class="note">Not in your chapter words yet.</p>');
+  const rules = ruleHits(k).filter(x => !small || x[2] !== small[2]).slice(0, 6);
+  box.innerHTML = (small ? `<div class="hhit"><div><div class="w" lang="de">${esc(small[0])}</div><div class="e">${esc(small[1])}</div>${small[2] ? `<a class="rl" href="#${small[2]}">See the rule${isB1 && /^k\d-|^k1[0-3]-/.test(small[2]) ? ' (in the A2 course)' : ''} ${ic('right')}</a>` : ''}</div></div>` : '') + rules.map(([g, x, h, n]) => `<div class="hhit"><div><div class="w" lang="de">${esc(g.title)}</div><div class="e">${esc((x.t || '').replace(/^./, c => c.toUpperCase()))}</div><a class="rl" href="#${h}">${KN(n)}: open the lesson ${ic('right')}</a></div></div>`).join('') + (hits.length ? hits.map(v => `<div class="hhit">${sayW(v.de)}<div><div class="w">${deHTML(v.de)}${formText(v) ? ` <span class="note">${esc(formText(v))}</span>` : ''}</div><div class="e">${esc(v.en)}</div>${v.ex ? `<div class="x">${T(v.ex)}<span class="note">${KN(v.n)}</span></div>` : ''}</div></div>`).join('')
+    : small || rules.length ? '' : '<p class="note">Not in your chapter words yet.</p>');
 }
 function openHelp() {
   const sel = String(getSelection ? getSelection() : '').trim().slice(0, 200);

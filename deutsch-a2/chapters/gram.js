@@ -425,7 +425,7 @@ It stays in its basic form (fernsehen, tragen, sprechen).
 > Wir *mussten* eine Schuluniform *tragen*. | We had to wear a school uniform.
 > *Konntest* du gut Englisch *sprechen*? | Could you speak English well?
 ? Wir durften nicht im Haus ___. {We were not allowed to play in the house.} | *spielen* / gespielt / spielten | The second verb stays in its basic form: spielen.
-~ sein and haben also have a short past form. You know it from A1.
+~ sein and haben also have a short past form: *war* and *hatte*.
 ~ |! Person | I was | I had
 ~ | ich | war | hatte
 ~ | du | warst | hattest
@@ -810,7 +810,7 @@ mein, dein, sein, ihr, unser and kein work in the same way as ein.
 # No article in the plural
 The plural of *ein* is nothing: ein Mechaniker (a mechanic), Mechaniker (mechanics). Then the ending is *‑e*, like in die.
 > Gut*e* Mechaniker sind schwer zu finden. | Good mechanics are hard to find.
-~ After der, die, das there are only ‑e and ‑en: d*er* neu*e* Job, but ein neu*er* Job. The letter r is always there once.`, n: `ein does not show der, die or das. So the next word shows it: ein neu*er* Job, ein klein*es* Büro.
+~4 After der, die, das there are only ‑e and ‑en: d*er* neu*e* Job, but ein neu*er* Job. The letter r is always there once.`, n: `ein does not show der, die or das. So the next word shows it: ein neu*er* Job, ein klein*es* Büro.
 |! | Nominativ | Akkusativ | Dativ
 | der | ein neu*er* Job {a new job} | einen neu*en* Job | einem neu*en* Job
 | die | eine nett*e* Chefin {a nice boss} | eine nett*e* Chefin | einer nett*en* Chefin
@@ -1146,7 +1146,7 @@ With some verbs you name a person and a thing. You give *somebody something*.
 > Ich schenke meinem Bruder einen Ball. | I give my brother a ball (as a present).
 - *Wem?* (to whom?) The person who gets it is in the *Dativ*: mein*em* Bruder.
 - *Was?* (what?) The thing is in the *Akkusativ*: ein*en* Ball.
-The person comes first, then the thing. It is the same order as in English.
+The person comes first, then the thing. In English you can say it like that too: I give my brother a ball.
 |! Who? | Verb | To whom? {Dativ} | What? {Akkusativ}
 | Ich | schenke | mein*em* Bruder | ein*en* Ball.
 |= I give my brother a ball.
@@ -1290,7 +1290,7 @@ The two dots change the meaning.
 > Früher *konnte* ich schnell laufen. | In the past I could run fast. (no dots = past)
 > *Könntest* du mir helfen? | Could you help me? (dots = polite)
 ? Als Kind ___ ich gut schwimmen. {As a child I could swim well.} | könnte / *konnte* | It is the past. So there are no dots: konnte.
-~ The endings are the same as in *sollte* (should): du solltest, du könntest.`, n: `könnte = could. You ask politely. The other verb goes to the end.
+~7 The endings are the same as in *sollte* (should): du solltest, du könntest.`, n: `könnte = could. You ask politely. The other verb goes to the end.
 |! Person | Form | Person | Form
 | ich | könnt*e* | wir | könnt*en*
 | du | könnt*est* | ihr | könnt*et*
@@ -1364,7 +1364,7 @@ gehen (to go): ich *ging* (I went). You have to learn these forms, like in Engli
 > Früher gab es hier ein Kino. | There used to be a cinema here.
 > Plötzlich kam ein Hund um die Ecke. | Suddenly a dog came around the corner.
 ? Sie fand die Tasche. {Which verb is it?} | *finden* / fahren / fangen | fand comes from finden (to find).
-~ Some of these short forms you use every day, also when you speak: ich *war* (was), ich *hatte* (had), ich *konnte* (could), ich *musste* (had to).`, n: `In stories and news you read a short past form: er ging (he went) = er ist gegangen.
+~2 Some of these short forms you use every day, also when you speak: ich *war* (was), ich *hatte* (had), ich *konnte* (could), ich *musste* (had to).`, n: `In stories and news you read a short past form: er ging (he went) = er ist gegangen.
 |! Person | wohnen {to live} | gehen {to go}
 | ich, er, sie, es | wohn*te* | *ging*
 | du | wohn*test* | *ging*st
@@ -1482,7 +1482,7 @@ Then you need a comma before and after.
 ~ The end of a noun often tells you the article.
 ~ |! Article | Typical ends
 ~ | der | ‑er for people: der Sänger {singer}
-~ | die | ‑in, ‑ung, ‑heit, ‑keit, ‑tion, -schaft: die Ausstellung {exhibition}
+~ | die | ‑in, ‑ung, ‑heit, ‑keit, ‑tion, ‑schaft: die Ausstellung {exhibition}
 ~ | das | ‑chen, ‑ment: das Mädchen {girl}, das Instrument {instrument}`, n: `who, which, that = der, die, das. Look at the noun before the comma. The verb goes to the end.
 |! Noun | Example
 | der Mann | Das ist der Mann, *der* Gitarre *spielt*. {That is the man who plays the guitar.}
@@ -1779,7 +1779,7 @@ Most verbs take *haben*. Only a few take *sein*:
 | irregular: ge…en | schreiben, *geschrieben* {to write, written} nehmen, *genommen* {to take, taken}
 | in two parts: ge in the middle | anrufen, an*ge*rufen {to call, called} ausfüllen, aus*ge*füllt {to fill in, filled in}
 | be-, ver-, er-, unter- at the start: no ge | besuchen, *besucht* {to visit, visited} verlieren, *verloren* {to lose, lost}
-| -ieren at the end: no ge, but ‑t | reparieren, *repariert* {to repair, repaired}
+| ‑ieren at the end: no ge, but ‑t | reparieren, *repariert* {to repair, repaired}
 bringen is special: *gebracht* (brought).
 Learn irregular verbs in one line: nehmen, er nimmt, er hat genommen (to take, he takes, he took).
 ? Hast du den Arzt ___? {Did you call the doctor?} | geanrufen / *angerufen* | anrufen has two parts. ge goes in the middle.
@@ -1797,7 +1797,7 @@ Learn irregular verbs in one line: nehmen, er nimmt, er hat genommen (to take, h
 | regular: ge…t | kaufen, *gekauft* {to buy, bought}
 | irregular: ge…en | nehmen, *genommen* {to take, taken}
 | in two parts: ge in the middle | anrufen, an*ge*rufen {to call, called}
-| be-, ver-, er-, -ieren: no ge | besuchen, *besucht* {to visit, visited} reparieren, *repariert* {to repair, repaired}
+| be-, ver-, er-, ‑ieren: no ge | besuchen, *besucht* {to visit, visited} reparieren, *repariert* {to repair, repaired}
 |! With sein | Verbs
 | from one place to another | gehen {to go}, fahren {to go by bus or car}, kommen {to come}, fliegen {to fly}
 | something changes | aufstehen {to get up}, einschlafen {to fall asleep}, werden {to become}
@@ -1891,7 +1891,7 @@ Four are special: *erste*, *dritte*, *siebte*, *achte*.
 ? Heute ist der ___ Mai. {Today is the third of May.} | dreite / *dritte* | 3 is special: dritte.
 # When? Then add ‑n
 |! Question | Answer
-| Welcher Tag ist heute? {What day is it today?} | Heute ist *der dritte* Mai. {Today is the third of May.}
+| Welches Datum ist heute? {What is the date today?} | Heute ist *der dritte* Mai. {Today is the third of May.}
 | Wann hast du Geburtstag? {When is your birthday?} | *Am* dritte*n* Mai. {On the third of May.}
 | Von wann bis wann? {From when to when?} | *Vom* erste*n* *bis zum* zehnte*n* Juli. {From the first to the tenth of July.}
 After *am*, *vom*, *zum* and *im* you add an *‑n*. That is the Dativ.
