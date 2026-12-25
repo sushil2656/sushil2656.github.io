@@ -668,3 +668,6 @@ button.gcard{border:0;text-align:left;font:inherit;cursor:pointer;width:100%}but
 .xq.m6 .opts{grid-template-columns:repeat(6,minmax(0,1fr))}.xq.tf .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xq.tf .opt{margin:0}.xq.tf .opt span{justify-content:center;text-align:center}.xq.tf li+li{margin-top:0}
 .xtalk ol{margin:10px 0 0;padding-left:24px;display:grid;gap:7px}.xpts{margin:14px 0 18px}.xquote{margin:4px 0 14px}
 .hhit .rl{display:inline-flex;align-items:center;gap:2px;margin-top:2px}
+/* headings break into even lines; the EN and 50:50 buttons start at the left edge when they move to a new line */
+h2,h3{text-wrap:balance}body.en .q .qen,body.en .q.hs .qen,body.en .quiet .q .qen,.q .half,body.en .quiet .q .half{margin:2px 6px 2px 0}
+.xy em{font-style:normal;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}

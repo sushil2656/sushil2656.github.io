@@ -145,6 +145,10 @@ window.BRIDGE = {
   ]
 };
 Object.assign(window.EN = window.EN || {}, {
+  'Hallo Lukas,': 'Hi Lukas,',
+  'tut mir leid, mein Zug hat 30 Minuten Verspätung. Ich bin erst um halb acht da. Warte doch im Café am Bahnhof!': "I'm sorry, my train is 30 minutes late. I won't be there until half past seven. Why don't you wait in the café at the station?",
+  'Sehr geehrter Herr Lang,': 'Dear Mr Lang,',
+  'gestern habe ich im Zug von Nürnberg nach Ingolstadt meinen Rucksack vergessen. Er ist blau und groß. Meine Deutschbücher sind darin. Haben Sie ihn gefunden? Wann kann ich ihn abholen?': 'yesterday I left my backpack on the train from Nuremberg to Ingolstadt. It is big and blue. My German books are in it. Have you found it? When can I pick it up?',
   'Lena hat Geburtstag. Wollen wir am Samstag zusammen ein Geschenk kaufen? Hast du um elf Uhr Zeit?': 'It is Lena’s birthday. Shall we buy a present together on Saturday? Do you have time at eleven?',
   'Um elf geht es leider nicht, da muss ich die Wohnung putzen. Wie wäre es um halb eins?': 'I’m afraid eleven doesn’t work, I have to clean the flat then. How about half past twelve?',
   'Da bin ich bei meiner Oma zum Mittagessen. Aber um 14 Uhr habe ich Zeit.': 'I’m having lunch at my grandma’s then. But I have time at 2 pm.',
