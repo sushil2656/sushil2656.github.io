@@ -1279,6 +1279,8 @@ könnte comes first. The other verb goes to the end in its basic form (schließe
 | *Könntest* du bitte die Musik leiser machen? | Could you turn the music down, please?
 *Würden Sie bitte …?* (Would you please …?) is just as polite.
 > Würden Sie bitte einen Moment warten? | Would you please wait a moment?
+*Hätten Sie …?* is polite too. You ask for time or for a thing.
+> Hätten Sie kurz Zeit für mich? | Would you have a moment for me?
 # How to answer
 |! German | English
 | Ja, natürlich. | Yes, of course.
@@ -1298,6 +1300,7 @@ The two dots change the meaning.
 > Könntest du bitte die Musik leiser machen? | Could you turn the music down, please? (a friend)
 > Könnten Sie mir bitte helfen? | Could you help me, please? (formal)
 > Würden Sie bitte einen Moment warten? | Would you please wait a moment?
+> Hätten Sie kurz Zeit für mich? | Would you have a moment for me?
 > Ja, natürlich. | Yes, of course.
 > Tut mir leid, das geht leider nicht. | I am sorry, that is not possible.
 ! konnte (no dots) = was able to, past. könnte (dots) = could, polite.` },
@@ -1407,10 +1410,21 @@ In the plural there is no ein. It is the same with things that you can’t count
 ~ | die | welch*e* | welch*e*
 ~ | das | welch*es* | welch*es*
 ~ | Plural | welch*e* | welch*e*
+# What a beautiful day!
+*Was für ein* can also show a feeling. Then it is not a question, and you write an exclamation mark.
+> Was für *ein* schöner Tag! | What a beautiful day!
+> Was für *eine* gute Idee! | What a good idea!
+? Was für ___ tolle Stadt! {What a great city!} | ein / *eine* / einen | die Stadt: so you say eine.
+~5 After ein the word before the noun changes: ein schön*er* Tag (a beautiful day), eine gut*e* Idee (a good idea), ein toll*es* Lied (a great song).
 + After mit: mit was für einem …?
 After mit you need the Dativ, as always.
 > Mit was für *einem* Auto fährst du? | What kind of car do you drive?
-> Mit was für *einer* Gitarre spielst du? | What kind of guitar do you play?`, n: `Was für ein …? = what kind of …? Only ein changes. In the plural there is no ein.
+> Mit was für *einer* Gitarre spielst du? | What kind of guitar do you play?
+In the plural there is no ein. Most nouns get an ‑n at the end.
+> Mit was für *Leuten* wohnst du zusammen? | What kind of people do you live with?
++ In the middle of a sentence
+It works like a polite question: the verb goes to the end.
+> Ich weiß noch nicht, was für ein Geschenk ich *kaufe*. | I don’t know yet what kind of present I will buy.`, n: `Was für ein …? = what kind of …? Only ein changes. In the plural there is no ein.
 |! | It is there {Nominativ} | You see, hear, want it {Akkusativ}
 | der | Was für *ein* Film ist das? {What kind of film is it?} | Was für ein*en* Film siehst du? {What kind of film are you watching?}
 | die | Was für ein*e* Band ist das? {What kind of band is it?} | Was für ein*e* Band hörst du? {What kind of band do you listen to?}
@@ -1418,6 +1432,7 @@ After mit you need the Dativ, as always.
 | Plural | Was für Lieder sind das? {What kind of songs are they?} | Was für Lieder magst du? {What kind of songs do you like?}
 > Was für Musik hörst du gern? | What kind of music do you like?
 > Welcher Film gefällt dir? – Der neue. | Which film do you like? – The new one.
+> Was für ein schöner Tag! | What a beautiful day!
 ! Was für ein = the type, answer with ein. Welcher = which one, answer with der.` },
 'k10-g2': { t: 'People, somebody, nobody, everything, nothing', v: {"id":"4kPheLr2Ux0","min":11,"ch":"Learn German","t":"A2 Lesson 23: man, jemand, niemand …"}, l: `# What is it?
 You talk about people or things, but you don’t say who or what exactly.
@@ -1442,10 +1457,22 @@ With man, jemand, niemand and alles, use the same verb form as with er. Only *al
 | *niemand* | Niemand *hat* angerufen. {Nobody called.}
 | *alles* | Alles *ist* da. {Everything is here. (things)}
 | *alle* | Alle *sind* da. {Everybody is here. (people)}
+English says their after somebody and nobody. German says *sein*, as with er.
+> Jemand hat *sein* Buch vergessen. | Somebody has forgotten their book.
+# jemanden, niemanden
+You see, know or look for the person? Then say *jemanden* and *niemanden*. After *es gibt* (there is) too.
+> Ich kenne hier *niemanden*. | I don’t know anybody here.
+> Gibt es *jemanden* mit einem Auto? | Is there anybody with a car?
 # No second no
 niemand and nichts already say no. Don’t add nicht or kein.
 x Niemand hat nicht angerufen. | Niemand hat angerufen. | Nobody called. One no is enough.
 When you speak, etwas often becomes *was*: Willst du *was* trinken? (Do you want something to drink?)
+# some time, something new
+*etwas* before a noun means some or a little.
+> Hast du *etwas* Zeit? | Do you have some time?
+After *etwas* and *nichts* you can also use words like neu (new), gut (good) or warm. They get a capital letter and *‑es*.
+> Gibt es etwas *Neues*? – Nein, nichts *Neues*. | Is there anything new? – No, nothing new.
+? Ich möchte etwas ___ essen. {I would like to eat something warm.} | warm / warme / *Warmes* | After etwas the word gets a capital letter and ‑es: etwas Warmes.
 ~ *kein* goes with a noun: Ich habe keine Karte. (I don’t have a ticket.) *nicht* goes with everything else: Das ist nicht teuer. (That is not expensive.)`, n: `You talk about people or things, but you don’t say who or what.
 |! | All | Some | None
 | People | *alle* {everybody} | *jemand* {somebody} | *niemand* {nobody}
@@ -1455,6 +1482,8 @@ man = you, people. It is not der Mann.
 > Ist da jemand? – Nein, niemand. | Is anybody there? – No, nobody.
 > Ich habe nichts gehört. | I didn’t hear anything.
 > Alle sind da. Alles ist da. | Everybody is here. Everything is here.
+> Ich kenne hier niemanden. | I don’t know anybody here.
+> Gibt es etwas Neues? | Is there anything new?
 ! niemand and nichts already say no. Don’t add nicht: Niemand hat angerufen. (Nobody called.)` },
 'k10-g3': { t: 'The man who …, the song that …', g: 'Relativsätze im Nominativ', v: {"id":"6CtW6EvAV4A","min":11,"ch":"Learn German","t":"A2 Lesson 18: The man who …"}, l: `# When do you need it?
 You want to say which person or thing you mean. In English you use who, which or that.
@@ -1478,7 +1507,13 @@ x Das ist die Band, die spielt heute. | Das ist die Band, die heute spielt. | Th
 # In the middle of a sentence
 Then you need a comma before and after.
 > Der Mann, *der dort steht*, ist mein Bruder. | The man who is standing there is my brother.
-! English says who, but don’t use wer here. It is always der, die or das.
+! English says who, but don’t use wer here. After a noun it is always der, die or das.
+# somebody who …, everything that …
+After *jemand* and *niemand* you say *der*. After *alles*, *etwas* and *nichts* you say *was*.
+> Ich suche *jemanden, der* gut kocht. | I am looking for somebody who cooks well.
+> Nimm *alles, was* dir gefällt. | Take everything that you like.
+*was* never changes: Das ist alles, *was* ich habe. (That is everything I have.)
+? Ist das alles, ___ du brauchst? {Is that everything you need?} | der / das / *was* | After alles you say was.
 ~ The end of a noun often tells you the article.
 ~ |! Article | Typical ends
 ~ | der | ‑er for people: der Sänger {singer}
@@ -1490,6 +1525,8 @@ Then you need a comma before and after.
 | das Lied | Das ist das Lied, *das* mir *gefällt*. {That is the song that I like.}
 | die Leute | Das sind die Leute, *die* vorne *stehen*. {Those are the people who are standing at the front.}
 > Der Mann, der dort steht, ist mein Bruder. | The man who is standing there is my brother.
+> Ich suche jemanden, der gut kocht. | I am looking for somebody who cooks well.
+> Das ist alles, was ich habe. | That is everything I have.
 ! Don’t use wer for who here: der Mann, *der* singt (the man who sings).` },
 'k11-g1': { t: 'Wishes: I would like to …', g: 'Konjunktiv II: hätte, wäre, würde', v: {"id":"tSgfnvDhPqs","min":10,"ch":"YourGermanTeacher","t":"Wishes with würde, hätte, wäre"}, l: `# When do you need it?
 You want something that you don’t have now. In English you say I would like. German has three small words for it. The question is: what do you want?
@@ -1512,9 +1549,15 @@ With *würde* you always need a second verb (here: schlafen, to sleep). It goes 
 > Wir *hätten gern* mehr Zeit. | We would like to have more time.
 > *Wärst* du *gern* berühmt? | Would you like to be famous?
 > Mira *würde gern* Klavier *spielen*. | Mira would like to play the piano.
-# Give advice: If I were you …
-*An deiner Stelle* means in your place. Use it with würde when you want to help a friend.
-> An deiner Stelle *würde* ich mich *ausruhen*. | If I were you, I would rest.
+# Give advice: three ways
+|! You say | Example
+| You should … | Du *solltest* mehr *schlafen*. {You should sleep more.}
+| You could … | Du *könntest* einen Tee *trinken*. {You could drink some tea.}
+| If I were you, I would … | *An deiner Stelle würde ich* mich *ausruhen*. {If I were you, I would rest.}
+The other verb goes to the end. *An deiner Stelle* means in your place. To a person you call Sie, say *An Ihrer Stelle*.
+> An deiner Stelle würde ich das *nicht* machen. | If I were you, I wouldn’t do that.
+*Wenn ich du wäre, würde ich …* means the same.
+? An deiner Stelle ___ ich mit dem Chef sprechen. {If I were you, I would talk to the boss.} | wäre / hätte / *würde* | There is a second verb (sprechen). So it is würde.
 # The two dots change the meaning
 Without the two dots, these words talk about the past.
 |! Past: it was real | Wish: it is not real
@@ -1546,6 +1589,7 @@ Put hätte or wäre in the part with *wenn* (if). Put würde in the other part.
 | wir, sie, Sie | h*ä*tten | w*ä*ren | w*ü*rden
 | ihr | h*ä*ttet | w*ä*rt | w*ü*rdet
 > An deiner Stelle würde ich mich ausruhen. | If I were you, I would rest.
+> Du solltest mehr schlafen. Du könntest einen Tee trinken. | You should sleep more. You could drink some tea.
 > Wenn ich Zeit hätte, würde ich dir helfen. | If I had time, I would help you.
 The two dots change the meaning:
 |! Past | Wish
@@ -1561,6 +1605,7 @@ So don’t learn only warten. Learn warten *auf*. The best way is one short exam
 | sich freuen *auf* {to look forward to} | Ich freue mich auf den Urlaub. {I am looking forward to the holiday.}
 | sich freuen *über* {to be happy about} | Ich freue mich über dein Geschenk. {I am happy about your present.}
 | denken *an* {to think of} | Ich denke an meine Familie. {I think of my family.}
+| glauben *an* {to believe in} | Ich glaube an dich. {I believe in you.}
 | sich erinnern *an* {to remember} | Ich erinnere mich an den Tag. {I remember the day.}
 | sich interessieren *für* {to be interested in} | Er interessiert sich für Musik. {He is interested in music.}
 | sich kümmern *um* {to take care of} | Sie kümmert sich um die Kinder. {She takes care of the children.}
@@ -1593,13 +1638,22 @@ Use *auf* when it comes later. Use *über* when it is already here.
 ~ | der | *den* | *dem*
 ~ | die | die | *der*
 ~ | das | das | *dem*
-~ | Plural | die | *den* + n`, n: `The verb and its small word belong together. Learn both with one example.
+~ | Plural | die | *den* + n
++ More verbs with Akkusativ
+|! Verb | Example
+| sich Sorgen machen *um* {to worry about} | Sie macht sich Sorgen um ihren Sohn. {She worries about her son.}
+| danken *für* {to thank for} | Ich danke dir für den Kaffee. {Thank you for the coffee.}
+| sich bewerben *um* {to apply for} | Er bewirbt sich um eine Stelle. {He is applying for a job.}
+| sich konzentrieren *auf* {to concentrate on} | Ich konzentriere mich auf die Prüfung. {I am concentrating on the exam.}
+| schreiben *an* {to write to} | Ich schreibe eine Mail an meine Lehrerin. {I am writing an email to my teacher.}
+! *erklären* (to explain) has no small word: Sie erklärt *mir* die Regel. (She explains the rule to me.)`, n: `The verb and its small word belong together. Learn both with one example.
 With Akkusativ (den, die, das):
 |! Verb | Example
 | warten *auf* {to wait for} | Ich warte auf den Bus. {I am waiting for the bus.}
 | sich freuen *auf* {to look forward to} | Ich freue mich auf den Urlaub. {I am looking forward to the holiday.}
 | sich freuen *über* {to be happy about} | Ich freue mich über dein Geschenk. {I am happy about your present.}
 | denken *an* {to think of} | Ich denke an meine Familie. {I think of my family.}
+| glauben *an* {to believe in} | Ich glaube an dich. {I believe in you.}
 | sich erinnern *an* {to remember} | Ich erinnere mich an den Tag. {I remember the day.}
 | sich interessieren *für* {to be interested in} | Er interessiert sich für Musik. {He is interested in music.}
 | sich kümmern *um* {to take care of} | Sie kümmert sich um die Kinder. {She takes care of the children.}
@@ -1621,6 +1675,7 @@ With Dativ (dem, der):
 You know warten *auf* (to wait for). Now you want to ask: What are you waiting for? For a thing you use one new word: *wo* + the small word.
 > *Worauf* wartest du? – Auf den Bus. | What are you waiting for? – For the bus.
 > *Wofür* interessierst du dich? – Für Musik. | What are you interested in? – In music.
+> *Wogegen* bist du allergisch? – Gegen Nüsse. | What are you allergic to? – To nuts.
 # A thing: wo + small word
 Does the small word start with a, u or ü? Then you put an *r* in the middle. It is easier to say.
 |! With r | Without r
@@ -1635,6 +1690,7 @@ For people you ask in two words. After für, auf, über, an, um you say *wen*. A
 | *Worauf* wartest du? {What are you waiting for?} | *Auf wen* wartest du? {Who are you waiting for?}
 | *Worüber* sprecht ihr? {What are you talking about?} | *Über wen* sprecht ihr? {Who are you talking about?}
 | *Wofür* interessierst du dich? {What are you interested in?} | *Für wen* interessierst du dich? {Who are you interested in?}
+| *Woran* denkst du? {What are you thinking of?} | *An wen* denkst du? {Who are you thinking of?}
 | *Wovon* träumst du? {What do you dream of?} | *Von wem* träumst du? {Who do you dream of?}
 | *Womit* fangen wir an? {What do we start with?} | *Mit wem* sprichst du? {Who are you talking to?}
 ? ___ wartest du? – Auf meine Schwester. {Who are you waiting for? – For my sister.} | Worauf / *Auf wen* | A sister is a person. So you say auf wen.
@@ -1652,6 +1708,23 @@ For people you use the normal words: Ich warte *auf sie*. (I am waiting for her.
 > Worauf freust du dich? – Auf den Urlaub. | What are you looking forward to? – The holiday.
 > Ja, ich freue mich darauf. | Yes, I am looking forward to it.
 ! Before a, u and ü add an r: wo*r*auf, wo*r*an, wo*r*über, wo*r*um.` },
+'k11-mix': { t: 'Translate: Kapitel 10 and 11 mixed', v: undefined, l: `Now you write whole sentences. You see English and write German, like on a sheet from a teacher. These five small helpers make long sentences easy.
+# before: bevor
+The verb goes to the end, as after weil.
+> Wasch dir die Hände, *bevor* du *isst*. | Wash your hands before you eat.
+# in order to: um … zu
+You say your goal. In English you often say only to.
+> Ich spare, *um* ein Auto *zu kaufen*. | I am saving money to buy a car.
+# without doing something: ohne … zu
+You build it like um … zu.
+> Er geht weg, *ohne* Tschüs *zu sagen*. | He leaves without saying goodbye.
+# afraid of doing something: Angst … zu
+> Ich habe *Angst*, einen Fehler *zu machen*. | I am afraid of making a mistake.
+# except, besides: außer
+After außer you use the Dativ, as after mit.
+> Alle sind da, *außer* meinem Bruder. | Everybody is here except my brother.
+? Er lernt jeden Tag, ___ die Prüfung zu bestehen. {He studies every day to pass the exam.} | *um* / ohne / bevor | He says his goal. So it is um … zu.
+? Iss etwas, ___ du gehst! {Eat something before you go!} | um / ohne / *bevor* | It means before, and the verb goes to the end. So it is bevor.`, n: `` },
 'k12-g1': { t: 'What for? In order to …', g: 'Nebensatz mit damit, Infinitiv mit um … zu', v: {"id":"r4OI3OH5lWw","min":19,"ch":"YourGermanTeacher","t":"How to say what your goal is: three ways"}, l: `# When do you need it?
 You say what you want to reach: your goal. The question is *Wozu?* (What for?).
 > Wozu lernst du Deutsch? – *Um* in Deutschland *zu arbeiten*. | What are you learning German for? – To work in Germany.

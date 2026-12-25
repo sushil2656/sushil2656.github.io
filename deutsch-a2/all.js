@@ -552,6 +552,7 @@ async function startSlides(end) {
 }
 const nbLabel = e => { const bk = /^Back/.test(e.label), t = `<span>${esc(e.label)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span>`; return bk ? ic('back') + t : t + ic('arrow'); };
 const exDone = id => p => ((p.ex || {})[id] || 0) >= .7;
+const trHead = () => `<p class="xnote"><span class="optb">Extra</span> Write whole sentences, like in class with a teacher. It doesn't count for your progress.</p>`;
 const optHead = () => `<p class="xnote"><span class="optb">Extra</span> Only if you have time. It doesn't count for your progress.</p>`;
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
 const pad = n => String(n).padStart(2, '0');
@@ -680,7 +681,7 @@ async function flush(n) {
       const b = known(s, sent, base); if (b === out) { w = s; return; } if (!b || !same(b, s)) { w = clone(merge3(b || {}, out, s)); w._t = ids(s._t); } t.set(ref, w); }); ok = 1;
   } catch (e) { if (u === A.uid) { A.dirty[n] = 1; setSync('offline, retrying…', true); setTimeout(() => flush(n), 4000 + Math.random() * 3000); } }
   if (u !== A.uid) return; A.busy[n] = 0; const late = A.late[n]; delete A.late[n]; let ch = false;
-  if (ok) { ch = take(n, w); setSync('synced'); } if (late) ch = take(n, late) || ch; if (ch) stale2(); MIR.put(n); if (A.again[n]) { A.again[n] = 0; flush(n); }
+  if (ok) { ch = take(n, w); setSync('synced'); if (n === 'push') wake(); } if (late) ch = take(n, late) || ch; if (ch) stale2(); MIR.put(n); if (A.again[n]) { A.again[n] = 0; flush(n); }
 }
 function flushAll() { if (A.mode === 'cloud') for (const n in A.dirty) if (A.dirty[n]) flush(n); }
 /* the server knew something newer (you studied on another device): show it, but never pull a page away from somebody who is working on it */
@@ -701,13 +702,15 @@ async function boardData() {
   const L = st.lv = st.lv || {}, sk1 = skillPct(prs); L[LV] = { ch: { ...ch }, wd, sk: sk1 }; const o = L[isB1 ? 'A2' : 'B1'] || {}; Object.assign(ch, { ...o.ch, ...ch });
   return { wd: wd + (o.wd || 0), sk: isB1 ? o.sk || [0, 0, 0, 0, 0, 0] : sk1, sk1: isB1 ? sk1 : o.sk || null, name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch, ...await duelData() };
 }
+/* The sender of the notifications, if it can be called (window.A2_PUSH in firebase-config.js, see .github/a2-push/worker.mjs): then a message arrives at once. Without it the sender finds the message by itself. */
+async function wake() { if (!window.A2_PUSH || A.mode !== 'cloud') return; try { await fetch(window.A2_PUSH, { method: 'POST', headers: { Authorization: 'Bearer ' + await A.fb.auth().currentUser.getIdToken() } }); } catch (e) { } }
 function pushBoard(now) {
   if (!A.uid || isGuest()) return; /* nobody is logged in yet */
   clearTimeout(boardTm);
   boardTm = setTimeout(async () => {
     const u = A.uid; if (!u || isGuest()) return; const b = await boardData(); if (u !== A.uid) return; const s = JSON.stringify(b);
     if (s === boardLast) return; boardLast = s;
-    if (A.mode === 'cloud') { if (!A.fs || !A.live) { boardLast = ''; return; } try { await A.fs.doc('board/' + A.uid).set(b); } catch (e) { boardLast = ''; } }
+    if (A.mode === 'cloud') { if (!A.fs || !A.live) { boardLast = ''; return; } try { await A.fs.doc('board/' + A.uid).set(b); if (A.wake) { A.wake = 0; wake(); } } catch (e) { boardLast = ''; } }
     else { try { localStorage.setItem('a2:board:' + A.uid, s); } catch (e) { } A.board = localBoard(); }
   }, now ? 0 : 4000);
 }
@@ -1008,7 +1011,7 @@ function itemHTML(set, it, i) {
     h = `<div class="row">${sayBtn(it.s, 'Play sentence')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">slow</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="What do you hear?">`;
   } else if (it.t === 'write') {
     h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px"${/^\d{5,}$/.test(String(it.a).split('|')[0]) ? ' inputmode="tel"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">`;
-  }
+  } else if (it.t === 'tr') h = `${it.pre ? `<div class="bpre" lang="de">${esc(it.pre)}</div>` : ''}<div class="q bsay" lang="en">${esc(it.q)}</div>${it.h ? `<p class="trh">${it.h.split('; ').map(x => { const [en, de] = x.split(' = '); return `<span>${esc(en)} = <b lang="de">${esc(de)}</b></span>`; }).join('')}</p>` : ''}<textarea class="gap tra" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Deutsch …" aria-label="The sentence in German"></textarea>`;
   const tp = it._src ? topicOf(it, it._src) : null;
   return `<li data-i="${i}">${tp ? `<p class="from">${KN(tp.n)}<span> · ${esc(tp.title)}</span></p>` : ''}${h}<div class="fb"></div></li>`;
 }
@@ -1024,19 +1027,19 @@ function exHTML(set, opts = {}) {
 /* one question at a time */
 const isDone = li => li.classList.contains('ok') || li.classList.contains('bad');
 function nextUndone(lis, i) { for (let k = 1; k <= lis.length; k++) { const j = (i + k) % lis.length; if (!isDone(lis[j])) return j; } return -1; }
-function markItem(sec, li, i, ok) { const d = $$('.dots>button', sec)[i]; if (d) { d.classList.toggle('ok', ok); d.classList.toggle('bad', !ok); } $$('input,.tile', li).forEach(x => x.disabled = true); }
+function markItem(sec, li, i, ok) { const d = $$('.dots>button', sec)[i]; if (d) { d.classList.toggle('ok', ok); d.classList.toggle('bad', !ok); } $$('input,textarea,.tile', li).forEach(x => x.disabled = true); }
 function setQ(sec, i, focus) {
   const lis = $$('.items>li', sec), n = lis.length; if (!n) return; i = Math.max(0, Math.min(n - 1, i)); sec.dataset.q = i;
   lis.forEach((li, k) => li.classList.toggle('cur', k === i));
   $$('.dots>button', sec).forEach((d, k) => d.classList.toggle('cur', k === i));
   $('.qn', sec).textContent = `Question ${i + 1} of ${n}`;
   const done = isDone(lis[i]), nx = nextUndone(lis, i);
-  const cb = $('[data-act=qcheck]', sec); cb.hidden = done; cb.textContent = 'Check'; delete cb.dataset.sure; $('.uml', sec).hidden = done || !$('input.gap', lis[i]);
+  const cb = $('[data-act=qcheck]', sec); cb.hidden = done; cb.textContent = 'Check'; delete cb.dataset.sure; $('.uml', sec).hidden = done || !$('.gap', lis[i]);
   $('[data-act=qnext]', sec).hidden = !done || nx < 0;
   $('[data-act=check]', sec).hidden = !(done && nx < 0);
-  if (focus) { const f = done ? $('.exbar .btn:not([hidden])', sec) : $('input:not([type=radio]),.tile', lis[i]); if (f) f.focus({ preventScroll: true }); }
+  if (focus) { const f = done ? $('.exbar .btn:not([hidden])', sec) : $('input:not([type=radio]),textarea,.tile', lis[i]); if (f) f.focus({ preventScroll: true }); }
 }
-const gapLeft = li => $$('input.gap', li).find(x => !x.value.trim());
+const gapLeft = li => $$('.gap', li).find(x => !x.value.trim());
 const isEmpty = li => $('input[type=radio]', li) ? !$('input:checked', li) : $('.order', li) ? !$('.ans .tile', li) : !!gapLeft(li);
 function qCheck(sec, key) {
   const set = A.sets[sec.dataset.set], i = +sec.dataset.q, li = $$('.items>li', sec)[i]; if (!li || isDone(li)) return;
@@ -1046,7 +1049,7 @@ function qCheck(sec, key) {
   noteMistake(it._src || set.id, it, ok, set.id === 'fehler');
 }
 function qNext(sec) { const lis = $$('.items>li', sec), nx = nextUndone(lis, +sec.dataset.q); if (nx >= 0) setQ(sec, nx, true); if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-const topicOf = (it, id) => { const src = (it && it._src) || id, m = /^k(\d+)-(?:g(\d+)|test)/.exec(src || ''); if (!m) return null; const n = +m[1], g = m[2] || (/^g(\d)/.exec(it.s || '') || [])[1]; return g && KAP[n] && KAP[n].grammar[g - 1] ? { n, g: +g, title: KAP[n].grammar[g - 1].title, href: `#k${n}-grammatik/${g}` } : null; };
+const topicOf = (it, id) => { const src = (it && (it.rl || it._src)) || id, m = /^k(\d+)-(?:g(\d+)|test)/.exec(src || ''); if (!m) return null; const n = +m[1], g = m[2] || (/^g(\d)/.exec(it.s || '') || [])[1]; return g && KAP[n] && KAP[n].grammar[g - 1] ? { n, g: +g, title: KAP[n].grammar[g - 1].title, href: `#k${n}-grammatik/${g}` } : null; };
 const SKN = { w: 'Wortschatz', a: 'Aussprache', l: 'Landeskunde' };
 function showResult(sec, ok, n) {
   const set = A.sets[sec.dataset.set], pc = Math.round(ok / n * 100);
@@ -1054,7 +1057,7 @@ function showResult(sec, ok, n) {
   $('.score', sec).textContent = `${ok}/${n}`; $('.ring', sec).style.setProperty('--p', pc);
   const free = set && set.free, test = set && /-test$/.test(set.id), first = sec.dataset.fixed;
   $('.rhead', sec).textContent = first && test ? 'Mistakes fixed' : free && ok < n ? 'Weiter so!' : ok === n ? 'Perfekt!' : pc >= 70 ? 'Gut gemacht!' : pc >= 45 ? 'Fast geschafft' : 'Noch einmal!';
-  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : set && set.nb && ok < n ? 'This is only a preview, so mistakes are fine. Read the rule once more.' : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
+  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : set && set.nb && ok < n ? 'This is only a preview, so mistakes are fine. Read the rule once more.' : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : set && /-(t|x|mix)$/.test(set.id) ? 'Fix the red ones now, while you still remember why.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
   if (sec.contains(document.activeElement)) setTimeout(() => { const x = $$('.result .btn', sec).find(y => y.offsetParent); if (x) x.focus({ preventScroll: true }); }, 60);
   $('[data-act=fixbad]', sec).hidden = ok === n; $('[data-act=fixbad]', sec).textContent = `Fix my ${n - ok} mistake${n - ok === 1 ? '' : 's'}`;
   if (test && !first) {
@@ -1080,7 +1083,8 @@ function initEx(sec) {
   if (d && d.v) $$('.items>li', sec).forEach((li, i) => { const it = set.items[i], x = d.v[i]; if (x == null || !it) return;
     if (it.t === 'mc' || it.t === 'tf') { const r = $(`input[value="${x}"]`, li); if (r) r.checked = true; }
     else if (it.t === 'order') { for (const w of x) { const t = $$('.pool .tile', li).find(b => b.textContent === w); if (t) $('.ans', li).appendChild(t); } }
-    else $$('input', li).forEach((inp, k) => { inp.value = x[k] || ''; }); });
+    else $$('.gap', li).forEach((inp, k) => { inp.value = x[k] || ''; if (inp.matches('.tra')) setTimeout(grow, 0, inp); });
+    if ((d.m || []).includes(i)) li.dataset.own = 1; });
   const lis = $$('.items>li', sec);
   if (d && d.c) { let ok = 0; lis.forEach((li, i) => { const r = checkItem(li, set.items[i], set); markItem(sec, li, i, r); if (r) ok++; }); sec.dataset.xp = 1; setQ(sec, 0); showResult(sec, ok, lis.length); return; }
   for (const i of (d && d.k) || []) if (lis[i]) markItem(sec, lis[i], i, checkItem(lis[i], set.items[i], set));
@@ -1095,20 +1099,21 @@ function saveDraft(sec, checked) {
   const v = lis.map((li, i) => { const it = set.items[i];
     if (it.t === 'mc' || it.t === 'tf') { const c = $('input:checked', li); return c ? +c.value : null; }
     if (it.t === 'order') return $$('.ans .tile', li).map(b => b.textContent);
-    return $$('input', li).map(x => x.value); });
-  const k = lis.map((li, i) => isDone(li) ? i : -1).filter(i => i >= 0);
+    return $$('.gap', li).map(x => x.value); });
+  const m = lis.map((li, i) => li.dataset.own ? i : -1).filter(i => i >= 0), k = lis.map((li, i) => isDone(li) ? i : -1).filter(i => i >= 0);
   let old = {}; try { old = JSON.parse(localStorage.getItem(draftKey(set.id)) || '{}') || {}; } catch (e) { }
-  try { localStorage.setItem(draftKey(set.id), JSON.stringify({ v, k, c: checked ?? old.c ?? 0, h: setHash(set), f: sec.dataset.fixed || undefined })); } catch (e) { }
+  try { localStorage.setItem(draftKey(set.id), JSON.stringify({ v, k, c: checked ?? old.c ?? 0, h: setHash(set), f: sec.dataset.fixed || undefined, m: m.length ? m : undefined })); } catch (e) { }
 }
 function restoreDrafts(root = document) { for (const sec of $$('section.ex', root)) initEx(sec); }
-document.addEventListener('input', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); });
+document.addEventListener('input', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (sec) saveDraft(sec); if (e.target.matches && e.target.matches('.tra')) grow(e.target); });
+const grow = t => { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 let tapped = 0; /* a tap or number key answers at once, arrow keys only move */
 document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.opt')) tapped = Date.now(); }, true);
 document.addEventListener('change', e => { const sec = e.target.closest && e.target.closest('section.ex'); if (!sec) return; saveDraft(sec);
   if (e.target.type === 'radio' && Date.now() - tapped < 1500) { const li = e.target.closest('li'); if (li && li.classList.contains('cur') && !isDone(li)) qCheck(sec); } });
 document.addEventListener('keydown', e => { if (!/^[1-4]$/.test(e.key) || FC || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input:not([type=radio]),textarea,select')) return;
   const sec = $$('section.ex:not(.fin)').find(x => { const r = x.getBoundingClientRect(); return r.bottom > 120 && r.top < innerHeight - 120; }), li = sec && $('li.cur', sec); if (!li || isDone(li)) return; const o = $$('.opt input', li)[+e.key - 1]; if (o) { e.preventDefault(); tapped = Date.now(); o.click(); } });
-document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('section.ex input')) return; e.preventDefault(); const sec = e.target.closest('section.ex'); const b = $('.exbar .btn:not([hidden])', sec); if (b) b.dataset.act === 'qcheck' ? qCheck(sec, true) : b.click(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('section.ex input,section.ex .tra')) return; e.preventDefault(); const sec = e.target.closest('section.ex'); const b = $('.exbar .btn:not([hidden])', sec); if (b) b.dataset.act === 'qcheck' ? qCheck(sec, true) : b.click(); });
 async function checkSet(sec) {
   const set = A.sets[sec.dataset.set]; let ok = 0;
   $$('.items>li', sec).forEach((li, i) => { const r = checkItem(li, set.items[i], set); markItem(sec, li, i, r); if (r) ok++; });
@@ -1171,19 +1176,44 @@ function checkItem(li, it, set) {
   } else if (it.t === 'write') {
     const v = $('input', li).value; ok = judge(v, it.a) > 0 || /^\d{5,}$/.test(String(it.a).split('|')[0]) && v.replace(/[\s\/().-]/g, '') === String(it.a).split('|')[0]; sol = `<mark>${esc(String(it.a).split('|')[0])}</mark>`;
   }
+  let head = '', mine = '';
+  if (it.t === 'tr') {
+    const v = $('.gap', li).value.trim(), g = words(v), F = trForms(it), hit = F.find(f => words(f).join(' ') === g.join(' ')), best = hit || F.map(f => [lev(g, words(f)), f]).sort((a, b) => a[0] - b[0])[0][1], off = lev(g, words(best));
+    const bare = x => norm(x).replace(/[.,!?;:–-]/g, ' ').replace(/\s+/g, ' ').trim();
+    ok = !!hit || !!li.dataset.own; almost = hit && bare(v) !== bare(hit); sol = `${hit && !almost ? esc(hit) : v ? diffSeq(v, best) : `<mark>${esc(best)}</mark>`}${hasVox(best) ? sayBtn(best) : ''}`;
+    if (!hit && li.dataset.own) head = 'Counted as right'; else if (!ok && v) { const n = sol.split('<mark>').length - 1; head = (off < 3 ? 'Almost! ' : 'Not quite. ') + (n ? 'Look at the marked word' + (n > 1 ? 's' : '') : 'Compare the two sentences'); }
+    if (!ok && v) mine = '<p class="own">Another word or order can be right too. <button class="lnk" data-act="mine">My sentence is right</button></p>';
+  }
   li.classList.toggle('ok', !!ok); li.classList.toggle('bad', !ok);
-  const why = (!ok || almost) && whyOf(it, given), tp = !ok && topicOf(it, set && set.id), here = set && /-g\d+(-[xb])?$/.test(set.id);
-  $('.fb', li).innerHTML = `<b>${ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite'}</b>${ok && !almost && !it.say ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${why || it.e ? `<p class="why">${xpl(why || it.e)}</p>` : ''}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}`;
+  const why = (!ok || almost) && whyOf(it, given), tp = !ok && topicOf(it, set && set.id), here = set && /-g\d+(-[xbt])?$/.test(set.id);
+  $('.fb', li).innerHTML = `<b>${head || (ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite')}</b>${ok && !almost && !it.say && it.t !== 'tr' ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${why || it.e ? `<p class="why">${xpl(why || it.e)}</p>` : ''}${mine}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}`;
   return !!ok;
 }
 
 /* "Build the sentence": English is given, the learner builds the German sentence (chapters/build.js) */
 const buildOf = g => { const b = (window.BUILD || {})[g.id]; if (!b) return []; if (!b.ok) { b.ok = 1; b.items.forEach(it => { it.e = b.r; }); } return b.items; };
+/* "Translate": English is given, the learner types the whole German sentence. Kapitel 10 and 11 have new sentences (chapters/trans.js), the other topics use the ones from "Build the sentence".
+   [a/b] = one of them, (x) = may be left out, || = another right sentence */
+const openF = p => { const m = /\[([^\]]*)\]|\(([^)]*)\)/.exec(p); return m ? (m[1] != null ? m[1].split('/') : ['', m[2]]).flatMap(x => openF(p.slice(0, m.index) + x + p.slice(m.index + m[0].length))) : [p.replace(/\s+/g, ' ').replace(/ (?=[.,!?])/g, '').trim()]; };
+const trForms = it => it.f || (it.f = it.a.split('||').flatMap(x => openF(x.trim()))), TRN = window.TRANS || {}, TRB = {};
+const transOf = g => TRN[g.id] || (TRB[g.id] = TRB[g.id] || buildOf(g).map(it => ({ t: 'tr', q: it.say, pre: it.pre, a: [it.w, ...(it.alt || [])].map(w => fullOf({ w, m: it.m })).join('||'), e: it.e })));
+/* the right sentence, with every word marked that is wrong, missing or in another place */
+function diffSeq(given, want) {
+  const G = norm(given).split(' '), W = want.split(' '), k = x => words(x).join(' '), c = x => x.replace(/[.,!?;:„“"]/g, ''), n = G.length, m = W.length, L = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0)), hit = new Set();
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = k(G[i]) === k(W[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  for (let i = 0, j = 0; i < n && j < m;) { if (k(G[i]) === k(W[j])) { if (c(G[i]) === c(W[j])) hit.add(j); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return W.map((w, j) => hit.has(j) ? esc(w) : `<mark>${esc(w)}</mark>`).join(' ');
+}
+/* the page cannot know every right sentence: the learner can say that theirs is right too */
+async function mineRight(li) {
+  const sec = li.closest('section.ex'), set = A.sets[sec.dataset.set], i = +li.dataset.i, it = set.items[i], q = itemKey(it); li.dataset.own = 1; checkItem(li, it, set); markItem(sec, li, i, true); saveDraft(sec);
+  const d = await getDoc('mist'), x = (d.l || []).findIndex(x => x.s === (it._src || set.id) && x.q === q); if (x >= 0) { d.l.splice(x, 1); save('mist'); updateDueBadge(); }
+}
 /* ---------------- mistakes come back: 1, 3, then 7 days ---------------- */
 const itemKey = it => (it.pre || '') + (it.q || it.w || '') + (it.t === 'mc' ? '|' + it.o.join('/') : '');
 function findItem(src, key) {
   const m = /^k(\d+)-/.exec(src), K = m && KAP[+m[1]]; if (!K) return null;
-  const sets = [...K.grammar.flatMap(g => [[g.id, g.items], [g.id + '-x', g.more || []], [g.id + '-b', buildOf(g)]]), [K.test.id, K.test.items], [K.aussprache.id, K.aussprache.items]];
+  const sets = [...K.grammar.flatMap(g => [[g.id, g.items], [g.id + '-x', g.more || []], [g.id + '-b', buildOf(g)], [g.id + '-t', transOf(g)]]), ['k' + K.n + '-mix', TRN['k' + K.n + '-mix'] || []], [K.test.id, K.test.items], [K.aussprache.id, K.aussprache.items]];
   const l = (sets.find(x => x[0] === src) || [])[1]; return l ? l.find(it => itemKey(it) === key) || null : null;
 }
 async function noteMistake(src, it, ok, practising) {
@@ -1499,16 +1529,23 @@ const VIEWS = {
   },
 
   async grammatik(K, el, sub) {
-    const i = sub ? +sub - 1 : -1, g = K.grammar[i];
+    const i = sub ? +sub - 1 : -1, g = K.grammar[i], mid = 'k' + K.n + '-mix', mix = TRN[mid];
+    if (mix && i === K.grammar.length) {
+      const M = window.GRAM[mid];
+      el.innerHTML = LH({ back: `#k${K.n}-grammatik`, backL: 'Grammatik', title: esc(M.t), sub: `${mix.length} new sentences, like in class`, spot: 'grammatik' }) + slides(mid, [{ l: 'Small helpers', d: p => (p.ex || {})[mid] !== undefined, h: `<div class="card les">${lesson(M.l)}</div>` },
+        { l: 'Translate', q: 1, d: exDone(mid), h: exHTML({ id: mid, title: '', instr: 'Write whole sentences in German.', items: mix }) }]);
+      return { href: chapterLink(K.n, 'hoeren'), label: 'Next: Hören' };
+    }
     if (!g) {
       const p = await getDoc('prog-k' + K.n), dn = g => exDone(g.id)(p), first = K.grammar.findIndex(g => !dn(g)), go = first < 0 ? 0 : first;
-      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b>${EN[g.title] ? `<em class="ten">${esc(EN[g.title])}</em>` : ''}<small>${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}</div>`;
+      el.innerHTML = secHead('grammatik', K) + `<div class="page topics">${K.grammar.map((g, i) => `<a class="topic${dn(g) ? ' done' : ''}${i === first ? ' cur' : ''}" href="#k${K.n}-grammatik/${i + 1}"><span class="tn">${dn(g) ? ic('tick') : i + 1}</span><span class="t"><b>${esc(g.title)}</b>${EN[g.title] ? `<em class="ten">${esc(EN[g.title])}</em>` : ''}<small>${g.items.length} questions<span class="best" data-best="${esc(g.id)}"></span></small></span>${ic('right')}</a>`).join('')}${mix ? `<a class="topic${dn({ id: mid }) ? ' done' : ''}" href="#k${K.n}-grammatik/${K.grammar.length + 1}"><span class="tn">${dn({ id: mid }) ? ic('tick') : K.grammar.length + 1}</span><span class="t"><b>${esc(window.GRAM[mid].t)}</b><small><span class="optb">Extra</span> ${mix.length} sentences to write<span class="best" data-best="${mid}"></span></small></span>${ic('right')}</a>` : ''}</div>`;
       return { href: `#k${K.n}-grammatik/${go + 1}`, label: first < 0 ? 'Look at topic 1 again' : `Start topic ${go + 1}`, sub: K.grammar[go].title };
     }
     const L = [], les = window.GRAM[g.id] || {};
     L.push({ l: 'Rule', d: p => (p.ex || {})[g.id] !== undefined, h: `<div class="card les">${lesson(les.l)}${les.g ? `<p class="gname">${ownWay(K) || NOBOOK ? 'Your teacher calls' : 'Your book and your teacher call'} this <b lang="de">${esc(les.g)}</b>.</p>` : ''}</div>${g.vid ? `<div class="card gvid">${await watchHTML(K, g, 'Extra: the same topic as a video', g.vid.ch)}</div>` : ''}` });
     L.push({ l: 'Practise', q: 1, d: exDone(g.id), h: exHTML({ id: g.id, title: '', instr: g.instr, items: g.items }) });
     if (buildOf(g).length) L.push({ l: 'Build sentences', q: 1, d: exDone(g.id + '-b'), h: exHTML({ id: g.id + '-b', title: '', instr: 'Say it in German: tap the words in the right order. Some words are wrong here.', say: 1, items: buildOf(g) }) });
+    if (transOf(g).length) L.push({ l: 'Translate', x: 1, d: exDone(g.id + '-t'), h: trHead() + exHTML({ id: g.id + '-t', title: '', instr: TRN[g.id] ? 'New sentences. Write them in German.' : 'The same sentences again, now without tiles. Write them in German.', items: transOf(g) }) });
     if (g.more && g.more.length) L.push({ l: 'More practice', x: 1, d: exDone(g.id + '-x'), h: optHead() + exHTML({ id: g.id + '-x', title: '', instr: 'Ergänze, wähle oder ordne. Einige Fragen sind Wiederholung.', items: g.more }) });
     el.innerHTML = LH({ back: `#k${K.n}-grammatik`, backL: `Grammatik ${i + 1} of ${K.grammar.length}`, title: esc(g.title), sub: esc(EN[g.title] || ''), spot: 'grammatik' }) + slides(g.id, L);
     return i < K.grammar.length - 1 ? { href: `#k${K.n}-grammatik/${i + 2}`, label: 'Next topic', sub: K.grammar[i + 1].title } : { href: chapterLink(K.n, 'hoeren'), label: 'Next: Hören' };
@@ -1811,7 +1848,7 @@ function startSay(K) {
   next();
 }
 /* ---- the important words as small lessons ---- */
-const GEN = { 'Küche und Kochen': 'Kitchen and cooking', 'Geschmack': 'Taste', 'Essgewohnheiten': 'Eating habits', 'Im Restaurant': 'At the restaurant', 'Gefühle': 'Feelings', 'Mehr Wörter': 'More words', 'Kleine Wörter': 'Little words', 'Familie': 'Family', 'Familie und Liebe': 'Family and love', 'Aussehen und Charakter': 'Looks and character', 'Körper und Gesundheit': 'Body and health', 'Geld und Kaufen': 'Money and shopping', 'Beim Arzt': 'At the doctor’s', 'Der Körper': 'The body', 'In der Apotheke': 'At the pharmacy', 'Kleidung kaufen': 'Buying clothes', 'Im Hotel': 'At the hotel', 'Das Wetter': 'The weather', 'Umwelt': 'The environment', 'Post und Amt': 'Post and offices', 'Schule': 'School', 'Fächer': 'School subjects', 'Im Zimmer': 'In the room', 'Positionsverben': 'Verbs of position', 'Neu in der Stadt': 'New in town', 'Medien und Geräte': 'Media and devices', 'Mit Medien': 'Using media', 'Film und Kino': 'Film and cinema', 'Meinung und Vergleich': 'Opinions and comparing', 'Feste und Ereignisse': 'Celebrations and events', 'Einladen und Danken': 'Inviting and thanking', 'Reaktionen': 'Reactions', 'Berufe': 'Jobs', 'Arbeit': 'Work', 'Mit der Bahn': 'By train', 'Am Telefon': 'On the phone', 'Bus und Bahn': 'Bus and train', 'Mit dem Auto': 'By car', 'Der Weg': 'Finding the way', 'Rad und Reise': 'Cycling and travel', 'Lernen': 'Learning', 'Prüfung': 'Exams', 'Rat und Hilfe': 'Advice and help', 'Arbeitsalltag': 'Everyday work', 'Präsentation': 'Giving a talk', 'Jung und Alt': 'Young and old', 'Sport': 'Sport', 'Fans und Spiele': 'Fans and matches', 'Sich verabreden': 'Arranging to meet', 'Ausflug': 'A day trip', 'Haus und Wohnung': 'House and flat', 'Umzug': 'Moving house', 'Nachbarn und Konflikte': 'Neighbours and conflicts', 'Tiere': 'Animals', 'Erzählen': 'Telling a story', 'Musik': 'Music', 'Konzertkarten': 'Concert tickets', 'Bühne und Film': 'Stage and film', 'Zeitung': 'Newspaper', 'Kunst und Bilder': 'Art and pictures', 'Wer und was': 'Who and what', 'Zeit': 'Time', 'Lebensphasen': 'Stages of life', 'Wünsche': 'Wishes', 'Verben mit Präposition': 'Verbs with a preposition', 'Zusammen planen': 'Planning together', 'Sprichwörter': 'Proverbs', 'Feste und Bräuche': 'Celebrations and customs', 'Benehmen': 'Manners', 'du oder Sie': 'du or Sie (informal or formal)', 'Kulturen und Klischees': 'Cultures and clichés', 'Ziele und Verbinden': 'Goals and linking words' };
+const GEN = { 'Küche und Kochen': 'Kitchen and cooking', 'Geschmack': 'Taste', 'Essgewohnheiten': 'Eating habits', 'Im Restaurant': 'At the restaurant', 'Gefühle': 'Feelings', 'Mehr Wörter': 'More words', 'Kleine Wörter': 'Little words', 'Familie': 'Family', 'Familie und Liebe': 'Family and love', 'Aussehen und Charakter': 'Looks and character', 'Körper und Gesundheit': 'Body and health', 'Geld und Kaufen': 'Money and shopping', 'Lernen und Arbeiten': 'Learning and working', 'Gute Entscheidungen': 'Good decisions', 'Beim Arzt': 'At the doctor’s', 'Der Körper': 'The body', 'In der Apotheke': 'At the pharmacy', 'Kleidung kaufen': 'Buying clothes', 'Im Hotel': 'At the hotel', 'Das Wetter': 'The weather', 'Umwelt': 'The environment', 'Post und Amt': 'Post and offices', 'Schule': 'School', 'Fächer': 'School subjects', 'Im Zimmer': 'In the room', 'Positionsverben': 'Verbs of position', 'Neu in der Stadt': 'New in town', 'Medien und Geräte': 'Media and devices', 'Mit Medien': 'Using media', 'Film und Kino': 'Film and cinema', 'Meinung und Vergleich': 'Opinions and comparing', 'Feste und Ereignisse': 'Celebrations and events', 'Einladen und Danken': 'Inviting and thanking', 'Reaktionen': 'Reactions', 'Berufe': 'Jobs', 'Arbeit': 'Work', 'Mit der Bahn': 'By train', 'Am Telefon': 'On the phone', 'Bus und Bahn': 'Bus and train', 'Mit dem Auto': 'By car', 'Der Weg': 'Finding the way', 'Rad und Reise': 'Cycling and travel', 'Lernen': 'Learning', 'Prüfung': 'Exams', 'Rat und Hilfe': 'Advice and help', 'Arbeitsalltag': 'Everyday work', 'Präsentation': 'Giving a talk', 'Jung und Alt': 'Young and old', 'Sport': 'Sport', 'Fans und Spiele': 'Fans and matches', 'Sich verabreden': 'Arranging to meet', 'Ausflug': 'A day trip', 'Haus und Wohnung': 'House and flat', 'Umzug': 'Moving house', 'Nachbarn und Konflikte': 'Neighbours and conflicts', 'Tiere': 'Animals', 'Erzählen': 'Telling a story', 'Musik': 'Music', 'Konzertkarten': 'Concert tickets', 'Bühne und Film': 'Stage and film', 'Zeitung': 'Newspaper', 'Kunst und Bilder': 'Art and pictures', 'Wer und was': 'Who and what', 'Zeit': 'Time', 'Lebensphasen': 'Stages of life', 'Wünsche': 'Wishes', 'Verben mit Präposition': 'Verbs with a preposition', 'Zusammen planen': 'Planning together', 'Sprichwörter': 'Proverbs', 'Feste und Bräuche': 'Celebrations and customs', 'Benehmen': 'Manners', 'du oder Sie': 'du or Sie (informal or formal)', 'Kulturen und Klischees': 'Cultures and clichés', 'Ziele und Verbinden': 'Goals and linking words' };
 Object.assign(GEN, window.GENX);
 const topicEn = t => t.split(' · ').map(x => { const m = /^(.*?)( \d+)?$/.exec(x); return (GEN[m[1]] || '') + (m[2] || ''); }).join(' · ');
 /* themes of 4 to 8 words: long themes are cut, very short ones join the one before */
@@ -2208,6 +2245,7 @@ document.addEventListener('click', async e => {
   else if (act === 'pod10') { const day = await dayRec(); if (day.pod) return; day.pod = true; b.disabled = true; b.textContent = 'Done for today'; confetti(30); toast('+10 XP. See you tomorrow!'); addXP(10); }
   else if (act === 'check') checkSet(b.closest('.ex'));
   else if (act === 'qcheck') qCheck(b.closest('.ex'));
+  else if (act === 'mine') mineRight(b.closest('li'));
   else if (act === 'qnext') qNext(b.closest('.ex'));
   else if (act === 'qgo') { const sec = b.closest('.ex'); if (!sec.classList.contains('fin')) setQ(sec, +b.dataset.i, true); }
   else if (act === 'showall') { const sec = b.closest('.ex'); sec.classList.toggle('all'); b.textContent = sec.classList.contains('all') ? 'Hide answers' : 'See all answers'; }
@@ -2509,7 +2547,7 @@ const NMAX = 5; /* messages a day */
 function sentList(ot, list) {
   const st = A.pst || {}, on = (st.on || {})[ot.id], got = num(((st.got || {})[ot.id] || {}).n), o = esc(ot.name), h = new Date().getHours() + new Date().getMinutes() / 60, left = NMAX - list.length;
   return `${list.length ? `<div class="sentl">${list.map(n => { const ok = n.at <= got; return `<p${ok ? ' class="ok"' : ''}><b lang="de">${esc(NUDGES[n.i][0])}</b><small>${ok ? ic('tick') : ''}${new Date(n.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} ${ok ? `on ${o}’s phone` : !on ? `on ${o}’s start page` : h < 7.5 || h >= 22 ? 'arrives at 7:30' : 'on its way'}</small></p>`; }).join('')}</div>` : ''}
-    <p class="note" style="margin-bottom:0">${left < 1 ? 'That was number five. More tomorrow.' : `${on ? `Arrives on ${o}’s phone as a notification, usually within a minute.` : `${o} sees it on the start page.${on === 0 ? ` Notifications are not switched on yet on ${o}’s phone.` : ''}`} ${list.length ? left + ' left today.' : 'Up to five a day.'}`}</p>`;
+    <p class="note" style="margin-bottom:0">${left < 1 ? 'That was number five. More tomorrow.' : `${on ? `Arrives on ${o}’s phone as a notification${window.A2_PUSH ? '' : ', usually within a minute'}.` : `${o} sees it on the start page.${on === 0 ? ` Notifications are not switched on yet on ${o}’s phone.` : ''}`} ${list.length ? left + ' left today.' : 'Up to five a day.'}`}</p>`;
 }
 async function nudgeBand() {
   const o = partner(), all = ((o && o.nudges) || []).filter(n => n && NUDGES[n.i] && Date.now() - n.at < 2 * 864e5); if (!all.length) return '';
@@ -2596,11 +2634,11 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act;
   if (act === 'pushon') { b.disabled = true; const ok = await PUSH.on(); b.disabled = false; if (ok || Notification.permission === 'denied') { if ($('#pushcard')) $('#pushcard').outerHTML = await pushCard(); else renderDuel(); } }
   else if (act === 'nopush') { try { localStorage.setItem('a2:nopush', 1); } catch (x) { } renderDuel(); toast('You can turn it on later in Settings.'); }
-  else if (act === 'pushtest') { b.disabled = true; await PUSH.test(); toast('On its way. It takes up to a minute.'); await sleep(20000); b.disabled = false; }
+  else if (act === 'pushtest') { b.disabled = true; await PUSH.test(); toast(window.A2_PUSH ? 'On its way to your phone.' : 'On its way. It takes up to a minute.'); await sleep(20000); b.disabled = false; }
   else if (act === 'pushoff') { await PUSH.off(); localStorage.setItem('a2:nopush', '1'); $('#pushcard').outerHTML = await pushCard(); toast('Notifications are off'); }
   else if (act === 'nseen') { const s = await getDoc('duel'); s.seen = +b.dataset.at; save('duel'); b.closest('.nband').remove(); }
   else if (act === 'stake') { const s = await getDoc('duel'); s.stakes = Object.fromEntries(Object.entries(s.stakes || {}).sort().slice(-4)); s.stakes[mondayOf(ymd())] = { i: +b.dataset.i, at: Date.now() }; $$('#duelpage details').forEach(x => x.open = false); save('duel'); await showDuel(true); pushBoard(true); }
-  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= NMAX) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); pushBoard(true); toast('Sent!'); }
+  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= NMAX) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); A.wake = 1; pushBoard(true); toast('Sent!'); }
   else if (act === 'dqtoday') { await showDaily(); scrollTo(0, 0); }
   else if (act === 'finclose' && b.closest('.wwin')) { const s = await getDoc('duel'); s.ws = b.closest('.wwin').dataset.w; save('duel'); }
   else if (act === 'dq') { const q = window.DAILY.daily(b.dataset.d), doc = await getDoc('daily'); doc.a = doc.a || {}; if (doc.a[q.d]) return showDaily(q.d); const v = +b.dataset.i, ok = v === q.a; doc.a[q.d] = { v, ok }; save('daily', 0); await addXP(ok ? 10 : 2); if (ok) confetti(40); await showDaily(q.d); pushBoard(true); }

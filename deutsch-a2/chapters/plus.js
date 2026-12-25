@@ -303,7 +303,15 @@
       ["das Einkaufszentrum","die Einkaufszentren","shopping centre","Im Einkaufszentrum gibt es ein Kino.","There's a cinema in the shopping centre.","","Geld und Kaufen"],
       ["die Cafeteria","die Cafeterias","cafeteria","In der Pause treffen wir uns in der Cafeteria.","In the break we meet in the cafeteria.","","Geld und Kaufen"],
       ["der Babysitter","die Babysitter","babysitter","Für heute Abend brauchen wir einen Babysitter.","We need a babysitter for this evening.","","Konzertkarten"],
-      ["die Menge","die Mengen","amount; a lot","Er hat eine Menge Geld für die Karten bezahlt.","He paid a lot of money for the tickets.","","Konzertkarten"]
+      ["die Menge","die Mengen","amount; a lot","Er hat eine Menge Geld für die Karten bezahlt.","He paid a lot of money for the tickets.","","Konzertkarten"],
+      ["das Klassenzimmer","die Klassenzimmer","classroom","Unser Klassenzimmer ist im zweiten Stock.","Our classroom is on the second floor.","","Lernen und Arbeiten"],
+      ["beantworten","","to answer (a question)","Können Sie meine Frage beantworten?","Can you answer my question?","hat beantwortet","Lernen und Arbeiten"],
+      ["regelmäßig","","regular(ly)","Er lernt regelmäßig Deutsch.","He studies German regularly.","","Lernen und Arbeiten"],
+      ["fließend","","fluent(ly)","Sie spricht fließend Englisch.","She speaks fluent English.","","Lernen und Arbeiten"],
+      ["die Arbeitszeit","die Arbeitszeiten","working hours","Meine Arbeitszeit beginnt um acht Uhr.","My working hours start at eight o'clock.","","Lernen und Arbeiten"],
+      ["flexibel","","flexible","Zum Glück ist mein Chef flexibel.","Luckily my boss is flexible.","","Lernen und Arbeiten"],
+      ["bieten","","to offer","Das Hotel bietet ein gutes Frühstück.","The hotel offers a good breakfast.","hat geboten","Lernen und Arbeiten"],
+      ["ziemlich","","quite, rather","Der Film war ziemlich lang.","The film was quite long.","","Lernen und Arbeiten"]
     ],
     11: [
       ["ausmachen","","to arrange; to switch off","Wir haben einen Termin ausgemacht.","We have arranged an appointment.","er macht aus, hat ausgemacht","Zusammen planen"],
@@ -331,7 +339,20 @@
       ["sich eintragen","","to put your name down","Tragen Sie sich bitte in die Liste ein.","Please put your name on the list.","er trägt sich ein, hat sich eingetragen","*Zusammen planen"],
       ["die Erlaubnis","die Erlaubnisse","permission","Dafür brauchst du die Erlaubnis von deinen Eltern.","You need your parents' permission for that.","","Zusammen planen"],
       ["die Ahnung","die Ahnungen","idea, clue","Ich habe keine Ahnung, wie spät es ist.","I have no idea what time it is.","","Zusammen planen"],
-      ["kriegen","","to get (in everyday German)","Zum Geburtstag habe ich ein Fahrrad gekriegt.","I got a bike for my birthday.","hat gekriegt","Wünsche"]
+      ["kriegen","","to get (in everyday German)","Zum Geburtstag habe ich ein Fahrrad gekriegt.","I got a bike for my birthday.","hat gekriegt","Wünsche"],
+      ["das Angebot","die Angebote","offer","Das ist ein gutes Angebot.","That is a good offer.","","Gute Entscheidungen"],
+      ["annehmen","","to accept","Ich nehme die Einladung gern an.","I'm happy to accept the invitation.","er nimmt an, hat angenommen","Gute Entscheidungen"],
+      ["ausgeben","","to spend (money)","Wir haben im Urlaub viel Geld ausgegeben.","We spent a lot of money on holiday.","er gibt aus, hat ausgegeben","Gute Entscheidungen"],
+      ["unnötig","","unnecessary","Zwei Autos sind wirklich unnötig.","Two cars are really unnecessary.","","Gute Entscheidungen"],
+      ["aufbleiben","","to stay up (late)","Am Freitag bleiben wir lange auf.","On Friday we stay up late.","er bleibt auf, ist aufgeblieben","Gute Entscheidungen"],
+      ["überlegen","","to think (about), to consider","Ich muss kurz überlegen.","I have to think for a moment.","hat überlegt","Gute Entscheidungen"],
+      ["die Entscheidung","die Entscheidungen","decision","Wir müssen heute eine Entscheidung treffen.","We have to make a decision today.","","Gute Entscheidungen"],
+      ["die Unterstützung","","support, help","Ohne deine Unterstützung schaffe ich das nicht.","I can't do it without your support.","","Gute Entscheidungen"],
+      ["das Material","die Materialien","material","Ich brauche mehr Material zum Üben.","I need more material for practising.","","Gute Entscheidungen"],
+      ["sammeln","","to collect, to gather","Im Ausland kann man viele Erfahrungen sammeln.","You can gain a lot of experience abroad.","hat gesammelt","Gute Entscheidungen"],
+      ["kämpfen (für, gegen + Akk.)","","to fight (for, against)","Sie kämpfen für eine saubere Stadt.","They are fighting for a clean city.","hat gekämpft","Gute Entscheidungen"],
+      ["bevor","","before (something happens)","Iss etwas, bevor du gehst.","Eat something before you go.","","Kleine Wörter"],
+      ["außer (+ Dat.)","","except; besides","Alle außer mir waren da.","Everybody except me was there.","","Kleine Wörter"]
     ],
     12: [
       ["der / die Angestellte","die Angestellten","employee","Die Angestellten duzen sich hier alle.","The employees here all say du to each other.","","Kulturen und Klischees"],
