@@ -1,7 +1,7 @@
 /* Kapitel 12: Typisch, oder? Original material written for this site. */
 (window.KAP = window.KAP || {})[12] = {
 n: 12, title: 'Typisch, oder?', en: 'Typical, right?', hours: 10,
-intro: "Was ist typisch deutsch? Und was ist typisch für Nepal? In diesem Kapitel vergleichst du Länder, sprichst über Feste und gutes Benehmen und lernst, wann man du oder Sie sagt. Es ist das letzte Kapitel im Buch. Danach kommt noch das Extra-Kapitel.",
+intro: "Was ist typisch deutsch? Und was ist typisch für Nepal? In diesem Kapitel vergleichst du Länder, sprichst über Feste und gutes Benehmen und lernst, wann man du oder Sie sagt. Danach kommt noch das Extra-Kapitel.",
 goals: [
  ['über Feste und Bräuche sprechen', 'talk about celebrations and customs'],
  ['sagen, wie man sich richtig benimmt', 'say how to behave properly'],

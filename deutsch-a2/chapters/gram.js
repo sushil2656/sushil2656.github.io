@@ -1891,7 +1891,7 @@ Four are special: *erste*, *dritte*, *siebte*, *achte*.
 ? Heute ist der ___ Mai. {Today is the third of May.} | dreite / *dritte* | 3 is special: dritte.
 # When? Then add ‑n
 |! Question | Answer
-| Welches Datum ist heute? {What is the date today?} | Heute ist *der dritte* Mai. {Today is the third of May.}
+| Welches Datum haben wir heute? {What is the date today?} | Heute ist *der dritte* Mai. {Today is the third of May.}
 | Wann hast du Geburtstag? {When is your birthday?} | *Am* dritte*n* Mai. {On the third of May.}
 | Von wann bis wann? {From when to when?} | *Vom* erste*n* *bis zum* zehnte*n* Juli. {From the first to the tenth of July.}
 After *am*, *vom*, *zum* and *im* you add an *‑n*. That is the Dativ.
