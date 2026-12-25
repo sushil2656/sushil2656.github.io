@@ -3,6 +3,11 @@ on:
   schedule: # many chances, because GitHub starts these late or skips them; one run stays awake until 22:00 (Berlin)
     - cron: '13,43 * * * *' # UTC
   workflow_dispatch:
+    inputs:
+      test:
+        description: One real test notification to the owner's devices
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['.github/a2-push/**', '.github/workflows/a2-daily.yml']
@@ -21,6 +26,7 @@ jobs:
         id: send
         env:
           FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+          A2_TEST: ${{ inputs.test }}
         run: node .github/a2-push/send.mjs
       - name: Hand over to a new run # one job may last 6 hours at most
         if: steps.send.outputs.again == '1'

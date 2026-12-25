@@ -1,7 +1,7 @@
 /* The sender on GitHub Actions: looks every 20 seconds between 7:30 and 22:00 (Berlin). See core.mjs.
    Needs one repository secret, FIREBASE_KEY: the service account key (JSON) of the Firebase project. */
 import { appendFileSync } from 'node:fs';
-import { store, run, push, status, berlin, FROM, TO } from './core.mjs';
+import { store, run, push, status, test, berlin, FROM, TO } from './core.mjs';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 if (!process.env.FIREBASE_KEY) console.log('Not switched on yet: the secret FIREBASE_KEY is missing.');
 else {
@@ -10,7 +10,7 @@ else {
   for (;;) {
     const { h } = berlin(Date.now()); let c = null;
     try {
-      if (Date.now() > until) { db = await store(key); if (!until) console.log(await status(db)); until = Date.now() + 50 * 6e4; }
+      if (Date.now() > until) { db = await store(key); if (!until) { console.log(await status(db)); if (process.env.A2_TEST === 'true') console.log(await test(db, push)); } until = Date.now() + 50 * 6e4; }
       c = await run(db, push); total += c.sent; bad = 0;
     } catch (e) { bad++; until = Math.min(until, 1); console.log('problem', bad, String(e.message || e).slice(0, 60)); if (bad > 20) process.exit(1); }
     if (c && (c.sent || c.gone || c.failed || Date.now() - said > 36e5)) { said = Date.now(); console.log(`sent ${c.sent}, expired ${c.gone}, failed ${c.failed} (in this run ${total})`); }

@@ -103,3 +103,9 @@ export async function status(db) {
   for (const me of people) { const subs = Object.values(((await db.get(`users/${me.id}/data/push`)) || {}).subs || {}); if (subs.length) on++; for (const s of subs) { const h = okHost(s.e) ? new URL(s.e).hostname : 'other'; host[h] = (host[h] || 0) + 1; } }
   return `learners ${people.length}, switched on ${on}, devices: ${Object.entries(host).map(x => x.join(' ')).join(', ') || 'none'}`;
 }
+/* started by hand with "test": one real notification to the devices of the owner; returns the answers of the push service */
+export async function test(db, send) {
+  const v = await db.get('server/vapid'), all = await db.list('board'), me = all.find(b => b.name === LEARN[0]), subs = me ? Object.values(((await db.get(`users/${me.id}/data/push`)) || {}).subs || {}) : [], out = [];
+  for (const s of subs) out.push(await send(s, v, { t: 'It works!', b: `Messages from ${LEARN[1]} and the question of the day arrive like this.`, u: '#duell', g: 'a2-test' }).catch(() => 0));
+  return `test: ${subs.length} devices, answers ${out.join(' ')}`;
+}
