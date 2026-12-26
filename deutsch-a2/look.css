@@ -408,6 +408,8 @@ body.guest [data-nav=duell]{display:none}
 
 /* ---------- small refinements after the review ---------- */
 .nband .says{flex:1;line-height:1.25}.nband .says p+p{margin-top:6px}
+.dqo button.wait{opacity:.55}
+.nband.gb p{padding-left:4px}
 @media(max-width:599px){.nband.ask{display:grid;grid-template-columns:50px minmax(0,1fr) 44px;gap:12px 13px}.nband.ask .bx{grid-row:1;grid-column:3}.nband.ask .btn{grid-column:1/-1;grid-row:2;width:100%}}
 @media(min-width:700px) and (max-width:999px){.lspot{width:96px;margin-top:14px}.lspot .spot{border-radius:26px}.daily,#together,.goal{padding-left:32px;padding-right:32px}}
 @media(max-width:480px){div.sk{grid-template-columns:46px 92px minmax(0,1fr) 48px!important;column-gap:12px}}
@@ -720,3 +722,4 @@ h2,h3{text-wrap:balance}body.en .q .qen,body.en .q.hs .qen,body.en .quiet .q .qe
 .life{display:block;margin:0 0 16px;font-weight:600;font-size:16.5px;line-height:1.4;color:var(--cink)}.life .ic{display:inline-block;width:16px;height:16px;vertical-align:-2px}
 /* the list of the questions that wait for their day, a word form in the notes, the version in the settings */
 .ckl .btn+ul{margin-top:20px}.nw td>small{display:block;font-size:.88em;font-weight:400;color:var(--mute)}.settings .row+.note{margin:16px 0 0}
+@media(max-width:599px){.nband.gb p{grid-column:1/-1;padding:0 4px}}

@@ -1,4 +1,4 @@
-window.A2_V = '57, 26 December 2026';
+window.A2_V = '58, 26 December 2026';
 /* daily.js */
 /* The question of the day. One small question, the same for both learners.
    Used by the site (app.js) and by the daily notification (sender in the repo folder deutsch-a2-push).
@@ -560,7 +560,9 @@ const trHead = () => `<p class="xnote"><span class="optb">Extra</span> Write who
 const optHead = () => `<p class="xnote"><span class="optb">Extra</span> Only if you have time. It doesn't count for your progress.</p>`;
 const PARTS = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen', 'aussprache', 'test'];
 const pad = n => String(n).padStart(2, '0');
-const ymd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+/* the day ends at 4 in the morning, not at midnight: who studies late is still on the same day (question of the day, streak, minutes, duel) */
+const NIGHT = 4 * 36e5, dayOf = t => ymd(new Date(t - NIGHT));
+const ymd = (d = new Date(Date.now() - NIGHT)) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
 const MONTHS = 'January February March April May June July August September October November December'.split(' '); /* the browser's own date words need 200 ms on a phone the first time */
@@ -690,7 +692,11 @@ async function flush(n) {
 function flushAll() { if (A.mode === 'cloud') for (const n in A.dirty) if (A.dirty[n]) flush(n); }
 /* the server knew something newer (you studied on another device): show it, but never pull a page away from somebody who is working on it */
 let staleT;
-function stale2() { clearTimeout(staleT); if (Date.now() - lastAct < 700) { staleT = setTimeout(stale2, 400); return; } staleT = setTimeout(() => { const h = location.hash.replace(/^#/, ''); if (!A.shown || FC || $('.finmodal') || $('#helpbox:not([hidden])') || !/^(|start|fortschritt|k\d+)$/.test(h)) return; const y = scrollY; route(true).then(() => scrollTo(0, y)); }, 60); }
+function stale2() { clearTimeout(staleT); if (Date.now() - lastAct < 700) { staleT = setTimeout(stale2, 400); return; } staleT = setTimeout(async () => { const h = location.hash.replace(/^#/, ''); if (!A.shown || FC || $('.finmodal') || $('#helpbox:not([hidden])')) return; if (h === 'duell') return showDuel(true);
+  if (h === 'frage') { const x = $('#dailypage [data-act=dq]:not([disabled])'); if (x && ((await getDoc('daily')).a || {})[x.dataset.d]) showDaily(x.dataset.d); return; } /* already answered on another device */
+  if (!/^(|start|fortschritt|k\d+)$/.test(h)) return; const y = scrollY; route(true).then(() => scrollTo(0, y)); }, 60); }
+/* just opened: the server may still have something newer. Wait for it, but not long */
+async function caught(ms = 2500) { for (const end = Date.now() + ms; A.mode === 'cloud' && !A.live && navigator.onLine !== false && Date.now() < end;) await sleep(80); }
 function setSync(t, bad) { const s = $('#sync'); s.textContent = t; s.classList.toggle('err', !!bad); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushAll(); pushBoard(true); } });
 addEventListener('pagehide', flushAll);
@@ -1391,7 +1397,7 @@ async function showHome() {
   const prs = {}; for (const n of Object.keys(KAP)) prs[n] = await chProg(+n);
   const cur = await curChapter(prs), pr = prs[cur], K = KAP[cur], ns = nextStep(pr);
   const mins = Math.floor((day.s || 0) / 60), pc = Math.round(pr.pct * 100), allDone = window.EXAM && Object.values(prs).every(x => x.pct >= 1);
-  const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
+  const hr = new Date().getHours(), greet = hr < 4 ? 'Guten Abend' : hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
   world(cur); A.map = { cur, prs, w: 0 }; const xv = window.EXAM ? await xBest() : null;
   const anyw = (await Promise.all(Object.keys(KAP).map(n => cardPool(+n)))).some(x => Object.keys(x.s.c).length), mix = (await mixedItems(1)).length;
   main().innerHTML = `
@@ -3071,14 +3077,15 @@ async function nudgeBand() {
 const PHONE = () => /iPhone|iPad|iPod|Android/.test(navigator.userAgent);
 async function pushAsk() { let no = 0; try { no = localStorage.getItem('a2:nopush'); } catch (e) { } if (no || !PUSH.can() || !A.pushKey || Notification.permission === 'denied') return ''; if (Notification.permission === 'granted' && ((await getDoc('push')).subs || {})[PUSH.dev()]) return '';
   return `<div class="nband ask"><span class="nb">${ic('bell')}</span><p><b>Notifications on this ${PHONE() ? 'phone' : 'device'}?</b><small>One small question a day, and the messages from ${esc((partner() || {}).name || 'your partner')}.</small></p><button class="btn sm" data-act="pushon">Yes, please</button><button class="bx" data-act="nopush" aria-label="No, thanks">×</button></div>`; }
+const guestBand = () => `<div class="nband ask gb"><p><b>You are in the teacher login</b><small>Points and answers here don’t count for ${esc(PEOPLE.join(' or '))}.</small></p><button class="btn sm" data-act="logout">Change login</button></div>`;
 async function renderDuel() {
-  if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
+  if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${isGuest() ? guestBand() : n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
   else if ($('#duelpage')) showDuel(true);
 }
 async function showDuel(quiet) {
   if (isGuest()) { location.hash = ''; return; }
   if (!quiet) setNav('duell'); const s = await duelState(), o = esc(s.ot.name), D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], dx = (b, i) => num(((b.days || {})[addDays(s.m, i)] || [])[0]);
-  const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => NUDGES[x.i] && ymd(new Date(x.at)) === s.t);
+  const top = Math.max(30, ...D.flatMap((_, i) => [dx(s.me, i), dx(s.ot, i)])), last = addDays(s.m, -7), lm = s.X(s.me, last), lo = s.X(s.ot, last), sd = await getDoc('duel'), sent = (sd.nudges || []).filter(x => NUDGES[x.i] && dayOf(x.at) === s.t);
   const [nb, scr, open] = [await nudgeBand(), scrollY, !!$('#duelpage details[open]')]; if (quiet && !$('#duelpage')) return;
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Weekly duel<small class="hen">Das Duell</small>', sub: `Most XP from Monday to Sunday wins. ${cap(leftTxt(s.left))}.`, spot: 'cup' }) + `<div class="page" id="duelpage">${nb}
   <div class="card dbig">${sides(s)}${tug(s)}<p class="dl">${duelLine(s)}</p>
@@ -3107,7 +3114,7 @@ async function showDaily(day) {
   const past = Array.from({ length: 6 }, (_, i) => window.DAILY.daily(addDays(q.d, -i - 1))).filter(x => doc.a[x.d]);
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages<small class="hen">Question of the day</small>', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
     <div class="dqo">${q.o.map((x, i) => `<button data-act="dq" data-i="${i}" data-d="${q.d}" ${a ? 'disabled' : ''} class="${a ? i === q.a ? 'ok' : a.v === i ? 'bad' : '' : ''}">${esc(x)}</button>`).join('')}</div>
-    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span lang="en">${esc(q.en)}</span></p></div>
+    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span lang="en">${esc(q.en)}</span></p></div>${isGuest() ? `<p class="note">You are in the teacher login. This answer does not count for ${esc(PEOPLE.join(' or '))}.</p>` : ''}
     ${o ? `<div class="dqp">${avatar(o.name)}<p>${od ? od.ok ? `${esc(o.name)} got it right too.`.replace(' too', a.ok ? ' too' : '') : a.ok ? `${esc(o.name)} got it wrong. This one goes to you!` : `${esc(o.name)} got it wrong as well.` : `${esc(o.name)} has not answered yet.`}</p><a class="btn sm ghost" href="#duell">See the weekly duel</a></div>` : ''}${q.d === ymd() ? `<a class="btn full big" href="#">Continue learning ${ic('arrow')}</a>` : '<button class="btn sun full big" data-act="dqtoday">Today’s question</button>'}` : `<p class="note" style="margin:16px 0 0">${od ? `${esc(o.name)} has already answered. You will see the result after your answer.` : 'You have one try. A new question comes tomorrow.'}</p>`}</div>
     ${past.length ? `<details class="fold card"><summary>Questions from the last few days</summary><div class="dqpast">${past.map(x => `<p><i class="${doc.a[x.d].ok ? 'ok' : 'bad'}">${doc.a[x.d].ok ? '✓' : '✕'}</i><span><b lang="de">${esc(x.q)}</b><br>${esc(x.o[x.a])}<small>${xpl(x.e)}</small></span></p>`).join('')}</div></details>` : ''}</div>`;
 }
@@ -3152,10 +3159,10 @@ document.addEventListener('click', async e => {
   else if (act === 'pushoff') { await PUSH.off(); localStorage.setItem('a2:nopush', '1'); $('#pushcard').outerHTML = await pushCard(); toast('Notifications are off'); }
   else if (act === 'nseen') { const s = await getDoc('duel'); s.seen = +b.dataset.at; save('duel'); b.closest('.nband').remove(); }
   else if (act === 'stake') { const s = await getDoc('duel'); s.stakes = Object.fromEntries(Object.entries(s.stakes || {}).sort().slice(-4)); s.stakes[mondayOf(ymd())] = { i: +b.dataset.i, at: Date.now() }; $$('#duelpage details').forEach(x => x.open = false); save('duel'); await showDuel(true); pushBoard(true); }
-  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => ymd(new Date(x.at)) === t).length >= NMAX) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); A.wake = 1; pushBoard(true); toast('Sent!'); }
+  else if (act === 'nudge') { const now = Date.now(); if (now - (A.nat || 0) < 2000) return; A.nat = now; const s = await getDoc('duel'), i = +b.dataset.i, t = ymd(); s.nudges = (s.nudges || []).filter(x => now - x.at < 2 * 864e5); if (s.nudges.filter(x => dayOf(x.at) === t).length >= NMAX) return; s.nudge = { i, at: now }; s.nudges.push(s.nudge); save('duel'); await showDuel(true); A.wake = 1; pushBoard(true); toast('Sent!'); }
   else if (act === 'dqtoday') { await showDaily(); scrollTo(0, 0); }
   else if (act === 'finclose' && b.closest('.wwin')) { const s = await getDoc('duel'); s.ws = b.closest('.wwin').dataset.w; save('duel'); }
-  else if (act === 'dq') { const q = window.DAILY.daily(b.dataset.d), doc = await getDoc('daily'); doc.a = doc.a || {}; if (doc.a[q.d]) return showDaily(q.d); const v = +b.dataset.i, ok = v === q.a; doc.a[q.d] = { v, ok }; save('daily', 0); await addXP(ok ? 10 : 2); if (ok) confetti(40); await showDaily(q.d); pushBoard(true); }
+  else if (act === 'dq') { if (A.dqw) return; A.dqw = 1; b.classList.add('wait'); await caught(); A.dqw = 0; const q = window.DAILY.daily(b.dataset.d), doc = await getDoc('daily'); doc.a = doc.a || {}; if (doc.a[q.d]) return showDaily(q.d); const v = +b.dataset.i, ok = v === q.a; doc.a[q.d] = { v, ok }; save('daily', 0); await addXP(ok ? 10 : 2); if (ok) confetti(40); await showDaily(q.d); pushBoard(true); }
 });
 document.addEventListener('change', async e => { if (e.target.id !== 'sPush') return; e.stopPropagation(); const d = await getDoc('push'); d.h = +e.target.value; save('push', 0); toast('Saved'); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.go) return; if (location.hash === e.data.go) route(); else location.hash = e.data.go; });
