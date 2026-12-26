@@ -724,6 +724,14 @@ You put a word like klein (small), neu (new) or schön (nice) before a noun. The
 ? Der ___ Mann ist mein Chef. {The nice man is my boss.} | *nette* / netten | It is der, not den, and it is only one man. So the ending is ‑e.
 ? Ich kenne den ___ Mann. {I know the nice man.} | nette / *netten* | After den the ending is ‑en.
 ? Die ___ Gäste sind da. {The new guests are here.} | neue / *neuen* | There is more than one guest. So the ending is ‑en.
+# Why Kollegen and not Kollege?
+A few der-words, mostly for people, also change. After den and dem they get *‑n* or *‑en*.
+|! Who? {Nominativ} | After den and dem
+| der Kollege {colleague} | den Kollege*n*, dem Kollege*n*
+| der Herr {gentleman, Mr} | den Herr*n*, dem Herr*n*
+| der Student {student} | den Student*en*, dem Student*en*
+It is the same with der Nachbar (neighbour), der Kunde (customer), der Junge (boy) and der Mensch (person): den Nachbar*n*, den Kunde*n*, den Junge*n*, den Mensch*en*.
+? Kennst du den neuen ___? {Do you know the new colleague?} | Kollege / *Kollegen* | After den the word Kollege gets an extra ‑n.
 # Same rule after dieser, jeder, welcher
 > Dies*er* klein*e* Kuchen ist für Lena. | This small cake is for Lena.
 > Welch*es* schön*e* Kleid ziehst du an? | Which nice dress will you wear?
@@ -738,6 +746,7 @@ You put a word like klein (small), neu (new) or schön (nice) before a noun. The
 | Plural | die klein*en* Kinder {the small children} | die klein*en* Kinder
 > Der neue Kollege heißt Anil. | The new colleague is called Anil.
 > Ich kenne den neuen Kollegen. | I know the new colleague.
+! A few der-words for people also change after den and dem: der Kollege, den Kollege*n*. The same: Nachbar, Kunde, Herr, Student, Junge, Mensch.
 ! After den and in the plural: ‑en. In all other cases: ‑e. It is the same after dieser (this), jeder (every), welcher (which).` },
 'k4-g3': { t: 'Adjective endings after dem and der (Dativ)', g: 'Adjektive nach der, die, das: Dativ', v: {"id":"OXuWyGG6-Rg","min":13,"ch":"Learn German","t":"A2 Lesson 7: Adjective endings, Dativ"}, l: `# The easiest rule of all
 In the Dativ, the ending is always *‑en*.
@@ -763,14 +772,16 @@ In the Dativ, the ending is always *‑en*.
 | *vom* | von dem | vom letzt*en* Urlaub {from the last holiday}
 ? Alles Gute zum ___ Job! {All the best for the new job!} | *neuen* / neue | zum is short for zu dem. So the ending is ‑en.
 ~ The Dativ articles: der and das become *dem*, die becomes *der*, the plural becomes *den*. The plural noun gets an extra ‑n: mit den Freunde*n* (with the friends).
-+ der Kollege, but den Kollegen
-A few der-words for people also get *‑n* or *‑en*, everywhere except Nominativ.
++ der Kollege, but dem Kollegen
+You know this from the last lesson: a few der-words, mostly for people, get *‑n* or *‑en*, everywhere except Nominativ.
 |! Nominativ | Akkusativ and Dativ
 | der Kollege {colleague} | den Kollege*n*, dem Kollege*n*
 | der Student {student} | den Student*en*, dem Student*en*
 | der Herr {gentleman, Mr} | den Herr*n*, dem Herr*n*
 | der Junge {boy} | den Junge*n*, dem Junge*n*
-| der Mensch {person} | den Mensch*en*, dem Mensch*en*`, n: `In the Dativ, the ending is always ‑en.
+| der Mensch {person} | den Mensch*en*, dem Mensch*en*
+| der Nachbar {neighbour} | den Nachbar*n*, dem Nachbar*n*
+| der Kunde {customer} | den Kunde*n*, dem Kunde*n*`, n: `In the Dativ, the ending is always ‑en.
 |! | the … | with the …
 | der | der nett*e* Kollege {the nice colleague} | mit dem nett*en* Kollegen
 | die | die ganz*e* Familie {the whole family} | mit der ganz*en* Familie
@@ -1922,6 +1933,12 @@ You don’t do it yourself. Another person does it for you, for example a mechan
 > Ich *lasse* mein Rad *reparieren*. | I have my bike repaired. (Somebody does it for me.)
 *lassen* stands in place 2. The second verb goes to the end in its basic form. There is no zu.
 ? Ich ___ meine Haare schneiden. {I have my hair cut.} | *lasse* / mache | Somebody does it for you. So you need lassen.
+# Your hair, your teeth, your eyes
+For a part of your body, German often says it with *mir*, *dir*, *sich* and the article.
+> Ich lasse *mir die* Haare schneiden. | I have my hair cut.
+> Lena lässt *sich die* Haare schneiden. | Lena has her hair cut.
+Meine Haare and ihre Haare are right too: Lena lässt *ihre* Haare schneiden.
+~1 It is the same small word as in: Ich wasche *mir* die Hände. (I wash my hands.)
 # The forms
 |! Person | Form | Example
 | ich | lasse | Ich lasse meine Augen untersuchen. {I have my eyes checked.}
@@ -1948,6 +1965,7 @@ x Ich lasse mein Rad zu reparieren. | Ich lasse mein Rad reparieren. | I have my
 > Ich repariere mein Rad. | I repair my bike. (I do it.)
 > Ich lasse mein Rad reparieren. | I have my bike repaired. (Somebody does it for me.)
 > Ich muss mein Handy reparieren lassen. | I have to have my phone repaired.
+> Lena lässt sich die Haare schneiden. | Lena has her hair cut. (also: ihre Haare)
 > Er lässt die Kinder fernsehen. | He lets the children watch TV. (to let)
 > Ich lasse den Koffer im Hotel. | I leave the suitcase at the hotel. (to leave)
 ! Only du and er, sie, es have ä: du lässt, er lässt.` },

@@ -4,8 +4,8 @@
   /* test question -> skill: w = Wortschatz, gN = grammar topic N, a = Aussprache, l = Landeskunde */
   const SKILL = {
     1: 'w w w w w g1 g1 g1 g2 g2 g3 g3 g3 g4 g4 g4 a g2 w w',
-    2: 'w w w w w g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 g3 g3 a a g1',
-    3: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a a w g3',
+    2: 'w l w w w g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 g3 g3 a a g1',
+    3: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a a l g3',
     4: 'w w w w w w g1 g1 g1 g1 g2 g2 g2 g2 g3 g3 w l l a',
     5: 'w w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g3 g3 g3 a l g3',
     6: 'w w w w w g1 g1 g1 g1 g1 g2 g2 g2 g2 g2 g2 a l l w',

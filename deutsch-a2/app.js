@@ -21,6 +21,9 @@ const KN = n => (window.KAP[n] || {}).extra ? 'Extra' : 'Kapitel ' + NR(n);
 const NBH = h => typeof h === 'string' ? h.replace(/(^|[\s(+>„/])-(?=(?:<[^>]+>)?[a-zäöü]{1,4}(?![a-zäöüß]))/g, '$1\u2011') : h;
 /* every grammar topic: its plain English name and its video */
 for (const K of Object.values(KAP)) for (const g of K.grammar || []) { const G = window.GRAM[g.id]; if (G) { window.EN[g.title] = G.t; g.vid = G.v; } }
+/* der Kunde, but den Kunden and dem Kunden: the word lists show this form */
+const NFORM = { 'der Kunde / die Kundin': 'Kunden', 'der Bote / die Botin': 'Boten', 'der Werkstudent / die Werkstudentin': 'Werkstudenten', 'der Nachbar / die Nachbarin': 'Nachbarn', 'der Automat': 'Automaten', 'der Geldautomat': 'Geldautomaten', 'der Elefant': 'Elefanten', 'der Gedanke': 'Gedanken', 'der Vorname': 'Vornamen', 'der Familienname': 'Familiennamen' };
+if (!isB1) for (const K of Object.values(KAP)) for (const v of K.vocab) if (NFORM[v.de]) v.n = NFORM[v.de];
 for (const g of [...Object.values(KAP).map(K => K.aussprache), ...((window.BRIDGE || {}).topics || [])]) { const s = (window.SATZ || {})[g.id], G = window.GRAM[g.id]; window.EN[g.title] = G.t; g.vid = G.v; if (s) g.items.forEach((it, i) => { it.en = s[i]; }); }
 /* the word count a text needs comes from its task */
 for (const K of Object.values(KAP)) for (const x of K.schreiben || []) { const m = /\((\d+) bis (\d+) Wörter\)/.exec(x.task); if (m) { x.min = +m[1]; x.max = +m[2]; } }
@@ -590,14 +593,14 @@ function itemHTML(set, it, i) {
     const hs = it.en && !window.EN[it.q], qh = hs ? esc(it.q) + et : T(it.q); h = `<div class="q${hs ? ' hs' : ''}">${qh}${!hs && set.quiet && qh.includes('class="tr"') ? eb : ''}${set.easy && it.t === 'mc' && o.length > 2 ? ' <button class="qen half" data-act="half" aria-label="Take away one wrong answer">50:50</button>' : ''}</div><div class="opts">${(mixO ? shuffle(ord) : ord).map(k => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${esc(o[k])}</span></label>`).join('')}</div>`;
   } else if (it.t === 'order') {
     const toks = it.w.split(' ').concat(it.x || []);
-    h = `${it.pre ? `<div${it.say ? ' class="bpre" lang="de"' : ''}>${esc(it.pre)}</div>` : ''}${it.say ? `<div class="q bsay" lang="en">${esc(it.say)}</div>` : ''}${et ? `<div class="q hs oq"><span>Put the words in order.</span>${et}</div>` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
+    h = `${it.say ? set.free ? '<div class="q oq">Say it in German: tap the words in the right order. Some words are wrong here.</div>' : '' : `<div class="q hs oq"><span>Put the words in order.</span>${et}</div>`}${it.pre ? `<div${it.say ? ' class="bpre" lang="de"' : ''}>${esc(it.pre)}</div>` : ''}${it.say ? `<div class="q bsay" lang="en">${esc(it.say)}</div>` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
   } else if (it.t === 'dik') {
     h = `<div class="row">${sayBtn(it.s, 'Play sentence')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">slow</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="What do you hear?">`;
   } else if (it.t === 'write') {
     h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px"${/^\d{5,}$/.test(String(it.a).split('|')[0]) ? ' inputmode="tel"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">`;
   } else if (it.t === 'tr') h = `${it.pre ? `<div class="bpre" lang="de">${esc(it.pre)}</div>` : ''}<div class="q bsay" lang="en">${esc(it.q)}</div>${it.n ? `<p class="note">${esc(it.n)}</p>` : ''}${it.h ? `<p class="trh">${it.h.split('; ').map(x => { const [en, de] = x.split(' = '); return `<span>${esc(en)} = <b lang="de">${esc(de)}</b></span>`; }).join('')}</p>` : ''}<textarea class="gap tra" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Deutsch …" aria-label="The sentence in German"></textarea>`;
   const tp = it._src ? topicOf(it, it._src) : null;
-  return `<li data-i="${i}">${tp ? `<p class="from">${KN(tp.n)}<span> · ${esc(tp.title)}</span></p>` : ''}${h}<div class="fb"></div></li>`;
+  return `<li data-i="${i}"${set.free && it.t === 'order' && it.en ? ' class="showtr"' : ''}>${tp ? `<p class="from">${KN(tp.n)}<span> · ${esc(tp.title)}</span></p>` : ''}${h}<div class="fb"></div></li>`;
 }
 function exHTML(set, opts = {}) {
   A.sets[set.id] = set; const n = set.items.length;
@@ -630,10 +633,11 @@ function qCheck(sec, key) {
   if (isEmpty(li)) { const b = $('[data-act=qcheck]', sec); if (key || !b.dataset.sure || Date.now() - b.dataset.sure < 800) { if (!key && !b.dataset.sure) { b.dataset.sure = Date.now(); b.textContent = 'I don\'t know, show me'; } const f = gapLeft(li); if (f) f.focus(); return; } }
   const it = set.items[i], ok = checkItem(li, it, set); markItem(sec, li, i, ok); saveDraft(sec); setQ(sec, i, true);
   li.classList.add(ok ? 'pulse' : 'shake'); $('.exbar', sec).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  noteMistake(it._src || set.id, it, ok, set.id === 'fehler');
+  if (!set.early) noteMistake(it._src || set.id, it, ok, set.id === 'fehler');
 }
 function qNext(sec) { const lis = $$('.items>li', sec), nx = nextUndone(lis, +sec.dataset.q); if (nx >= 0) setQ(sec, nx, true); if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
 const topicOf = (it, id) => { const src = (it && (it.rl || it._src)) || id, m = /^k(\d+)-(?:g(\d+)|test)/.exec(src || ''); if (!m) return null; const n = +m[1], g = m[2] || (/^g(\d)/.exec(it.s || '') || [])[1]; return g && KAP[n] && KAP[n].grammar[g - 1] ? { n, g: +g, title: KAP[n].grammar[g - 1].title, href: `#k${n}-grammatik/${g}` } : null; };
+const lifeOf = n => `#k${n}-ueberblick/2`; /* the text "Life in Germany" */
 const SKN = { w: 'Wortschatz', a: 'Aussprache', l: 'Landeskunde' };
 function showResult(sec, ok, n) {
   const set = A.sets[sec.dataset.set], pc = Math.round(ok / n * 100);
@@ -641,13 +645,13 @@ function showResult(sec, ok, n) {
   $('.score', sec).textContent = `${ok}/${n}`; $('.ring', sec).style.setProperty('--p', pc);
   const free = set && set.free, test = set && /-test$/.test(set.id), first = sec.dataset.fixed;
   $('.rhead', sec).textContent = first && test ? 'Mistakes fixed' : free && ok < n ? 'Weiter so!' : ok === n ? 'Perfekt!' : pc >= 70 ? 'Gut gemacht!' : pc >= 45 ? 'Fast geschafft' : 'Noch einmal!';
-  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : set && set.nb && ok < n ? 'This is only a preview, so mistakes are fine. Read the rule once more.' : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : set && /-(t|x|mix)$/.test(set.id) ? 'Fix the red ones now, while you still remember why.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
+  $('.rnote', sec).textContent = first && test ? `Your test score stays ${first}/${n}. Start again when you want a new score.` : set && set.nb && ok < n ? 'This is only a preview, so mistakes are fine. Read the rule once more.' : set && set.early ? 'This was extra practice. Every question still comes back on its day.' : free && ok < n ? `${n - ok} will come back tomorrow.` : ok === n ? 'Everything right.' : set && /-(t|x|mix)$/.test(set.id) ? 'Fix the red ones now, while you still remember why.' : pc >= 70 ? 'Passed. Fix the red ones now, while you still remember why.' : test ? 'You need 70 %. Fix your mistakes first, then start again.' : 'You need 70 %. Fix your mistakes, then you are there.';
   if (sec.contains(document.activeElement)) setTimeout(() => { const x = $$('.result .btn', sec).find(y => y.offsetParent); if (x) x.focus({ preventScroll: true }); }, 60);
   $('[data-act=fixbad]', sec).hidden = ok === n; $('[data-act=fixbad]', sec).textContent = `Fix my ${n - ok} mistake${n - ok === 1 ? '' : 's'}`;
   if (test && !first) {
     const K = KAP[+set.id.match(/^k(\d+)/)[1]], by = {};
     $$('.items>li', sec).forEach((li, i) => { const s = set.items[i].s || 'w'; (by[s] = by[s] || [0, 0])[1]++; if (li.classList.contains('ok')) by[s][0]++; });
-    $('.skills', sec).innerHTML = '<p class="rnote">Your result by topic. Tap a topic to learn it again.</p>' + Object.keys(by).map(s => { const g = /^g(\d)/.exec(s), [a, b] = by[s], t = g ? K.grammar[g[1] - 1].title : SKN[s], href = g ? `#k${K.n}-grammatik/${g[1]}` : s === 'w' ? `#k${K.n}-woerter` : s === 'a' ? `#k${K.n}-aussprache` : `#k${K.n}-ueberblick`;
+    $('.skills', sec).innerHTML = '<p class="rnote">Your result by topic. Tap a topic to learn it again.</p>' + Object.keys(by).map(s => { const g = /^g(\d)/.exec(s), [a, b] = by[s], t = g ? K.grammar[g[1] - 1].title : SKN[s], href = g ? `#k${K.n}-grammatik/${g[1]}` : s === 'w' ? `#k${K.n}-woerter` : s === 'a' ? `#k${K.n}-aussprache` : lifeOf(K.n);
       return `<a class="sk${a === b ? ' full' : ''}" href="${href}"><span>${T(t)}</span><span class="bar"><i style="width:${a / b * 100}%"></i></span><b>${a}/${b}</b></a>`; }).join('');
   }
 }
@@ -761,7 +765,7 @@ function checkItem(li, it, set) {
     }
     if (it.say) { const full = fullOf(it); sol = `<mark>${esc(full)}</mark>${hasVox(full) ? sayBtn(full) : ''}`; } else sol = (it.pre ? esc(it.pre) + ' ' : '') + `<mark>${esc(it.w)}</mark>${endOf(it)}`;
   } else if (it.t === 'dik') {
-    const v = $('input', li).value; const r = judge(v, it.s); const pl = x => norm(x).replace(/[.,!?;:–-]/g, ' ').replace(/\s+/g, ' ').trim(); ok = r > 0 || words(v).join(' ') === words(it.s).join(' '); almost = ok && r < 2 && pl(v) !== pl(it.s); sol = diffHTML(v, it.s);
+    const r = judgeDik($('input', li).value, it.s); ok = r.ok; almost = r.almost; head = r.head || ''; sol = r.sol;
   } else if (it.t === 'write') {
     const v = $('input', li).value; ok = judge(v, it.a) > 0 || /^\d{5,}$/.test(String(it.a).split('|')[0]) && v.replace(/[\s\/().-]/g, '') === String(it.a).split('|')[0]; sol = `<mark>${esc(String(it.a).split('|')[0])}</mark>`;
   }
@@ -776,7 +780,7 @@ function checkItem(li, it, set) {
   }
   li.classList.toggle('ok', !!ok); li.classList.toggle('bad', !ok);
   const why = (!ok || almost) && whyOf(it, given), tp = !ok && topicOf(it, set && set.id), here = set && /-g\d+(-[xbt])?$/.test(set.id);
-  $('.fb', li).innerHTML = `<b>${head || (ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite')}</b>${ok && !almost && !it.say && it.t !== 'tr' ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${why || e2 || note ? `<p class="why">${xpl(why || e2 || note)}</p>` : ''}${mine}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}`;
+  $('.fb', li).innerHTML = `<b>${head || (ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite')}</b>${ok && !almost && !it.say && it.t !== 'tr' ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${why || e2 || note ? `<p class="why">${xpl(why || e2 || note)}</p>` : ''}${mine}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}${!ok && it.s === 'l' ? `<a class="rl" href="${lifeOf(+(/^k(\d+)/.exec(it._src || set.id) || [0, 1])[1])}">Read the text: Life in Germany ${ic('right')}</a>` : ''}`;
   return !!ok;
 }
 
@@ -840,6 +844,31 @@ function fits(T, F) {
   const free = i => i === t.free || i === f.free || /^(und|oder)$/.test(f.w[i + 1]);
   return { miss: [...f.c].filter(i => !t.c.has(i) && !free(i)), extra: [...t.c].filter(i => !f.c.has(i) && !free(i)).map(i => t.w[i]) };
 }
+/* a dictation: digits count like the words (um 7 Uhr), and a small slip gets its name */
+function judgeDik(v, s) {
+  /* [word, place in the sentence]; IT-Firma are two words */
+  const tok = x => String(x).normalize('NFC').replace(/[’‘`´]/g, "'").replace(/(\d)[:.]00\b/g, '$1').split(/\s+/).flatMap((w, i) => w.split(/[-‑–—]+/).map(y => [y.replace(/^[^A-Za-zÄÖÜäöüß\d]+|[^A-Za-zÄÖÜäöüß\d.]+$/g, ''), i])).map(([w, i]) => [/^\d+\.$/.test(w) ? w : w.replace(/\.+$/, ''), i]).filter(x => x[0]);
+  const G = tok(v).map(x => x[0]), WI = tok(s), W = WI.map(x => x[0]), num = (g, w) => /^\d+\.?$/.test(g) && (CARD[fold(w)] === parseInt(g, 10) || ORD[fold(w)] === parseInt(g, 10)), same = (g, w) => fold(g) === fold(w) || num(g, w), n = G.length, m = W.length, q = w => ': <span lang="de">' + esc(w) + '</span>';
+  /* which words belong together: as few changes as possible */
+  const C = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0)), near = (g, w) => { const a = g.toLowerCase(), b = w.toLowerCase(); return Math.min(1, lev(a, b) / Math.max(a.length, b.length) * 1.6); };
+  for (let i = n; i >= 0; i--) for (let j = m; j >= 0; j--) if (i < n || j < m) C[i][j] = Math.min(i < n && j < m ? C[i + 1][j + 1] + (same(G[i], W[j]) ? 0 : .2 + near(G[i], W[j])) : 99, i < n ? C[i + 1][j] + 1 : 99, j < m ? C[i][j + 1] + 1 : 99);
+  const bad = [], miss = [], more = [], mark = {}; let caps = 0, dot = '';
+  for (let i = 0, j = 0; i < n || j < m;) {
+    if (i < n && j < m && C[i][j] === C[i + 1][j + 1] + (same(G[i], W[j]) ? 0 : .2 + near(G[i], W[j]))) { if (!same(G[i], W[j])) { bad.push([G[i], W[j]]); mark[j] = 1; } else if (G[i] !== W[j] && !(num(G[i], W[j]) && (/\.$/.test(G[i]) || !(fold(W[j]) in ORD) || fold(W[j]) in CARD))) { if (num(G[i], W[j])) dot = G[i]; caps = 1; mark[j] = 1; } i++; j++; }
+    else if (j < m && C[i][j] === C[i][j + 1] + 1) { miss.push(W[j]); mark[j] = 1; j++; } else more.push(G[i++]);
+  }
+  const sol = s.split(/\s+/).map((w, i) => WI.some((x, j) => x[1] === i && mark[j]) ? `<mark>${esc(w)}</mark>` : esc(w)).join(' ');
+  if (n && (!bad.length && !miss.length && !more.length || judge(v, s) || words(v).join(' ') === words(s).join(' '))) return { ok: true, almost: caps > 0 || bad.length + miss.length + more.length > 0, sol, head: dot ? `Right, but here the number needs a dot: ${esc(dot)}.` : '' };
+  if (!n) return { ok: false, sol };
+  let head = ''; const off = bad.length + miss.length + more.length;
+  if (G.map(fold).join('') === W.map(fold).join('')) head = 'Almost! Look at the spaces: one word or two?';
+  else if (off === 1 && bad.length) {
+    const [g, w] = bad[0], a = g.toLowerCase(), b = w.toLowerCase(), d = lev(a, b), so = x => [...x].sort().join('');
+    head = d === 1 && b.length > 2 ? b.length > a.length ? 'Almost! One letter is missing' + q(w) : b.length < a.length ? 'Almost! One letter is too many' + q(w) : 'Almost! One letter is different' + q(w) : d === 2 && so(a) === so(b) ? 'Almost! Two letters are the wrong way round' + q(w) : d < 3 && b.length > 4 ? 'Almost! Look at the spelling' + q(w) : 'Only one word is not right' + q(w);
+  } else if (off === 1) head = miss.length ? 'Almost! One word is missing' + q(miss[0]) : 'Almost! One word is too many' + q(more[0]);
+  else if (off < 4 && off < m / 2) head = 'Not quite. Look at the marked words';
+  return { ok: false, head, sol };
+}
 const LINK = 'weil denn dass ob wenn als obwohl deshalb trotzdem damit bevor aber sondern also'.split(' '), linksOf = w => w.filter(x => LINK.includes(x) || x === 'um' && w.includes('zu')).sort().join(' ');
 /* the words as they are written, s = first word of a sentence */
 const rawWords = x => { let s = 1; return x.split(/\s+/).filter(Boolean).map(w => { const o = { t: w.replace(/[.,!?;:„“"–—]/g, ''), s }; s = /\D[.!?:]$/.test(w) ? 1 : 0; return o; }).filter(o => o.t); };
@@ -902,9 +931,13 @@ async function noteMistake(src, it, ok, practising) {
 async function dueMistakes() {
   const d = await getDoc('mist'), t = ymd(); if (d.l && !d.v55) { d.l = d.l.filter(x => !/-t$/.test(x.s)); d.v55 = 1; save('mist'); } /* once, v55: the old "Translate" refused many right sentences */
   if (d.l) d.l = d.l.filter(x => findItem(x.s, x.q));
-  return (d.l || []).filter(x => x.d <= t).map(x => ({ x, it: findItem(x.s, x.q) })).filter(x => x.it).map(({ x, it }) => ({ ...it, _src: x.s }));
+  return (d.l || []).filter(x => x.d <= t).map(mistItem).filter(Boolean);
 }
-async function mistBack() { const t = ymd(), d = ((await getDoc('mist')).l || []).map(x => x.d).filter(d => d > t).sort()[0], n = d ? dayDiff(t, d) : 1; return n === 1 ? 'tomorrow' : `in ${n} days`; }
+/* a saved question, ready to be asked again. Word order questions of a chapter test have their English only after the answer: here it stands above the words */
+function mistItem(x) { const it = findItem(x.s, x.q); return it && { ...it, _src: x.s, ...(it.t === 'order' && !it.say && !it.en && it.ea ? { en: it.ea } : {}) }; }
+const backOn = d => { const n = dayDiff(ymd(), d); return n <= 1 ? 'tomorrow' : `in ${n} days`; };
+/* what is waiting for another day, the next one first */
+async function waiting() { const t = ymd(); return ((await getDoc('mist')).l || []).filter(x => x.d > t && findItem(x.s, x.q)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); }
 /* questions from grammar the learner has already practised, all topics mixed */
 async function mixedItems(n = 10) {
   const pools = [];
@@ -952,7 +985,7 @@ async function showHome() {
   <section class="daily">
     <a class="dt" href="#fortschritt"><span class="today" style="--p:${Math.min(100, Math.round(mins / goal * 100))}"><b id="todayMin">${mins}</b></span><span><b>Today</b><small>goal ${goal} min</small></span></a>
     <a class="dt${due ? ' hot' : ''}" href="#wiederholen">${spot('woerter')}<span><b>Words</b><small>${due ? `${due} to review` : anyw ? 'all reviewed' : 'none learned yet'}</small></span></a>
-    <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : mix ? '#mix' : '#k' + cur + '-grammatik'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? 'Mistakes' : 'Mix'}</b><small>${mist ? `${mist} to fix` : mix ? 'quick quiz' : 'opens after grammar'}</small></span></a>
+    <a class="dt${mist ? ' hot' : ''}" href="${mist ? '#fehler' : mix ? '#mix' : '#k' + cur + '-grammatik'}">${spot(mist ? 'fehler' : 'mix')}<span><b>${mist ? 'Try again' : 'Mix'}</b><small>${mist ? `${mist} question${mist === 1 ? '' : 's'}` : mix ? 'quick quiz' : 'opens after grammar'}</small></span></a>
     <div class="dt"><span class="flame">${ic('fire')}</span><span><b>${sk.n ? `${sk.n} day${sk.n === 1 ? '' : 's'}` : 'Streak'}</b><small>${sk.todayOk ? 'done today' : sk.n || mins ? `${Math.max(1, 10 - mins)} min left` : '10 min a day'}</small></span></div>
   </section>
   <section id="together"></section>
@@ -1008,6 +1041,7 @@ async function showProgress() {
     <div class="stat"><b>${totalH < 1 ? Math.round(totalH * 60) + '<i>min</i>' : totalH.toFixed(1) + '<i>h</i>'}</b><small>of ${target} h to ${LV}</small></div>
     <div class="stat"><b>${words}</b><small>words learned</small></div><div class="stat"><b>${sk.n}</b><small>day streak</small></div></div>
   <p class="note">${pace > 0.01 && await days7() >= 3 ? `At your pace (${(pace * 60).toFixed(0)} min a day) you reach ${LV} around ${fmtDate(eta)}.` : 'Study on three days and your finish date appears here.'} Time only counts while you actively study.</p>
+  <p class="note">Why ${target} hours? The main steps here take about ${Math.round(Object.values(KAP).reduce((a, K) => a + STEPS.reduce((b, k) => b + stepMin(K, k), 0), 0) / 60)} hours. The rest is extra steps, review, videos and a class or a book.</p>
   ${isGuest() ? `<h2>Your ${LV} skills</h2><div class="card skl">${sk6.map(([k, v]) => `<div class="sk"><span class="ssp">${spot(k)}</span><span>${LABEL[k]}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v} %</b></div>`).join('')}</div>` : '<div id="race"></div>'}
   <p class="note">The Goethe ${LV} exam tests Hören, Lesen, Schreiben and Sprechen equally. Keep these four close together.${window.EXAM ? ' <a href="#pruefung">Then try the practice exam.</a>' : ''}</p>
   <h2>Badges</h2><p class="note">${BADGES.filter(b => b[2]).length} of ${BADGES.length} badges unlocked.</p>
@@ -1396,13 +1430,13 @@ const NOHINT = '<p class="note nohint">I found no typical mistake. That does not
 
 const isExam = x => !!x.max && x.max <= 40 && x.points.length === 3;
 const VIEWS = {
-  async ueberblick(K, el) {
-    const p = await getDoc('prog-k' + K.n), can = p.can || {};
+  async ueberblick(K, el, sub) {
+    const p = await getDoc('prog-k' + K.n), can = p.can || {}; if (sub) A.jump = '#life'; /* #k6-ueberblick/2: the way from the chapter test */
     el.innerHTML = secHead('ueberblick', K) + `<div class="page"><p class="lead">${T(K.intro)}</p>
     <h2>After this chapter you can</h2><p class="note">Tick what you can already do confidently.</p>
     <div class="can card">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
-    <h2>Life in Germany</h2><div class="culture card text"><h3 lang="de">${esc(K.culture.t)}<span class="tr" lang="en">${esc(K.culture.e)}</span></h3>${tapHint}${K.culture.p.map(p => `<p>${p.map(tapS).join(' ')}</p>`).join('')}</div></div>`;
-    return { href: '#k' + K.n, label: 'Back to ' + (K.extra ? 'the overview' : KN(K.n)) };
+    <h2 id="life">Life in Germany</h2><div class="culture card text"><h3 lang="de">${esc(K.culture.t)}<span class="tr" lang="en">${esc(K.culture.e)}</span></h3>${tapHint}${K.culture.p.map(p => `<p>${p.map(tapS).join(' ')}</p>`).join('')}</div></div>`;
+    return sub ? { href: `#k${K.n}-test`, label: 'To the chapter test' } : { href: '#k' + K.n, label: 'Back to ' + (K.extra ? 'the overview' : KN(K.n)) };
   },
 
   async woerter(K, el) {
@@ -1533,7 +1567,8 @@ const VIEWS = {
   },
 
   async test(K, el) {
-    el.innerHTML = `${secHead('test', K)}<div class="page">${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}</div>`;
+    const l = K.test.items.filter(x => x.s === 'l').length;
+    el.innerHTML = `${secHead('test', K)}<div class="page">${l ? `<a class="rl life" href="${lifeOf(K.n)}">${l > 1 ? `${['', '', 'Two', 'Three', 'Four'][l] || l} questions are` : 'One question is'} about life in Germany. Read the short text first ${ic('right')}</a>` : ''}${exHTML({ id: K.test.id, title: '', items: K.test.items, noen: true })}</div>`;
   }
 };
 /* one page per chapter for the notebook: the important words and the grammar, nothing else */
@@ -1574,7 +1609,7 @@ function sheetHTML(K) {
   return `<article class="sheet" id="sheet">
     <header class="shead"><div><p class="kick">${KN(K.n)}</p><h2>${esc(K.title)}<small>${esc(K.en)}</small></h2></div><button class="btn sm noprint" data-act="print">${ic('note')} Print</button></header>
     <section><h3><span class="sn">1</span> Wortschatz <small>words</small></h3>
-      ${W.n.length ? `<h4>Nomen <small>nouns</small></h4>${tab(['Nomen', 'Plural', 'English'], W.n.map(v => `<tr><td><b>${shy(deHTML(v.de))}</b></td><td>${v.pl ? `<i class="lab">Plural: </i>${pl(v)}` : ''}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
+      ${W.n.length ? `<h4>Nomen <small>nouns</small></h4>${tab(['Nomen', 'Plural', 'English'], W.n.map(v => `<tr><td><b>${shy(deHTML(v.de))}</b>${v.n ? `<small>den, dem ${esc(v.n)}</small>` : ''}</td><td>${v.pl ? `<i class="lab">Plural: </i>${pl(v)}` : ''}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
       ${W.v.length ? `<h4>Verben <small>verbs</small></h4>${tab(['Verb', 'Past (Perfekt)', 'English'], W.v.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${wForms(v).map(([l, t]) => l === 'Present' ? `<span class="pr"><i class="lab">Present: </i>${esc(t)}</span>` : `<span class="pa"><i class="lab">${l}: </i>${esc(t)}</span>`).reverse().join('')}</td><td>${esc(v.en)}</td></tr>`))}` : ''}
       ${W.x.length ? `<h4>Andere Wörter <small>other words</small></h4>${tab(['Deutsch', 'English'], W.x.map(v => `<tr><td><b>${esc(v.de)}</b></td><td>${esc(v.en)}</td></tr>`))}` : ''}${akkDat([...W.v, ...W.x])}
     </section>
@@ -1670,10 +1705,10 @@ async function voiceChat(K, id, to) {
 function startSolo(K, id) {
   const x = K.sprechen.find(x => x.id === id), who = [...new Set(x.model.map(l => l.s))]; let me = '', i = 0, said = 0;
   const F = openFocus('Practise alone');
-  const pick = () => { F.prog(0, 1, ' '); F.step(`<div class="prog">${T(x.sit)}</div><div class="face"><div class="en">Who are you?</div><p class="note">The computer plays the other person.${REC ? ' You record your answers, then you hear yourself and the example: 10 XP. Without recording: 5 XP.' : ''}</p></div>`, who.map(w => `<button class="btn full" data-w="${esc(w)}">${esc(w)}${w === 'A' || w === 'B' ? ': ' + esc(x[w.toLowerCase()].who) : ''}</button>`).join('')); $$('[data-w]', FC.el).forEach(b => b.onclick = () => { me = b.dataset.w; i = 0; said = 0; turn(); }); };
+  const pick = () => { F.prog(0, 1, ' '); F.step(`<div class="prog">${T(x.sit)}</div><div class="face"><div class="en">Who are you?</div><p class="note">The computer plays the ${who.length > 2 ? 'others' : 'other person'}.${REC ? ' You record your answers, then you hear yourself and the example: 10 XP. Without recording: 5 XP.' : ''}</p></div>`, who.map(w => `<button class="btn full" data-w="${esc(w)}">${esc(w)}${w === 'A' || w === 'B' ? ': ' + esc(x[w.toLowerCase()].who) : ''}</button>`).join('')); $$('[data-w]', FC.el).forEach(b => b.onclick = () => { me = b.dataset.w; i = 0; said = 0; turn(); }); };
   const turn = async () => {
     if (!FC) return; const l = x.model[i]; F.prog(i, x.model.length);
-    if (!l) { const all = x.model.filter(l => l.s === me).length, xp = said && said * 2 >= all ? 10 : 5; addXP(xp); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `${said ? `You recorded ${said} of ${all} answers. ` : ''}Now swap roles, and try it without looking at the example.`, xp), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who.find(w => w !== me) || me; i = 0; said = 0; turn(); }; return; }
+    if (!l) { const all = x.model.filter(l => l.s === me).length, xp = said && said * 2 >= all ? 10 : 5; addXP(xp); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `${said ? `You recorded ${said} of ${all} answers. ` : ''}Now swap roles, and try it without looking at the example.`, xp), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who[(who.indexOf(me) + 1) % who.length]; i = 0; said = 0; turn(); }; return; }
     if (l.s !== me) { F.step(`<div class="prog">${esc(l.s)} says</div><div class="face"><div class="line2">${T(l.t)}</div>${sayBtn(l.t)}</div>`, '<button class="btn full" id="go">My turn</button>'); $('#go').onclick = () => { i++; turn(); }; $('#go').focus(); speakOne(l.t, 1); return; }
     const en = (window.EN || {})[l.t] || '', on = () => { i++; turn(); }, ask = en || 'Answer in your own words.'; let counted = false;
     const after = url => { if (!FC) return; if (url && !counted) { counted = true; said++; }
@@ -1833,7 +1868,7 @@ function wordParts(list) {
 const heard = (v, p, s) => !!((p.vh || {})[v.id] || s.c[v.id]);
 /* the forms of a word with a clear name: plural, he / she form when it is irregular, past */
 function wForms(v) {
-  const o = v.pl ? [['Plural', v.pl]] : [], f = v.f || ''; if (/^fem\.: /.test(f)) { const [a, b] = f.slice(6).split(', '); o.push(['Woman', a]); if (b) o.push(['Women', b]); return o; }
+  const o = v.pl ? [['Plural', v.pl]] : [], f = v.f || ''; if (v.n) o.push(['den, dem', v.n]); if (/^fem\.: /.test(f)) { const [a, b] = f.slice(6).split(', '); o.push(['Woman', a]); if (b) o.push(['Women', b]); return o; }
   for (const x of f ? f.split(', ') : []) o.push([/^(er|es|sie) /.test(x) ? 'Present' : f.includes(', ') && !/^(hat|ist) /.test(x) ? 'In texts' : 'Past', x]); return o;
 }
 const formText = v => wForms(v).map(([l, t]) => `${l}: ${t}`).join(' · ');
@@ -1870,7 +1905,8 @@ const SYN = ['bekannt berühmt', 'früher damals', 'froh glücklich fröhlich', 
   ...(isB1 ? ['Täter Verbrecher Einbrecher Dieb', 'Verbrechen Tat', 'Müll Abfall', 'Abfalleimer Mülleimer', 'Lehre Ausbildung Lehrstelle', 'Lehrling Azubi', 'nutzen benutzen gebrauchen verwenden nützen anwenden einsetzen', 'Beschäftigung Tätigkeit Job Arbeitsstelle Stelle Beruf', 'Gebrauchsanweisung Bedienungsanleitung Anleitung', 'Geschwindigkeit Tempo', 'vermutlich voraussichtlich wahrscheinlich offenbar', 'Dreck Schmutz Staub', 'kürzlich neulich vorhin', 'Knopf Taste', 'Gehalt Lohn Einkommen Einnahme', 'Referat Vortrag Rede', 'erhalten bekommen kriegen empfangen', 'eilen beeilen', 'Quittung Beleg Kassenbon', 'Gasthaus Gaststätte Wirtshaus Restaurant', 'Konfitüre Marmelade', 'gratis kostenlos umsonst', 'Andenken Souvenir', 'ereignen geschehen passieren vorkommen', 'Verzeihung! Entschuldigung', 'Heim Zuhause', 'Couch Sofa Sessel', 'gucken schauen ansehen zuschauen beobachten', 'Zone Gebiet Bereich Gegend Region', 'zurzeit nun mittlerweile', 'erforderlich nötig notwendig', 'benötigen brauchen', 'Beginn Anfang Start', 'Realität Wirklichkeit', 'Pille Tablette Medikament Schmerzmittel Medizin', 'Infektion Entzündung Krankheit', 'Angehörige Verwandte', 'Wettervorhersage Wetterbericht', 'genügen reichen ausreichen', 'Auftritt Aufführung Vorstellung', 'populär beliebt', 'Wohnort Wohnsitz', 'betreuen pflegen sorgen kümmern', 'Metropole Großstadt', 'Hallenbad Schwimmbad', 'Passagier Fahrgast', 'Abbildung Bild Darstellung Gemälde', 'Lebensmittel Nahrungsmittel', 'Nachspeise Dessert Nachtisch', 'abwaschen spülen', 'Versammlung Treffen Sitzung Besprechung', 'Erlaubnis Genehmigung', 'genehmigen erlauben', 'verlangen fordern auffordern', 'überzeugen überreden', 'begreifen verstehen', 'Netz Netzwerk Internet', 'Steward Flugbegleiter', 'total völlig absolut komplett', 'sauer böse ärgerlich wütend', 'Rechner Computer', 'Reform Änderung Veränderung', 'Meinung Ansicht Standpunkt Überzeugung', 'Fachmann Spezialist Profi Experte', 'Bauernhof Hof', 'Unglück Unfall Katastrophe', 'Gewissen Verständnis', 'verständlich eindeutig deutlich', 'Vermietung Miete', 'sich trennen scheiden', 'abmachen vereinbaren verabreden', 'Verabredung Treffen Termin', 'Abonnement Vertrag', 'Schriftsteller Autor', 'Erzählung Geschichte Roman', 'Rückkehr Rückfahrt', 'losfahren abfahren', 'sicher bestimmt garantieren', 'Unterkunft Pension Hotel', 'Distanz Entfernung Strecke', 'Reklame Werbung', 'Drogerie Apotheke', 'Absicht Plan Ziel', 'Methode Weise Art', 'Betrag Summe', 'leiten führen', 'Leitung Direktor Chef', 'Kranke Patient', 'heilen gesund', 'Zahncreme Zahnpasta', 'besorgen kaufen anschaffen', 'leihen ausleihen', 'klagen beschweren reklamieren', 'Zuschlag Gebühr', 'Dokument Unterlagen Papier'] : [])].map(x => x.split(' '));
 const near2 = (a, b) => { const w = x => String(x).replace(/^(der|die|das|sich)\s+/, '').split(/[\s(/]/)[0], p = w(a), q = w(b); return SYN.some(g => g.includes(p) && g.includes(q)); };
 function quizOptions(v, n) {
-  const kind = x => /^(der|die|das)\s/.test(x.de) ? 'n' : /^to /.test(x.en) ? 'v' : 'o', key = new Set(glossKeys(v.en)), used = new Set([v.en]), out = []; /* a verb stands between verbs, a noun between nouns */
+  /* a verb stands between verbs, a noun between nouns, a sentence (Viel Glück!) between sentences, a group of words (zu Fuß) between groups */
+  const kind = x => { const w = x.de.replace(/\s*\([^)]*\)/g, '').split(' / ')[0].trim(); return /^(der|die|das)\s|^[A-ZÄÖÜ][a-zäöüß]+$/.test(w) ? 'n' : /^to /.test(x.en) ? 'v' : /[.!?]$/.test(w) ? 's' : /\s/.test(w) ? 'g' : 'o'; }, key = new Set(glossKeys(v.en)), used = new Set([v.en]), out = [];
   const near = shuffle(KAP[n].vocab), far = shuffle(allVocab());
   for (const x of [...near.filter(x => kind(x) === kind(v)), ...far.filter(x => kind(x) === kind(v)), ...near]) {
     if (out.length === 3) break; if (used.has(x.en) || x.de === v.de || near2(x.de, v.de) || glossKeys(x.en).some(k => key.has(k))) continue; used.add(x.en); glossKeys(x.en).forEach(k => key.add(k)); out.push(x.en); }
@@ -1926,7 +1962,7 @@ async function startQuiz(K, size) {
   next();
 }
 function startArtikel(K) {
-  const nouns = shuffle(K.vocab.filter(v => /^(der|die|das)\s/.test(v.de))).slice(0, 20), miss = [];
+  const nouns = shuffle(K.vocab.filter(v => /^(der|die|das)\s/.test(v.de) && v.pl !== v.de)).slice(0, 20), miss = [];
   const F = openFocus('der, die, das', () => startSlides(A.sl && A.sl.end)); let i = 0, ok = 0;
   const ask = async () => {
     if (i >= nouns.length) {
@@ -1949,7 +1985,7 @@ function startArtikel(K) {
 }
 /* plurals and Perfekt forms: what the exam really asks for */
 function startForms(K) {
-  const q = shuffle(K.vocab.flatMap(v => { const pf = /(hat \/ ist|hat|ist) ([^,;]+)$/.exec(v.f || ''); return pf ? [{ v, k: 'Perfekt', a: pf[1] + ' ' + pf[2], aux: pf[1] }] : v.pl && /^die /.test(v.pl) ? [{ v, k: 'Plural', a: v.pl }] : []; })
+  const q = shuffle(K.vocab.flatMap(v => { const pf = /(hat \/ ist|hat|ist) ([^,;]+)$/.exec(v.f || ''); return pf ? [{ v, k: 'Perfekt', a: pf[1] + ' ' + pf[2], aux: pf[1] }] : v.pl && /^die /.test(v.pl) && v.pl !== v.de ? [{ v, k: 'Plural', a: v.pl }] : []; })
     .sort(() => Math.random() - .5)).slice(0, 12);
   if (!q.length) return toast('No forms to practise here.');
   const F = openFocus('Plural and Perfekt', () => startSlides(A.sl && A.sl.end)); let i = 0, ok = 0; const n = q.length, seen = new Set();
@@ -1970,17 +2006,17 @@ const srcName = s => { const m = /^k(\d+)-(?:g(\d+))?/.exec(s || ''); return m ?
 const dayMon = t => new Date(+t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 async function showReview() {
   setNav('wiederholen'); stopSpeak(); CUR = { n: 0, sec: '' };
-  const set = await getDoc('settings'), mode = set.rmode || 'tippen', due = await dueCards(), mist = await dueMistakes(), md = await getDoc('mist'), mix = await mixedItems(1);
-  const later = (md.l || []).length - mist.length, back = await mistBack();
+  const set = await getDoc('settings'), mode = set.rmode || 'tippen', due = await dueCards(), mist = await dueMistakes(), mix = await mixedItems(1);
+  const wait = await waiting(), later = wait.length, back = later ? backOn(wait[0].d) : '';
   const ck = ((await getDoc('check')).l || []).slice().reverse(), ckRow = x => `<li><p lang="de"><b>${esc(x.v)}</b></p><p>${esc(x.q)}</p><p class="note"><span>${esc(srcName(x.s))} · ${dayMon(x.at)}</span><button class="lnk" data-act="ckdel" data-at="${+x.at}" aria-label="Remove: ${esc(x.v)}">Remove</button></p></li>`;
   const last = (await getDoc('stats')).cur || 1;
-  const card = (href, act, sp, t, sub, n) => `<${href ? `a href="${href}"` : `button data-act="${act}"`} class="rcard${n ? ' hot' : ''}">${spot(sp)}<span class="t"><b>${t}</b><small>${sub}</small></span>${n ? `<span class="cnt">${n}</span>` : ic('right')}</${href ? 'a' : 'button'}>`;
+  const card = (href, act, sp, t, sub, n) => { const el = href ? 'a' : act ? 'button' : 'div'; return `<${el}${href ? ` href="${href}"` : act ? ` data-act="${act}"` : ''} class="rcard${n ? ' hot' : ''}">${spot(sp)}<span class="t"><b>${t}</b><small>${sub}</small></span>${n ? `<span class="cnt">${n}</span>` : el === 'div' ? '' : ic('right')}</${el}>`; }; /* no arrow when there is nothing to open */
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Review', sub: 'A few minutes here every day is what makes it stick.', spot: 'woerter' }) + `<div class="page">
     <div class="rcards">
     ${card('', 'review', 'woerter', 'Words', due.length ? `${due.length} due · about ${Math.max(1, Math.round(due.length / 5))} min` : 'Nothing due right now. New words come from the chapters.', due.length)}
     ${card('', 'quizall', 'frage', 'Word quiz', '10 random words from all your chapters, with points', '')}
-    ${card(mist.length ? '#fehler' : '#wiederholen', '', 'fehler', 'My mistakes', mist.length ? 'The questions you got wrong, asked again' : later > 0 ? `${later} waiting, the next one comes back ${back}` : 'Wrong answers land here automatically', mist.length)}
-    ${card(mix.length ? '#mix' : '#wiederholen', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
+    ${card(mist.length || later ? '#fehler' : '', '', 'fehler', 'Questions you got wrong', mist.length ? 'Try them again today' : later ? `${later} waiting, the next one comes back ${back}` : 'Nothing here. When you answer a question wrong, it comes here.', mist.length)}
+    ${card(mix.length ? '#mix' : '', '', 'mix', 'Mixed grammar', mix.length ? '10 questions from everything you have practised' : 'Opens after your first grammar exercise', '')}
     ${card('#podcasts', '', 'buch', 'Podcasts & videos', 'More to listen to, for the bus or the kitchen', '')}
     </div>
     ${ck.length ? `<div class="card ckl"><div class="wlh"><h2>Sentences to check</h2><span class="wn">${ck.length}</span></div><p class="sit">You said that these sentences are right too. Copy them and ask your teacher, Claude or ChatGPT.</p><ul>${ck.slice(0, 3).map(ckRow).join('')}</ul>${ck.length > 3 ? `<details class="fold"><summary>${ck.length - 3} more</summary><ul>${ck.slice(3).map(ckRow).join('')}</ul></details>` : ''}<button class="btn" data-act="ckcopy">Copy all</button></div>` : ''}
@@ -2016,13 +2052,16 @@ async function startReview() {
   };
   next();
 }
-async function showPractice(kind, fresh) {
+async function showPractice(kind, fresh, early) {
   setNav('wiederholen'); CUR = { n: 0, sec: '' };
-  const mist = kind === 'fehler', key = 'a2:' + A.uid + ':free:' + kind; let items = null;
+  const mist = kind === 'fehler', key = 'a2:' + A.uid + ':free:' + kind; let items = null, wait = [];
   try { const o = JSON.parse(localStorage.getItem(key) || 'null'), d = JSON.parse(localStorage.getItem(draftKey(kind)) || 'null'); /* go on with a set that is only half done */
-    if (o && !fresh && o.d === ymd() && d && !d.c && (d.k || []).length) { items = o.l.map(x => ({ ...findItem(x.s, x.q), _src: x.s })); if (items.some(x => !x.t)) items = null; } } catch (e) { }
-  if (!items) { items = mist ? shuffle(await dueMistakes()).slice(0, 15) : await mixedItems(10); try { localStorage.setItem(key, JSON.stringify({ d: ymd(), l: items.map(x => ({ s: x._src, q: itemKey(x) })) })); localStorage.removeItem(draftKey(kind)); } catch (e) { } }
-  main().innerHTML = LH({ back: '#wiederholen', backL: 'Review', title: mist ? 'My mistakes' : 'Mixed grammar', sub: mist ? 'Get a question right three times over about ten days and it leaves the list.' : 'All topics mixed. First think: which rule do I need? You see it after your answer.', spot: mist ? 'fehler' : 'mix' }) + `<div class="page">${items.length ? exHTML({ id: kind, free: true, items }) : `<p class="empty">${mist ? (((await getDoc('mist')).l || []).length ? `Your mistakes are saved. The next one comes back ${await mistBack()}.` : 'No mistakes to repeat. Good sign!') : 'Do your first grammar exercise, then this opens.'}</p>`}</div>`;
+    if (o && !fresh && o.d === ymd() && d && !d.c && (d.k || []).length) { items = o.l.map(mistItem); if (items.some(x => !x)) items = null; else early = !!o.e; } } catch (e) { }
+  if (!items) { items = !mist ? await mixedItems(10) : early ? shuffle(await waiting()).slice(0, 15).map(mistItem) : shuffle(await dueMistakes()).slice(0, 15); try { localStorage.setItem(key, JSON.stringify({ d: ymd(), e: early ? 1 : 0, l: items.map(x => ({ s: x._src, q: itemKey(x) })) })); localStorage.removeItem(draftKey(kind)); } catch (e) { } }
+  if (mist && !items.length) wait = await waiting();
+  /* early = before its day: the dates of the questions stay as they are */
+  const row = x => { const it = mistItem(x), de = it.t !== 'tr' && !it.say && !it.en || it.t === 'gap' || it.t === 'mc' || it.t === 'tf', q = it.t === 'order' ? it.say || it.en || it.w.split(' ').sort().join(' / ') : it.q, tp = topicOf(it, x.s); return `<li><p lang="${de ? 'de' : 'en'}"><b>${esc(q)}</b></p><p class="note"><span>${KN(+/^k(\d+)/.exec(x.s)[1])}${tp ? ' · ' + esc(tp.title) : ''} · comes back ${backOn(x.d)}</span></p></li>`; };
+  main().innerHTML = LH({ back: '#wiederholen', backL: 'Review', title: mist ? 'Questions you got wrong' : 'Mixed grammar', sub: mist ? 'You answered these wrong before. Get one right three times over about ten days and it leaves the list.' : 'All topics mixed. First think: which rule do I need? You see it after your answer.', spot: mist ? 'fehler' : 'mix' }) + `<div class="page">${items.length ? exHTML({ id: kind, free: true, early: !!early, items }) : wait.length ? `<div class="card ckl"><div class="wlh"><h2>Nothing to repeat today</h2><span class="wn">${wait.length} waiting</span></div><p class="sit">You can practise early. The questions still come back on their day.</p><button class="btn teal" data-act="early">Practise ${wait.length > 15 ? '15 of them' : wait.length > 1 ? 'them' : 'it'} now</button><ul>${wait.slice(0, 8).map(row).join('')}</ul>${wait.length > 8 ? `<details class="fold"><summary>${wait.length - 8} more</summary><ul>${wait.slice(8).map(row).join('')}</ul></details>` : ''}</div>` : `<p class="empty">${mist ? 'Nothing here. When you answer a question wrong, it comes here.' : 'Do your first grammar exercise, then this opens.'}</p>`}</div>`;
   restoreDrafts();
 }
 
@@ -2044,7 +2083,7 @@ async function showSettings() {
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
-    <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div></div></div>`;
+    <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
   const upd = () => { s.goal = +$('#sGoal').value; const tg = $('#sTarget').value = Math.min(400, Math.max(20, +$('#sTarget').value || 150)); s[isB1 ? 'targetB' : 'targetH'] = tg; s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
 }
@@ -2244,6 +2283,7 @@ document.addEventListener('click', async e => {
   else if (act === 'sback') goSlide(A.sl.i - 1);
   else if (act === 'pv') { b.closest('.two').dataset.v = b.dataset.v; scrollTo({ top: 0, behavior: 'instant' }); }
   else if (act === 'fixbad') fixBad(b.closest('.ex'));
+  else if (act === 'early') { await showPractice('fehler', true, true); scrollTo(0, 0); }
   else if (act === 'reset') { const sec = b.closest('.ex'); if (sec.dataset.set === 'mix') showPractice('mix', true); else resetSet(sec); }
   else if (act === 'finclose') { const m = $('.finmodal'); if (m) m.remove(); }
   else if (act === 'help') { $('#helpbox').hidden ? openHelp() : ($('#helpbox').hidden = true); }
@@ -2650,9 +2690,9 @@ async function showDaily(day) {
   const past = Array.from({ length: 6 }, (_, i) => window.DAILY.daily(addDays(q.d, -i - 1))).filter(x => doc.a[x.d]);
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages<small class="hen">Question of the day</small>', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
     <div class="dqo">${q.o.map((x, i) => `<button data-act="dq" data-i="${i}" data-d="${q.d}" ${a ? 'disabled' : ''} class="${a ? i === q.a ? 'ok' : a.v === i ? 'bad' : '' : ''}">${esc(x)}</button>`).join('')}</div>
-    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span class="tr">${esc(q.en)}</span></p></div>
+    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span lang="en">${esc(q.en)}</span></p></div>
     ${o ? `<div class="dqp">${avatar(o.name)}<p>${od ? od.ok ? `${esc(o.name)} got it right too.`.replace(' too', a.ok ? ' too' : '') : a.ok ? `${esc(o.name)} got it wrong. This one goes to you!` : `${esc(o.name)} got it wrong as well.` : `${esc(o.name)} has not answered yet.`}</p><a class="btn sm ghost" href="#duell">See the weekly duel</a></div>` : ''}${q.d === ymd() ? `<a class="btn full big" href="#">Continue learning ${ic('arrow')}</a>` : '<button class="btn sun full big" data-act="dqtoday">Today’s question</button>'}` : `<p class="note" style="margin:16px 0 0">${od ? `${esc(o.name)} has already answered. You will see the result after your answer.` : 'You have one try. A new question comes tomorrow.'}</p>`}</div>
-    ${past.length ? `<details class="fold card"><summary>Questions from the last few days</summary><div class="dqpast">${past.map(x => `<p><i class="${doc.a[x.d].ok ? 'ok' : 'bad'}">${doc.a[x.d].ok ? '✓' : '✕'}</i><span><b lang="de">${esc(x.q)}</b><br>${esc(x.o[x.a])}<small>${esc(x.e)}</small></span></p>`).join('')}</div></details>` : ''}</div>`;
+    ${past.length ? `<details class="fold card"><summary>Questions from the last few days</summary><div class="dqpast">${past.map(x => `<p><i class="${doc.a[x.d].ok ? 'ok' : 'bad'}">${doc.a[x.d].ok ? '✓' : '✕'}</i><span><b lang="de">${esc(x.q)}</b><br>${esc(x.o[x.a])}<small>${xpl(x.e)}</small></span></p>`).join('')}</div></details>` : ''}</div>`;
 }
 /* ---------------- the daily notification (Web Push). The sender runs on GitHub, see .github/a2-push ---------------- */
 const PUSH = {
@@ -2724,7 +2764,7 @@ async function route(ev) {
   else { CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
   if (m && ['hoeren', 'lesen'].includes(m[2])) A.until = Date.now() + (m[2] === 'lesen' ? 5 : 12) * 60000;
-  scrollTo(0, 0); A.shown = true;
+  scrollTo(0, 0); A.shown = true; if (A.jump) { const e = $(A.jump); A.jump = ''; if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - 84); }
 }
 addEventListener('hashchange', route);
 /* A2 or B1: save everything, then open the page again with the other course */

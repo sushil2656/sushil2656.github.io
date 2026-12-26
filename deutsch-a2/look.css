@@ -397,7 +397,7 @@ body.en .tr{font-size:max(.84em,14px)}body.en .kcard .wd .tr{font-size:.5em}.opt
 .nudges{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nudges button{border:0;padding:13px 15px;line-height:1.25;border-radius:18px;background:var(--soft);color:var(--ink);text-align:left;font:inherit;cursor:pointer}@media(hover:hover){.nudges button:hover{background:var(--cs)}}.nudges b{font:700 17px/1.2 var(--head)}.nudges button:disabled{opacity:.5;cursor:default}
 .dq h2{font-size:clamp(25px,6.4vw,32px);line-height:1.2;margin-bottom:20px}.dqo{display:grid;gap:12px}.dqo button{border:0;padding:18px 20px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line);font:600 18.5px var(--sans);text-align:left;cursor:pointer}.dqo button:disabled{cursor:default;opacity:1}@media(hover:hover){.dqo button:not(:disabled):hover{background:var(--cs)}}
 .dqo .ok{background:var(--okbg);box-shadow:inset 0 0 0 2.5px var(--ok)}.dqo .bad{background:var(--badbg);box-shadow:inset 0 0 0 2.5px var(--red)}.dqo .ok::after{content:'✓';float:right;color:var(--ok);font-weight:700}.dqo .bad::after{content:'✕';float:right;color:var(--red);font-weight:700}
-.dqr{margin:20px 0;padding:18px 20px;border-radius:20px;background:var(--soft)}.dqr>b{font:700 21px var(--head)}.dqr.ok>b{color:var(--ok)}.dqr p{margin:8px 0 0}.dqr .ex1{font-weight:600}
+.dqr{margin:20px 0;padding:18px 20px;border-radius:20px;background:var(--soft)}.dqr>b{font:700 21px var(--head)}.dqr.ok>b{color:var(--ok)}.dqr p{margin:8px 0 0}.dqr .ex1{font-weight:600}.dqr .ex1 span{display:block;margin-top:2px;font-size:16px;font-weight:500;color:var(--mute)}
 .dqp{display:flex;align-items:center;gap:13px;margin:0 0 18px}.dqp p{flex:1;margin:0}
 .dqpast p{display:flex;gap:12px;margin:14px 0 0}.dqpast i{font-style:normal;font-weight:700}.dqpast .ok{color:var(--ok)}.dqpast .bad{color:var(--red)}.dqpast small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .wav{display:grid;place-items:center;margin:14px 0 6px}.wav .av{width:104px;height:104px;font-size:48px}.wav .crown{top:-33px}.wav .crown svg{width:54px;height:54px}
@@ -716,3 +716,7 @@ h2,h3{text-wrap:balance}body.en .q .qen,body.en .q.hs .qen,body.en .quiet .q .qe
 .xq li.now .q i{background:var(--pop);color:var(--popk)}.xgo{display:grid;gap:12px;margin-top:18px}
 @media(min-width:700px){.xpick{padding:0 32px;grid-template-columns:repeat(2,minmax(0,300px))}.xpics{grid-template-columns:repeat(5,minmax(0,1fr))}.xhq .xl{grid-template-columns:1fr 1fr}}
 @media(max-width:599px){.xpics{gap:8px}.xhq .xq .opts.ps{gap:8px}.nextbar:has(#xrb:not([hidden])) .bl{display:none}}
+/* the way to the text "Life in Germany" above a chapter test */
+.life{display:block;margin:0 0 16px;font-weight:600;font-size:16.5px;line-height:1.4;color:var(--cink)}.life .ic{display:inline-block;width:16px;height:16px;vertical-align:-2px}
+/* the list of the questions that wait for their day, a word form in the notes, the version in the settings */
+.ckl .btn+ul{margin-top:20px}.nw td>small{display:block;font-size:.88em;font-weight:400;color:var(--mute)}.settings .row+.note{margin:16px 0 0}

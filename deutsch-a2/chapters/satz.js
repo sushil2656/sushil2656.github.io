@@ -152,7 +152,7 @@ window.SATZ = {
   "I think that you can't work without Wi-Fi.",
   "It's a pity that you're not coming to the cinema.",
   "I think that Anil worked for a long time yesterday.",
-  "Lena writes that she was in Berlin at the weekend.",
+  "Lena writes that she went to Berlin at the weekend.",
   "The cinema was very full yesterday because there was a new crime film.",
   "I think it's great that you sent me the photos."
 ],
