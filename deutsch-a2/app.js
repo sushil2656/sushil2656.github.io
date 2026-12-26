@@ -599,12 +599,12 @@ function itemHTML(set, it, i) {
     const hs = it.en && !window.EN[it.q], qh = hs ? esc(it.q) + et : T(it.q); h = `<div class="q${hs ? ' hs' : ''}">${qh}${!hs && set.quiet && qh.includes('class="tr"') ? eb : ''}${set.easy && it.t === 'mc' && o.length > 2 ? ' <button class="qen half" data-act="half" aria-label="Take away one wrong answer">50:50</button>' : ''}</div><div class="opts">${(mixO ? shuffle(ord) : ord).map(k => `<label class="opt"><input type="radio" name="${esc(nm)}" value="${k}"><span>${esc(o[k])}</span></label>`).join('')}</div>`;
   } else if (it.t === 'order') {
     const toks = it.w.split(' ').concat(it.x || []);
-    h = `${it.say ? set.free ? '<div class="q oq">Say it in German: tap the words in the right order. Some words are wrong here.</div>' : '' : `<div class="q hs oq"><span>Put the words in order.</span>${et}</div>`}${it.pre ? `<div${it.say ? ' class="bpre" lang="de"' : ''}>${esc(it.pre)}</div>` : ''}${it.say ? `<div class="q bsay" lang="en">${esc(it.say)}</div>` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
+    h = `${it.say ? set.free ? '<div class="q oq">Say it in German: tap the words in the right order. Some words are wrong here.</div>' : '' : `<div class="q hs oq"><span>Put the words in order.</span>${et}</div>`}${it.pre ? `<div${it.say ? ' class="bpre" lang="de"' : ''}>${esc(it.pre)}</div>` : ''}${it.say ? `<div class="q bsay" lang="en">${esc(it.say)}</div>${helpP(it.h)}` : ''}<div class="order"><div class="ans" aria-label="Your answer"></div><div class="pool">${shuffle(toks).map(w => `<button class="tile" data-act="tile">${esc(w)}</button>`).join('')}</div></div>`;
   } else if (it.t === 'dik') {
     h = `<div class="row">${sayBtn(it.s, 'Play sentence')}<button class="btn sm ghost" data-act="say" data-t="${esc(it.s)}" data-r="0.7">slow</button></div><input class="gap" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="What do you hear?">`;
   } else if (it.t === 'write') {
     h = `<div>${T(it.q)}</div><input class="gap" style="width:100%;text-align:left;margin-top:6px"${/^\d{5,}$/.test(String(it.a).split('|')[0]) ? ' inputmode="tel"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">`;
-  } else if (it.t === 'tr') h = `${it.pre ? `<div class="bpre" lang="de">${esc(it.pre)}</div>` : ''}<div class="q bsay" lang="en">${esc(it.q)}</div>${it.n ? `<p class="note">${esc(it.n)}</p>` : ''}${it.h ? `<p class="trh">${it.h.split('; ').map(x => { const [en, de] = x.split(' = '); return `<span>${esc(en)} = <b lang="de">${esc(de)}</b></span>`; }).join('')}</p>` : ''}<textarea class="gap tra" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Deutsch …" aria-label="The sentence in German"></textarea>`;
+  } else if (it.t === 'tr') h = `${it.pre ? `<div class="bpre" lang="de">${esc(it.pre)}</div>` : ''}<div class="q bsay" lang="en">${esc(it.q)}</div>${it.n ? `<p class="note">${esc(it.n)}</p>` : ''}${helpP(it.h)}<textarea class="gap tra" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Deutsch …" aria-label="The sentence in German"></textarea>`;
   const tp = it._src ? topicOf(it, it._src) : null;
   return `<li data-i="${i}"${set.free && it.t === 'order' && it.en ? ' class="showtr"' : ''}>${tp ? `<p class="from">${KN(tp.n)}<span> · ${esc(tp.title)}</span></p>` : ''}${h}<div class="fb"></div></li>`;
 }
@@ -745,9 +745,12 @@ function judgeGap(v, ans, before, after) {
 const endOf = it => /[.!?…]$/.test(it.w) ? '' : it.en ? /\?$/.test(enA(it)) ? '?' : '.' : /^(W(er|en|em|as|ann|ie|o|arum|ohin|oher|elche[rsnm]?)|Wo(r|f|m|v|z)[a-zü]+|(K[aö]nn|Wärst|Würde|Hätte|Hast|Bist|Weißt|Kennst|Freust|Wissen Sie|Haben Sie)\S*)\s/.test(it.pre || it.w) ? '?' : '.';
 /* the whole German sentence of a "build it" question */
 const fullOf = it => it.w[0].toUpperCase() + it.w.slice(1) + (it.m || isB1 && (/[?!](?=\s*(?:\([^)]*\))?\s*$)/.exec(it.say || '') || [])[0] || '.');
+/* words that help with a question: "ready = fertig; to invite = einladen" */
+const helpP = h => h ? `<p class="trh">${h.split('; ').map(x => { const [en, de] = x.split(' = '); return `<span>${esc(en)} = <b lang="de">${esc(de)}</b></span>`; }).join('')}</p>` : '';
 /* an explanation: *x* is a German word, shown bold */
 const xpl = s => esc(s).replace(/(^|[\s(+>])-(?=[a-zäöü]{1,4}\b)/g, '$1\u2011').replace(/\*([^*]+)\*/g, '<b lang="de">$1</b>');
 const apo = s => s.replace(/[’‘`´]/g, "'").toLowerCase(), whyOf = (it, given) => { const W = it.why; if (!W) return ''; const g = given.replace(HY, ''); return W[g] || (Object.entries(W).find(([k]) => apo(k) === apo(g)) || [])[1] || ''; };
+const lackOf = (got, forms, cl) => forms.map(f => { const g = cl(got).split(' '); return f.split(' ').filter(w => { const i = g.indexOf(cl(w)); if (i < 0) return true; g.splice(i, 1); return false; }); }).sort((a, b) => a.length - b.length)[0].map(w => `*${w.replace(/[.,!?]$/, '')}*`);
 function checkItem(li, it, set) {
   let ok = 0, sol = '', given = '', almost = 0, head = '', mine = '', e2 = '', note = it.e;
   if (it.t === 'gap') {
@@ -766,8 +769,9 @@ function checkItem(li, it, set) {
     const cl = x => norm(x).toLowerCase().replace(/[.,!?]/g, '');
     const A1 = [it.w, ...(it.alt || [])].map(cl), sorted = x => x.split(' ').sort().join(' ');
     ok = A1.some(w => w === cl(got)); if (!ok && it.say && got) {
-      const bad = got.split(' ').find(x => (it.x || []).includes(x)), same = A1.some(w => sorted(w) === sorted(cl(got)));
-      if (same) { head = 'Your words are right. The order is not'; e2 = it.o; } else if (bad) { head = `Not quite. Look at „${esc(bad.replace(/[.,!?]$/, ''))}“`; e2 = (it.y || {})[bad]; } else if (cl(got).split(' ').length < A1[0].split(' ').length) head = 'Not quite. A word is missing';
+      const bad = [...new Set(got.split(' '))].filter(x => (it.x || []).includes(x)), same = A1.some(w => sorted(w) === sorted(cl(got))), lack = same ? [] : lackOf(got, [it.w, ...(it.alt || [])], cl);
+      if (same) { head = 'Your words are right. The order is not'; e2 = it.o; } else if (bad.length) { head = `Not quite. Look at ${bad.map(x => `„${esc(x.replace(/[.,!?]$/, ''))}“`).join(' and ')}`; e2 = bad.map(x => (it.y || {})[x]).filter(Boolean).join('\n'); } else if (lack.length) head = lack.length > 1 ? 'Not quite. Some words are missing' : 'Not quite. A word is missing';
+      if (it.o && lack.length > bad.length) e2 = (e2 ? e2 + '\n' : '') + `You still need ${lack.join(', ')}.`;
     }
     if (it.say) { const full = fullOf(it); sol = `<mark>${esc(full)}</mark>${hasVox(full) ? sayBtn(full) : ''}`; } else sol = (it.pre ? esc(it.pre) + ' ' : '') + `<mark>${esc(it.w)}</mark>${endOf(it)}`;
   } else if (it.t === 'dik') {
@@ -782,15 +786,17 @@ function checkItem(li, it, set) {
     else if (almost) head = r.caps ? `Right, but check capitals${cm || ex.length ? ', umlauts and commas' : ' and umlauts'}` : cm && ex.length ? 'Right, but look at the commas' : cm ? `Right, only the comma${cm > 1 ? 's are' : ' is'} missing` : ex.length ? `Right, but there is no comma ${ex.length > 1 ? 'here' : 'after „' + esc((rawWords(v).find(x => canon(x.t).w.includes(ex[0])) || { t: ex[0] }).t) + '“'}` : r.apo ? 'Right, only the ’ is missing' : 'Right, but a number like 10. needs its dot';
     else if (!ok && v) { const n = sol.split('<mark>').length - 1; head = r.order ? 'Your words are right. The order is not' : r.space ? 'Almost! Look at the spaces: one word or two?' : (r.off < 3 ? 'Almost! ' : 'Not quite. ') + (n ? 'Look at the marked word' + (n > 1 ? 's' : '') : 'Compare the two sentences'); }
     if (!ok && v && !r.form) mine = '<p class="own">Another word or order can be right too. <button class="lnk" data-act="mine">My sentence is right</button></p>';
-    note = eFor(it.e, r.best);
+    note = it.e.split('\n').map(x => eFor(x, r.best)).filter((x, i, l) => x && l.indexOf(x) === i).join('\n');
   }
   li.classList.toggle('ok', !!ok); li.classList.toggle('bad', !ok);
   const why = (!ok || almost) && whyOf(it, given), tp = !ok && topicOf(it, set && set.id), here = set && /-g\d+(-[xbt])?$/.test(set.id);
-  $('.fb', li).innerHTML = `<b>${head || (ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite')}</b>${ok && !almost && !it.say && it.t !== 'tr' ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${why || e2 || note ? `<p class="why">${xpl(why || e2 || note)}</p>` : ''}${mine}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}${!ok && it.s === 'l' ? `<a class="rl" href="${lifeOf(+(/^k(\d+)/.exec(it._src || set.id) || [0, 1])[1])}">Read the text: Life in Germany ${ic('right')}</a>` : ''}`;
+  /* "Build sentences" and "Translate": first what was wrong, then the whole sentence in short points, in "Build sentences" the word order last */
+  const pts = it.t === 'order' && it.say && it.o ? [...it.e.split('\n').map(xpl), ...(e2 === it.o ? [] : [`<span class="pl">Word order:</span> ${xpl(it.o)}`])] : it.t === 'tr' && note.includes('\n') ? note.split('\n').map(xpl) : null, first = why || e2 || (pts ? '' : note);
+  $('.fb', li).innerHTML = `<b>${head || (ok ? almost ? 'Right, but check capitals and umlauts' : 'Richtig!' : 'Not quite')}</b>${ok && !almost && !it.say && it.t !== 'tr' ? '' : `<p class="sol">${sol}</p>`}${it.en || it.ea || it.t === 'dik' && window.EN[it.s] ? `<p class="tr">${esc(it.en ? enA(it) : it.ea || window.EN[it.s])}</p>` : ''}${first ? first.split('\n').map(x => `<p class="why">${xpl(x)}</p>`).join('') : ''}${pts ? `<ul class="pts">${pts.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${mine}${!ok && it.at && set && VOICE[set.id] ? `<button class="lnk tka" data-act="tkat" data-id="${esc(set.id)}" data-i="${it.at[0]}" data-j="${it.at[1]}">${ic('head')} Listen to this part again</button>` : ''}${tp && !here ? `<a class="rl" href="${tp.href}">See the rule: ${esc(tp.title)} ${ic('right')}</a>` : ''}${!ok && it.s === 'l' ? `<a class="rl" href="${lifeOf(+(/^k(\d+)/.exec(it._src || set.id) || [0, 1])[1])}">Read the text: Life in Germany ${ic('right')}</a>` : ''}`;
   return !!ok;
 }
 
-/* "Build the sentence": English is given, the learner builds the German sentence (chapters/build.js). e = why it is like that, o = why in this order, y = why not this tile. r = one text for all (B1) */
+/* "Build the sentence": English is given, the learner builds the German sentence (chapters/build.js). e = why it is like that (one point per line), o = why in this order, y = why not this tile, h = help words. r = one text for all (B1) */
 const buildOf = g => { const b = (window.BUILD || {})[g.id]; if (!b) return []; if (!b.ok) { b.ok = 1; b.items.forEach(it => { it.e = it.e || b.r; }); } return b.items; };
 /* "Translate": English is given, the learner types the whole German sentence. All of A2 has its own sentences (chapters/trans.js), B1 uses the ones from "Build the sentence". */
 /* <forms> pipeline/trans/gen.js reads this part too.

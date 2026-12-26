@@ -230,7 +230,9 @@ In the plural the noun gets an extra *‑n*: mit meinen Freunde*n* (with my frie
 | *aus* {from, out of} | aus meiner Stadt {from my city}
 | *nach* {after} | nach meiner Prüfung {after my exam}
 | *seit* {since} | seit meinem Geburtstag {since my birthday}
-Some verbs need it too:
+*beim* is short for bei + dem. Together with a verb it means while: *beim Kochen* (while cooking), *beim Essen* (while eating). The verb then starts with a capital letter.
+> Beim Kochen höre ich Musik. | I listen to music while I cook.
+Some verbs need these endings too:
 |! Verb | Example
 | *helfen* {to help} | Ich helfe meinem Bruder. {I help my brother.}
 | *danken* {to thank} | Ich danke meiner Mutter. {I thank my mother.}
@@ -265,7 +267,8 @@ Sometimes you don’t want to say the noun again. Then the ending shows if it is
 > Ich koche mit meiner Freundin. | I cook with my girlfriend.
 > Das Rezept ist von seinem Vater. | The recipe is from his father.
 > Ich helfe meinem Bruder. | I help my brother.
-! These verbs need the same endings: helfen (to help), danken (to thank), gehören (to belong to), schmecken (to taste good).` },
+! These verbs need the same endings: helfen (to help), danken (to thank), gehören (to belong to), schmecken (to taste good).
+! beim = bei + dem. With a verb it means while: beim Kochen (while cooking).` },
 'k1-g2': { t: 'Yes, no or doch?', v: {"id":"_hO3rtPz1x0","min":3,"ch":"Learn German","t":"ja, nein oder doch?"}, l: `# When do you say doch?
 Somebody asks you a question with *nicht* (not) or *kein* (no). They think the answer is no. But the answer is yes! Then you say *Doch*.
 > Isst du *kein* Fleisch? – *Doch*, ich esse Fleisch! | Don’t you eat meat? – Yes, I do eat meat!
