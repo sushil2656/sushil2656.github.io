@@ -215,6 +215,12 @@ function take(n, s) {
   if (b && same(b, s)) { MIR.put(n); return false; }
   set(clone(merge3(b || {}, clone(l), s))); if (same(l, s)) A.dirty[n] = 0; else { A.dirty[n] = 1; save(n); } MIR.put(n); return true;
 }
+/* The server said no although this person may read: its rules were just changed, or the login pass of this device is an old one. Get a new pass and ask again, a few times */
+const RETRY = {};
+function retry(what, e, f) {
+  if (!/permission/.test((e || {}).code || '')) return; const u = A.uid, n = RETRY[what] = (RETRY[what] || 0) + 1; if (n > 8) return;
+  setTimeout(async () => { const c = A.fb && A.fb.auth().currentUser; if (!c || u !== A.uid) return; try { await c.getIdToken(true); } catch (x) { } if (u === A.uid) f(); }, Math.min(60000, 2000 * 2 ** (n - 1)));
+}
 /* All progress arrives in ONE request instead of one request per document. The same listener then keeps it fresh */
 function loadAll() {
   if (!A.early) { A.seed = {}; A.base = {}; A.full = false; for (const n in A.open || {}) { const x = A.open[n]; A.seed[n] = x.v; A.base[n] = x.b; A.dirty[n] = 1; if (x.s) A.sent[n] = x.s; } A.open = null; } A.col = false; let gone = true, here; A.all = new Promise(r => { here = r; }); /* the whole list has arrived */
@@ -227,7 +233,7 @@ function loadAll() {
         const list = !off && gone ? q.docs : q.docChanges({ includeMetadataChanges: true }).filter(c => c.type !== 'removed').map(c => c.doc); let ch = false;
         for (const d of list) { const n = d.id; if (d.metadata.hasPendingWrites || off) { if (!A.cache[n] && !A.seed[n]) { A.seed[n] = clone(d.data()); A.base[n] = clone(d.data()); } continue; } if (take(n, clone(d.data()))) ch = true; }
         const all = !off && gone; gone = off; if (!off) { A.full = true; if (all) A.unsure = {}; MIR.own(); if (!A.live) { A.live = true; flushAll(); pushBoard(true); } if (ch) stale2(); done(); here(); } else if (navigator.onLine === false) done();
-      }, async () => { A.col = false; A.all = null; if (A.early) { for (const n of new Set([...Object.keys(A.seed), ...Object.keys(A.cache)])) { const x = await fetchDoc(n, true); if (x) take(n, x); watchDoc(n); } } else A.full = false; A.live = true; done(); flushAll(); pushBoard(true); });
+      }, async e => { retry('all', e, () => { A.early = true; /* keep what is on this device */ loadAll().then(() => { if (A.full) setSync('synced'); }); }); A.col = false; A.all = null; if (A.early) { for (const n of new Set([...Object.keys(A.seed), ...Object.keys(A.cache)])) { const x = await fetchDoc(n, true); if (x) take(n, x); watchDoc(n); } } else A.full = false; A.live = true; done(); flushAll(); pushBoard(true); });
     } catch (e) { done(); }
   });
 }
@@ -2818,7 +2824,7 @@ async function afterLogin() {
 }
 function watchBoard() {
   if (isGuest()) return;
-  A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); MIR.board(); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pst = k ? k.data() : {}; A.pushKey = A.pst.key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, () => { });
+  A.fs.collection('board').onSnapshot(snap => { A.board = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(b => b.id !== 'push'); MIR.board(); const k = snap.docs.find(d => d.id === 'push'), had = A.pushKey; A.pst = k ? k.data() : {}; A.pushKey = A.pst.key || ''; if (A.pushKey && !had) PUSH.sync().catch(() => { }); renderBoard(); }, e => retry('board', e, watchBoard));
 }
 function loginLocal() {
   document.body.classList.add('out');
@@ -2933,8 +2939,9 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 /* Settings, "People" (#leute): only for sushil1. The rules of the database refuse everybody else, this is not only hidden */
 const ADMIN = {
   on: false, list: null, err: '', off: null,
-  start(u) { if (ADMIN.off) { ADMIN.off(); ADMIN.off = null; } ADMIN.list = null; ADMIN.on = unOf(u) === (window.A2_ADMIN || 'sushil1'); if (!ADMIN.on) return;
-    ADMIN.off = A.fs.collection('people').onSnapshot(q => { ADMIN.err = ''; ADMIN.list = q.docs.map(d => ({ id: d.id, ...d.data() })); ADMIN.show(); }, e => { ADMIN.err = e.code || 'error'; ADMIN.show(); }); },
+  start(u) { if (ADMIN.off) { ADMIN.off(); ADMIN.off = null; } ADMIN.list = null; ADMIN.on = unOf(u) === (window.A2_ADMIN || 'sushil1'); if (ADMIN.on) ADMIN.listen(); },
+  listen() { if (ADMIN.off) ADMIN.off();
+    ADMIN.off = A.fs.collection('people').onSnapshot(q => { ADMIN.err = ''; ADMIN.list = q.docs.map(d => ({ id: d.id, ...d.data() })); ADMIN.show(); }, async e => { ADMIN.err = e.code || 'error'; ADMIN.show(); retry('people', e, ADMIN.listen); try { ADMIN.mail = (await A.fb.auth().currentUser.getIdTokenResult()).claims.email || 'none'; ADMIN.show(); } catch (x) { } }); },
   asks: () => (ADMIN.list || []).filter(p => !p.ok && !p.no && p.mail),
   show() { if ($('#leute')) ADMIN.page(true); else if ($('#together')) renderDuel(); const x = $('#pplcard'); if (x) x.innerHTML = ADMIN.card(); },
   band() { const n = ADMIN.on ? ADMIN.asks() : []; return n.length ? `<div class="nband ask gb"><p><b>${n.length === 1 ? esc(n[0].name) + ' wants to join' : n.length + ' people want to join'}</b><small>You decide who can use the site.</small></p><a class="btn sm" href="#leute">Look</a></div>` : ''; },
@@ -2945,7 +2952,7 @@ const ADMIN = {
     const all = ADMIN.list || [], core = p => !p.mail, asks = ADMIN.asks(), inn = all.filter(p => core(p) || p.ok).sort((a, b) => num(b.last) - num(a.last)), no = all.filter(p => p.no && !p.ok), week = inn.filter(p => p.last && dayDiff(dayOf(p.last), ymd()) < 7).length, y = scrollY;
     const hrs = m => m < 60 ? `${num(m)} min` : `${(m / 60).toFixed(1)} h`;
     const row = p => `<li><div class="ph"><span class="pa">${esc((p.name || '?')[0].toUpperCase())}</span><p><b>${esc(p.name)}</b><small>${core(p) ? 'username' : esc(p.mail)}</small></p>${p.ok || core(p) ? `<span class="pl">${ADMIN.when(p.last)}</span>` : ''}</div>${p.ok || core(p) ? `<div class="pn"><span><b>${hrs(p.min || 0)}</b>study time</span><span><b>${num(p.xp)}</b>XP</span><span><b>${num(p.ch)}</b>${num(p.ch) === 1 ? 'chapter' : 'chapters'} done</span></div>` : `<p class="note">Asked ${ADMIN.when(p.at)}</p>`}${core(p) ? '' : `<div class="pb">${p.ok ? `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">Close the access</button>` : `<button class="btn teal sm" data-act="pyes" data-id="${esc(p.id)}">Let in</button>${p.no ? '' : `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">No</button>`}`}</div>`}</li>`;
-    main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', sub: 'Who uses the site. Only you can see this page.', spot: 'gear' }) + `<div class="page" id="leute">${ADMIN.err ? `<div class="card"><p>${/permission/.test(ADMIN.err) ? 'The new data rules are not switched on in Firebase yet.' : 'No connection. The list comes as soon as you are online.'}</p></div>` : !ADMIN.list ? '<div class="card"><p>Loading …</p></div>' : `
+    main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', sub: 'Who uses the site. Only you can see this page.', spot: 'gear' }) + `<div class="page" id="leute">${ADMIN.err ? `<div class="card"><p>${/permission/.test(ADMIN.err) ? `Firebase does not give me the list yet. I ${RETRY.people > 8 ? 'have tried several times' : 'keep trying, please leave this page open for a minute'}.</p><p class="note">For Claude: ${esc(ADMIN.err)}, login ${esc(ADMIN.mail || '…')}, try ${RETRY.people || 1}, progress ${esc($('#sync').textContent)}` : 'No connection. The list comes as soon as you are online.'}</p></div>` : !ADMIN.list ? '<div class="card"><p>Loading …</p></div>' : `
       <div class="tri"><div class="stat"><b>${inn.length}</b><small>can use the site</small></div><div class="stat"><b>${week}</b><small>were here in the last 7 days</small></div><div class="stat"><b>${asks.length}</b><small>waiting for you</small></div></div>
       ${asks.length ? `<h2>Waiting for you</h2><div class="card ppl"><ul>${asks.map(row).join('')}</ul></div>` : ''}
       <h2>Learning here</h2><div class="card ppl">${inn.length ? `<ul>${inn.map(row).join('')}</ul>` : '<p class="note">Nobody has been here since this list started.</p>'}</div>
