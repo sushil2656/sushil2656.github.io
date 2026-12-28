@@ -1249,4 +1249,10 @@ h2,h3{text-wrap:balance}body.en .q .qen,body.en .q.hs .qen,body.en .quiet .q .qe
 .life{display:block;margin:0 0 16px;font-weight:600;font-size:16.5px;line-height:1.4;color:var(--cink)}.life .ic{display:inline-block;width:16px;height:16px;vertical-align:-2px}
 .ckl .btn+ul{margin-top:20px}.nw td>small{display:block;font-size:.88em;font-weight:400;color:var(--mute)}.settings .row+.note{margin:16px 0 0}
 @media(max-width:599px){.nband.gb p{grid-column:1/-1;padding:0 4px}}
+.jn{display:grid;gap:12px}.jn .note{margin:0;font-size:15px;line-height:1.5}.jn form{margin:0}
+.ppl ul{list-style:none;margin:0;padding:0}.ppl li{padding:16px 0;border-top:1px solid var(--line)}.ppl li:first-child{padding-top:0;border:0}.ppl li:last-child{padding-bottom:0}.ppl .note{margin:8px 0 0}
+.ph{display:flex;align-items:center;gap:12px}.ph p{flex:1;min-width:0;margin:0;line-height:1.3}.ph b{display:block;font:700 18px/1.25 var(--head)}.ph small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}.ph .pl{color:var(--mute);font-size:14px;text-align:right}
+.pa{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft2);font:700 19px var(--head);flex:none}
+.pn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pn span{font-size:13.5px;color:var(--mute);line-height:1.3}.pn b{display:block;font:700 18px var(--head);color:var(--ink)}
+#leute .row+.note{margin-top:14px}.pb{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 @supports not (color:light-dark(red,red)){:root{color-scheme:light!important}}

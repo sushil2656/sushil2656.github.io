@@ -156,7 +156,7 @@ const A = { mode: 'local', fb: null, fs: null, uid: null, name: '', cache: {}, s
 const CFG = window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey ? window.FIREBASE_CONFIG : null;
 const PEOPLE = (window.A2_PEOPLE || ['Sushil', 'Jenisha']);
 const GUESTS = (window.A2_GUESTS || ['Teacher']);
-const isGuest = () => GUESTS.includes(A.name);
+const isGuest = () => A.solo || GUESTS.includes(A.name); /* A.solo = somebody who was let in: own progress, no duel */
 
 function dref(n) { return A.fs.doc('users/' + A.uid + '/data/' + n); }
 function lsKey(n) { return 'a2:' + A.uid + ':' + n; }
@@ -186,14 +186,14 @@ const MIR = {
     try { localStorage.setItem(MIR.pre() + n, JSON.stringify(x)); } catch (e) { MIR.on = false; MIR.clear(); }
   },
   board() { if (MIR.on && A.uid) try { localStorage.setItem('a2:mb:' + A.uid, JSON.stringify(A.board)); } catch (e) { } },
-  own() { if (MIR.on && A.full && A.name) try { localStorage.setItem('a2:me', JSON.stringify({ v: 1, uid: A.uid, name: A.name })); } catch (e) { } },
+  own() { if (MIR.on && A.full && A.name) try { localStorage.setItem('a2:me', JSON.stringify({ v: 1, uid: A.uid, name: A.name, solo: A.solo ? 1 : 0 })); } catch (e) { } },
   /* what is saved here; changes that never reached the server are still marked as open */
   read() {
     try {
       const me = JSON.parse(localStorage.getItem('a2:me') || 'null'); if (!me || me.v !== 1 || !me.uid || !me.name) return false;
       const pre = 'a2:m:' + me.uid + ':', seed = {}, base = {}, dirty = {}, sent = {}; let k = 0;
       for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (!key.startsWith(pre)) continue; const n = key.slice(pre.length), x = JSON.parse(localStorage.getItem(key)); seed[n] = x.v; k++; if (x.b) { base[n] = x.b; dirty[n] = 1; if (x.s) sent[n] = x.s; } else base[n] = clone(x.v); }
-      if (!k) return false; Object.assign(A, { uid: me.uid, name: me.name, seed, base, dirty, sent, full: true }); try { A.board = JSON.parse(localStorage.getItem('a2:mb:' + me.uid) || '[]') || []; } catch (e) { } return true;
+      if (!k) return false; Object.assign(A, { uid: me.uid, name: me.name, solo: !!me.solo, seed, base, dirty, sent, full: true }); try { A.board = JSON.parse(localStorage.getItem('a2:mb:' + me.uid) || '[]') || []; } catch (e) { } return true;
     } catch (e) { return false; }
   },
   /* a login on a device where something was still open */
@@ -298,6 +298,7 @@ async function boardData() {
 /* The sender of the notifications, if it can be called (window.A2_PUSH in firebase-config.js, see .github/a2-push/worker.mjs): then a message arrives at once. Without it the sender finds the message by itself. */
 async function wake() { if (!window.A2_PUSH || A.mode !== 'cloud') return; try { await fetch(window.A2_PUSH, { method: 'POST', headers: { Authorization: 'Bearer ' + await A.fb.auth().currentUser.getIdToken() } }); } catch (e) { } }
 function pushBoard(now) {
+  LINE.touch();
   if (!A.uid || isGuest()) return; /* nobody is logged in yet */
   clearTimeout(boardTm);
   boardTm = setTimeout(async () => {
@@ -2080,7 +2081,7 @@ async function showPractice(kind, fresh, early) {
 /* ---- settings ---- */
 async function showSettings() {
   setNav('einstellungen'); const s = await getDoc('settings');
-  main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'gear' })}<div class="page settings">${await pushCard()}<div class="card"><h2>Course</h2><p class="note">Both courses share your login, your points and the duel. Tap A2 or B1 at the top of the start page to change it too.</p><div class="modes">${['A2', 'B1'].map(l => `<button class="btn sm ${l === LV ? 'on' : ''}" data-act="level" data-l="${l}">${l}</button>`).join('')}</div></div>${isB1 ? '' : `<div class="card"><h2>Your book</h2><p class="note">Do you learn with the book Netzwerk A2? Then Hören also shows its tracks. Without the book you hear our own dialogues instead.</p><div class="modes">${[[1, 'With the book'], [0, 'Without a book']].map(([v, l]) => `<button class="btn sm ${v === +!NOBOOK ? 'on' : ''}" data-act="book" data-v="${v}">${l}</button>`).join('')}</div></div>`}<div class="card"><h2>Studying</h2>
+  main().innerHTML = `${LH({ back: '#', backL: 'Start', title: 'Settings', spot: 'gear' })}<div class="page settings">${ADMIN.on ? `<div class="card" id="pplcard">${ADMIN.card()}</div>` : ''}${await pushCard()}<div class="card"><h2>Course</h2><p class="note">Both courses share your login${isGuest() ? ' and your points' : ', your points and the duel'}. Tap A2 or B1 at the top of the start page to change it too.</p><div class="modes">${['A2', 'B1'].map(l => `<button class="btn sm ${l === LV ? 'on' : ''}" data-act="level" data-l="${l}">${l}</button>`).join('')}</div></div>${isB1 ? '' : `<div class="card"><h2>Your book</h2><p class="note">Do you learn with the book Netzwerk A2? Then Hören also shows its tracks. Without the book you hear our own dialogues instead.</p><div class="modes">${[[1, 'With the book'], [0, 'Without a book']].map(([v, l]) => `<button class="btn sm ${v === +!NOBOOK ? 'on' : ''}" data-act="book" data-v="${v}">${l}</button>`).join('')}</div></div>`}<div class="card"><h2>Studying</h2>
     <label>Daily goal in minutes<select id="sGoal">${[20, 30, 45, 60, 90, 120, 150].map(v => `<option ${v === (s.goal || 60) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>${isB1 ? 'Hours goal to reach B1 (usually 150 to 200 after A2)' : 'Hours goal to reach A2 (usually 150 to 200 if you already know A1)'}<input id="sTarget" type="number" min="20" max="400" value="${isB1 ? s.targetB || 160 : s.targetH || 150}"></label>
     <label>Voice of your device (only for the few sentences without a recording)<select id="sVoice">${TTS.voices.length ? TTS.voices.map((v, i) => `<option value="${esc(v.name)}" ${i === 0 ? 'selected' : ''}>${esc(v.name)}${i === 0 && !localStorage.getItem('a2:voice') ? ' (best found)' : ''}</option>`).join('') : '<option>none found</option>'}</select></label>
@@ -2095,7 +2096,7 @@ async function showSettings() {
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
-    ${A.mode === 'cloud' ? '<div id="gcard"></div>' : ''}<div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
+    ${A.mode === 'cloud' ? '<div id="gcard"></div>' : ''}<div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${A.mode === 'cloud' ? `${ADMIN.on ? '' : `<p class="note">${esc(PEOPLE[0])} runs this site and sees when you were here last, your study time, your points and your finished chapters.</p>`}<p class="note"><a href="datenschutz.html">Privacy notice</a></p>` : ''}${A.solo ? '<div class="row"><button class="btn ghost sm" data-act="jerase">Delete my account and all my progress</button></div>' : ''}${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
   GO.fill();
   const upd = () => { s.goal = +$('#sGoal').value; const tg = $('#sTarget').value = Math.min(400, Math.max(20, +$('#sTarget').value || 150)); s[isB1 ? 'targetB' : 'targetH'] = tg; s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
@@ -2670,7 +2671,7 @@ async function pushAsk() { let no = 0; try { no = localStorage.getItem('a2:nopus
   return `<div class="nband ask"><span class="nb">${ic('bell')}</span><p><b>Notifications on this ${PHONE() ? 'phone' : 'device'}?</b><small>One small question a day, and the messages from ${esc((partner() || {}).name || 'your partner')}.</small></p><button class="btn sm" data-act="pushon">Yes, please</button><button class="bx" data-act="nopush" aria-label="No, thanks">×</button></div>`; }
 const guestBand = () => `<div class="nband ask gb"><p><b>You are in the teacher login</b><small>Points and answers here don’t count for ${esc(PEOPLE.join(' or '))}.</small></p><button class="btn sm" data-act="logout">Change login</button></div>`;
 async function renderDuel() {
-  if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${isGuest() ? guestBand() : n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
+  if ($('#together')) { const [n, p, q, d] = await Promise.all([nudgeBand(), pushAsk(), dailyCard(), isGuest() ? '' : duelCard()]), el = $('#together'); if (!el) return; const h = `${A.solo ? '' : isGuest() ? guestBand() : ADMIN.band() || n || p}<div class="tg${d ? '' : ' one'}">${q}${d}</div>`; if (el._h !== h) { el._h = h; el.innerHTML = h; } weekWinner(); }
   else if ($('#duelpage')) showDuel(true);
 }
 async function showDuel(quiet) {
@@ -2705,7 +2706,7 @@ async function showDaily(day) {
   const past = Array.from({ length: 6 }, (_, i) => window.DAILY.daily(addDays(q.d, -i - 1))).filter(x => doc.a[x.d]);
   main().innerHTML = LH({ back: '#', backL: 'Start', title: 'Frage des Tages<small class="hen">Question of the day</small>', sub: q.kind, spot: 'frage' }) + `<div class="page" id="dailypage"><div class="card dq"><h2 lang="de">${esc(q.q)}</h2>
     <div class="dqo">${q.o.map((x, i) => `<button data-act="dq" data-i="${i}" data-d="${q.d}" ${a ? 'disabled' : ''} class="${a ? i === q.a ? 'ok' : a.v === i ? 'bad' : '' : ''}">${esc(x)}</button>`).join('')}</div>
-    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span lang="en">${esc(q.en)}</span></p></div>${isGuest() ? `<p class="note">You are in the teacher login. This answer does not count for ${esc(PEOPLE.join(' or '))}.</p>` : ''}
+    ${a ? `<div class="dqr ${a.ok ? 'ok' : ''}" role="status"><b>${a.ok ? 'Richtig! +10 XP' : 'Not quite. +2 XP for trying'}</b><p>${xpl(q.e)}</p><p class="ex1" lang="de">${esc(q.de)}<span lang="en">${esc(q.en)}</span></p></div>${isGuest() && !A.solo ? `<p class="note">You are in the teacher login. This answer does not count for ${esc(PEOPLE.join(' or '))}.</p>` : ''}
     ${o ? `<div class="dqp">${avatar(o.name)}<p>${od ? od.ok ? `${esc(o.name)} got it right too.`.replace(' too', a.ok ? ' too' : '') : a.ok ? `${esc(o.name)} got it wrong. This one goes to you!` : `${esc(o.name)} got it wrong as well.` : `${esc(o.name)} has not answered yet.`}</p><a class="btn sm ghost" href="#duell">See the weekly duel</a></div>` : ''}${q.d === ymd() ? `<a class="btn full big" href="#">Continue learning ${ic('arrow')}</a>` : '<button class="btn sun full big" data-act="dqtoday">Today’s question</button>'}` : `<p class="note" style="margin:16px 0 0">${od ? `${esc(o.name)} has already answered. You will see the result after your answer.` : 'You have one try. A new question comes tomorrow.'}</p>`}</div>
     ${past.length ? `<details class="fold card"><summary>Questions from the last few days</summary><div class="dqpast">${past.map(x => `<p><i class="${doc.a[x.d].ok ? 'ok' : 'bad'}">${doc.a[x.d].ok ? '✓' : '✕'}</i><span><b lang="de">${esc(x.q)}</b><br>${esc(x.o[x.a])}<small>${xpl(x.e)}</small></span></p>`).join('')}</div></details>` : ''}</div>`;
 }
@@ -2775,6 +2776,7 @@ async function route(ev) {
   else if (h === 'podcasts') { CUR = { n: 0, sec: '' }; await showPod(); }
   else if (h === 'wiederholen') await showReview();
   else if (h === 'einstellungen') await showSettings();
+  else if (h === 'leute') { setNav('einstellungen'); CUR = { n: 0, sec: '' }; ADMIN.page(); }
   else if (h === 'fehler' || h === 'mix') { CUR = { n: 0, sec: '' }; }
   else { CUR = { n: 0, sec: '' }; await showHome(); }
   if (h === 'fehler' || h === 'mix') await showPractice(h);
@@ -2798,7 +2800,7 @@ async function afterLogin() {
     MIR.left(); await loadAll();
     if (!A.col) for (const n of ['settings', 'stats', 'mist', ...XALL, 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
   }
-  const s = await getDoc('settings'); TTS.rate = s.rate || 1; NOBOOK = s.book === 0; ASKBOOK = s.book == null;
+  const s = await getDoc('settings'); TTS.rate = s.rate || 1; if (A.solo && s.book == null) s.book = 0; /* new people: our own listening, the book is a choice in Settings */ NOBOOK = s.book === 0; ASKBOOK = s.book == null;
   if (A.mode === 'cloud') {
     if (isGuest()) { }
     else if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
@@ -2831,9 +2833,9 @@ async function bootCloud() {
   A.fb = firebase; if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(CFG); A.fs = firebase.firestore(); A.mode = 'cloud';
   try { A.fs.enablePersistence({ synchronizeTabs: true }).catch(() => { }); } catch (e) { }
   firebase.auth().onAuthStateChanged(async u => {
-    if (u && GO.stray(u)) { if (!GO.busy) GO.drop(u); return; }
+    if (u && GO.stray(u)) return COME.come(u);
     if (u) {
-      setTimeout(GO.fill, 0);
+      setTimeout(GO.fill, 0); ADMIN.start(u);
       if (A.early && u.uid === A.uid) { loadAll().then(() => setSync('synced')); watchBoard(); return; }
       if (A.uid) { MIR.leave(); wipe(); }
       A.uid = u.uid;
@@ -2842,15 +2844,15 @@ async function bootCloud() {
     } else { if (A.uid) { MIR.leave(); wipe(); } showCloudLogin(); }
   });
 }
-function wipe() { Object.assign(A, { early: false, live: false, full: false, col: false, uid: null, name: '', cache: {}, seed: {}, base: {}, sent: {}, got: {}, dirty: {}, busy: {}, again: {}, late: {}, pend: {}, unsure: {}, all: null, board: [], mine: null }); }
+function wipe() { Object.assign(A, { solo: false, early: false, live: false, full: false, col: false, uid: null, name: '', cache: {}, seed: {}, base: {}, sent: {}, got: {}, dirty: {}, busy: {}, again: {}, late: {}, pend: {}, unsure: {}, all: null, board: [], mine: null }); }
 const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
 const DOM = '@deutsch-a2.app', mailOf = u => u + DOM;
 /* only our own addresses are usernames: sushil1@gmail.com is somebody else */
 const unOf = u => { const m = (u.email || '').toLowerCase(); return m.endsWith(DOM) ? m.slice(0, -DOM.length) : ''; };
-/* Login with Google: a second key to a username, never a new learner. An unknown Google account is removed again at once,
-   GO.cred keeps it in memory until the person has logged in once with the username, then the two are connected. */
+/* Login with Google: a second key to a username, or a new person who asks to join (COME).
+   GO.cred keeps the Google login in memory until somebody with a username has logged in once, then the two are connected. */
 const GO = {
-  busy: false, cred: null,
+  cred: null,
   has: u => (u && u.providerData || []).find(p => p && p.providerId === 'google.com'),
   stray: u => !!GO.has(u) && !USERS[unOf(u)],
   drop: u => u.delete().catch(() => A.fb.auth().signOut()).catch(() => { }),
@@ -2858,10 +2860,9 @@ const GO = {
   why(e) { const c = e && e.code || '';
     return /cancelled-popup/.test(c) ? '' : /popup-closed|user-cancelled/.test(c) ? 'The Google window was closed before you finished.' : /popup-blocked/.test(c) ? 'Your browser blocked the Google window. Allow pop-ups for this site and try again.' : /already-in-use|email-already/.test(c) ? 'This Google account is already connected to another username.' : /already-linked/.test(c) ? 'This username already has a Google account. Disconnect it first in Settings.' : /network/.test(c) ? 'No connection. Please try again when you are online.' : 'Google did not work here (' + (c.replace('auth/', '') || 'error') + ').'; },
   async login() { /* the Google window must open directly from the tap: no waiting before it */
-    const err = x => { const l = $('#lerr'); if (l) l.textContent = x; }; err(''); GO.busy = true;
-    try { const r = await A.fb.auth().signInWithPopup(GO.prov()); if (GO.stray(r.user)) { GO.cred = r.credential; await GO.drop(r.user); } }
+    const err = x => { const l = $('#lerr'); if (l) l.textContent = x; }; err('');
+    try { const r = await A.fb.auth().signInWithPopup(GO.prov()); if (GO.stray(r.user)) GO.cred = r.credential; }
     catch (e) { const w = GO.why(e); if (w) err(w + ' You can always use your username.'); }
-    GO.busy = false; const u = A.fb.auth().currentUser; if (u && GO.stray(u)) await GO.drop(u);
   },
   async join() { const c = GO.cred; if (!c) return; GO.cred = null; /* after the username login */
     try { await A.fb.auth().currentUser.linkWithCredential(c); toast('Google is connected. Next time one tap is enough.'); } catch (e) { toast(GO.why(e)); } GO.fill(); },
@@ -2869,14 +2870,98 @@ const GO = {
   async unlink() { try { await A.fb.auth().currentUser.unlink('google.com'); toast('Google is disconnected'); } catch (e) { toast(GO.why(e)); } GO.fill(); },
   btn: (act, t) => `<button type="button" class="btn gbtn" data-act="${act}"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${t}</span></button>`,
   fill() { const el = $('#gcard'); if (!el) return; const u = A.fb && A.fb.auth().currentUser, g = GO.has(u);
-    el.innerHTML = `<h3>Login with Google</h3>` + (!u ? '<p class="note">You can connect Google here as soon as you are online.</p>' : g ? `<p class="note">Connected${g.email ? ' with <b>' + esc(g.email) + '</b>' : ''}. Your username and password still work too.</p><div class="row"><button class="btn ghost sm" data-act="gunlink">Disconnect Google</button></div>` : `<p class="note">Connect your Google account to <b>${esc(unOf(u) || A.name)}</b>. Then you can log in with one tap and keep all your progress.</p>${GO.btn('glink', 'Connect Google')}`); }
+    el.innerHTML = `<h3>Login with Google</h3>` + (!u ? '<p class="note">You can connect Google here as soon as you are online.</p>' : A.solo ? `<p class="note">You log in with <b>${esc((g || {}).email || 'Google')}</b>.</p>` : g ? `<p class="note">Connected${g.email ? ' with <b>' + esc(g.email) + '</b>' : ''}. Your username and password still work too.</p><div class="row"><button class="btn ghost sm" data-act="gunlink">Disconnect Google</button></div>` : `<p class="note">Connect your Google account to <b>${esc(unOf(u) || A.name)}</b>. Then you can log in with one tap and keep all your progress.</p>${GO.btn('glink', 'Connect Google')}`); }
 };
+/* the line of each person in people/<uid>: when they were here last, time, points. Only sushil1 can read all lines (Firestore rules) */
+const LINE = {
+  t: 0, ref: uid => A.fs.doc('people/' + (uid || A.uid)),
+  async touch() {
+    if (A.mode !== 'cloud' || !A.fs || !A.live || !A.uid || Date.now() - LINE.t < (document.visibilityState === 'hidden' ? 3e4 : 6e5)) return; const u = A.uid, was = LINE.t; LINE.t = Date.now();
+    try {
+      const st = await getDoc('stats'), pc = await Promise.all(Object.keys(KAP).map(n => chProg(+n))); if (u !== A.uid) return;
+      const L = (st.lv || {})[isB1 ? 'A2' : 'B1'] || {}, ch = pc.filter(p => p.pct >= .995).length + Object.values(L.ch || {}).filter(v => v >= 100).length;
+      const d = { name: A.name.slice(0, 30), last: Date.now(), min: Math.floor((st.sec || 0) / 60), xp: Math.round(st.xp || 0), ch, lv: LV };
+      if (A.solo) await LINE.ref().update(d); else await LINE.ref().set(d, { merge: true });
+    } catch (e) { if (u === A.uid && !/permission/.test(e.code || '')) LINE.t = was; }
+  }
+};
+/* Somebody with a Google account that belongs to no username: ask for a name, wait until sushil1 lets them in, then learn with their own progress */
+const COME = {
+  off: null, u: null, raw: false, /* raw = has not asked yet: nothing is kept */
+  page(h, p, body) { document.body.classList.add('out'); main().innerHTML = `<div class="login"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>${h}</h1><p>${p}</p></div><div class="jn">${body}</div></div></div>`; },
+  out: '<button class="btn ghost full" data-act="jout">Use another account</button>',
+  async come(u) {
+    COME.u = u; const mine = A.early && A.uid === u.uid; let d;
+    try { d = await LINE.ref(u.uid).get(mine ? undefined : { source: 'server' }); }
+    catch (e) {
+      if (mine && !/permission/.test(e.code || '')) return COME.go(u, null);
+      if (mine) { MIR.clear(); wipe(); }
+      if (/permission/.test(e.code || '')) { /* the rules do not know new people (yet): as before, only usernames */ if (Date.now() - Date.parse((u.metadata || {}).creationTime || 0) < 6e5) return GO.drop(u); GO.cred = null; return A.fb.auth().signOut(); }
+      COME.page('No connection', 'I could not check your account.', '<button class="btn teal full" data-act="jagain">Try again</button>' + COME.out); return;
+    }
+    const x = d.exists ? d.data() : null; if (x && x.ok) return COME.go(u, x);
+    if (mine) { MIR.clear(); wipe(); }
+    x ? COME.wait(u, x) : COME.ask(u);
+  },
+  go(u, x) { if (COME.off) { COME.off(); COME.off = null; } GO.cred = null; setTimeout(GO.fill, 0);
+    if (A.early && A.uid === u.uid) { loadAll().then(() => { setSync('synced'); LINE.touch(); }); return; }
+    if (A.uid) { MIR.leave(); wipe(); } LINE.t = 0; A.uid = u.uid; A.solo = true; A.name = (x && x.name) || 'Me'; afterLogin().then(() => LINE.touch()); },
+  ask(u) { COME.raw = true; const first = (u.displayName || '').trim().split(/\s+/)[0].slice(0, 30);
+    COME.page('Welcome!', 'Learn German A2 and B1, free of charge.', `<form id="jf" novalidate><label>Your first name<input id="jn" maxlength="30" autocomplete="given-name" value="${esc(first)}" required></label>
+      <p class="note">${esc(PEOPLE[0])} runs this site and lets new people in. ${esc(PEOPLE[0])} sees your name, your Google email address, when you were here last, your study time, your points and your finished chapters. Your answers and texts stay private in your account. <a href="datenschutz.html" target="_blank" rel="noopener">Privacy notice</a></p>
+      <p class="err" id="jerr" role="alert"></p><button class="btn teal">Ask to join</button></form><button class="btn ghost full" data-act="jhave">I already have a username</button>${COME.out}`);
+    $('#jf').onsubmit = async e => { e.preventDefault(); const name = $('#jn').value.trim().replace(/\s+/g, ' ').slice(0, 30), er = t => { $('#jerr').textContent = t; }; if (!name) return er('Please write your first name.'); er('');
+      try { await LINE.ref(u.uid).set({ name, mail: u.email || '', at: Date.now(), ok: false }); COME.wait(u, { name }); } catch (x) { er('That did not work. Please try again.'); } }; },
+  wait(u, x) { COME.raw = false; COME.page(`Hi ${esc(x.name)}!`, x.no ? `${esc(PEOPLE[0])} has not let you in.` : `${esc(PEOPLE[0])} has your request. As soon as you are let in, the course opens here.`, `${x.no ? '' : '<p class="note">You can close this page and come back later. Please tell ' + esc(PEOPLE[0]) + ' that you have asked.</p><button class="btn teal full" data-act="jagain">Check again</button><button class="btn ghost full" data-act="jundo">Take my request back</button>'}${COME.out}`);
+    if (!COME.off) COME.off = LINE.ref(u.uid).onSnapshot(d => { if (d.metadata.hasPendingWrites || d.metadata.fromCache) return; /* only what the server says counts */ const y = d.exists && d.data(); if (y && y.ok) COME.go(u, y); }, () => { }); },
+  stop() { if (COME.off) { COME.off(); COME.off = null; } },
+  /* the person's own wish: everything on the server and on this device goes, then the login itself */
+  async erase(b) {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Yes, delete everything for ever'; return; }
+    const u = A.fb && A.fb.auth().currentUser; if (!u || !A.solo) return toast('No connection. Please try again when you are online.');
+    try { await u.reauthenticateWithPopup(GO.prov()); } catch (e) { const w = GO.why(e); if (w) toast(w); return; }
+    b.disabled = true; b.textContent = 'Deleting …'; const id = u.uid;
+    try { MIR.on = false; for (const n in A.tm) clearTimeout(A.tm[n]); wipe(); const q = await A.fs.collection('users/' + id + '/data').get(); await Promise.all(q.docs.map(d => d.ref.delete())); await LINE.ref(id).delete(); MIR.clear(); try { Object.keys(localStorage).filter(k => k.startsWith('a2:' + id + ':')).forEach(k => localStorage.removeItem(k)); } catch (e) { } await u.delete(); location.hash = ''; location.reload(); }
+    catch (e) { document.body.classList.add('out'); main().innerHTML = '<p class="loading">Not everything could be deleted. Please open the page again and try once more.</p>'; }
+  }
+};
+document.addEventListener('click', async e => { const b = e.target.closest('[data-act^=j]'); if (!b) return; const act = b.dataset.act, u = A.fb && A.fb.auth().currentUser;
+  if (act === 'jerase') return COME.erase(b); if (!u) return;
+  if (act === 'jagain') COME.come(u);
+  else if (act === 'jout') { COME.stop(); GO.cred = null; if (COME.raw) await GO.drop(u); else await A.fb.auth().signOut(); }
+  else if (act === 'jundo' || act === 'jhave') { COME.stop(); if (act === 'jundo') GO.cred = null; try { if (act === 'jundo') await LINE.ref(u.uid).delete(); } catch (x) { } await GO.drop(u); } });
+/* Settings, "People" (#leute): only for sushil1. The rules of the database refuse everybody else, this is not only hidden */
+const ADMIN = {
+  on: false, list: null, err: '', off: null,
+  start(u) { if (ADMIN.off) { ADMIN.off(); ADMIN.off = null; } ADMIN.list = null; ADMIN.on = unOf(u) === (window.A2_ADMIN || 'sushil1'); if (!ADMIN.on) return;
+    ADMIN.off = A.fs.collection('people').onSnapshot(q => { ADMIN.err = ''; ADMIN.list = q.docs.map(d => ({ id: d.id, ...d.data() })); ADMIN.show(); }, e => { ADMIN.err = e.code || 'error'; ADMIN.show(); }); },
+  asks: () => (ADMIN.list || []).filter(p => !p.ok && !p.no && p.mail),
+  show() { if ($('#leute')) ADMIN.page(true); else if ($('#together')) renderDuel(); const x = $('#pplcard'); if (x) x.innerHTML = ADMIN.card(); },
+  band() { const n = ADMIN.on ? ADMIN.asks() : []; return n.length ? `<div class="nband ask gb"><p><b>${n.length === 1 ? esc(n[0].name) + ' wants to join' : n.length + ' people want to join'}</b><small>You decide who can use the site.</small></p><a class="btn sm" href="#leute">Look</a></div>` : ''; },
+  card() { const n = ADMIN.asks().length; return `<h2>People</h2><p class="note">See who uses the site and let new people in.${n ? ` <b>${n} ${n === 1 ? 'person is' : 'people are'} waiting.</b>` : ''}</p><a class="btn sm" href="#leute">Open the list</a>`; },
+  when(t) { if (!t) return 'not here yet'; const d = dayOf(t), h = new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), n = dayDiff(d, ymd()); return n <= 0 ? `today, ${h}` : n === 1 ? `yesterday, ${h}` : n < 14 ? `${n} days ago` : fmtDate(d); },
+  page(quiet) {
+    if (!ADMIN.on) { main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', spot: 'gear' }) + `<div class="page"><div class="card"><p>${A.early && !A.fb ? 'Connecting …' : 'Only ' + esc(PEOPLE[0]) + ' can open this page.'}</p></div></div>`; if (A.early && !A.fb) setTimeout(() => { if (location.hash === '#leute') ADMIN.page(true); }, 1500); return; }
+    const all = ADMIN.list || [], core = p => !p.mail, asks = ADMIN.asks(), inn = all.filter(p => core(p) || p.ok).sort((a, b) => num(b.last) - num(a.last)), no = all.filter(p => p.no && !p.ok), week = inn.filter(p => p.last && dayDiff(dayOf(p.last), ymd()) < 7).length, y = scrollY;
+    const hrs = m => m < 60 ? `${num(m)} min` : `${(m / 60).toFixed(1)} h`;
+    const row = p => `<li><div class="ph"><span class="pa">${esc((p.name || '?')[0].toUpperCase())}</span><p><b>${esc(p.name)}</b><small>${core(p) ? 'username' : esc(p.mail)}</small></p>${p.ok || core(p) ? `<span class="pl">${ADMIN.when(p.last)}</span>` : ''}</div>${p.ok || core(p) ? `<div class="pn"><span><b>${hrs(p.min || 0)}</b>study time</span><span><b>${num(p.xp)}</b>XP</span><span><b>${num(p.ch)}</b>${num(p.ch) === 1 ? 'chapter' : 'chapters'} done</span></div>` : `<p class="note">Asked ${ADMIN.when(p.at)}</p>`}${core(p) ? '' : `<div class="pb">${p.ok ? `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">Close the access</button>` : `<button class="btn teal sm" data-act="pyes" data-id="${esc(p.id)}">Let in</button>${p.no ? '' : `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">No</button>`}`}</div>`}</li>`;
+    main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', sub: 'Who uses the site. Only you can see this page.', spot: 'gear' }) + `<div class="page" id="leute">${ADMIN.err ? `<div class="card"><p>${/permission/.test(ADMIN.err) ? 'The new data rules are not switched on in Firebase yet.' : 'No connection. The list comes as soon as you are online.'}</p></div>` : !ADMIN.list ? '<div class="card"><p>Loading …</p></div>' : `
+      <div class="tri"><div class="stat"><b>${inn.length}</b><small>can use the site</small></div><div class="stat"><b>${week}</b><small>were here in the last 7 days</small></div><div class="stat"><b>${asks.length}</b><small>waiting for you</small></div></div>
+      ${asks.length ? `<h2>Waiting for you</h2><div class="card ppl"><ul>${asks.map(row).join('')}</ul></div>` : ''}
+      <h2>Learning here</h2><div class="card ppl">${inn.length ? `<ul>${inn.map(row).join('')}</ul>` : '<p class="note">Nobody has been here since this list started.</p>'}</div>
+      ${no.length ? `<h2>No access</h2><div class="card ppl"><ul>${no.map(row).join('')}</ul></div>` : ''}
+      <h2>How to invite somebody</h2><div class="card"><p>Send them the link. They tap <b>Continue with Google</b> and write their name. You see them here and tap <b>Let in</b>.</p><div class="row"><button class="btn sm" data-act="plink">Copy the link</button></div><p class="note">They have their own progress. They do not see you, Jenisha or your duel.</p></div>`}</div>`;
+    if (quiet) scrollTo(0, y); }
+};
+document.addEventListener('click', async e => { const b = e.target.closest('[data-act=pyes],[data-act=pno],[data-act=plink]'); if (!b) return; const act = b.dataset.act;
+  if (act === 'plink') { try { await navigator.clipboard.writeText(location.origin + location.pathname); toast('Copied'); } catch (x) { toast('Copy failed.'); } return; }
+  const yes = act === 'pyes'; b.disabled = true; try { await LINE.ref(b.dataset.id).update({ ok: yes, no: !yes }); toast(yes ? 'Let in. The course opens on their side now.' : 'Done'); } catch (x) { b.disabled = false; toast('That did not work. Are you online?'); } });
 function showCloudLogin() {
   document.body.classList.add('out');
   main().innerHTML = `<div class="login"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>Deutsch zu zweit</h1><p>A2 and B1: two learners, one journey through German.</p></div>
     ${GO.cred ? '<div class="gnew" role="status"><b>One last step</b>Log in once with your username and password. After that, Google opens your progress with one tap.</div>' : ''}<form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
     <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
-    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button>${GO.cred ? '' : `<p class="gor"><span>or</span></p>${GO.btn('glogin', 'Continue with Google')}`}<p class="hint">Your progress syncs across all your devices.</p></form></div></div>`;
+    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button>${GO.cred ? '' : `<p class="gor"><span>or</span></p>${GO.btn('glogin', 'Continue with Google')}`}<p class="hint">${GO.cred ? '' : 'New here? Continue with Google and ask to join.<br>'}<a href="datenschutz.html">Privacy notice</a></p></form></div></div>`;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); $('#lerr').textContent = '';
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
