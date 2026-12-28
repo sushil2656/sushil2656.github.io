@@ -1,4 +1,4 @@
-window.A2_V = '62, 28 December 2026';
+window.A2_V = '63, 28 December 2026';
 /* daily.js */
 /* The question of the day. One small question, the same for both learners.
    Used by the site (app.js) and by the daily notification (sender in the repo folder deutsch-a2-push).
@@ -755,7 +755,7 @@ async function addXP(x, kind) {
   if (!A.uid) return;
   const day = await dayRec(), st = await getDoc('stats');
   const before = lvlOf(st.xp || 0);
-  day.xp = (day.xp || 0) + x; st.xp = (st.xp || 0) + x; if (KAP[CUR.n]) st.cur = CUR.n; /* the start card follows the chapter you really work in */
+  LINE.points(x); day.xp = (day.xp || 0) + x; st.xp = (st.xp || 0) + x; if (KAP[CUR.n]) st.cur = CUR.n; /* the start card follows the chapter you really work in */
   if (lvlOf(st.xp) > before) { confetti(90); setTimeout(() => toast(`Level up! You are now level ${lvlOf(st.xp)}.`), 300); }
   updateLevel();
   if (kind) day[kind] = (day[kind] || 0) + 1;
@@ -771,7 +771,7 @@ setInterval(async () => {
   if (!A.uid || document.visibilityState !== 'visible') return;
   if (Date.now() - lastAct > 120000 && !TTS.busy && Date.now() > (A.until || 0)) return;
   const day = await dayRec(), st = await getDoc('stats');
-  day.s = (day.s || 0) + 15; st.sec = (st.sec || 0) + 15; if (isB1) st.secB = (st.secB || 0) + 15;
+  LINE.tick(); day.s = (day.s || 0) + 15; st.sec = (st.sec || 0) + 15; if (isB1) st.secB = (st.secB || 0) + 15;
   save('days-' + ymd().slice(0, 7), 30000); save('stats', 30000);
   if (day.s % 60 === 0) { pushBoard(); updateToday(); }
 }, 15000);
@@ -2519,7 +2519,7 @@ async function showSettings() {
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
-    ${A.mode === 'cloud' ? '<div id="gcard"></div>' : ''}<div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${A.mode === 'cloud' ? `${ADMIN.on ? '' : `<p class="note">${esc(PEOPLE[0])} runs this site and sees when you were here last, your study time, your points and your finished chapters.</p>`}<p class="note"><a href="datenschutz.html">Privacy notice</a></p>` : ''}${A.solo ? '<div class="row"><button class="btn ghost sm" data-act="jerase">Delete my account and all my progress</button></div>' : ''}${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
+    ${A.mode === 'cloud' ? '<div id="gcard"></div>' : ''}<div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${A.mode === 'cloud' ? `${ADMIN.on ? '' : `<p class="note">${esc(PEOPLE[0])} runs this site and sees when you visit it, on what device and browser, in which time zone, how long you study, your points and your finished chapters.</p>`}<p class="note"><a href="datenschutz.html">Privacy notice</a></p>` : ''}${A.solo ? '<div class="row"><button class="btn ghost sm" data-act="jerase">Delete my account and all my progress</button></div>' : ''}${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
   GO.fill();
   const upd = () => { s.goal = +$('#sGoal').value; const tg = $('#sTarget').value = Math.min(400, Math.max(20, +$('#sTarget').value || 150)); s[isB1 ? 'targetB' : 'targetH'] = tg; s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
@@ -3223,7 +3223,7 @@ async function afterLogin() {
     MIR.left(); await loadAll();
     if (!A.col) for (const n of ['settings', 'stats', 'mist', ...XALL, 'days-' + ymd().slice(0, 7), ...Object.keys(KAP).flatMap(k => ['prog-k' + k, 'srs-k' + k])]) getDoc(n); /* one by one, but all at the same time */
   }
-  const s = await getDoc('settings'); TTS.rate = s.rate || 1; if (A.solo && s.book == null) s.book = 0; /* new people: our own listening, the book is a choice in Settings */ NOBOOK = s.book === 0; ASKBOOK = s.book == null;
+  const s = await getDoc('settings'); TTS.rate = s.rate || 1; LINE.open(); if (A.solo && s.book == null) s.book = 0; /* new people: our own listening, the book is a choice in Settings */ NOBOOK = s.book === 0; ASKBOOK = s.book == null;
   if (A.mode === 'cloud') {
     if (isGuest()) { }
     else if (!PEOPLE.includes(A.name) && s.name) A.name = s.name;
@@ -3283,7 +3283,7 @@ const GO = {
   why(e) { const c = e && e.code || '';
     return /cancelled-popup/.test(c) ? '' : /popup-closed|user-cancelled/.test(c) ? 'The Google window was closed before you finished.' : /popup-blocked/.test(c) ? 'Your browser blocked the Google window. Allow pop-ups for this site and try again.' : /already-in-use|email-already/.test(c) ? 'This Google account is already connected to another username.' : /already-linked/.test(c) ? 'This username already has a Google account. Disconnect it first in Settings.' : /network/.test(c) ? 'No connection. Please try again when you are online.' : 'Google did not work here (' + (c.replace('auth/', '') || 'error') + ').'; },
   async login() { /* the Google window must open directly from the tap: no waiting before it */
-    const err = x => { const l = $('#lerr'); if (l) l.textContent = x; }; err('');
+    const err = x => { const l = $('#lerr'); if (l) l.textContent = x; }; err(''); LINE.fresh = true;
     try { const r = await A.fb.auth().signInWithPopup(GO.prov()); if (GO.stray(r.user)) GO.cred = r.credential; }
     catch (e) { const w = GO.why(e); if (w) err(w + ' You can always use your username.'); }
   },
@@ -3295,19 +3295,36 @@ const GO = {
   fill() { const el = $('#gcard'); if (!el) return; const u = A.fb && A.fb.auth().currentUser, g = GO.has(u);
     el.innerHTML = `<h3>Login with Google</h3>` + (!u ? '<p class="note">You can connect Google here as soon as you are online.</p>' : A.solo ? `<p class="note">You log in with <b>${esc((g || {}).email || 'Google')}</b>.</p>` : g ? `<p class="note">Connected${g.email ? ' with <b>' + esc(g.email) + '</b>' : ''}. Your username and password still work too.</p><div class="row"><button class="btn ghost sm" data-act="gunlink">Disconnect Google</button></div>` : `<p class="note">Connect your Google account to <b>${esc(unOf(u) || A.name)}</b>. Then you can log in with one tap and keep all your progress.</p>${GO.btn('glink', 'Connect Google')}`); }
 };
-/* the line of each person in people/<uid>: when they were here last, time, points. Only sushil1 can read all lines (Firestore rules) */
+/* the line of each person in people/<uid>: name, last time, and the last visits. Only sushil1 can read all lines (Firestore rules).
+   lv = { c: course, v: [visits] }; a visit = { i: id, s: start, e: last sign of life, a: seconds on learning pages, x: XP, d: device and browser, z: time zone of the device (the rough region; no IP address, no exact place), c: course, n: 1 = with a fresh login }.
+   The visits of this device wait in localStorage until the server has them. Claude's own checks in its app are not visits. */
 const LINE = {
-  t: 0, ref: uid => A.fs.doc('people/' + (uid || A.uid)),
+  t: 0, v: null, busy: false, fresh: false, ref: uid => A.fs.doc('people/' + (uid || A.uid)), test: /\bClaude\//.test(navigator.userAgent),
+  key: () => 'a2:' + A.uid + ':vis', kept() { try { return JSON.parse(localStorage.getItem(LINE.key()) || '[]') || []; } catch (e) { return []; } },
+  keep() { const v = LINE.v; if (v) try { localStorage.setItem(LINE.key(), JSON.stringify([...LINE.kept().filter(x => x.i !== v.i), v].slice(-20))); } catch (e) { } },
+  dev() { const u = navigator.userAgent, app = matchMedia('(display-mode: standalone)').matches || navigator.standalone; return (/iPhone|iPod/.test(u) ? 'iPhone' : /iPad/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'iPad' : /Android/.test(u) ? 'Android' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'computer') + ', ' + (app ? 'Home Screen app' : /Edg/.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung browser' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'other browser'); },
+  zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } },
+  /* back within half an hour on this device = the same visit */
+  open() {
+    if (A.mode !== 'cloud' || !A.uid || LINE.test) return; const now = Date.now(), old = LINE.kept().pop();
+    if (old && now - old.e < 18e5 && !LINE.fresh) LINE.v = { ...old, e: now }; else LINE.v = { i: now.toString(36) + Math.random().toString(36).slice(2, 5), s: now, e: now, a: 0, x: 0, d: LINE.dev(), z: LINE.zone(), c: LV, ...(LINE.fresh ? { n: 1 } : {}) };
+    LINE.fresh = false; LINE.uid = A.uid; LINE.t = 0; LINE.keep();
+  },
+  mine: () => LINE.v && LINE.uid === A.uid,
+  tick() { if (!LINE.mine()) return; if (Date.now() - LINE.v.e > 18e5) LINE.open(); LINE.v.e = Date.now(); if (CUR.n || /^#(frage|fehler|mix|wiederholen|pruefung|b1|podcasts)/.test(location.hash)) LINE.v.a += 15; LINE.keep(); LINE.touch(); },
+  points(x) { if (!LINE.mine()) return; LINE.v.x += Math.round(x); LINE.v.e = Date.now(); LINE.keep(); },
   async touch() {
-    if (A.mode !== 'cloud' || !A.fs || !A.live || !A.uid || Date.now() - LINE.t < (document.visibilityState === 'hidden' ? 3e4 : 6e5)) return; const u = A.uid, was = LINE.t; LINE.t = Date.now();
+    if (LINE.busy || !LINE.mine() || !A.fs || !A.live || Date.now() - LINE.t < (document.visibilityState === 'hidden' ? 1e4 : 18e4)) return; const u = A.uid, was = LINE.t, solo = A.solo, ref = LINE.ref(); LINE.t = Date.now(); LINE.busy = true;
     try {
       const st = await getDoc('stats'), pc = await Promise.all(Object.keys(KAP).map(n => chProg(+n))); if (u !== A.uid) return;
-      const L = (st.lv || {})[isB1 ? 'A2' : 'B1'] || {}, ch = pc.filter(p => p.pct >= .995).length + Object.values(L.ch || {}).filter(v => v >= 100).length;
-      const d = { name: A.name.slice(0, 30), last: Date.now(), min: Math.floor((st.sec || 0) / 60), xp: Math.round(st.xp || 0), ch, lv: LV };
-      if (A.solo) await LINE.ref().update(d); else await LINE.ref().set(d, { merge: true });
-    } catch (e) { if (u === A.uid && !/permission/.test(e.code || '')) LINE.t = was; }
+      const L = (st.lv || {})[isB1 ? 'A2' : 'B1'] || {}, ch = pc.filter(p => p.pct >= .995).length + Object.values(L.ch || {}).filter(v => v >= 100).length, out = LINE.kept();
+      const d = { name: A.name.slice(0, 30), last: Math.max(...out.map(x => x.e), 0) || Date.now(), min: Math.floor((st.sec || 0) / 60), xp: Math.round(st.xp || 0), ch };
+      await A.fs.runTransaction(async t => { const q = await t.get(ref), was = q.exists ? (q.data().lv || {}).v || [] : [], ids = new Set(out.map(x => x.i)); d.lv = { c: LV, v: [...was.filter(x => !ids.has(x.i)), ...out].sort((a, b) => a.s - b.s).slice(-60) }; if (solo) t.update(ref, d); else t.set(ref, d, { merge: true }); });
+      if (u === A.uid) { const sent = new Set(out.map(x => x.i)); try { localStorage.setItem(LINE.key(), JSON.stringify(LINE.kept().filter(x => x.i === LINE.v.i || !sent.has(x.i)))); } catch (e) { } }
+    } catch (e) { if (u === A.uid && !/permission/.test(e.code || '')) LINE.t = was; } finally { LINE.busy = false; }
   }
 };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && LINE.mine()) { if (Date.now() - LINE.v.e > 18e5) LINE.open(); else { LINE.v.e = Date.now(); LINE.keep(); } LINE.touch(); } });
 /* Somebody with a Google account that belongs to no username: ask for a name, wait until sushil1 lets them in, then learn with their own progress */
 const COME = {
   off: null, u: null, raw: false, /* raw = has not asked yet: nothing is kept */
@@ -3328,10 +3345,10 @@ const COME = {
   },
   go(u, x) { if (COME.off) { COME.off(); COME.off = null; } GO.cred = null; setTimeout(GO.fill, 0);
     if (A.early && A.uid === u.uid) { loadAll().then(() => { setSync('synced'); LINE.touch(); }); return; }
-    if (A.uid) { MIR.leave(); wipe(); } LINE.t = 0; A.uid = u.uid; A.solo = true; A.name = (x && x.name) || 'Me'; afterLogin().then(() => LINE.touch()); },
+    if (A.uid) { MIR.leave(); wipe(); } A.uid = u.uid; A.solo = true; A.name = (x && x.name) || 'Me'; afterLogin().then(() => LINE.touch()); },
   ask(u) { COME.raw = true; const first = (u.displayName || '').trim().split(/\s+/)[0].slice(0, 30);
     COME.page('Welcome!', 'Learn German A2 and B1, free of charge.', `<form id="jf" novalidate><label>Your first name<input id="jn" maxlength="30" autocomplete="given-name" value="${esc(first)}" required></label>
-      <p class="note">${esc(PEOPLE[0])} runs this site and lets new people in. ${esc(PEOPLE[0])} sees your name, your Google email address, when you were here last, your study time, your points and your finished chapters. Your answers and texts stay private in your account. <a href="datenschutz.html" target="_blank" rel="noopener">Privacy notice</a></p>
+      <p class="note">${esc(PEOPLE[0])} runs this site and lets new people in. ${esc(PEOPLE[0])} sees your name, your Google email address, when you visit the site, on what device and browser, in which time zone, how long you study, your points and your finished chapters. Your answers and texts stay private in your account. <a href="datenschutz.html" target="_blank" rel="noopener">Privacy notice</a></p>
       <p class="err" id="jerr" role="alert"></p><button class="btn teal">Ask to join</button></form><button class="btn ghost full" data-act="jhave">I already have a username</button>${COME.out}`);
     $('#jf').onsubmit = async e => { e.preventDefault(); const name = $('#jn').value.trim().replace(/\s+/g, ' ').slice(0, 30), er = t => { $('#jerr').textContent = t; }; if (!name) return er('Please write your first name.'); er('');
       try { await LINE.ref(u.uid).set({ name, mail: u.email || '', at: Date.now(), ok: false }); COME.wait(u, { name }); } catch (x) { er('That did not work. Please try again.'); } }; },
@@ -3362,17 +3379,22 @@ const ADMIN = {
   asks: () => (ADMIN.list || []).filter(p => !p.ok && !p.no && p.mail),
   show() { if ($('#leute')) ADMIN.page(true); else if ($('#together')) renderDuel(); const x = $('#pplcard'); if (x) x.innerHTML = ADMIN.card(); },
   band() { const n = ADMIN.on ? ADMIN.asks() : []; return n.length ? `<div class="nband ask gb"><p><b>${n.length === 1 ? esc(n[0].name) + ' wants to join' : n.length + ' people want to join'}</b><small>You decide who can use the site.</small></p><a class="btn sm" href="#leute">Look</a></div>` : ''; },
-  card() { const n = ADMIN.asks().length; return `<h2>People</h2><p class="note">See who uses the site and let new people in.${n ? ` <b>${n} ${n === 1 ? 'person is' : 'people are'} waiting.</b>` : ''}</p><a class="btn sm" href="#leute">Open the list</a>`; },
+  card() { const n = ADMIN.asks().length; return `<h2>People</h2><p class="note">See who was here and when, and let new people in.${n ? ` <b>${n} ${n === 1 ? 'person is' : 'people are'} waiting.</b>` : ''}</p><a class="btn sm" href="#leute">Open the list</a>`; },
   when(t) { if (!t) return 'not here yet'; const d = dayOf(t), h = new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), n = dayDiff(d, ymd()); return n <= 0 ? `today, ${h}` : n === 1 ? `yesterday, ${h}` : n < 14 ? `${n} days ago` : fmtDate(d); },
   page(quiet) {
     if (!ADMIN.on) { main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', spot: 'gear' }) + `<div class="page"><div class="card"><p>${A.early && !A.fb ? 'Connecting …' : 'Only ' + esc(PEOPLE[0]) + ' can open this page.'}</p></div></div>`; if (A.early && !A.fb) setTimeout(() => { if (location.hash === '#leute') ADMIN.page(true); }, 1500); return; }
-    const all = ADMIN.list || [], core = p => !p.mail, asks = ADMIN.asks(), inn = all.filter(p => core(p) || p.ok).sort((a, b) => num(b.last) - num(a.last)), no = all.filter(p => p.no && !p.ok), week = inn.filter(p => p.last && dayDiff(dayOf(p.last), ymd()) < 7).length, y = scrollY;
-    const hrs = m => m < 60 ? `${num(m)} min` : `${(m / 60).toFixed(1)} h`;
-    const row = p => `<li><div class="ph"><span class="pa">${esc((p.name || '?')[0].toUpperCase())}</span><p><b>${esc(p.name)}</b><small>${core(p) ? 'username' : esc(p.mail)}</small></p>${p.ok || core(p) ? `<span class="pl">${ADMIN.when(p.last)}</span>` : ''}</div>${p.ok || core(p) ? `<div class="pn"><span><b>${hrs(p.min || 0)}</b>study time</span><span><b>${num(p.xp)}</b>XP</span><span><b>${num(p.ch)}</b>${num(p.ch) === 1 ? 'chapter' : 'chapters'} done</span></div>` : `<p class="note">Asked ${ADMIN.when(p.at)}</p>`}${core(p) ? '' : `<div class="pb">${p.ok ? `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">Close the access</button>` : `<button class="btn teal sm" data-act="pyes" data-id="${esc(p.id)}">Let in</button>${p.no ? '' : `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">No</button>`}`}</div>`}</li>`;
-    main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', sub: 'Who uses the site. Only you can see this page.', spot: 'gear' }) + `<div class="page" id="leute">${ADMIN.err ? `<div class="card"><p>${/permission/.test(ADMIN.err) ? `Firebase does not give me the list yet. I ${RETRY.people > 8 ? 'have tried several times' : 'keep trying, please leave this page open for a minute'}.</p><p class="note">For Claude: ${esc(ADMIN.err)}, login ${esc(ADMIN.mail || '…')}, try ${RETRY.people || 1}, progress ${esc($('#sync').textContent)}` : 'No connection. The list comes as soon as you are online.'}</p></div>` : !ADMIN.list ? '<div class="card"><p>Loading …</p></div>' : `
-      <div class="tri"><div class="stat"><b>${inn.length}</b><small>can use the site</small></div><div class="stat"><b>${week}</b><small>were here in the last 7 days</small></div><div class="stat"><b>${asks.length}</b><small>waiting for you</small></div></div>
+    const all = ADMIN.list || [], core = p => !p.mail, asks = ADMIN.asks(), inn = all.filter(p => core(p) || p.ok).sort((a, b) => num(b.last) - num(a.last)), no = all.filter(p => p.no && !p.ok), y = scrollY, open = !!$('#leute details[open]');
+    const hm = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), day = t => { const d = new Date(t), x = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, now = new Date(), n = dayDiff(x, `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`); return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : fmtDate(x); };
+    const place = z => { const [a, ...b] = String(z).split('/'), c = (b.pop() || a).replace(/_/g, ' '); return b.length || a !== c ? `${c} time zone, ${a}` : `${c} time zone`; };
+    const pa = p => `<span class="pa">${esc((p.name || '?')[0].toUpperCase())}</span>`;
+    const vis = inn.flatMap(p => (((p.lv || {}).v) || []).map(v => ({ ...v, p }))).sort((a, b) => b.s - a.s);
+    const line = v => { const m = Math.round(num(v.a) / 60), did = v.a >= 60 || v.x > 0; return `<li class="${did ? 'did' : ''}"><div class="ph">${pa(v.p)}<p><b>${esc(v.p.name)}</b><small>${v.n ? 'logged in' : 'opened the site'} · ${esc(v.d || '')}${v.z ? `<br>${esc(place(v.z))}` : ''}</small></p><span class="pl"><b>${hm(v.s)}${v.e - v.s >= 6e4 ? '–' + hm(v.e) : ''}</b>${did ? `studied ${Math.max(1, m)} min${v.x > 0 ? `, ${num(v.x)} XP` : ''}` : 'did not study'}</span></div></li>`; };
+    const days = l => { let last = '', h = ''; for (const v of l) { const d = day(v.s); if (d !== last) { h += `${last ? '</ul>' : ''}<h3>${d}</h3><ul>`; last = d; } h += line(v); } return h + (last ? '</ul>' : ''); };
+    const row = p => `<li><div class="ph">${pa(p)}<p><b>${esc(p.name)}</b><small>${core(p) ? 'username' : esc(p.mail)}</small></p><span class="pl">${p.ok || core(p) ? 'last here<br>' + ADMIN.when(p.last) : 'asked<br>' + ADMIN.when(p.at)}</span></div>${core(p) ? '' : `<div class="pb">${p.ok ? `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">Close the access</button>` : `<button class="btn teal sm" data-act="pyes" data-id="${esc(p.id)}">Let in</button>${p.no ? '' : `<button class="btn ghost sm" data-act="pno" data-id="${esc(p.id)}">No</button>`}`}</div>`}</li>`;
+    main().innerHTML = LH({ back: '#einstellungen', backL: 'Settings', title: 'People', sub: 'Who was here, and when. Only you can see this page.', spot: 'gear' }) + `<div class="page" id="leute">${ADMIN.err ? `<div class="card"><p>${/permission/.test(ADMIN.err) ? `Firebase does not give me the list yet. I ${RETRY.people > 8 ? 'have tried several times' : 'keep trying, please leave this page open for a minute'}.</p><p class="note">For Claude: ${esc(ADMIN.err)}, login ${esc(ADMIN.mail || '…')}, try ${RETRY.people || 1}, progress ${esc($('#sync').textContent)}` : 'No connection. The list comes as soon as you are online.'}</p></div>` : !ADMIN.list ? '<div class="card"><p>Loading …</p></div>' : `
       ${asks.length ? `<h2>Waiting for you</h2><div class="card ppl"><ul>${asks.map(row).join('')}</ul></div>` : ''}
-      <h2>Learning here</h2><div class="card ppl">${inn.length ? `<ul>${inn.map(row).join('')}</ul>` : '<p class="note">Nobody has been here since this list started.</p>'}</div>
+      <h2>Visits</h2><div class="card ppl">${vis.length ? days(vis.slice(0, 20)) + (vis.length > 20 ? `<details class="fold"${open ? ' open' : ''}><summary>Older visits</summary>${days(vis.slice(20))}</details>` : '') : '<p class="note">No visit yet since this list started on 28 December 2026.</p>'}<p class="note">The region comes from the clock of the device, for example Berlin for all of Germany. It is not the exact place.</p></div>
+      <h2>Who can use the site</h2><div class="card ppl"><ul>${inn.map(row).join('')}</ul></div>
       ${no.length ? `<h2>No access</h2><div class="card ppl"><ul>${no.map(row).join('')}</ul></div>` : ''}
       <h2>How to invite somebody</h2><div class="card"><p>Send them the link. They tap <b>Continue with Google</b> and write their name. You see them here and tap <b>Let in</b>.</p><div class="row"><button class="btn sm" data-act="plink">Copy the link</button></div><p class="note">They have their own progress. They do not see you, Jenisha or your duel.</p></div>`}</div>`;
     if (quiet) scrollTo(0, y); }
@@ -3391,7 +3413,7 @@ function showCloudLogin() {
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
     if (!USERS[u]) { $('#lerr').textContent = 'This username does not exist.'; return; }
     const auth = A.fb.auth();
-    try { await auth.signInWithEmailAndPassword(mailOf(u), pw); GO.join(); }
+    LINE.fresh = true; try { await auth.signInWithEmailAndPassword(mailOf(u), pw); GO.join(); }
     catch (err) {
       const c = err && err.code || '';
       if (/user-not-found|invalid-credential|invalid-login/.test(c)) {

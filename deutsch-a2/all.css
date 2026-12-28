@@ -1255,4 +1255,5 @@ h2,h3{text-wrap:balance}body.en .q .qen,body.en .q.hs .qen,body.en .quiet .q .qe
 .pa{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft2);font:700 19px var(--head);flex:none}
 .pn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pn span{font-size:13.5px;color:var(--mute);line-height:1.3}.pn b{display:block;font:700 18px var(--head);color:var(--ink)}
 #leute .row+.note{margin-top:14px}.pb{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ppl h3{margin:18px 0 0;font-size:15px;color:var(--mute)}.ppl h3:first-child{margin-top:0}.ppl h3+ul>li:first-child{padding-top:12px}.ppl li{padding:12px 0}.ph .pl b{font:700 16px/1.3 var(--head);color:var(--ink)}.ppl .did .pl{color:var(--teal);font-weight:600}.ph .pl{flex:none;line-height:1.35}
 @supports not (color:light-dark(red,red)){:root{color-scheme:light!important}}
