@@ -2095,7 +2095,8 @@ async function showSettings() {
     <div class="card"><h2>Look</h2><p class="note">Light, dark, or follow your phone's setting.</p><div class="modes">${[['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<button class="btn sm ${(localStorage.getItem('a2:theme') || '') === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="card"><h2>English help</h2><p class="note">Shows English translations under the German lesson texts. The chapter test always stays German.</p><button class="enbtn" data-act="en" aria-pressed="${enOn()}" style="padding-left:0"><span class="sw"><i></i></span><span>Show English translations</span></button></div>
     <div class="card"><h2>Account</h2><p>Signed in as <b>${esc(A.name)}</b> ${A.mode === 'cloud' ? '(synced across all devices)' : '(saved in this browser only)'}. <span class="note">Status: ${esc($('#sync').textContent)}</span></p>
-    <div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
+    ${A.mode === 'cloud' ? '<div id="gcard"></div>' : ''}<div class="row"><button class="btn ghost" data-act="logout">Log out</button><button class="btn ghost" data-act="export">Copy my data (backup)</button></div>${window.A2_V ? `<p class="note">Version ${esc(window.A2_V)}</p>` : ''}</div></div>`;
+  GO.fill();
   const upd = () => { s.goal = +$('#sGoal').value; const tg = $('#sTarget').value = Math.min(400, Math.max(20, +$('#sTarget').value || 150)); s[isB1 ? 'targetB' : 'targetH'] = tg; s.rate = +$('#sRate').value; TTS.rate = s.rate; const vs = $('#sVoice'); if (vs && TTS.voices.length && vs.value !== TTS.voices[0].name) { localStorage.setItem('a2:voice', vs.value); loadVoices(); } save('settings'); toast('Saved'); };
   $$('.settings select:not(#sPush), .settings input').forEach(x => x.addEventListener('change', upd));
 }
@@ -2346,6 +2347,7 @@ document.addEventListener('click', async e => {
   }
   else if (act === 'sdone') { const p = await getDoc('prog-k' + CUR.n); p.s = p.s || {}; if (!p.s[b.dataset.id]) addXP(10); p.s[b.dataset.id] = true; save('prog-k' + CUR.n); toast('Great, keep going!'); refreshTabs(); pushBoard(); if (!b.nextElementSibling) b.insertAdjacentHTML('afterend', '<span class="donebadge">done</span>'); }
   else if (act === 'draw') { const x = K.sprechen.find(x => x.id === b.dataset.x); const kc = $('#kc-' + x.id + ' .wd'); let w; do { w = x.words[Math.floor(Math.random() * x.words.length)]; } while (x.words.length > 1 && w === kc.dataset.w); kc.dataset.w = w; kc.innerHTML = T(w); }
+  else if (act === 'glogin') GO.login(); else if (act === 'glink') GO.link(); else if (act === 'gunlink') GO.unlink();
   else if (act === 'logout') { if (PUSH.can() && Notification.permission === 'granted') { await PUSH.off(); await flush('push'); } flushAll(); if (A.mode === 'cloud') { b.disabled = true; for (let i = 0; i < 30 && Object.values(A.busy).some(Boolean); i++) await sleep(100); for (let i = 0; i < 80 && !A.fb; i++) await sleep(100); if (!A.fb) { b.disabled = false; toast('No connection. Please try again when you are online.'); return; } MIR.leave(); MIR.on = false; try { await A.fb.auth().signOut(); } catch (err) { } } else { try { localStorage.removeItem('a2:who'); } catch (err) { } } try { Object.keys(sessionStorage).filter(k => k.startsWith('a2:sl:')).forEach(k => sessionStorage.removeItem(k)); } catch (err) { } location.hash = ''; location.reload(); }
   else if (act === 'export') { /* an iPhone wants the copy to start at the tap, even when the text is not ready yet */
     const make = async () => { for (const k of ['settings', 'stats', 'exam', 'exam2', 'examb', 'daily', 'duel', 'mist', 'check', 'words', ...[...Array(13)].map((_, i) => i + 1).concat([...Array(12)].map((_, i) => i + 21)).flatMap(n => ['prog-k', 'srs-k', 'write-k', 'notes-k'].map(x => x + n))]) await getDoc(k); return JSON.stringify(A.cache); };
@@ -2829,35 +2831,62 @@ async function bootCloud() {
   A.fb = firebase; if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(CFG); A.fs = firebase.firestore(); A.mode = 'cloud';
   try { A.fs.enablePersistence({ synchronizeTabs: true }).catch(() => { }); } catch (e) { }
   firebase.auth().onAuthStateChanged(async u => {
+    if (u && GO.stray(u)) { if (!GO.busy) GO.drop(u); return; }
     if (u) {
+      setTimeout(GO.fill, 0);
       if (A.early && u.uid === A.uid) { loadAll().then(() => setSync('synced')); watchBoard(); return; }
       if (A.uid) { MIR.leave(); wipe(); }
       A.uid = u.uid;
-      const email = (u.email || '').toLowerCase(), un = email.split('@')[0];
-      A.name = (window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' })[un] || u.displayName || un;
+      const un = unOf(u); A.name = USERS[un] || u.displayName || un || 'Me';
       afterLogin();
     } else { if (A.uid) { MIR.leave(); wipe(); } showCloudLogin(); }
   });
 }
 function wipe() { Object.assign(A, { early: false, live: false, full: false, col: false, uid: null, name: '', cache: {}, seed: {}, base: {}, sent: {}, got: {}, dirty: {}, busy: {}, again: {}, late: {}, pend: {}, unsure: {}, all: null, board: [], mine: null }); }
 const USERS = window.A2_USERS || { sushil1: 'Sushil', jenisha1: 'Jenisha' };
-const mailOf = u => u + '@deutsch-a2.app';
+const DOM = '@deutsch-a2.app', mailOf = u => u + DOM;
+/* only our own addresses are usernames: sushil1@gmail.com is somebody else */
+const unOf = u => { const m = (u.email || '').toLowerCase(); return m.endsWith(DOM) ? m.slice(0, -DOM.length) : ''; };
+/* Login with Google: a second key to a username, never a new learner. An unknown Google account is removed again at once,
+   GO.cred keeps it in memory until the person has logged in once with the username, then the two are connected. */
+const GO = {
+  busy: false, cred: null,
+  has: u => (u && u.providerData || []).find(p => p && p.providerId === 'google.com'),
+  stray: u => !!GO.has(u) && !USERS[unOf(u)],
+  drop: u => u.delete().catch(() => A.fb.auth().signOut()).catch(() => { }),
+  prov() { const p = new A.fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return p; },
+  why(e) { const c = e && e.code || '';
+    return /cancelled-popup/.test(c) ? '' : /popup-closed|user-cancelled/.test(c) ? 'The Google window was closed before you finished.' : /popup-blocked/.test(c) ? 'Your browser blocked the Google window. Allow pop-ups for this site and try again.' : /already-in-use|email-already/.test(c) ? 'This Google account is already connected to another username.' : /already-linked/.test(c) ? 'This username already has a Google account. Disconnect it first in Settings.' : /network/.test(c) ? 'No connection. Please try again when you are online.' : 'Google did not work here (' + (c.replace('auth/', '') || 'error') + ').'; },
+  async login() { /* the Google window must open directly from the tap: no waiting before it */
+    const err = x => { const l = $('#lerr'); if (l) l.textContent = x; }; err(''); GO.busy = true;
+    try { const r = await A.fb.auth().signInWithPopup(GO.prov()); if (GO.stray(r.user)) { GO.cred = r.credential; await GO.drop(r.user); } }
+    catch (e) { const w = GO.why(e); if (w) err(w + ' You can always use your username.'); }
+    GO.busy = false; const u = A.fb.auth().currentUser; if (u && GO.stray(u)) await GO.drop(u);
+  },
+  async join() { const c = GO.cred; if (!c) return; GO.cred = null; /* after the username login */
+    try { await A.fb.auth().currentUser.linkWithCredential(c); toast('Google is connected. Next time one tap is enough.'); } catch (e) { toast(GO.why(e)); } GO.fill(); },
+  async link() { try { await A.fb.auth().currentUser.linkWithPopup(GO.prov()); toast('Google is connected'); } catch (e) { const w = GO.why(e); if (w) toast(w); } GO.fill(); },
+  async unlink() { try { await A.fb.auth().currentUser.unlink('google.com'); toast('Google is disconnected'); } catch (e) { toast(GO.why(e)); } GO.fill(); },
+  btn: (act, t) => `<button type="button" class="btn gbtn" data-act="${act}"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${t}</span></button>`,
+  fill() { const el = $('#gcard'); if (!el) return; const u = A.fb && A.fb.auth().currentUser, g = GO.has(u);
+    el.innerHTML = `<h3>Login with Google</h3>` + (!u ? '<p class="note">You can connect Google here as soon as you are online.</p>' : g ? `<p class="note">Connected${g.email ? ' with <b>' + esc(g.email) + '</b>' : ''}. Your username and password still work too.</p><div class="row"><button class="btn ghost sm" data-act="gunlink">Disconnect Google</button></div>` : `<p class="note">Connect your Google account to <b>${esc(unOf(u) || A.name)}</b>. Then you can log in with one tap and keep all your progress.</p>${GO.btn('glink', 'Connect Google')}`); }
+};
 function showCloudLogin() {
   document.body.classList.add('out');
   main().innerHTML = `<div class="login"><div class="scene">${window.SCENE(0)}</div><div class="lcard"><div class="band"><h1>Deutsch zu zweit</h1><p>A2 and B1: two learners, one journey through German.</p></div>
-    <form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
+    ${GO.cred ? '<div class="gnew" role="status"><b>One last step</b>Log in once with your username and password. After that, Google opens your progress with one tap.</div>' : ''}<form id="lf" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. sushil1" required></label>
     <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••" required></label>
-    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button><p class="hint">Your progress syncs across all your devices.</p></form></div></div>`;
+    <p class="err" id="lerr" role="alert"></p><button class="btn teal">Log in</button>${GO.cred ? '' : `<p class="gor"><span>or</span></p>${GO.btn('glogin', 'Continue with Google')}`}<p class="hint">Your progress syncs across all your devices.</p></form></div></div>`;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); $('#lerr').textContent = '';
     const u = $('#lu').value.trim().toLowerCase(), pw = $('#lp').value;
     if (!USERS[u]) { $('#lerr').textContent = 'This username does not exist.'; return; }
     const auth = A.fb.auth();
-    try { await auth.signInWithEmailAndPassword(mailOf(u), pw); }
+    try { await auth.signInWithEmailAndPassword(mailOf(u), pw); GO.join(); }
     catch (err) {
       const c = err && err.code || '';
       if (/user-not-found|invalid-credential|invalid-login/.test(c)) {
-        try { await auth.createUserWithEmailAndPassword(mailOf(u), pw); return; }
+        try { await auth.createUserWithEmailAndPassword(mailOf(u), pw); GO.join(); return; }
         catch (e2) { $('#lerr').textContent = /email-already-in-use/.test(e2.code || '') ? 'Wrong password.' : /weak-password/.test(e2.code || '') ? 'The password needs at least 6 characters.' : 'Login failed (' + (e2.code || 'error') + ').'; return; }
       }
       $('#lerr').textContent = /wrong-password/.test(c) ? 'Wrong password.' : /too-many/.test(c) ? 'Too many attempts. Please wait a moment.' : 'Login failed (' + (c || 'error') + ').';

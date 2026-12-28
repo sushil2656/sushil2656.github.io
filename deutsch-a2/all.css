@@ -886,6 +886,10 @@ textarea{border-radius:20px!important;border:2px solid var(--line)!important;fon
 .fincard{border-radius:36px}.stamp{border-color:var(--sun2);color:var(--teal);background:var(--gold2)}
 .login{display:block;padding:0;min-height:100vh;position:relative;overflow:hidden}.login>.scene{position:absolute;inset:0}
 .lcard{position:relative;z-index:1;width:min(430px,calc(100vw - 32px));margin:clamp(110px,26vh,260px) auto 30px;padding:30px 26px 26px;border-radius:36px;background:var(--bg);box-shadow:0 24px 60px rgba(10,40,50,.28)}
+.btn.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fff;color:#1f1f1f;border:1.5px solid #c9cfd3;box-shadow:none}.gbtn svg{width:20px;height:20px;flex:none}
+.gor{display:flex;align-items:center;gap:12px;margin:2px 0;color:var(--mute);font-size:14px}.gor:before,.gor:after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.gnew{margin:0 0 16px;padding:12px 16px;border-radius:18px;background:var(--sun);color:#17323b;font-size:15px;line-height:1.45}.gnew b{display:block}
+#gcard{margin:14px 0 18px}#gcard .gbtn{width:auto;margin-top:10px}#gcard h3{margin:0 0 4px}
 .login .band{margin-bottom:20px}.login .band h1{font-size:42px}.login form,.who2{width:100%}.login input{border-width:2px;border-radius:18px}
 .who2 button{background:var(--sun);color:var(--sunk);border-radius:26px;box-shadow:0 5px 0 var(--sun2);font-size:26px}.who2 button:nth-child(2){background:#ff8fb8;color:#4a0d28;box-shadow:0 5px 0 #d65f8c}
 :root[data-theme=dark] .scene svg,:root[data-theme=dark] .mi img{filter:brightness(.66) saturate(.9)}
