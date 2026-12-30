@@ -1,4 +1,4 @@
-window.A2_V = '63, 28 December 2026';
+window.A2_V = '64, 30 December 2026';
 /* daily.js */
 /* The question of the day. One small question, the same for both learners.
    Used by the site (app.js) and by the daily notification (sender in the repo folder deutsch-a2-push).
