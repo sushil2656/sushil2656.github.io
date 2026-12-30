@@ -355,6 +355,14 @@ h2 em{font-style:normal;color:var(--dim)}
 .did2 strong{color:var(--fg);font-weight:550}
 
 /* project */
+.shots{position:relative;margin:0 0 72px;padding:0 0 44px}
+.shots img{display:block;height:auto;border:1px solid var(--line2)}
+.shots .lap{width:88%;border-radius:16px}
+.shots .pho{position:absolute;right:0;bottom:0;width:21%;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 6px var(--bg)}
+.shots .ph2{display:none}
+.proj2.first{padding-top:0}.proj2.next{margin-top:88px}
+@media(max-width:860px){.shots{margin-bottom:44px;padding-bottom:56px}.shots .lap{width:100%;border-radius:12px}.shots .pho{width:26%;right:14px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 4px var(--bg)}.proj2.next{margin-top:64px}}
+@media(max-width:560px){.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0;margin-bottom:40px}.shots .lap{display:none}.shots .ph2,.shots .pho{display:block;position:static;width:100%;border-radius:18px;box-shadow:none}.shots .pho{margin-top:28px}.shots .ph2{margin-bottom:28px}}
 .proj2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start;padding-top:48px}
 .pl h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.04em;font-weight:640;line-height:1.1;margin:16px 0 18px}
 .pl p{color:var(--mute);font-size:17px;line-height:1.7;margin-bottom:14px}
@@ -871,8 +879,32 @@ h1{margin-top:0;color:var(--fg);background:none}h1 span{color:var(--mute);font-w
 <section class="s" id="project">
  <div class="wrap">
   <div class="shead rv"><div class="eyebrow">Projects</div>
-   <h2 class="split">A middleman for buyers and sellers. <em>My bachelor's project.</em></h2></div>
-  <div class="proj2 topline">
+   <h2 class="split">From an idea to a working platform. <em>My projects.</em></h2></div>
+  <figure class="shots rv">
+   <img class="lap" src="german-laptop.webp" srcset="german-laptop-s.webp 880w,german-laptop.webp 1760w" sizes="(max-width:860px) 92vw,900px" width="1760" height="1078" loading="lazy" decoding="async" alt="The German learning platform on a laptop: the chapter Meine Stadt, with a drawing of an old town and tiles for vocabulary, grammar and listening.">
+   <img class="ph2" src="german-phone-2.webp" width="585" height="1200" loading="lazy" decoding="async" alt="The German learning platform on a phone: the chapter Meine Stadt with a drawing of an old town.">
+   <img class="pho" src="german-phone.webp" width="585" height="1200" loading="lazy" decoding="async" alt="The same chapter on a phone: a grammar page with a short explanation and a table.">
+  </figure>
+  <div class="proj2 first">
+   <div class="pl rv">
+    <div class="cnum">Personal project, since December 2026</div>
+    <h3>German learning platform</h3>
+    <p>A web app that takes English speakers through German <strong>A2</strong> and <strong>B1</strong>. It has 25 chapters with vocabulary, grammar, listening, reading, writing and speaking, and a practice exam for each level.</p>
+    <p>Learners log in, their progress stays in sync between phone and laptop, and the course also works offline.</p>
+    <p>I planned, directed and reviewed the project. The code was written with <strong>AI tools</strong>, following my requirements.</p>
+    <div class="stack" style="margin-top:26px"><span>AI tools</span><i>/</i><span>JavaScript</span><i>/</i><span>HTML</span><i>/</i><span>CSS</span><i>/</i><span>Firebase</span></div>
+   </div>
+   <div class="pr rv">
+    <div class="cnum">My part</div>
+    <ol class="flow">
+     <li><span class="n">1</span><div><b>Requirements</b><em>What a learner needs in every chapter</em></div></li>
+     <li><span class="n">2</span><div><b>Direction</b><em>Priorities, design choices and content rules</em></div></li>
+     <li><span class="n">3</span><div><b>Testing</b><em>On phone and laptop, as a learner myself</em></div></li>
+     <li><span class="n">4</span><div><b>Review</b><em>Feedback on each round, until it was right</em></div></li>
+    </ol>
+   </div>
+  </div>
+  <div class="proj2 topline next">
    <div class="pl rv">
     <div class="cnum">Bachelor's project, 2024</div>
     <h3>Real estate management system</h3>
