@@ -353,7 +353,7 @@ test: { id:'k2-test', items:[
  {t:'mc', q:'Wir gehen heute Abend ___ Theater.', o:['im','ins','in dem'], a:1, e:'Where do we go to? You use the Akkusativ. *in das Theater* gets short: *ins Theater*.', ea:'This evening we are going to the theatre.'},
  {t:'mc', q:'Sie wohnt ___ Studentenwohnheim.', o:['ins','im','in das'], a:1, e:'Where does she live? You use the Dativ. *in dem Studentenwohnheim* gets short: *im Studentenwohnheim*.', ea:'She lives in the student residence.'},
  {t:'gap', q:'Die Katze sitzt zwischen ___ Kissen. (die Kissen, Plural)', a:['den'], e:'Where is the cat? It is there, so you use the Dativ. In the plural it is *den*.', why:{'die':'*zwischen die Kissen* answers "where to?". But the cat is there already, so it is *den*.'}, ea:'The cat is sitting between the cushions.'},
- {t:'tf', q:'In „Fenster“ spricht man st wie „scht“.', a:false, e:'In the middle of a word you say st like in English: *Fenster*. You only say "scht" at the start: *Stadt*.', ea:'In “Fenster” you say st like “scht”.'},
+ {t:'tf', q:'In „Fenster“ spricht man st wie „scht“.', a:false, e:'In *Fenster* the st is in the middle of the word, so you say it like in English. You say "scht" at the start of a word (*Stadt*) or of a word part (Haupt+*stadt*).', ea:'In “Fenster” you say st like “scht”.'},
  {t:'tf', q:'In „Sport“ spricht man sp wie „schp“.', a:true, e:'At the start of a word you say "schp": *Sport*, *Sprache*.', ea:'In “Sport” you say sp like “schp”.'},
  {t:'order', w:'Früher konnte ich nicht gut Englisch sprechen', alt:['Früher konnte ich Englisch nicht gut sprechen'], e:'*konnte* is in place 2. The second verb, *sprechen*, goes to the end.', ea:'In the past I couldn’t speak English well.'}
 ]}

@@ -174,7 +174,7 @@ In your B1 book this is called *Präteritum*.`, n: `` },
 |! Real | Not real
 | Wenn ich Zeit *habe*, *komme* ich. {If I have time, I will come. Maybe I have time.} | Wenn ich Zeit *hätte*, *würde* ich kommen. {If I had time, I would come. But I have no time.}
 In your B1 book this is called *Konjunktiv II*.`, n: `` },
-'b1-pass': { t: 'The bread is baked: wird + ge-form', v: {"id":"43m6-wQuaGo","min":8,"ch":"YourGermanTeacher","t":"The German passive explained"}, l: `Sometimes it is not important *who* does something. Only the action is important. Then German uses *werden* and the ge-form.
+'b1-pass': { t: 'They are building here: wird + ge-form', v: {"id":"43m6-wQuaGo","min":8,"ch":"YourGermanTeacher","t":"The German passive explained"}, l: `Sometimes it is not important *who* does something. Only the action is important. Then German uses *werden* and the ge-form.
 > Das Brot *wird* jeden Morgen *gebacken*. | The bread is baked every morning.
 > Hier *wird* Deutsch *gesprochen*. | German is spoken here.
 > Die Fahrräder *werden repariert*. | The bikes are being repaired.
@@ -260,7 +260,7 @@ Sometimes you don’t want to say the noun again. Then the ending shows if it is
 | das | mein Kind {child} | mit mein*em* Kind
 | Plural | meine Kinder {children} | mit mein*en* Kinder*n*
 > Ich koche mit meiner Freundin. | I cook with my girlfriend.
-! The same with dein, sein, ihr, unser: mit dein*em* Bruder (with your brother).` },
+! The same with dein, sein, ihr, unser: mit dein*em* Bruder (with your brother). euer loses an e: mit *eurem* Bruder.` },
 'k1-g2': { t: 'Yes, no or doch?', v: {"id":"_hO3rtPz1x0","min":3,"ch":"Learn German","t":"ja, nein oder doch?"}, l: `# When do you say doch?
 Somebody asks you a question with *nicht* (not) or *kein* (no). They think the answer is no. But the answer is yes! Then you say *Doch*.
 > Isst du *kein* Fleisch? – *Doch*, ich esse Fleisch! | Don’t you eat meat? – Yes, I do eat meat!
@@ -278,8 +278,8 @@ English has no special word for this. You say: Yes, I do! In German you say: Doc
 ? Trinkst du keinen Kaffee? – ___, ich trinke Kaffee! {Don’t you drink coffee? – Yes, I do!} | Ja / *Doch* / Nein | There is keinen in the question, and the answer is yes. So you say Doch.
 ? Magst du Pizza? – ___, sehr! {Do you like pizza? – Yes, very much!} | *Ja* / Doch / Nein | There is no nicht and no kein in the question. So you say Ja.
 ? Kommst du nicht mit? – ___, ich habe keine Zeit. {Aren’t you coming? – No, I have no time.} | Ja / Doch / *Nein* | The answer is no. So you say Nein.
-~ *kein* goes with a noun: kein Fleisch (no meat), keinen Hunger (no hunger).
-~ *nicht* goes with everything else: nicht scharf (not spicy), ich koche nicht (I don’t cook).
+~ *kein* goes with a noun that has no der, die, das or mein: kein Fleisch (no meat), keinen Hunger (no hunger).
+~ *nicht* goes with the rest: nicht scharf (not spicy), nicht mein Glas (not my glass), ich koche nicht (I don’t cook).
 + doch in the middle of a sentence
 Here doch is not an answer. It makes your sentence sound friendly.
 > Komm *doch* mit! | Why don’t you come along!
@@ -340,7 +340,8 @@ Do you also name a part of the body or something to wear (hands, teeth, jacket)?
 | er, sie, es | freut *sich* | sie, Sie | freuen *sich*
 > Ich fühle *mich* gut. | I feel good.
 > Ich freue mich *auf* den Urlaub. | I am looking forward to the holiday. (It comes later.)
-> Ich freue mich *über* das Geschenk. | I am happy about the present. (I have it now.)` },
+> Ich freue mich *über* das Geschenk. | I am happy about the present. (I have it now.)
+> Ich wasche *mir* die Hände. | I wash my hands. (my hands = mir die Hände)` },
 'k1-g4': { t: 'Sentences with weil (because)', g: 'Nebensatz mit weil', v: {"id":"nymodKZcdpU","min":13,"ch":"Learn German","t":"A2 Lesson 4: weil and denn"}, l: `# When do you need it?
 *weil* means because. You say why you do something.
 > Ich koche selbst, *weil* das gesünder *ist*. | I cook myself because it is healthier.
@@ -376,7 +377,7 @@ In a short answer you can use weil alone:
 You talk about the past and want to say: I could, I had to, I was allowed to, I wanted to.
 > Früher *musste* ich früh aufstehen. | In the past I had to get up early.
 # The past forms
-Take away the two dots and add *‑te*.
+Start from the basic form. Take away the two dots and change ‑en to *‑te*: können (can), ich konn*te* (I could). Only mögen is special: ich *mochte* (I liked).
 |! Now | Past | English
 | ich kann | ich *konnte* | I could
 | ich muss | ich *musste* | I had to
@@ -384,7 +385,7 @@ Take away the two dots and add *‑te*.
 | ich will | ich *wollte* | I wanted to
 | ich soll | ich *sollte* | I was supposed to
 | ich mag | ich *mochte* | I liked
-? Früher ___ ich viel lernen. {In the past I had to study a lot.} | muss / *musste* / müsste | Take away the two dots and add ‑te: musste.
+? Früher ___ ich viel lernen. {In the past I had to study a lot.} | muss / *musste* / müsste | müssen, without the dots and with ‑te: musste.
 # The endings
 They are the same for all six verbs.
 |! Person | Past
@@ -410,7 +411,7 @@ It stays in its basic form (fernsehen, tragen, sprechen).
 ~ | wir | waren | hatten
 ~ | ihr | wart | hattet
 ~ | sie, Sie | waren | hatten
-~ > Meine Lehrer waren streng. | My teachers were strict.`, n: `Take away the two dots and add ‑te.
+~ > Meine Lehrer waren streng. | My teachers were strict.`, n: `Basic form without the dots, ‑en becomes ‑te: können, konn*te*. Special: mögen, *mochte*.
 |! Now | Past | English
 | ich kann | ich *konnte* | I could
 | ich muss | ich *musste* | I had to
@@ -429,6 +430,7 @@ Nobody moves the thing. It is already there.
 | *liegen* {to lie} | Das Buch liegt auf dem Bett. {The book is on the bed.}
 | *sitzen* {to sit} | Das Kind sitzt auf dem Stuhl. {The child is sitting on the chair.}
 | *hängen* {to hang} | Das Bild hängt an der Wand. {The picture is on the wall.}
+~ In Bavaria people also say *ist gestanden*, *ist gelegen*, *ist gesessen*. In the exam use *hat*.
 # Where do you put it?
 Now somebody moves the thing to a new place.
 |! Verb | Example
@@ -576,7 +578,7 @@ How do you choose? Look at the next word. Is it a noun, like Handy or App? Then 
 | gern {gladly} | lieber | am *liebsten*
 | hoch {high} | höher | am *höchsten*
 | nah {near} | näher | am *nächsten*
-After d, t, s, ß and z you add one more *e*. Then it is easier to say: am ält*e*sten, am kürz*e*sten, am nett*e*sten (the nicest). Only groß is different: am größten.
+After d, t, s, ß and z you add one more *e*. Then it is easier to say: am ält*e*sten, am kürz*e*sten, am nett*e*sten (the nicest). No extra e: am größten (the biggest) and words in ‑end, am spannend*sten* (the most exciting).
 ? Welches Handy ist am ___? {Which phone is the best?} | gutsten / *besten* | gut is special: gut, besser, am besten.
 # What you like most: am liebsten
 > *Am liebsten* sehe ich Komödien. | Most of all I like watching comedies.
@@ -665,7 +667,8 @@ You put a word like klein (small), neu (new) or schön (nice) before a noun. The
 # How to choose
 - Do you see *den*? Write *‑en*.
 - Is it plural (more than one)? Write *‑en*.
-- In all other cases write *‑e*.
+- Is it one thing or person after der, die or das? Write *‑e*.
+- After *dem* it is always *‑en*. That comes in topic 3.
 > Der neu*e* Kollege heißt Anil. | The new colleague is called Anil.
 > Ich kenne den neu*en* Kollegen. | I know the new colleague.
 > Hast du die lecker*e* Torte gesehen? | Have you seen the delicious cake?
@@ -693,7 +696,7 @@ It is the same with der Nachbar (neighbour), der Kunde (customer), der Junge (bo
 | die | die groß*e* Torte {the big cake} | die groß*e* Torte
 | das | das schön*e* Fest {the nice festival} | das schön*e* Fest
 | Plural | die klein*en* Kinder {the small children} | die klein*en* Kinder
-! After den and in the plural: ‑en. Everywhere else: ‑e.` },
+! After den and in the plural: ‑en. After der, die, das for one: ‑e.` },
 'k4-g3': { t: 'Adjective endings after dem and der (Dativ)', g: 'Adjektive nach der, die, das: Dativ', v: {"id":"OXuWyGG6-Rg","min":13,"ch":"Learn German","t":"A2 Lesson 7: Adjective endings, Dativ"}, l: `# The easiest rule of all
 In the Dativ, the ending is always *‑en*.
 |! | the … | with the …
@@ -761,7 +764,7 @@ mein, dein, sein, ihr, unser and kein work in the same way as ein.
 ? Sie hat ein ___ Büro. {She has a nice office.} | *schönes* / schöner / schöne | das Büro: the s of das goes to schön. So it is schönes.
 ? Ich habe einen ___ Chef. {I have a nice boss.} | netter / *netten* | After einen the ending is always ‑en.
 # No article in the plural
-The plural of *ein* is nothing: ein Mechaniker (a mechanic), Mechaniker (mechanics). Then the ending is *‑e*, like in die.
+The plural of *ein* is nothing: ein Mechaniker (a mechanic), Mechaniker (mechanics). Then the ending is *‑e*, like in die. After mit, bei, von and helfen it is *‑en*: mit nett*en* Kollegen (with nice colleagues).
 > Gut*e* Mechaniker sind schwer zu finden. | Good mechanics are hard to find.
 ~4 After der, die, das there are only ‑e and ‑en: d*er* neu*e* Job, but ein neu*er* Job. The letter r is always there once.`, n: `ein does not show der or das. So the next word shows it: neu*er* Job (der), klein*es* Büro (das).
 |! | Nominativ | Akkusativ | Dativ
@@ -1002,7 +1005,7 @@ In texts you also see des and der (of the):
 'k7-g4': { t: 'Time words: until, more than, from … on', v: {"id":"MaJ0LEQ3Jf4","min":7,"ch":"YourGermanTeacher","t":"Time words for A2: seit, über, von … an"}, l: `# Three small words
 |! Word | Example
 | *ab* {from … on: the start} | Ab Montag lerne ich jeden Tag. {From Monday on I will study every day.}
-| *bis* {until: the end} | Das Büro ist bis 17 Uhr offen. {The office is open until 5 pm.}
+| *bis* {until, by: the end} | Das Büro ist bis 17 Uhr offen. {The office is open until 5 pm.}
 | *über* {more than} | Der Film dauert über zwei Stunden. {The film takes more than two hours.}
 *Bis Freitag!* also means See you on Friday!
 ? Ich arbeite ___ 18 Uhr, dann habe ich Zeit. {I work until 6 pm, then I have time.} | ab / *bis* / über | 6 pm is the end. So it is bis.
@@ -1033,7 +1036,7 @@ Say *ab* when it starts now or later. Say *seit* when it started in the past and
 > *während des* Kurses | during the course`, n: `Learn each time word with its example.
 |! Word | Example
 | *ab* {from … on} | ab dem 1. März {from 1 March on}
-| *bis* {until} | bis Freitag {until Friday}
+| *bis* {until, by} | bis Freitag {until Friday, by Friday}
 | *bis zu* {until} | bis zum Wochenende {until the weekend}
 | *seit* {since, for} | seit einem Jahr {for a year}
 | *vor* {before} | vor dem Essen {before the meal}
@@ -1086,7 +1089,7 @@ The person comes first, then the thing. In English you can say it like that too:
 ? Ich gebe ___ einen Kaffee. {I give the man a coffee.} | den Mann / *dem Mann* | The man gets it (to whom?). That is Dativ: dem Mann.
 ? Lena schenkt ihrer Mutter ___. {Lena gives her mother a book.} | einem Buch / *ein Buch* | The book is the thing (what?). That is Akkusativ: ein Buch.
 # Verbs that work like this
-|! Verb | Verb
+|! Verbs | More verbs
 | geben {to give} | bringen {to bring}
 | schenken {to give a present} | kaufen {to buy}
 | zeigen {to show} | leihen {to lend}
@@ -1232,7 +1235,7 @@ After als and wenn the verb goes to the end. If you start with als or wenn, the 
 # als, wenn or wann?
 *wann* asks about the time. It means at what time or on which day.
 > Weißt du, *wann* der Vermieter kommt? | Do you know when the landlord is coming?
-~ You need war (was) and hatte (had) in almost every sentence with als: Als ich klein *war* … (When I was little …)`, n: `als = one time in the past. wenn = many times, now, or later. The verb goes to the end.
+~ You need war (was) and hatte (had) in almost every sentence with als: Als ich klein *war* … (When I was little …)`, n: `als = one time or one period in the past. wenn = many times, now, or later. The verb goes to the end.
 > *Als* ich klein war, hatten wir einen Hund. | When I was little, we had a dog.
 > Immer *wenn* Oma kam, gab es Kuchen. | Whenever Grandma came, there was cake.
 > *Wenn* ich fertig bin, rufe ich an. | When I am done, I will call.
@@ -1240,7 +1243,7 @@ After als and wenn the verb goes to the end. If you start with als or wenn, the 
 'k9-g3': { t: 'The past in stories: went, came, found', g: 'Präteritum', v: {"id":"4LNYDj-eX5A","min":11,"ch":"Learn German","t":"A2 Lesson 26: The past in stories"}, l: `# When do you need it?
 When you speak, you say *Ich bin gegangen* (I went). In stories, books and news you read a shorter form: *Ich ging*. The meaning is the same.
 > Sie *fand* den Schlüssel. = Sie hat den Schlüssel gefunden. | She found the key.
-In A2 you mostly have to understand these forms. In B1 you will write them.
+In A2 you mostly have to understand these forms. Learn to write these six first: war, hatte, ging, kam, sagte, wohnte.
 # Regular verbs: add ‑te
 wohnen (to live): ich wohn*te* (I lived). spielen (to play): sie spiel*te* (she played).
 # Irregular verbs change
@@ -1265,6 +1268,7 @@ gehen (to go): ich *ging* (I went). You have to learn these forms, like in Engli
 | laufen {to run, walk} | *lief* {ran, walked} | ist gelaufen
 | bleiben {to stay} | *blieb* {stayed} | ist geblieben
 | denken {to think} | *dachte* {thought} | hat gedacht
+| wissen {to know} | *wusste* {knew} | hat gewusst
 *es gab* means there was or there were.
 > Früher gab es hier ein Kino. | There used to be a cinema here.
 > Plötzlich kam ein Hund um die Ecke. | Suddenly a dog came around the corner.
@@ -1281,7 +1285,7 @@ gehen (to go): ich *ging* (I went). You have to learn these forms, like in Engli
 | bleiben {to stay} | *blieb* | ist geblieben
 | denken {to think} | *dachte* | hat gedacht
 > Plötzlich kam ein Hund. | Suddenly a dog came.
-! ich and er are the same: ich ging, er ging. With wir and sie add ‑en: wir ging*en*.` },
+! ich and er are the same: ich ging, er ging. With wir and sie (they): wir ging*en* (we went), wir wohnt*en* (we lived).` },
 'k10-g1': { t: 'What kind of …?', v: {"id":"wrTpfanvPL8","min":9,"ch":"Coffee Break Languages","t":"Using was für in German"}, l: `# When do you need it?
 You want to know the type of a thing or a person. *Was für ein* means what kind of.
 > *Was für ein* Konzert ist das? – Ein Rockkonzert. | What kind of concert is it? – A rock concert.
@@ -1368,7 +1372,7 @@ When you speak, etwas often becomes *was*: Willst du *was* trinken? (Do you want
 After *etwas* and *nichts* you can also use words like neu (new), gut (good) or warm. They get a capital letter and *‑es*.
 > Gibt es etwas *Neues*? – Nein, nichts *Neues*. | Is there anything new? – No, nothing new.
 ? Ich möchte etwas ___ essen. {I would like to eat something warm.} | warm / warme / *Warmes* | After etwas the word gets a capital letter and ‑es: etwas Warmes.
-~ *kein* goes with a noun: Ich habe keine Karte. (I don’t have a ticket.) *nicht* goes with everything else: Das ist nicht teuer. (That is not expensive.)`, n: `Three words for people, three words for things.
+~ *kein* goes with a noun that has no der, die, das or mein: Ich habe keine Karte. (I don’t have a ticket.) *nicht* goes with the rest: Das ist nicht teuer. (That is not expensive.) Das ist nicht meine Karte. (That is not my ticket.)`, n: `Three words for people, three words for things.
 |! | All | Some | None
 | People | *alle* {everybody} | *jemand* {somebody} | *niemand* {nobody}
 | Things | *alles* {everything} | *etwas* {something} | *nichts* {nothing}
@@ -1805,8 +1809,8 @@ You need these words for dates and for floors (the second floor).
 | der zwei*te* {second} | der einundzwanzig*ste* {twenty-first}
 | der *dritte* {third} | der dreißig*ste* {thirtieth}
 | der vier*te* {fourth} | der einunddreißig*ste* {thirty-first}
-| der *siebte* {seventh} |
-| der *achte* {eighth} |
+| der *siebte* {seventh} | der zweiunddreißig*ste* {thirty-second}
+| der *achte* {eighth} | der hundert*ste* {hundredth}
 Four are special: *erste*, *dritte*, *siebte*, *achte*.
 ? Heute ist der ___ Mai. {Today is the third of May.} | dreite / *dritte* | 3 is special: dritte.
 # When? Then add ‑n

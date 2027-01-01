@@ -122,15 +122,15 @@ grammar: [
     {t:'mc', q:'Wir kaufen ___ Kindern ein Eis.', o:['die','der','den'], a:2, e:'The children get the ice cream. They are in the Dativ, and in the plural that is *den Kindern*.'},
     {t:'mc', q:'Kannst du ___ bitte deinen Schläger leihen?', o:['mir','mich','ich'], a:0, e:'You get the racket. The Dativ of *ich* is *mir* (to me).'},
     {t:'mc', q:'Welcher Satz ist richtig?', o:['Ich bringe meiner Oma Blumen.','Ich bringe meine Oma Blumen.','Ich bringe meiner Oma mit Blumen.'], a:0, e:'Grandma gets the flowers, so she is in the Dativ: *meiner Oma*. There is no *mit*.'},
-    {t:'order', w:'Anil erklärt seinem Freund die Regeln', alt:['Seinem Freund erklärt Anil die Regeln'], e:'First the person (*seinem Freund*), then the thing (*die Regeln*).'},
-    {t:'order', w:'Der Verein schenkt den Fans kostenlose Tickets', alt:['Den Fans schenkt der Verein kostenlose Tickets'], e:'First the people (*den Fans*), then the thing (*kostenlose Tickets*).'}
+    {t:'order', w:'Anil erklärt seinem Freund die Regeln', alt:['Seinem Freund erklärt Anil die Regeln','Die Regeln erklärt Anil seinem Freund','Anil erklärt die Regeln seinem Freund'], e:'First the person (*seinem Freund*), then the thing (*die Regeln*).'},
+    {t:'order', w:'Der Verein schenkt den Fans kostenlose Tickets', alt:['Den Fans schenkt der Verein kostenlose Tickets','Kostenlose Tickets schenkt der Verein den Fans'], e:'First the people (*den Fans*), then the thing (*kostenlose Tickets*).'}
   ], more:[
     {t:'gap', q:'Ich empfehle mein___ Eltern den Turm in Luzern.', a:['en'], e:'Your parents get the tip. They are in the Dativ, and in the plural that is *meinen Eltern*.', why:{'e':'*meine* is the normal form. The people who get something are in the Dativ: *meinen Eltern*.', 'em':'*meinem* is for one person. *Eltern* is plural, so it is *meinen*.'}},
     {t:'gap', q:'Jonas schickt sein___ Chefin eine E-Mail.', a:['er'], e:'The boss gets the email. She is in the Dativ, and *Chefin* is a die-word: *seiner Chefin*.', why:{'e':'*seine* is the normal form. The person who gets something is in the Dativ: *seiner*.'}},
     {t:'mc', q:'Ich wünsche ___ viel Glück!', o:['dich','dir','du'], a:1, e:'You wish something to a person. The Dativ of *du* is *dir*: *Ich wünsche dir viel Glück!*'},
     {t:'mc', q:'Zeigst du ___ deine Fotos?', o:['uns','unser','wir'], a:0, e:'We get to see the photos. The Dativ of *wir* is *uns* (to us).'},
     {t:'gap', q:'Mira kauft ihr___ Hund ein___ Ball.', a:['em','en'], e:'The dog gets something: *ihrem Hund*. The ball is the thing: *einen Ball*.'},
-    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', alt:['Den Kindern erzählt die Lehrerin eine Geschichte'], e:'First the people (*den Kindern*), then the thing (*eine Geschichte*).'},
+    {t:'order', w:'Die Lehrerin erzählt den Kindern eine Geschichte', alt:['Den Kindern erzählt die Lehrerin eine Geschichte','Eine Geschichte erzählt die Lehrerin den Kindern'], e:'First the people (*den Kindern*), then the thing (*eine Geschichte*).'},
     {t:'mc', q:'Der Schläger gehört ___.', o:['meinen Bruder','meinem Bruder','mein Bruder'], a:1, e:'*gehören* (to belong to) always needs the Dativ. *mein Bruder* becomes *meinem Bruder*.'},
     {t:'mc', q:'Ich rufe ___ heute Abend an.', o:['dir','du','dich'], a:2, e:'*anrufen* (to call) needs the Akkusativ. For *du* that is *dich*: *Ich rufe dich an.*'},
     {t:'mc', q:'Der Trainer hat gefragt, aber niemand hat ___ geantwortet.', o:['ihm','ihn','er'], a:0, e:'*antworten* (to answer) needs the Dativ. For *er* that is *ihm*.'}

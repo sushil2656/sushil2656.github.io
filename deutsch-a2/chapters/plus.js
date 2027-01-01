@@ -168,7 +168,7 @@
       ["die Wolke","die Wolken","cloud","Am Himmel sind dunkle Wolken.","There are dark clouds in the sky.","","Das Wetter"],
       ["bewölkt","","cloudy","Am Nachmittag ist es bewölkt.","It's cloudy in the afternoon.","","Das Wetter"],
       ["windig","","windy","Auf der Brücke ist es immer windig.","It's always windy on the bridge.","","Das Wetter"],
-      ["der Sturm","die Stürme","storm","Wegen des Sturms fahren keine Züge.","Because of the storm no trains are running.","","Das Wetter"],
+      ["der Sturm","die Stürme","storm","Bei dem Sturm fahren heute keine Züge.","No trains are running today because of the storm.","","Das Wetter"],
       ["der Ausgang","die Ausgänge","exit","Der Ausgang ist dort hinten links.","The exit is back there on the left.","","*Bus und Bahn"],
       ["der Wagen","die Wagen","car; carriage","Ihr Platz ist in Wagen sieben.","Your seat is in carriage seven.","","Mit dem Auto"],
       ["der Motorroller","die Motorroller","scooter","Mit dem Motorroller finde ich immer einen Parkplatz.","With the scooter I always find a parking space.","","Mit dem Auto"],
@@ -181,7 +181,12 @@
       ["drüben","","over there","Die Haltestelle ist da drüben.","The bus stop is over there.","","*Der Weg"],
       ["vorwärts","","forwards","Fahren Sie bitte ein bisschen vorwärts.","Please drive forward a little.","","Der Weg"],
       ["nirgends","","nowhere","Ich finde nirgends einen Parkplatz.","I can't find a parking space anywhere.","","Der Weg"],
-      ["abfliegen","","to take off, to leave (by plane)","Wann fliegt ihr ab?","When does your plane leave?","er fliegt ab, ist abgeflogen","Bus und Bahn"]
+      ["abfliegen","","to take off, to leave (by plane)","Wann fliegt ihr ab?","When does your plane leave?","er fliegt ab, ist abgeflogen","Bus und Bahn"],
+      ["das Meer","die Meere","sea","Wir fahren im Sommer ans Meer.","We are going to the sea in summer.","","In der Natur"],
+      ["der Strand","die Strände","beach","Die Kinder spielen am Strand.","The children are playing on the beach.","","In der Natur"],
+      ["der Wald","die Wälder","forest","Im Wald ist es ruhig.","It is quiet in the forest.","","In der Natur"],
+      ["das Tier","die Tiere","animal","Hast du ein Tier zu Hause?","Do you have an animal at home?","","In der Natur"],
+      ["der Wind","","wind","Heute ist der Wind stark.","The wind is strong today.","","Das Wetter"]
     ],
     7: [
       ["die Disziplin","","discipline","Zum Lernen braucht man Disziplin.","You need discipline to study.","","Lernen"],
