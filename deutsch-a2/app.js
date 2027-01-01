@@ -296,7 +296,7 @@ const SK6 = ['woerter', 'grammatik', 'hoeren', 'lesen', 'schreiben', 'sprechen']
 const skillPct = prs => SK6.map(k => Math.round(Object.values(prs).reduce((a, p) => a + stepVal(p, k), 0) / Object.keys(prs).length * 100));
 async function boardData() {
   const st = await getDoc('stats'), day = await dayRec(), sk = await streak();
-  const ch = {}, prs = {}; let wd = 0; for (const n of Object.keys(KAP)) { prs[n] = await chProg(+n); ch[n] = Math.round(prs[n].pct * 100); wd += Object.keys((await cardPool(+n)).s.c).length; }
+  const ch = {}, prs = {}; let wd = 0; for (const n of Object.keys(KAP)) { prs[n] = await chProg(+n); ch[n] = pcOf(prs[n].pct); wd += Object.keys((await cardPool(+n)).s.c).length; }
   /* what the other course has is kept in the own record, so it does not get lost on the board */
   const L = st.lv = st.lv || {}, sk1 = skillPct(prs); L[LV] = { ch: { ...ch }, wd, sk: sk1 }; const o = L[isB1 ? 'A2' : 'B1'] || {}; Object.assign(ch, { ...o.ch, ...ch });
   return { wd: wd + (o.wd || 0), sk: isB1 ? o.sk || [0, 0, 0, 0, 0, 0] : sk1, sk1: isB1 ? sk1 : o.sk || null, name: A.name, streak: sk.n, todayMin: Math.floor((day.s || 0) / 60), date: ymd(), totalMin: Math.floor((st.sec || 0) / 60), xp: st.xp || 0, ch, ...await duelData() };
@@ -507,13 +507,17 @@ function gradeWord(given, v) {
   if (v.pl && /^die /i.test(g) && judge(g, v.pl)) return { r: 0, msg: 'That is the plural. This card asks for one: the singular.' };
   const keys = glossKeys(v.en);
   const alt = allVocab().find(x => x.de !== v.de && judge(g, deForms(x.de).join('|')) && glossKeys(x.en).some(k => keys.includes(k)));
-  if (alt) return { r: 0, alt };
+  if (alt && twin(alt.de, v.de)) return { r: 0, alt };
+  if (alt) return { r: 0, msg: `„${alt.de}“ = ${alt.en}.` }; /* the same English word, another meaning */
   const m = /^(der|die|das)\s+(.*)$/.exec(v.de);
   if (m) { const gm = /^(?:(der|die|das)\s+)?(.*)$/i.exec(g);
     if (deForms(v.de).some(f => { const x = /^(der|die|das)\s+(.*)$/.exec(f); return x && fold(x[2]) === fold(gm[2]); })) return { r: 0, msg: gm[1] ? `The word is right, but the article is ${m[1]}, not ${gm[1].toLowerCase()}.` : `The word is right. Learn it with its article: ${m[1]}.` }; }
   if (g.length > 4 && deForms(v.de).some(f => lev(fold(g), fold(f)) <= 2)) return { r: 0, msg: 'Very close. Compare the spelling.' };
   return { r: 0, msg: '' };
 }
+/* words with really the same meaning. Two words can have the same English and another meaning: liegen and lügen are both „to lie“ */
+const TWINS = new Set('sich setzen=(sich) setzen;reservieren=buchen;zusammenwohnen=zusammenleben;das Poster=das Plakat;das Handy=das Mobiltelefon;benutzen=verwenden;spannend=aufregend;lustig=witzig;billig=günstig;finden=glauben;finden=meinen;finden=denken;glauben=meinen;glauben=denken;meinen=denken;einschalten=anmachen;zusagen=annehmen;absagen=ablehnen;ärgerlich=nervig;nervig=blöd;aussehen=wirken;dumm=blöd;wunderbar=großartig;das Gleis=der Bahnsteig;der Platz=der Sitzplatz;vereinbaren=ausmachen;vorhaben=planen;einpacken=packen;ruhig=leise;die Hilfe=die Unterstützung;unbedingt=auf jeden Fall;der Wettbewerb=der Wettkampf;die Ausdauer=die Kondition;der Stock=das Stockwerk;reden=sprechen;reden=sich unterhalten;sprechen=sich unterhalten;chatten=sich unterhalten;bieten=anbieten;das Benehmen=das Verhalten;sich entscheiden=sich entschließen;sich entscheiden=beschließen;sich entschließen=beschließen;die Rundreise=die Rundfahrt;gucken=schauen;gucken=zuschauen;schauen=zuschauen;beobachten=zuschauen;das Andenken=das Souvenir;entspannt=locker;die Strecke=die Distanz;merken=feststellen;das Gebiet=die Region;das Gebiet=die Umgebung;empfangen=erhalten;der Start=der Beginn;Bescheid geben=Bescheid sagen;dorthin=dahin;sich aufhalten=sich befinden;die Technik=die Technologie;die Taste=der Knopf;festlegen=festsetzen;die Anleitung=die Gebrauchsanweisung;die Auswahl=die Wahl;das Sonderangebot=die Aktion;gratis=kostenlos;anschaffen=besorgen;die Quittung=der Kassenbon;die Quittung=der Beleg;der Kassenbon=der Beleg;verlangen=fordern;der Ersatz=die Vertretung;kaputtgehen=brechen;kaputtmachen=brechen;überprüfen=kontrollieren;herausfinden=erfahren;herausfinden=feststellen;der Grund=die Begründung;ständig=dauernd;überhaupt nicht=gar nicht;nutzen=gebrauchen;nutzen=einsetzen;nutzen=anwenden;gebrauchen=anwenden;einsetzen=anwenden;gebrauchen=einsetzen;das Netz=das Netzwerk;überlegen=nachdenken;der Fachmann=der Experte;daher=deswegen;die Burg=das Schloss;die Urkunde=das Zertifikat;neulich=kürzlich;der Augenblick=der Zeitpunkt;anfangs=zunächst;geschehen=sich ereignen;geschehen=vorkommen;sich ereignen=vorkommen;das Unglück=die Katastrophe;die Wirklichkeit=die Realität;die Neuigkeit=die Nachrichten;merkwürdig=seltsam;hinterher=nachher;die Anzeige=die Annonce;die Stärke=die Kraft;anstellen=beschäftigen;die Abteilung=der Bereich;der Leiter=der Direktor;der Pfleger=der Betreuer;annehmen=akzeptieren;vergeblich=umsonst;die Arbeitsstelle=die Beschäftigung;die Arbeitsstelle=die Tätigkeit;die Beschäftigung=die Tätigkeit;die Beschäftigung=die Aktivität;die Tätigkeit=die Aktivität;erforderlich=nötig;die Mappe=der Ordner;die Lehrstelle=die Lehre;betreuen=pflegen;betreuen=sorgen;betreuen=achten;sorgen=pflegen;sorgen=achten;spülen=abwaschen;die Mülltonne=der Abfalleimer;die Tüte=der Sack;die Folge=das Ergebnis;das Material=der Stoff;der Stoff=das Tuch;die Ernährung=die Diät;die Hitze=die Wärme;reichen=ausreichen;reichen=genügen;ausreichen=genügen;höchstens=maximal;der Dreck=der Schmutz;sinnvoll=vernünftig;brennen=verbrennen;der Kasten=die Schachtel;die Gaststätte=die Kneipe;gering=niedrig;etwa=ungefähr;vor allem=besonders;die Forschung=die Recherche;vermutlich=voraussichtlich;vermuten=schätzen;ernst=ernsthaft;die Vorstellung=der Einfall;der Vortrag=das Referat;der Verwandte=der Angehörige;fair=gerecht;klären=regeln;unterstützen=fördern;die Unterstützung=die Förderung;der Patient=der Kranke;wieso=weshalb;die Entzündung=die Infektion;die Behandlung=die Therapie;der Rat=die Beratung;stoppen=stehen bleiben;übertragen=senden;auftreten=aufführen;beliebt=populär;ziemlich=eher;der Bericht=die Reportage;ankündigen=bekannt geben;die Abbildung=die Darstellung;das Detail=die Einzelheit;das Detail=die Angabe;die Einzelheit=die Angabe;wählen=aussuchen;verhaften=festnehmen;das Verbrechen=die Tat;einige=manche;die Anzahl=die Zahl;rauf=aufwärts;runter=abwärts;der Eingang=die Einfahrt;die Geschwindigkeit=das Tempo;der Flur=der Gang;innen=drin;das Einkommen=die Einnahme;sich etwas leisten=sich leisten;rechnen=berechnen'.split(';'));
+const twin = (a, b) => { const k = x => x.replace(/^\((.*?)\) /, '$1 ').replace(/\s*\([^)]*\)/g, '').replace(/^sich /, '').split(' / ')[0].trim(), A = k(a), B = k(b); return A === B || (twin.s = twin.s || new Set([...TWINS].map(p => p.split('=').map(k).sort().join('=')))).has([A, B].sort().join('=')); };
 const synHint = (alt, v) => `„${alt.de}“ is right too. I am looking for another word: it starts with „${v.de.replace(/^(der|die|das|sich)\s+/, '').replace(/^\(sich\)\s*/, '')[0]}“.`;
 /* the example sentence with the word blanked out, as a hint */
 function clozeOf(v) {
@@ -833,19 +837,22 @@ const trForms = it => {
   return it.f;
 };
 /* </forms> */
-const TRN = window.TRANS || {}, TRB = {};
-const transOf = g => TRN[g.id] || (TRB[g.id] = TRB[g.id] || buildOf(g).map(it => ({ t: 'tr', q: it.say, pre: it.pre, a: [it.w, ...(it.alt || [])].map(w => fullOf({ w, m: it.m })).join('||'), e: it.e })));
+const TRN = window.TRANS || {}, TRB = {}, MORE = window.MORE || { T: {}, O: {} }; /* MORE: other right answers (pipeline/more) */
+{ const add = (id, L) => { const m = MORE.O[id]; if (m) (L || []).forEach(it => { if (it.t === 'order' && m[it.w]) it.alt = [...(it.alt || []), ...m[it.w]]; }); };
+  for (const K of Object.values(KAP)) { K.grammar.forEach(g => { add(g.id, g.items); add(g.id + '-x', g.more); }); add(K.test.id, K.test.items); } }
+const withMore = (id, L) => { const m = MORE.T[id]; if (m && !L.ok) { L.forEach(it => { if (m[it.q]) it.a += '||' + m[it.q]; }); L.ok = 1; } return L; };
+const transOf = g => withMore(g.id, TRN[g.id] || (TRB[g.id] = TRB[g.id] || buildOf(g).map(it => ({ t: 'tr', q: it.say, pre: it.pre, a: [it.w, ...(it.alt || [])].map(w => fullOf({ w, m: it.m })).join('||'), e: it.e }))));
 /* The same sentence in another way: im / in dem, 7 / sieben, um sieben / um sieben Uhr, and words with the same meaning */
-const SAME = Object.fromEntries('gerne gern,rad fahrrad,raeder fahrraeder,telefon handy,smartphone handy,telefone handys,telefonen handys,smartphones handys,pc computer,rechner computer,deswegen deshalb,darum deshalb,daher deshalb,wieso warum,weshalb warum,alleine allein,mama mutter,mutti mutter,papa vater,vati vater,oma grossmutter,opa grossvater,sonnabend samstag,selber selbst'.split(',').map(x => x.split(' '))), CARD = {}, ORD = {};
+const SAME = Object.fromEntries('gerne gern,rad fahrrad,raeder fahrraeder,telefon handy,smartphone handy,telefone handys,telefonen handys,smartphones handys,pc computer,rechner computer,deswegen deshalb,darum deshalb,daher deshalb,wieso warum,weshalb warum,alleine allein,mama mutter,mutti mutter,papa vater,vati vater,oma grossmutter,opa grossvater,sonnabend samstag,selber selbst,seitdem seit,anstatt statt,umso desto,da weil,lebe wohne,lebst wohnst,lebt wohnt,leben wohnen,lebte wohnte,lebten wohnten,gelebt gewohnt,wecke weck,wasche wasch,buecherei bibliothek,kopfweh kopfschmerzen'.split(',').map(x => x.split(' '))), CARD = {}, ORD = {};
 {
   const a = 'null eins zwei drei vier fuenf sechs sieben acht neun zehn elf zwoelf dreizehn vierzehn fuenfzehn sechzehn siebzehn achtzehn neunzehn'.split(' '), z = 'zwanzig dreissig vierzig fuenfzig sechzig siebzig achtzig neunzig'.split(' ');
   for (let n = 0; n < 100; n++) { const w = n < 20 ? a[n] : (n % 10 ? (n % 10 === 1 ? 'ein' : a[n % 10]) + 'und' : '') + z[Math.floor(n / 10) - 2]; CARD[w] = n; for (const o of { 1: ['erst'], 3: ['dritt'], 7: ['siebt', 'siebent'], 8: ['acht'] }[n] || [w + (n < 20 ? 't' : 'st')]) for (const e of ['e', 'en', 'er', 'es', 'em']) ORD[o + e] = n; }
 }
 const SHORT = 'in dem im,an dem am,bei dem beim,von dem vom,zu dem zum,zu der zur,in das ins,an das ans,auf das aufs,für das fürs,durch das durchs,um das ums,über das übers,unter das unters,vor das vors,hinter das hinters'.split(',').map(x => { const w = x.split(' '); return [w[0] + ' ' + w[1], w[2]]; }), SHORTR = SHORT.map(([l, k]) => [new RegExp('(, *)?\\b' + fold(l) + '\\b', 'g'), fold(k)]);
 /* w = the words in one common form, c = after which of them there is a comma (or a full stop) */
-function canon(s) {
-  let t = fold(String(s).replace(/[’‘`´]/g, "'")).replace(/(\d)[:.]00\b/g, '$1').replace(/\b(geht|gibt)s\b/g, '$1 es').replace(/'s\b/g, ' es').replace(/\bein uhr\b/g, 'eins uhr').replace(/\b(zuhause|daheim)\b/g, 'zu hause').replace(/\b(nachhause|heim)\b/g, 'nach hause').replace(/\bnoch ?(ein ?)?mals?\b/g, 'noch einmal').replace(/\be[ -]?mail/g, 'mail').replace(/\bso ?was\b/g, 'so etwas').replace(/\b([us])[ -]?bahn/g, '$1bahn');
-  for (const [r, k] of SHORTR) t = t.replace(r, (m, c) => c ? m : k); /* not after a comma: das Haus, in dem ich wohne */
+function canon(s, long) { /* long = leave in dem, für das as they are */
+  let t = fold(String(s).replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ')).replace(/(\d)[:.]00\b/g, '$1').replace(/\b(geht|gibt)s\b/g, '$1 es').replace(/'s\b/g, ' es').replace(/\bein uhr\b/g, 'eins uhr').replace(/\b(zuhause|daheim)\b/g, 'zu hause').replace(/\b(nachhause|heim)\b/g, 'nach hause').replace(/\bnoch ?(ein ?)?mals?\b/g, 'noch einmal').replace(/\be[ -]?mail/g, 'mail').replace(/\bso ?was\b/g, 'so etwas').replace(/\b([us])[ -]?bahn/g, '$1bahn');
+  if (!long) for (const [r, k] of SHORTR) t = t.replace(r, (m, c) => c ? m : k); /* not after a comma: das Haus, in dem ich wohne */
   const w = [], c = new Set();
   for (const x of t.match(/[a-z]+|\d+\.(?= *[a-z])|\d+|[,;:.!?–—]/g) || []) {
     if (/^[a-z]/.test(x)) { if (x === 'uhr' && w.length && (w[w.length - 1][0] === '#' || w[w.length - 1] in CARD)) continue; w.push(SAME[x] || x); } else if (/^\d/.test(x)) w.push('#' + x); else if (w.length) c.add(w.length - 1);
@@ -899,10 +906,10 @@ function capsOff(v, f) {
 }
 /* what is right or wrong with a translation */
 function judgeTr(v, it) {
-  const F = trForms(it), C = it.c || (it.c = F.map(canon)), T = canon(v), raw = words(v).join(' '), plain = F.filter(f => !it.k[f]);
+  const F = trForms(it), C = it.c || (it.c = F.map(canon)), T = canon(v), TL = canon(v, 1), raw = words(v).join(' '), plain = F.filter(f => !it.k[f]);
   const near = L => { const D = L.map(f => { const c = C[F.indexOf(f)].w; return [lev(digits(T.w, c), c), f]; }), m = Math.min(...D.map(x => x[0])); return D.filter(x => x[0] === m).map(([d, f]) => [d + lev(v.toLowerCase(), f.toLowerCase()) / 1000, f]).sort((a, b) => a[0] - b[0])[0]; };
   if (!T.w.length) return { ok: 0, best: F[0], off: 9 };
-  const hit = F.map((f, i) => { const r = fits(T, C[i]); return r && { ...r, f, k: it.k[f], s: (it.k[f] ? 100 : 0) + (r.miss.length + r.extra.length) * 2 + (words(f).join(' ') === raw ? 0 : 1) }; }).filter(Boolean).sort((a, b) => a.s - b.s)[0];
+  const hit = F.map((f, i) => { const r = fits(T, C[i]) || fits(TL, C[i]); return r && { ...r, f, k: it.k[f], s: (it.k[f] ? 100 : 0) + (r.miss.length + r.extra.length) * 2 + (words(f).join(' ') === raw ? 0 : 1) }; }).filter(Boolean).sort((a, b) => a.s - b.s)[0];
   if (hit && hit.k === '!') return { ok: 0, form: 1, best: near(plain)[1] };
   if (hit && hit.k) return { ok: 1, other: 1, best: near(plain)[1] };
   if (hit) return { ok: 1, best: hit.f, miss: hit.miss, extra: hit.extra, caps: capsOff(v, hit.f), apo: hit.f.includes('’') && !/[’‘`´']/.test(v), dot: /\d (?=[A-ZÄÖÜ][a-zä]+)/.test(v) && !/\d+ Uhr/.test(v) && C[F.indexOf(hit.f)].w.some(x => x in ORD) };
@@ -949,7 +956,7 @@ async function noteMistake(src, it, ok, practising) {
 }
 async function dueMistakes() {
   const d = await getDoc('mist'), t = ymd(); if (d.l && !d.v55) { d.l = d.l.filter(x => !/-t$/.test(x.s)); d.v55 = 1; save('mist'); } /* once, v55: the old "Translate" refused many right sentences */
-  if (d.l) d.l = d.l.filter(x => findItem(x.s, x.q));
+  if (d.l) d.l = d.l.filter(x => !KAP[+(/^k(\d+)-/.exec(x.s) || [])[1]] || findItem(x.s, x.q)); /* questions of the other course stay */
   return (d.l || []).filter(x => x.d <= t).map(mistItem).filter(Boolean);
 }
 /* a saved question, ready to be asked again. Word order questions of a chapter test have their English only after the answer: here it stands above the words */
@@ -977,6 +984,8 @@ function stepSub(K, k) {
     schreiben: `${r(K.schreiben)} ${r(K.schreiben) > 1 ? 'texts' : 'text'}`, sprechen: `${sayList(K).length} sentences`, test: `${K.test.items.length} questions` }[k];
   return `${d} · ${stepMin(K, k)} min`;
 }
+/* 100 % only when really everything is done */
+const pcOf = x => x >= .99999 ? 100 : Math.min(99, Math.round(x * 100));
 const nextStep = pr => STEPS.find(k => stepVal(pr, k) < 1);
 
 async function curChapter(prs) {
@@ -992,7 +1001,7 @@ async function showHome() {
   const goal = set.goal || 60, due = (await dueCards()).length, mist = (await dueMistakes()).length;
   const prs = {}; for (const n of Object.keys(KAP)) prs[n] = await chProg(+n);
   const cur = await curChapter(prs), pr = prs[cur], K = KAP[cur], ns = nextStep(pr);
-  const mins = Math.floor((day.s || 0) / 60), pc = Math.round(pr.pct * 100), allDone = window.EXAM && Object.values(prs).every(x => x.pct >= 1);
+  const mins = Math.floor((day.s || 0) / 60), pc = pcOf(pr.pct), allDone = window.EXAM && Object.values(prs).every(x => x.pct >= 1);
   const hr = new Date().getHours(), greet = hr < 4 ? 'Guten Abend' : hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
   world(cur); A.map = { cur, prs, w: 0 }; const xv = window.EXAM ? await xBest() : null;
   const anyw = (await Promise.all(Object.keys(KAP).map(n => cardPool(+n)))).some(x => Object.keys(x.s.c).length), mix = (await mixedItems(1)).length;
@@ -1024,7 +1033,7 @@ function drawMap() {
   const deco = pts.map((p, i) => { const b = bits[i % 6]; if (wide) { const c = i % cols; return c === cols - 1 ? '' : `<span class="bit" style="left:${(p[0] + pts[i + 1][0]) / 2 - 45}px;top:${Math.min(p[1], pts[i + 1][1]) + 42}px">${BIT(b)}</span>`; } return i === 11 ? '' : `<span class="bit" style="${i % 2 ? 'left:3%' : 'right:3%'};top:${p[1] + 34}px">${BIT(b)}</span>`; }).join('');
   el.style.height = H + 'px'; el.className = wide ? 'wide' : '';
   el.innerHTML = `<svg class="way" width="${w}" height="${H}" aria-hidden="true"><path class="w0" d="${path(12)}"/><path class="w1" d="${path(12)}"/>${reach > 1 ? `<path class="w2" d="${path(reach)}"/>` : ''}</svg>${deco}` + TOC.map(([n, t, en], i) => {
-    const K = KAP[n], pr = M.prs[n], pc = K ? Math.round(pr.pct * 100) : 0, st = !K ? 'soon' : pc >= 100 ? 'done' : n === M.cur ? 'cur' : '', [x, y] = pts[i];
+    const K = KAP[n], pr = M.prs[n], pc = K ? pcOf(pr.pct) : 0, st = !K ? 'soon' : pc >= 100 ? 'done' : n === M.cur ? 'cur' : '', [x, y] = pts[i];
     const lab = `<span class="sl"><small>Kapitel ${NR(n)}</small><b lang="de">${esc(t)}</b><i class="men">${esc(en)}</i><em>${!K ? 'coming next' : pc >= 100 ? 'finished' : pc ? pc + ' %' : fmtH(MINS(K).total)}</em></span>`;
     return `<${K ? `a href="#k${n}"` : 'div'} class="stop ${st}${!wide && i % 2 ? ' flip' : ''}" data-n="${n}" data-c="${colOf(n)}" style="top:${y}px;${wide ? `left:${x}px` : i % 2 ? `right:${w - x}px` : `left:${x}px`}"><span class="med" style="--p:${pc}"><span class="mi">${K ? `<img src="icons/map/${n}.webp" width="256" height="256" alt="" decoding="async">` : `<b>${NR(n)}</b>`}</span>${pc >= 100 ? `<i class="mk">${ic('tick')}</i>` : ''}</span>${lab}</${K ? 'a' : 'div'}>`; }).join('');
   placePins();
@@ -1042,7 +1051,7 @@ function colOf(n) { return n > 20 ? window.COL1[n] || NR(n) : n; }
 async function showProgress() {
   setNav('fortschritt');
   const st = await getDoc('stats'), set = await getDoc('settings'), day = await dayRec(), sk = await streak();
-  const pcts = {}; for (const n of Object.keys(KAP)) pcts[n] = Math.round((await chProg(+n)).pct * 100);
+  const pcts = {}; for (const n of Object.keys(KAP)) pcts[n] = pcOf((await chProg(+n)).pct);
   const totalH = (isB1 ? st.secB || 0 : (st.sec || 0) - (st.secB || 0)) / 3600, target = isB1 ? set.targetB || 160 : set.targetH || 150, pace = await pace7();
   const left = Math.max(0, target - totalH), eta = pace > 0.01 ? addDays(ymd(), Math.ceil(left / pace)) : null;
   const prs = {}; for (const n of Object.keys(KAP)) prs[n] = await chProg(+n);
@@ -1113,7 +1122,7 @@ async function updateDueBadge() { const n = (await dueCards()).length + (await d
 /* ---- chapter ---- */
 let CUR = { n: 0, sec: '' };
 async function chapterHome(K) {
-  const pr = await chProg(K.n), pc = Math.round(pr.pct * 100), cur = nextStep(pr);
+  const pr = await chProg(K.n), pc = pcOf(pr.pct), cur = nextStep(pr);
   const left = STEPS.reduce((a, k) => a + stepMin(K, k) * (1 - Math.min(1, stepVal(pr, k))), 0);
   const tile = (k, l, sub, o = {}) => `<a class="st${o.done ? ' done' : ''}${o.cur ? ' cur' : ''}${o.mini ? ' mini' : ''}" href="${o.href || chapterLink(K.n, k)}">${spot(k)}<span class="stt"><b>${l}</b>${SECEN[k] && !o.mini ? `<em class="sen">${SECEN[k]}</em>` : ''}<small>${sub}</small>${o.v > 0 && !o.done ? `<span class="bar"><i style="width:${Math.round(o.v * 100)}%"></i></span>` : ''}</span>${o.done ? `<i class="mk">${ic('tick')}</i>` : o.cur ? `<span class="go">${o.v ? 'Go on' : 'Start'} ${ic('arrow')}</span>` : ''}</a>`;
   return `<section class="hero ch"><div class="scene">${artFor(K.n)}</div><div class="panel"><div class="pin"><a class="lback" href="#">${ic('back')}<span>All chapters</span></a>
@@ -1125,7 +1134,7 @@ async function showChapter(n, sec, sub) {
   const K = KAP[n]; if (sec === 'buch') sec = 'hoeren'; CUR = { n, sec }; setNav('');
   world(n); A.sl = null; main().className = sec ? 'lesson' : 'full'; document.body.classList.toggle('inles', !!sec);
   const p = await getDoc('prog-k' + n); if (sec && p.last !== sec) { p.last = sec; save('prog-k' + n, 5000); }
-  if (!sec) { main().innerHTML = await chapterHome(K); return; }
+  if (!sec) { main().innerHTML = await chapterHome(K); if (!p.fin) { const pr = await chProg(n); if (pr.pct >= 1) celebrate(n, pr); } return; } /* the last word can also be learned on the Review page */
   const tabSec = sec === 'aussprache' ? 'sprechen' : sec, at = STEPS.indexOf(tabSec);
   let nx = at >= 0 && at < STEPS.length - 1 ? { href: chapterLink(n, STEPS[at + 1]), label: 'Next: ' + LABEL[STEPS[at + 1]] } : { href: '#k' + n, label: 'Back to ' + (K.extra ? 'the overview' : KN(n)) };
   main().innerHTML = `<div id="sec" class="s-${tabSec}"></div><div class="nextbar"><div class="nbin"><button class="btn ghost" id="backbtn" data-act="sback" hidden>${ic('back')}<span class="bl">Back</span></button><button class="btn ghost" id="xbtn" data-act="snext" hidden>Extra</button><a class="btn" id="nextbtn" href="${nx.href}">${nbLabel(nx)}</a></div></div>`;
@@ -1454,7 +1463,7 @@ const VIEWS = {
     el.innerHTML = secHead('ueberblick', K) + `<div class="page"><p class="lead">${T(K.intro)}</p>
     <h2>After this chapter you can</h2><p class="note">Tick what you can already do confidently.</p>
     <div class="can card">${K.goals.map((g, i) => `<label><input type="checkbox" data-act="can" data-i="${i}" ${can[i] ? 'checked' : ''}><span>${esc(g[0])}<br><small class="note">${esc(g[1])}</small></span></label>`).join('')}</div>
-    <h2 id="life">Life in Germany</h2><div class="culture card text"><h3 lang="de">${esc(K.culture.t)}<span class="tr" lang="en">${esc(K.culture.e)}</span></h3>${tapHint}${K.culture.p.map(p => `<p>${p.map(tapS).join(' ')}</p>`).join('')}</div></div>`;
+    <h2 id="life">Life in Germany</h2><div class="culture card text"><h3 lang="de">${esc(K.culture.t)}<span class="tr" lang="en">${esc(K.culture.e)}</span></h3>${tapHint}${(typeof K.culture.p[0][0] === 'string' ? [K.culture.p] : K.culture.p).map(p => `<p>${p.map(tapS).join(' ')}</p>`).join('')}</div></div>`;
     return sub ? { href: `#k${K.n}-test`, label: 'To the chapter test' } : { href: '#k' + K.n, label: 'Back to ' + (K.extra ? 'the overview' : KN(K.n)) };
   },
 
@@ -1728,7 +1737,7 @@ function startSolo(K, id) {
   const pick = () => { F.prog(0, 1, ' '); F.step(`<div class="prog">${T(x.sit)}</div><div class="face"><div class="en">Who are you?</div><p class="note">The computer plays the ${who.length > 2 ? 'others' : 'other person'}.${REC ? ' You record your answers, then you hear yourself and the example: 10 XP. Without recording: 5 XP.' : ''}</p></div>`, who.map(w => `<button class="btn full" data-w="${esc(w)}">${esc(w)}${w === 'A' || w === 'B' ? ': ' + esc(x[w.toLowerCase()].who) : ''}</button>`).join('')); $$('[data-w]', FC.el).forEach(b => b.onclick = () => { me = b.dataset.w; i = 0; said = 0; turn(); }); };
   const turn = async () => {
     if (!FC) return; const l = x.model[i]; F.prog(i, x.model.length);
-    if (!l) { const all = x.model.filter(l => l.s === me).length, xp = said && said * 2 >= all ? 10 : 5; addXP(xp); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `${said ? `You recorded ${said} of ${all} answers. ` : ''}Now swap roles, and try it without looking at the example.`, xp), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who[(who.indexOf(me) + 1) % who.length]; i = 0; said = 0; turn(); }; return; }
+    if (!l) { const all = x.model.filter(l => l.s === me).length, xp = said && said * 2 >= all ? 10 : 5; addXP(xp); getDoc('prog-k' + CUR.n).then(p => { p.s = p.s || {}; if (!p.s[id]) { p.s[id] = true; save('prog-k' + CUR.n); refreshTabs(); pushBoard(); } }); F.prog(1, 1, ' '); F.step(doneCard('Gut gesprochen!', `${said ? `You recorded ${said} of ${all} answers. ` : ''}Now swap roles, and try it without looking at the example.`, xp), '<button class="btn full" id="sw">Swap roles</button><button class="btn ghost" data-act="fclose">Done</button>'); $('#sw').onclick = () => { me = who[(who.indexOf(me) + 1) % who.length]; i = 0; said = 0; turn(); }; return; }
     if (l.s !== me) { F.step(`<div class="prog">${esc(l.s)} says</div><div class="face"><div class="line2">${T(l.t)}</div>${sayBtn(l.t)}</div>`, '<button class="btn full" id="go">My turn</button>'); $('#go').onclick = () => { i++; turn(); }; $('#go').focus(); speakOne(l.t, 1); return; }
     const en = (window.EN || {})[l.t] || '', on = () => { i++; turn(); }, ask = en || 'Answer in your own words.'; let counted = false;
     const after = url => { if (!FC) return; if (url && !counted) { counted = true; said++; }
@@ -1859,7 +1868,7 @@ async function sayDone(K) {
 /* English on the screen, you say the German sentence; what was hard comes back at the end */
 function startSay(K) {
   const all = shuffle(sayList(K)), q = [...all]; let ok = 0;
-  const F = openFocus('Say it without looking', async () => { if ($('.s-sprechen')) { await VIEWS.sprechen(K, $('#sec')); await startSlides(A.sl && A.end); } });
+  const F = openFocus('Say it without looking', async () => { if ($('.s-sprechen')) { await VIEWS.sprechen(K, $('#sec')); await startSlides(A.sl && A.sl.end); } });
   const next = () => {
     if (!FC) return; const x = q[0]; if (!x) return end(); F.prog(ok, all.length);
     const en = x.en || x.top, foot = '<button class="btn full" id="yes">I said it</button><button class="btn ghost" id="no">Not yet</button>';
@@ -2211,7 +2220,7 @@ const GNAME = { dative: 'dativ', accusative: 'akkusativ', genitive: 'genitiv gen
 const GMORE = { 'k13-g4': 'Datum', 'k13-g5': 'Negation mit nicht und kein', 'k5-g3': 'Futur mit werden', 'k10-g1': 'Fragen mit was für ein', 'k7-g4': 'Präpositionen der Zeit' };
 const ruleHits = k => { if (k.length < 4) return []; const ws = k.split(' '); if (ws.length > 3) return []; const w = ws.flatMap(x => GNAME[x] ? GNAME[x].split(' ') : ws.length < 2 || x.length > 3 ? [x] : []); return Object.keys(KAP).flatMap(n => KAP[n].grammar.map((g, i) => [g, (window.GRAM || {})[g.id] || {}, `k${n}-grammatik/${i + 1}`, +n]))
   .filter(([g, x]) => { const t = ((x.g || '') + ' ' + (GMORE[g.id] || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/); return w.some(a => t.some(b => b.startsWith(a))); }); };
-const allVocab = () => Object.keys(KAP).flatMap(n => KAP[n].vocab.map(v => ({ ...v, n: +n })));
+const allVocab = () => Object.keys(KAP).flatMap(n => KAP[n].vocab); /* never write the chapter number into v.n: that is the form den, dem */
 const fold2 = x => fold(String(x)).replace(/^(der|die|das|to|sich)\s+/, '').trim();
 function helpSearch(q) {
   const box = $('#hres'); const f = fold2(q); if (f.length < 2) { box.innerHTML = ''; return; }
