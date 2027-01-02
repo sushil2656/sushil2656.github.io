@@ -179,7 +179,7 @@ window.EXAM2 = {
         { q: 'Sie sind umgezogen und möchten Ihre neue Adresse anmelden.', o: ['1. Stock', '4. Stock', 'anderer Stock'], a: 0, e: 'You register your flat (*Wohnung anmelden*) at the *Bürgerbüro* on the 1st floor. On the 4th floor you can only register for courses.' },
         { q: 'Sie möchten im Urlaub ein bisschen Italienisch sprechen und suchen einen Kurs.', o: ['3. Stock', '4. Stock', 'anderer Stock'], a: 1, e: '*Sprachkurse* (language courses) are on the 4th floor, at the *Volkshochschule*.' },
         { q: 'Ihr Sohn hat Zahnschmerzen und muss zum Arzt.', o: ['Erdgeschoss', '2. Stock', 'anderer Stock'], a: 1, e: 'The *Zahnarzt* (dentist) is on the 2nd floor.' },
-        { q: 'Sie brauchen ein Foto für Ihren neuen Ausweis.', o: ['1. Stock', '2. Stock', 'anderer Stock'], a: 2, e: 'First you need the photo. The *Fotoautomat* (photo machine) is on the ground floor (*Erdgeschoss*), so the answer is *anderer Stock* (another floor).' },
+        { q: 'Sie brauchen schnell ein Foto für Ihre Monatskarte.', o: ['1. Stock', '2. Stock', 'anderer Stock'], a: 2, e: 'The *Fotoautomat* (photo machine) is on the ground floor (*Erdgeschoss*), so the answer is *anderer Stock* (another floor).' },
         { q: 'Das Licht an Ihrem Fahrrad ist kaputt.', o: ['Untergeschoss', '5. Stock', 'anderer Stock'], a: 0, e: 'The *Fahrradwerkstatt* (bicycle repair shop) is in the basement: *Untergeschoss*.' }
       ] },
     { l: 'Teil 3', kind: 'E-Mail', instr: 'Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.',

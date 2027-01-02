@@ -1285,4 +1285,14 @@ li.bad.wts .order .ans .tile:not(.wt){background:var(--bg)}li.bad.wts .order .an
 :is(.les,.sheet) .ne{border-left-color:light-dark(var(--cs),color-mix(in srgb,var(--teal) 60%,transparent))}@supports not (color:light-dark(red,red)){:is(.les,.sheet) .ne{border-left-color:var(--cs)}}
 img.dkp{background:light-dark(transparent,#e6ecee);border-radius:12px}@supports not (color:light-dark(red,red)){img.dkp{background:transparent}}img.dkp:not(.big){outline:3px solid light-dark(transparent,#e6ecee)}@supports not (color:light-dark(red,red)){img.dkp:not(.big){outline:3px solid transparent}}
 .said p>b{color:var(--ink)!important}
+.gap[data-g]{width:auto!important;field-sizing:content;min-width:110px;max-width:100%}
+li.bad>.gap{background:var(--badbg);box-shadow:inset 0 -3px 0 var(--red)}
+.lsn{display:block;margin:8px 0 2px;color:var(--mute);font-weight:500}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bit svg{filter:brightness(.75)}}
+@media(max-width:379px){.vs .av,.dbig .vs .av{width:42px;height:42px;font-size:20px}.vs b,.race .vs b,.dbig .vs b{font-size:26px}.vs>div{column-gap:8px}}
+@media(max-width:350px){.podc .wlh{flex-wrap:wrap;gap:6px 12px}.st.cur b{font-size:23px}.st.cur{gap:12px}.st.cur .spot{width:84px;height:84px}.st:not(.cur) b{font-size:20px}}
+.hb-act .btn{flex:1 1 0;padding-inline:4px;font-size:15px;white-space:nowrap}
+.wfs>div:has(button){align-items:baseline}.wfs>div:has(button) small{padding-top:0}.wfs button.wf{padding:3px 0;min-height:0;position:relative}.wfs button.wf::after{content:"";position:absolute;inset:-8px 0}
+.pair>:only-child{grid-column:1/-1}
+@media(min-width:1000px){.umlauts:has(~ .helpbox:not([hidden])){left:520px;right:auto;bottom:96px}}
 @supports not (color:light-dark(red,red)){:root{color-scheme:light!important}}

@@ -104,7 +104,7 @@ grammar: [
   items:[
     {t:'gap', q:'Was für ein___ Band ist das? – Eine Jazzband.', a:['e'], e:'*Band* is a die-word, so *ein* becomes *eine*: *Was für eine Band …?*', why:{'en':'*einen* goes with der-words. *Band* is a die-word, so it is *eine*.'}},
     {t:'gap', q:'Was für ein___ Film möchtest du sehen? – Eine Komödie.', a:['en'], e:'*Film* is a der-word, and you want to see it. So *ein* becomes *einen*.', why:{'e':'*eine* goes with die-words. *Film* is a der-word, so it is *einen*.', 'em':'*einem* comes after *mit*. You want to see the film, so it is *einen*.'}},
-    {t:'mc', q:'___ Musik hörst du gern? – Rock und Pop.', o:['Was für','Was für eine','Welcher'], a:0, e:'You can’t count music. Then there is no *ein*: *Was für Musik …?*'},
+    {t:'mc', q:'___ Musik hörst du gern? – Rock und Pop.', o:['Was für','Was für einen','Welcher'], a:0, e:'You can’t count music, so you normally say it without *ein*: *Was für Musik …?*'},
     {t:'mc', q:'___ Konzert war das? – Ein Klavierkonzert.', o:['Welches','Was für ein','Was für einen'], a:1, e:'The answer is *Ein Klavierkonzert.* So the question asks about the type: *Was für ein Konzert …?*'},
     {t:'mc', q:'___ Karte nehmen Sie, die für 20 oder die für 30 Euro?', o:['Was für eine','Welcher','Welche'], a:2, e:'There are two tickets, and you take one of them. Which one? *Welche Karte …?*'},
     {t:'mc', q:'Was für ___ spielst du? – Gitarre und Klavier.', o:['Instrumente','ein Instrumente','einen Instrument'], a:0, e:'It is plural (more than one). Then there is no *ein*: *Was für Instrumente …?*'},
@@ -129,7 +129,7 @@ grammar: [
     {t:'gap', q:'Hallo? Ist da ___? (somebody)', a:['jemand|wer'], e:'You ask for a person: *jemand* (somebody).', why:{'niemand':'*niemand* means nobody. Somebody is *jemand*.', 'etwas':'*etwas* is for things (something). For a person you say *jemand*.'}},
     {t:'order', w:'Niemand hat etwas gesehen', e:'*Niemand* (nobody) comes first, then the verb *hat*, then *etwas*. The past form goes to the end.'}
   ], more:[
-    {t:'mc', q:'Der Koffer ist voll. Wir haben ___ eingepackt.', o:['alle','alles','niemand'], a:1, e:'You packed all your things: *alles* (everything). *alle* is for people.'},
+    {t:'mc', q:'Der Koffer ist voll. Wir haben ___ eingepackt.', o:['man','alles','niemand'], a:1, e:'You packed all your things: *alles* (everything).'},
     {t:'mc', q:'Im Konzert haben ___ getanzt. Es war toll!', o:['alles','man','alle'], a:2, e:'All people danced: *alle* (everybody). *alles* is for things.'},
     {t:'gap', q:'Kann mir bitte ___ helfen? (somebody)', a:['jemand|wer|einer'], e:'You need a person: *jemand* (somebody).', why:{'etwas':'*etwas* is for things (something). For a person you say *jemand*.'}},
     {t:'mc', q:'Wenn man krank ist, ___ zu Hause bleiben.', o:['sollte man','sollte er','sollen man'], a:0, e:'You started with *man*, so you go on with *man*. The verb comes first: *sollte man*.'},
@@ -285,7 +285,7 @@ test: { id:'k10-test', items:[
  {t:'mc', q:'Wer hat dieses Bild ___?', o:['gesungen','berichtet','gemalt'], a:2, e:'You paint a picture: *ein Bild malen*. The past form is *gemalt*.', ea:'Who painted this picture?'},
  {t:'mc', q:'Was für ___ Film ist das? – Eine Komödie.', o:['ein','einen','eine'], a:0, e:'The film is just there (*ist*), so *ein* does not change: *Was für ein Film ist das?*', ea:'What kind of film is that? A comedy.'},
  {t:'mc', q:'Was für ___ Pullover suchen Sie?', o:['ein','einen','einem'], a:1, e:'*Pullover* is a der-word, and you are looking for it. So *ein* becomes *einen*.', ea:'What kind of jumper are you looking for?'},
- {t:'mc', q:'___ Musik mögt ihr?', o:['Was für','Was für einen','Welcher'], a:0, e:'You can’t count music. Then there is no *ein*: *Was für Musik …?*', ea:'What kind of music do you like?'},
+ {t:'mc', q:'___ Musik mögt ihr?', o:['Was für','Was für einen','Welcher'], a:0, e:'You can’t count music, so you normally say it without *ein*: *Was für Musik …?*', ea:'What kind of music do you like?'},
  {t:'gap', q:'Psst! Das darf ___ wissen. (nie…)', a:['niemand|keiner'], e:'It is a secret, so nobody may know it: *niemand*.', why:{'nichts':'*nichts* is for things (nothing). For people you say *niemand*.', 'jemand':'*jemand* means somebody. Nobody is *niemand*.'}, ea:'Shh! Nobody must know that.'},
  {t:'mc', q:'Wie sagt ___ das auf Deutsch?', o:['Mann','man','jemand man'], a:1, e:'You mean people in general. You write *man*, small and with one n.', ea:'How do you say that in German?'},
  {t:'gap', q:'Ich habe ___ für dich! (et…)', a:['etwas|was'], e:'You have a thing for your friend: *etwas* (something).', why:{'jemand':'*jemand* is for people (somebody). For a thing you say *etwas*.'}, ea:'I have something for you!'},
