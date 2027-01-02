@@ -237,11 +237,11 @@ hoeren: [
    ],
    items:[
     {t:'tf', q:'Lena und Anil sind in einem Restaurant.', a:false, e:'They are in the canteen at work: *in der Kantine*.'},
-    {t:'tf', q:'Anil isst nie Schweinefleisch.', a:false, e:'He does eat pork sometimes: *Doch, manchmal.*'},
-    {t:'mc', q:'Warum nimmt Anil das Curry?', o:['Weil es billiger ist.','Weil er Reis vermisst.','Weil er Vegetarier ist.'], a:1},
-    {t:'mc', q:'Was ist Dal Bhat?', o:['Reis mit Linsensuppe und Gemüse','Brot mit Käse','eine scharfe Nudelsuppe'], a:0},
-    {t:'tf', q:'Lena hat heute nicht gefrühstückt.', a:true},
-    {t:'mc', q:'Was macht Anil am Samstag?', o:['Er geht ins Restaurant.','Er kocht für seine Freunde.','Er arbeitet in der Kantine.'], a:1}
+    {t:'tf', q:'Anil isst nie Schweinefleisch.', a:false, e:'He does eat pork sometimes: *Doch, manchmal.*', at:[2,3]},
+    {t:'mc', q:'Warum nimmt Anil das Curry?', o:['Weil es billiger ist.','Weil er Reis vermisst.','Weil er Vegetarier ist.'], a:1, at:[3,3]},
+    {t:'mc', q:'Was ist Dal Bhat?', o:['Reis mit Linsensuppe und Gemüse','Brot mit Käse','eine scharfe Nudelsuppe'], a:0, at:[5,5]},
+    {t:'tf', q:'Lena hat heute nicht gefrühstückt.', a:true, at:[6,6]},
+    {t:'mc', q:'Was macht Anil am Samstag?', o:['Er geht ins Restaurant.','Er kocht für seine Freunde.','Er arbeitet in der Kantine.'], a:1, at:[9,9]}
    ]},
  { id:'k1-h2', opt:true, title:'Hören 2: Im Dunkelrestaurant', sit:'Jonas war gestern zum ersten Mal in einem Dunkelrestaurant. Er erzählt seiner Freundin Mira davon am Telefon.',
    lines:[
@@ -257,12 +257,12 @@ hoeren: [
     {s:'Jonas', t:'Ein bisschen. Das Menü kostet neunundvierzig Euro. Aber es ist ein Erlebnis. Ich gehe sicher wieder hin.'}
    ],
    items:[
-    {t:'tf', q:'Jonas hatte am Anfang ein bisschen Angst.', a:true},
-    {t:'mc', q:'Wer hat Jonas zum Platz gebracht?', o:['eine blinde Kellnerin','seine Freundin Mira','ein Koch'], a:0},
-    {t:'tf', q:'Die Gäste wählen ihr Essen von der Speisekarte.', a:false, e:'They get a surprise menu: *ein Überraschungsmenü*.'},
-    {t:'mc', q:'Was war die Vorspeise?', o:['Fisch','Tofu','Salat'], a:1},
-    {t:'tf', q:'Für Jonas hat das Essen im Dunkeln intensiver geschmeckt.', a:true},
-    {t:'mc', q:'Wie viel kostet das Menü?', o:['19 Euro','39 Euro','49 Euro'], a:2}
+    {t:'tf', q:'Jonas hatte am Anfang ein bisschen Angst.', a:true, at:[1,1]},
+    {t:'mc', q:'Wer hat Jonas zum Platz gebracht?', o:['eine blinde Kellnerin','seine Freundin Mira','ein Koch'], a:0, at:[3,3]},
+    {t:'tf', q:'Die Gäste wählen ihr Essen von der Speisekarte.', a:false, e:'They get a surprise menu: *ein Überraschungsmenü*.', at:[5,5]},
+    {t:'mc', q:'Was war die Vorspeise?', o:['Fisch','Tofu','Salat'], a:1, at:[5,5]},
+    {t:'tf', q:'Für Jonas hat das Essen im Dunkeln intensiver geschmeckt.', a:true, at:[7,7]},
+    {t:'mc', q:'Wie viel kostet das Menü?', o:['19 Euro','39 Euro','49 Euro'], a:2, at:[9,9]}
    ]},
  { id:'k1-h3', opt:true, title:'Hören 3: Eine Nachricht auf der Mailbox', sit:'Frau Maier, Anils Nachbarin, spricht auf seine Mailbox.',
    lines:[
@@ -273,12 +273,12 @@ hoeren: [
     {s:'Frau Maier', t:'Rufen Sie mich doch bitte zurück. Meine Nummer ist null eins sieben eins, drei neun, zwei null, null vier fünf. Oder klingeln Sie einfach bei mir. Ich bin heute ab vier Uhr zu Hause. Vielen Dank und bis bald!'}
    ],
    items:[
-    {t:'mc', q:'Warum ruft Frau Maier an?', o:['Sie möchte sich beschweren.','Sie möchte das Rezept für die Momos.','Sie lädt Anil ein.'], a:1},
-    {t:'tf', q:'Frau Maier hat die Momos schon gegessen.', a:true},
-    {t:'mc', q:'Wer hat am Sonntag Geburtstag?', o:['ihr Mann','ihre Tochter','Frau Maier'], a:1},
-    {t:'mc', q:'Was möchte Frau Maier statt Fleisch nehmen?', o:['Fisch','Käse','Gemüse'], a:2},
-    {t:'tf', q:'Frau Maier ist heute erst ab vier Uhr zu Hause.', a:true},
-    {t:'write', q:'Wie ist ihre Telefonnummer? (nur Ziffern)', a:'01713920045|0171 3920045|0171 39 20 045|0171 39 20 0 45|0171 392 00 45|0171 392 0045|0171/3920045|0171-3920045|0171 / 3920045|01 71 39 20 04 5|0171 39 200 45|0171 39200 45'}
+    {t:'mc', q:'Warum ruft Frau Maier an?', o:['Sie möchte sich beschweren.','Sie möchte das Rezept für die Momos.','Sie lädt Anil ein.'], a:1, at:[2,2]},
+    {t:'tf', q:'Frau Maier hat die Momos schon gegessen.', a:true, at:[1,1]},
+    {t:'mc', q:'Wer hat am Sonntag Geburtstag?', o:['ihr Mann','ihre Tochter','Frau Maier'], a:1, at:[2,2]},
+    {t:'mc', q:'Was möchte Frau Maier statt Fleisch nehmen?', o:['Fisch','Käse','Gemüse'], a:2, at:[3,3]},
+    {t:'tf', q:'Frau Maier ist heute erst ab vier Uhr zu Hause.', a:true, at:[4,4]},
+    {t:'write', q:'Wie ist ihre Telefonnummer? (nur Ziffern)', a:'01713920045|0171 3920045|0171 39 20 045|0171 39 20 0 45|0171 392 00 45|0171 392 0045|0171/3920045|0171-3920045|0171 / 3920045|01 71 39 20 04 5|0171 39 200 45|0171 39200 45', at:[4,4]}
    ]}
 ],
 diktat: { id:'k1-dik', s:[
@@ -616,12 +616,12 @@ hoeren: [
     {s:'Lena', t:'Nicht so gut. Bei uns ist die Eins die beste Note und die Sechs die schlechteste.'}
    ],
    items:[
-    {t:'tf', q:'Anil musste in der Schule eine Uniform tragen.', a:true},
-    {t:'tf', q:'Lena musste auch eine Krawatte tragen.', a:false},
-    {t:'mc', q:'Wie viele Schüler waren in Anils Klasse?', o:['ungefähr 25','über 40','genau 30'], a:1},
-    {t:'mc', q:'Was war Anils Lieblingsfach?', o:['Kunst','Mathe','Englisch'], a:1},
-    {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'She often had a bad mark and needed extra lessons: *Sie brauchte Nachhilfe.*'},
-    {t:'mc', q:'Welche Note ist in Deutschland die beste?', o:['die Eins','die Vier','die Sechs'], a:0}
+    {t:'tf', q:'Anil musste in der Schule eine Uniform tragen.', a:true, at:[1,1]},
+    {t:'tf', q:'Lena musste auch eine Krawatte tragen.', a:false, at:[2,2]},
+    {t:'mc', q:'Wie viele Schüler waren in Anils Klasse?', o:['ungefähr 25','über 40','genau 30'], a:1, at:[5,5]},
+    {t:'mc', q:'Was war Anils Lieblingsfach?', o:['Kunst','Mathe','Englisch'], a:1, at:[7,7]},
+    {t:'tf', q:'Lena war in Mathe sehr gut.', a:false, e:'She often had a bad mark and needed extra lessons: *Sie brauchte Nachhilfe.*', at:[8,8]},
+    {t:'mc', q:'Welche Note ist in Deutschland die beste?', o:['die Eins','die Vier','die Sechs'], a:0, at:[10,10]}
    ]},
  { id:'k2-h2', opt:true, title:'Hören 2: Wohin mit den Sachen?', sit:'Jenisha zieht in ihr neues WG-Zimmer. Ihre Freundin Mira hilft beim Einräumen.',
    lines:[
@@ -637,11 +637,11 @@ hoeren: [
     {s:'Jenisha', t:'Oh, ich glaube, es liegt unter der Jacke auf dem Stuhl.'}
    ],
    items:[
-    {t:'mc', q:'Wohin kommt der Schreibtisch?', o:['neben das Bett','ans Fenster','hinter die Tür'], a:1},
-    {t:'mc', q:'Wo steht die Lampe am Ende?', o:['auf dem Schreibtisch','neben dem Bett','im Regal'], a:1},
-    {t:'tf', q:'Das Regal steht hinter der Tür.', a:true},
-    {t:'mc', q:'Wohin hängt Jenisha das Familienbild?', o:['über das Bett','an die Tür','neben das Fenster'], a:0},
-    {t:'mc', q:'Wo liegt das Handy?', o:['auf dem Bett','unter der Jacke','im Regal'], a:1}
+    {t:'mc', q:'Wohin kommt der Schreibtisch?', o:['neben das Bett','ans Fenster','hinter die Tür'], a:1, at:[1,1]},
+    {t:'mc', q:'Wo steht die Lampe am Ende?', o:['auf dem Schreibtisch','neben dem Bett','im Regal'], a:1, at:[3,3]},
+    {t:'tf', q:'Das Regal steht hinter der Tür.', a:true, at:[5,5]},
+    {t:'mc', q:'Wohin hängt Jenisha das Familienbild?', o:['über das Bett','an die Tür','neben das Fenster'], a:0, at:[7,7]},
+    {t:'mc', q:'Wo liegt das Handy?', o:['auf dem Bett','unter der Jacke','im Regal'], a:1, at:[9,9]}
    ]},
  { id:'k2-h3', opt:true, title:'Hören 3: Tipps für Erstsemester', sit:'Ein Podcast der Hochschule: Studentin Sophie gibt neuen Studierenden Tipps für den Start in Ingolstadt.',
    lines:[
@@ -653,12 +653,12 @@ hoeren: [
     {s:'Sophie', t:'Am Anfang kannte ich hier niemanden. Deshalb mein letzter Tipp: Geht zum Stammtisch für internationale Studierende, jeden Donnerstag um acht. Dort habe ich meine besten Freunde gefunden. Viel Erfolg!'}
    ],
    items:[
-    {t:'tf', q:'Sophie studiert im ersten Semester.', a:false, e:'Sophie is in her fifth semester: *im fünften Semester*.'},
-    {t:'mc', q:'Wie viel kostet ein gebrauchtes Fahrrad ungefähr?', o:['ab 15 Euro','ab 50 Euro','ab 150 Euro'], a:1},
-    {t:'mc', q:'Wie viel kostet ein Mittagessen in der Mensa?', o:['etwa 4 Euro','etwa 8 Euro','etwa 12 Euro'], a:0},
-    {t:'tf', q:'Die Bibliothek hat in der Prüfungszeit bis Mitternacht geöffnet.', a:true},
-    {t:'mc', q:'Wann ist der Stammtisch?', o:['jeden Montag','jeden Donnerstag','jeden Samstag'], a:1},
-    {t:'tf', q:'Sophie hatte am Anfang schon viele Freunde in Ingolstadt.', a:false}
+    {t:'tf', q:'Sophie studiert im ersten Semester.', a:false, e:'Sophie is in her fifth semester: *im fünften Semester*.', at:[0,0]},
+    {t:'mc', q:'Wie viel kostet ein gebrauchtes Fahrrad ungefähr?', o:['ab 15 Euro','ab 50 Euro','ab 150 Euro'], a:1, at:[1,1]},
+    {t:'mc', q:'Wie viel kostet ein Mittagessen in der Mensa?', o:['etwa 4 Euro','etwa 8 Euro','etwa 12 Euro'], a:0, at:[2,2]},
+    {t:'tf', q:'Die Bibliothek hat in der Prüfungszeit bis Mitternacht geöffnet.', a:true, at:[3,3]},
+    {t:'mc', q:'Wann ist der Stammtisch?', o:['jeden Montag','jeden Donnerstag','jeden Samstag'], a:1, at:[5,5]},
+    {t:'tf', q:'Sophie hatte am Anfang schon viele Freunde in Ingolstadt.', a:false, at:[5,5]}
    ]}
 ],
 diktat: { id:'k2-dik', s:[

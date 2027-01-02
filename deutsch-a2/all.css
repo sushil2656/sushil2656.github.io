@@ -1295,4 +1295,5 @@ li.bad>.gap{background:var(--badbg);box-shadow:inset 0 -3px 0 var(--red)}
 .wfs>div:has(button){align-items:baseline}.wfs>div:has(button) small{padding-top:0}.wfs button.wf{padding:3px 0;min-height:0;position:relative}.wfs button.wf::after{content:"";position:absolute;inset:-8px 0}
 .pair>:only-child{grid-column:1/-1}
 @media(min-width:1000px){.umlauts:has(~ .helpbox:not([hidden])){left:520px;right:auto;bottom:96px}}
+@media(max-width:350px){.nudges button{padding:12px 11px}.nudges b{font-size:15px}}
 @supports not (color:light-dark(red,red)){:root{color-scheme:light!important}}
